@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-11-29T16:28:06+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 94 of our documents, 427 simulations. Do not edit by hand.
+Generated 2026-11-30T00:34:19+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 94 of our documents, 429 simulations. Do not edit by hand.
 
-**Proven: 544/804 (67.7%)** = 172 real runs + 372 simulated.
+**Proven: 547/804 (68.0%)** = 173 real runs + 374 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
-| CT | 210 | 59 | 92 | 0 | 53 | 0 | 6 | 0 |
+| CT | 210 | 60 | 94 | 0 | 50 | 0 | 6 | 0 |
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | SC | 308 | 64 | 141 | 0 | 48 | 13 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 172 | 372 | 0 | 130 | 19 | 106 | 5 |
+| **All** | 804 | 173 | 374 | 0 | 127 | 19 | 106 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -96,9 +96,9 @@ Generated 2026-11-29T16:28:06+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CB | 55550 | Pending Confirmation Bank Information Update | RUN | CT260000000002315 |
 | CB | 55600 | Update Bank Info Completed | RUN | CT260000000002315 |
 | CB | 55700 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002315 |
-| COM | 59000 | Pending Contract Owner Submission | OPEN_NO_FLOW |  |
-| COM | 59200 | Contract Owner Management Completed | OPEN_NO_FLOW |  |
-| COM | 59250 | Contract Owner Management Cancelled | OPEN_NO_FLOW |  |
+| COM | 59000 | Pending Contract Owner Submission | SIMULATED | CT260000000002293 |
+| COM | 59200 | Contract Owner Management Completed | RUN | CT260000000002293 |
+| COM | 59250 | Contract Owner Management Cancelled | SIMULATED | CT260000000002293 |
 | CQ | 58000 | Pending Treasury Circular (PP) Central Contract Creation Submission | OPEN_NO_FLOW |  |
 | CQ | 58005 | Pending Treasury Circular (PP) Central Contract Creation Approval | OPEN_NO_FLOW |  |
 | CQ | 58010 | Pending Treasury Circular (PP) Central Contract Creation Revision | OPEN_NO_FLOW |  |
