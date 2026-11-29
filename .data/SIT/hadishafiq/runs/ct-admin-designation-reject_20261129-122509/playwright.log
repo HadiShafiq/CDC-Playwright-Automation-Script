@@ -1,0 +1,121 @@
+
+Running 2 tests using 1 worker
+
+[12:25:20] ct-admin-designation-reject/01_CT-241: CT-241 Contract Administrator requests the designation of another contract administrator (submit) — role Contract Administrator, login: account of KAT-040
+[12:25:20] ct-admin-designation-reject/01_CT-241: CT-241: login 000011113333 (account of KAT-040)
+[12:25:23] ct-admin-designation-reject/01_CT-241: CT-241: Logged in as 000011113333
+[12:25:27] ct-admin-designation-reject/01_CT-241: CT-241: CT260000000002301: Contract Maintenance → Request Designation of Contract Administrator
+[12:25:28] ct-admin-designation-reject/01_CT-241: CT-241: designate contract administrator: Adi Firdaus
+[12:25:37] ct-admin-designation-reject/01_CT-241: CT-241: RA submit: Contract Administrator Designation Application for CT260000000002301 has been submitted by Harun Din.
+[12:25:40] ct-admin-designation-reject/01_CT-241: Closed the TERKINI announcement
+[12:25:41] ct-admin-designation-reject/01_CT-241: DB status CT:RA CT260000000002301: 59150 Pending Designation of Contract Administrator Approval / Menunggu Kelulusan Penetapan Pentadbir Kontrak (expected 59150, OK)
+[12:25:42] ct-admin-designation-reject/01_CT-241: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-designation-reject [EN] Designation of another contract administrator rejected (RA 59350) › 01 CT-241 Contract Administrator requests the designation of another contract administrator (submit) @flow-ct-admin-designation-reject @module-ct @lang-en @FLOW @ct-admin-designation-reject/01_CT-241 @CT-241 (23.1s)
+[12:25:44] ct-admin-designation-reject/02_CT-246: CT-246 Contract Approver rejects the contract administrator designation (Reject) — role Contract Approver, login: officer 690127065209: BPM task "Review RA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[12:25:45] ct-admin-designation-reject/02_CT-246: CT-246: login 690127065209 (BPM assignee)
+[12:25:48] ct-admin-designation-reject/02_CT-246: CT-246: Logged in as 690127065209
+[12:25:53] ct-admin-designation-reject/02_CT-246: CT-246: dialog: "Confirmation Are you sure you want to reject Contract Administrator Designation Application? Yes No" -> Yes
+[12:26:29] ct-admin-designation-reject/02_CT-246: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-designation-reject [EN] Designation of another contract administrator rejected (RA 59350) › 02 CT-246 Contract Approver rejects the contract administrator designation (Reject) @flow-ct-admin-designation-reject @module-ct @lang-en @FLOW @ct-admin-designation-reject/02_CT-246 @CT-246 (47.1s)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-designation-reject [EN] Designation of another contract administrator rejected (RA 59350) › 02 CT-246 Contract Approver rejects the contract administrator designation (Reject) @flow-ct-admin-designation-reject @module-ct @lang-en @FLOW @ct-admin-designation-reject/02_CT-246 @CT-246 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-pw-target="1"]')
+        - locator resolved to <button type="submit" role="button" data-pw-target="1" aria-disabled="false" id="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt163" name="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt163" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only ui-state-focus" onclick="PrimeFaces.ab({source:'_ctContractReqadmin_WAR_NGePportlet_:form:j_idt163',process:'_ctContractReqadmin_WAR_NGePportlet_:form:j_idt163',update:'_ctContractReqadmin_WAR_NGePportlet_:form',partialSubmit:true,onstar…>…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="ui-button-text ui-c">Yes</span> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161" aria-labelledby="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161" aria-labelledby="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        14 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161" aria-labelledby="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="ui-button-text ui-c">Yes</span> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161" aria-labelledby="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161" aria-labelledby="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161" aria-labelledby="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161" aria-labelledby="_ctContractReqadmin_WAR_NGePportlet_:form:j_idt161_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+       at ..\support\modules\qt\pf.ts:107
+
+      105 |   );
+      106 |   if (!ok) throw new Error(`Button "${label}" not found${inDialog ? ` in ${inDialog}` : ''}`);
+    > 107 |   await page.locator('[data-pw-target="1"]').click();
+          |                                              ^
+      108 |   await pfIdle(page);
+      109 | }
+      110 |
+        at clickButton (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:107:46)
+        at pressAndConfirm (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:136:7)
+        at ctTaskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:93:16)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_122510\flows-en-ct.flow-ct-admin--dc478-strator-designation-Reject--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_122510\flows-en-ct.flow-ct-admin--dc478-strator-designation-Reject--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-designation-reject [EN] Designation of another contract administrator rejected (RA 59350) › 02 CT-246 Contract Approver rejects the contract administrator designation (Reject) @flow-ct-admin-designation-reject @module-ct @lang-en @FLOW @ct-admin-designation-reject/02_CT-246 @CT-246 
+  1 passed (1.3m)
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-designation-reject [EN] Designation of another contract administrator rejected (RA 59350) › 01 CT-241 Contract Administrator requests the designation of another contract administrator (submit) @flow-ct-admin-designation-reject @module-ct @lang-en @FLOW @ct-admin-designation-reject/01_CT-241 @CT-241
+[12:28:08] ct-admin-designation-reject/02_CT-246: Waiting for memory before CT-246: 1.1 GB free, need 1.2 GB
+[12:28:39] ct-admin-designation-reject/02_CT-246: CT-246 Contract Approver rejects the contract administrator designation (Reject) — role Contract Approver, login: officer 690127065209: BPM task "Review RA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[12:28:39] ct-admin-designation-reject/02_CT-246: CT-246: login 690127065209 (BPM assignee)
+[12:28:42] ct-admin-designation-reject/02_CT-246: CT-246: Logged in as 690127065209
+[12:28:47] ct-admin-designation-reject/02_CT-246: CT-246: dialog: "Confirmation Are you sure you want to reject Contract Administrator Designation Application? Yes No" -> Yes
+[12:28:59] ct-admin-designation-reject/02_CT-246: CT-246: RA Reject: Contract Administrator Designation Application for CT260000000002301 has been rejected.
+[12:29:03] ct-admin-designation-reject/02_CT-246: Closed the TERKINI announcement
+[12:29:04] ct-admin-designation-reject/02_CT-246: DB status CT:RA CT260000000002301: 59350 Contract Administrator Designation Application Rejected / Penetapan Pentadbir Kontrak telah ditolak (expected 59350, OK)
+[12:29:05] ct-admin-designation-reject/02_CT-246: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-designation-reject [EN] Designation of another contract administrator rejected (RA 59350) › 02 CT-246 Contract Approver rejects the contract administrator designation (Reject) @flow-ct-admin-designation-reject @module-ct @lang-en @FLOW @ct-admin-designation-reject/02_CT-246 @CT-246 (58.9s)
+
+  1 skipped
+  1 passed (1.2m)

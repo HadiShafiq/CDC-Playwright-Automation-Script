@@ -1,0 +1,24 @@
+
+Running 2 tests using 1 worker
+
+[12:29:24] ct-admin-designation/01_CT-241: CT-241 Contract Administrator requests the designation of another contract administrator (submit) — role Contract Administrator, login: account of KAT-040
+[12:29:24] ct-admin-designation/01_CT-241: CT-241: login 000011113333 (account of KAT-040)
+[12:29:28] ct-admin-designation/01_CT-241: CT-241: Logged in as 000011113333
+[12:29:33] ct-admin-designation/01_CT-241: CT-241: CT260000000002301: Contract Maintenance → Request Designation of Contract Administrator
+[12:29:33] ct-admin-designation/01_CT-241: CT-241: designate contract administrator: Adi Firdaus
+[12:29:43] ct-admin-designation/01_CT-241: CT-241: RA submit: Contract Administrator Designation Application for CT260000000002301 has been submitted by Harun Din.
+[12:29:47] ct-admin-designation/01_CT-241: Closed the TERKINI announcement
+[12:29:48] ct-admin-designation/01_CT-241: DB status CT:RA CT260000000002301: 59150 Pending Designation of Contract Administrator Approval / Menunggu Kelulusan Penetapan Pentadbir Kontrak (expected 59150, OK)
+[12:29:49] ct-admin-designation/01_CT-241: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-designation [EN] Designation of another contract administrator approved (RA 59300) › 01 CT-241 Contract Administrator requests the designation of another contract administrator (submit) @flow-ct-admin-designation @module-ct @lang-en @FLOW @ct-admin-designation/01_CT-241 @CT-241 (25.5s)
+[12:29:51] ct-admin-designation/02_CT-242: CT-242 Contract Approver approves the contract administrator designation (Approve) — role Contract Approver, login: officer 690127065209: BPM task "Review RA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[12:29:51] ct-admin-designation/02_CT-242: CT-242: login 690127065209 (BPM assignee)
+[12:29:55] ct-admin-designation/02_CT-242: CT-242: Logged in as 690127065209
+[12:30:00] ct-admin-designation/02_CT-242: CT-242: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[12:30:02] ct-admin-designation/02_CT-242: CT-242: RA Approve: Contract Administrator Designation Application for CT260000000002301 has been approved.
+[12:30:05] ct-admin-designation/02_CT-242: Closed the TERKINI announcement
+[12:30:06] ct-admin-designation/02_CT-242: DB status CT:RA CT260000000002301: 59300 Contract Administrator Designation Application Approved / Penetapan Pentadbir Kontrak diluluskan (expected 59300, OK)
+[12:30:07] ct-admin-designation/02_CT-242: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-designation [EN] Designation of another contract administrator approved (RA 59300) › 02 CT-242 Contract Approver approves the contract administrator designation (Approve) @flow-ct-admin-designation @module-ct @lang-en @FLOW @ct-admin-designation/02_CT-242 @CT-242 (18.4s)
+
+  2 passed (53.9s)

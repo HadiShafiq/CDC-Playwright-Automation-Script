@@ -1,0 +1,23 @@
+
+Running 2 tests using 1 worker
+
+[12:35:49] ct-admin-removal/01_CT-243: CT-243 Designated contract administrator requests removal of the designation (submit) — role Contract Administrator (designated), login: Katalon default account of the step
+[12:35:49] ct-admin-removal/01_CT-243: CT-243: login 870926145529 (role user)
+[12:35:53] ct-admin-removal/01_CT-243: CT-243: Logged in as 870926145529
+[12:35:57] ct-admin-removal/01_CT-243: CT-243: CT260000000002301: Contract Maintenance → Remove Designation of Contract Administrator
+[12:36:06] ct-admin-removal/01_CT-243: CT-243: XA submit: Contract Administrator Designation Cancellation Application for CT260000000002301 has been submitted by Adi Firdaus.
+[12:36:09] ct-admin-removal/01_CT-243: Closed the TERKINI announcement
+[12:36:10] ct-admin-removal/01_CT-243: DB status CT:XA CT260000000002301: 59160 Pending Remove Designation of Contract Administrator Approval / Menunggu Kelulusan Pembatalan Penetapan Pentadbir Kontrak (expected 59160, OK)
+[12:36:11] ct-admin-removal/01_CT-243: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-removal [EN] Removal of the designated contract administrator approved (XA 59311) › 01 CT-243 Designated contract administrator requests removal of the designation (submit) @flow-ct-admin-removal @module-ct @lang-en @FLOW @ct-admin-removal/01_CT-243 @CT-243 (23.4s)
+[12:36:13] ct-admin-removal/02_CT-244: CT-244 Contract Approver approves the removal of the designation (Approve) — role Contract Approver, login: officer 690127065209: BPM task "Review RA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[12:36:13] ct-admin-removal/02_CT-244: CT-244: login 690127065209 (BPM assignee)
+[12:36:17] ct-admin-removal/02_CT-244: CT-244: Logged in as 690127065209
+[12:36:22] ct-admin-removal/02_CT-244: CT-244: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[12:36:24] ct-admin-removal/02_CT-244: CT-244: XA Approve: Contract Administrator Designation Cancellation Application for CT260000000002301 has been approved.
+[12:36:27] ct-admin-removal/02_CT-244: Closed the TERKINI announcement
+[12:36:28] ct-admin-removal/02_CT-244: DB status CT:XA CT260000000002301: 59311 Contract Administrator Designation Cancellation Approved / Pembatalan Penetapan Pentadbir Kontrak telah diluluskan (expected 59311, OK)
+[12:36:29] ct-admin-removal/02_CT-244: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-admin-removal [EN] Removal of the designated contract administrator approved (XA 59311) › 02 CT-244 Contract Approver approves the removal of the designation (Approve) @flow-ct-admin-removal @module-ct @lang-en @FLOW @ct-admin-removal/02_CT-244 @CT-244 (18.0s)
+
+  2 passed (50.7s)

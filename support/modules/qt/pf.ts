@@ -104,7 +104,12 @@ export async function clickButton(page: Page, label: string, { inDialog }: { inD
     { label, inDialog },
   );
   if (!ok) throw new Error(`Button "${label}" not found${inDialog ? ` in ${inDialog}` : ''}`);
-  await page.locator('[data-pw-target="1"]').click();
+  // a modal overlay can keep Playwright's actionability check waiting on a visible dialog button (Review RA reject
+  // confirmation, SIT 2026-11-29): after 10 s click the same button through the DOM
+  await page
+    .locator('[data-pw-target="1"]')
+    .click({ timeout: 10_000 })
+    .catch(async () => page.locator('[data-pw-target="1"]').evaluate((b) => (b as HTMLElement).click()));
   await pfIdle(page);
 }
 

@@ -1,19 +1,18 @@
 {
   "module": "CT",
-  "at": "2026-11-29T12:19:39+08:00",
+  "at": "2026-11-29T12:42:10+08:00",
   "dry": false,
   "sandbox": {
     "CB": null,
     "COM": null,
     "CQ": null,
     "FU": null,
-    "NT": "CT260000000002301",
     "PQ": null,
-    "RA": null,
+    "RA": "CT260000000002301",
     "RC": null,
     "RF": null,
     "UF": null,
-    "XA": null,
+    "XA": "CT260000000002301",
     "XF": null
   },
   "results": [
@@ -564,6 +563,20 @@
       "result": "OK; restored to 54750"
     },
     {
+      "wf": "NT",
+      "status": 54850,
+      "en": "Pending Notification Setting Submission",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 54950"
+    },
+    {
+      "wf": "NT",
+      "status": 54990,
+      "en": "Notification Setting Cancelled",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 54950"
+    },
+    {
       "wf": "CB",
       "status": 55500,
       "en": "Pending Update Bank Info Submission",
@@ -792,20 +805,6 @@
       "result": "no document type mapped"
     },
     {
-      "wf": "NT",
-      "status": 54850,
-      "en": "Pending Notification Setting Submission",
-      "doc": "CT260000000002301",
-      "result": "OK; restored to 54950"
-    },
-    {
-      "wf": "NT",
-      "status": 54990,
-      "en": "Notification Setting Cancelled",
-      "doc": "CT260000000002301",
-      "result": "OK; restored to 54950"
-    },
-    {
       "wf": "PQ",
       "status": 58100,
       "en": "Pending Treasury Circular (PP) Central Panel Contract Creation Submission",
@@ -923,37 +922,22 @@
       "wf": "RA",
       "status": 59100,
       "en": "Pending Designation of Contract Administrator Submission",
-      "result": "no sandbox CT with a RA workflow row"
-    },
-    {
-      "wf": "RA",
-      "status": 59150,
-      "en": "Pending Designation of Contract Administrator Approval",
-      "result": "no sandbox CT with a RA workflow row"
-    },
-    {
-      "wf": "RA",
-      "status": 59300,
-      "en": "Contract Administrator Designation Application Approved",
-      "result": "no sandbox CT with a RA workflow row"
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59300"
     },
     {
       "wf": "RA",
       "status": 59301,
       "en": "Contract Administrator Designation Application completed",
-      "result": "no sandbox CT with a RA workflow row"
-    },
-    {
-      "wf": "RA",
-      "status": 59350,
-      "en": "Contract Administrator Designation Application Rejected",
-      "result": "no sandbox CT with a RA workflow row"
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59300"
     },
     {
       "wf": "RA",
       "status": 59400,
       "en": "Contract Administrator Designation Application Cancelled",
-      "result": "no sandbox CT with a RA workflow row"
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59300"
     },
     {
       "wf": "RC",
@@ -1079,37 +1063,22 @@
       "wf": "XA",
       "status": 59110,
       "en": "Pending Remove Designation of Contract Administrator Submission",
-      "result": "no sandbox CT with a XA workflow row"
-    },
-    {
-      "wf": "XA",
-      "status": 59160,
-      "en": "Pending Remove Designation of Contract Administrator Approval",
-      "result": "no sandbox CT with a XA workflow row"
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59311"
     },
     {
       "wf": "XA",
       "status": 59310,
       "en": "Contract Administrator Designation Cancellation Application completed",
-      "result": "no sandbox CT with a XA workflow row"
-    },
-    {
-      "wf": "XA",
-      "status": 59311,
-      "en": "Contract Administrator Designation Cancellation Approved",
-      "result": "no sandbox CT with a XA workflow row"
-    },
-    {
-      "wf": "XA",
-      "status": 59360,
-      "en": "Remove Designation of Contract Administrator Rejected",
-      "result": "no sandbox CT with a XA workflow row"
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59311"
     },
     {
       "wf": "XA",
       "status": 59410,
       "en": "Remove Designation of Contract Administrator Cancelled",
-      "result": "no sandbox CT with a XA workflow row"
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59311"
     },
     {
       "wf": "XF",

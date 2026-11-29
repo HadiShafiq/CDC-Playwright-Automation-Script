@@ -1338,6 +1338,206 @@
           "evidence": "NT path 54850 → 54860 → 54870/54880 → 54910 / 54950 (registry/active-statuses.json); built 2026-11-29"
         }
       }
+    },
+    "CT-241": {
+      "title": "Contract Administrator requests the designation of another contract administrator (submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts requestContractAdmin — screen probed 2026-11-29 (CT260000000002301)",
+      "instructions": "Contract Maintenance → contract → Option → Request Designation of Contract Administrator → officer → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "RA_SUBMITTED",
+        "description": "RA at 59150 Pending Designation of Contract Administrator Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 RA 59150 → 59350 (reject) and 59150 → 59300 (approve), designating 870926145529 Adi Firdaus (runs ct-admin-designation(-reject) 20261129)",
+        "db": {
+          "kind": "CT:RA",
+          "statusId": 59150,
+          "en": "Pending Designation of Contract Administrator Approval",
+          "bm": "Menunggu Kelulusan Penetapan Pentadbir Kontrak",
+          "evidence": "CT260000000002190 (another team, read only) 2026-10-26/27: RA 59150 → 59300"
+        }
+      }
+    },
+    "CT-242": {
+      "title": "Contract Approver approves the contract administrator designation (Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Approve) — 2026-11-29",
+      "instructions": "My Task → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "RA_59300",
+        "description": "RA 59150 → 59300 Contract Administrator Designation Application Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 RA 59150 → 59350 (reject) and 59150 → 59300 (approve), designating 870926145529 Adi Firdaus (runs ct-admin-designation(-reject) 20261129)",
+        "db": {
+          "kind": "CT:RA",
+          "statusId": 59300,
+          "en": "Contract Administrator Designation Application Approved",
+          "bm": "Penetapan Pentadbir Kontrak diluluskan",
+          "evidence": "CT260000000002190 (another team, read only) 2026-10-26/27: RA 59150 → 59300"
+        }
+      }
+    },
+    "CT-246": {
+      "title": "Contract Approver rejects the contract administrator designation (Reject)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Reject) — 2026-11-29",
+      "instructions": "My Task → remarks → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "RA_59350",
+        "description": "RA 59150 → 59350 Contract Administrator Designation Application Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 RA 59150 → 59350 (reject) and 59150 → 59300 (approve), designating 870926145529 Adi Firdaus (runs ct-admin-designation(-reject) 20261129)",
+        "db": {
+          "kind": "CT:RA",
+          "statusId": 59350,
+          "en": "Contract Administrator Designation Application Rejected",
+          "bm": "Penetapan Pentadbir Kontrak telah ditolak",
+          "evidence": "CT260000000002190 (another team, read only) 2026-10-26/27: RA 59150 → 59300"
+        }
+      }
+    },
+    "CT-243": {
+      "title": "Designated contract administrator requests removal of the designation (submit)",
+      "role": "Contract Administrator (designated)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts removeContractAdmin — screen probed 2026-11-29 (870926145529)",
+      "instructions": "Designated administrator: Contract Maintenance → contract → Option → Remove Designation of Contract Administrator → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "XA_SUBMITTED",
+        "description": "XA at 59160 Pending Remove Designation of Contract Administrator Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 XA 59160 → 59360 (reject) and 59160 → 59311 (approve), requested by the designated 870926145529 (runs ct-admin-removal(-reject) 20261129)",
+        "db": {
+          "kind": "CT:XA",
+          "statusId": 59160,
+          "en": "Pending Remove Designation of Contract Administrator Approval",
+          "bm": "Menunggu Kelulusan Pembatalan Penetapan Pentadbir Kontrak",
+          "evidence": "CT260000000002190 (another team, read only) 2026-10-27: XA 59160 → 59311"
+        }
+      }
+    },
+    "CT-244": {
+      "title": "Contract Approver approves the removal of the designation (Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Approve) — 2026-11-29",
+      "instructions": "My Task → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "XA_59311",
+        "description": "XA 59160 → 59311 Contract Administrator Designation Cancellation Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 XA 59160 → 59360 (reject) and 59160 → 59311 (approve), requested by the designated 870926145529 (runs ct-admin-removal(-reject) 20261129)",
+        "db": {
+          "kind": "CT:XA",
+          "statusId": 59311,
+          "en": "Contract Administrator Designation Cancellation Approved",
+          "bm": "Pembatalan Penetapan Pentadbir Kontrak telah diluluskan",
+          "evidence": "CT260000000002190 (another team, read only) 2026-10-27: XA 59160 → 59311"
+        }
+      }
+    },
+    "CT-247": {
+      "title": "Contract Approver rejects the removal of the designation (Reject)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Reject) — 2026-11-29",
+      "instructions": "My Task → remarks → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "XA_59360",
+        "description": "XA 59160 → 59360 Remove Designation of Contract Administrator Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 XA 59160 → 59360 (reject) and 59160 → 59311 (approve), requested by the designated 870926145529 (runs ct-admin-removal(-reject) 20261129)",
+        "db": {
+          "kind": "CT:XA",
+          "statusId": 59360,
+          "en": "Remove Designation of Contract Administrator Rejected",
+          "bm": "Pembatalan Penetapan Pentadbir Kontrak telah ditolak",
+          "evidence": "CT260000000002190 (another team, read only) 2026-10-27: XA 59160 → 59311"
+        }
+      }
     }
   },
   "flows": [
@@ -1505,6 +1705,50 @@
       "steps": [
         "CT-231",
         "CT-236"
+      ]
+    },
+    {
+      "id": "ct-admin-designation",
+      "submodule": "maintenance",
+      "title": "Designation of another contract administrator approved (RA 59300)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 RA 59150 → 59300 (Adi Firdaus designated; the KAT-040 account then sees View only).",
+      "steps": [
+        "CT-241",
+        "CT-242"
+      ]
+    },
+    {
+      "id": "ct-admin-designation-reject",
+      "submodule": "maintenance",
+      "title": "Designation of another contract administrator rejected (RA 59350)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 RA 59150 → 59350.",
+      "steps": [
+        "CT-241",
+        "CT-246"
+      ]
+    },
+    {
+      "id": "ct-admin-removal-reject",
+      "submodule": "maintenance",
+      "title": "Removal of the designated contract administrator rejected (XA 59360)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 XA 59160 → 59360.",
+      "steps": [
+        "CT-243",
+        "CT-247"
+      ]
+    },
+    {
+      "id": "ct-admin-removal",
+      "submodule": "maintenance",
+      "title": "Removal of the designated contract administrator approved (XA 59311)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 XA 59160 → 59311 (designation removed).",
+      "steps": [
+        "CT-243",
+        "CT-244"
       ]
     }
   ]

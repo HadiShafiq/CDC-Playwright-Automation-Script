@@ -273,3 +273,51 @@ export async function updateNotificationSetting(ctx: StageCtx, ct: string): Prom
   if (st !== 54860) throw new Error(`NT submit: ${st ?? 'none'} (expected 54860): ${msgs.join(' | ') || 'no message'}`);
   return { messages: [...msgs, `${ct} NT ${st}`].map(clean) };
 }
+
+/**
+ * CT-241 (RA, Contract Administrator): Request Designation of Contract Administrator → Contract Administrator menu = the
+ * first officer that is not the current administrator (Harun Din for the KAT-040 account) → remarks → Submit → 59150.
+ * Path read 2026-11-29 from CT260000000002190 (RA 59150 → 59300, XA 59160 → 59311); screen probed on CT260000000002301.
+ */
+export async function requestContractAdmin(ctx: StageCtx, ct: string, current = 'Harun Din'): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, 'RA');
+  if (before && [59100, 59150].includes(before)) throw new Error(`${ct} already has a designation request in progress (RA ${before})`);
+  await openContractOption(page, ct, 'Request Designation of Contract Administrator', log);
+  const menu = page.locator('select[id$="contAdminId_input"]');
+  await menu.waitFor({ state: 'attached', timeout: 60_000 });
+  const pick = await page.evaluate((cur) => {
+    const s = document.querySelector('select[id$="contAdminId_input"]') as HTMLSelectElement;
+    const o = [...s.options].find((x) => x.value && !/Select One/i.test(x.text) && x.text.trim() !== cur);
+    return { id: s.id.replace(/_input$/, ''), name: o?.text.trim() ?? '' };
+  }, current);
+  if (!pick.name) throw new Error('no officer to designate in the Contract Administrator menu');
+  await pfSelect(page, pick.id, pick.name);
+  await pfIdle(page);
+  log(`designate contract administrator: ${pick.name}`);
+  await remark(page, `Designate ${pick.name} as contract administrator (QA automation)`);
+  const msgs = await pressAndConfirm(page, 'Submit', log);
+  log(`RA submit: ${msgs.join(' | ') || 'no message'}`);
+  const st = await waitLeave(page, ct, 'RA', before);
+  if (st !== 59150) throw new Error(`RA submit: ${st ?? 'none'} (expected 59150): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} RA ${st} (${pick.name})`].map(clean) };
+}
+
+/**
+ * CT-243 (XA, the DESIGNATED contract administrator): after an approved designation only the designated officer gets
+ * "Remove Designation of Contract Administrator" (the original account sees View only, SIT 2026-11-29) → remarks →
+ * Submit → 59160. Probed with 870926145529 (Adi Firdaus) on CT260000000002301.
+ */
+export async function removeContractAdmin(ctx: StageCtx, ct: string): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, 'XA');
+  if (before && [59110, 59160].includes(before)) throw new Error(`${ct} already has a removal in progress (XA ${before})`);
+  await openContractOption(page, ct, 'Remove Designation of Contract Administrator', log);
+  await page.locator('select[id$="contAdminId_input"]').waitFor({ state: 'attached', timeout: 60_000 });
+  await remark(page, 'Remove the designation of the contract administrator (QA automation)');
+  const msgs = await pressAndConfirm(page, 'Submit', log);
+  log(`XA submit: ${msgs.join(' | ') || 'no message'}`);
+  const st = await waitLeave(page, ct, 'XA', before);
+  if (st !== 59160) throw new Error(`XA submit: ${st ?? 'none'} (expected 59160): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} XA ${st}`].map(clean) };
+}

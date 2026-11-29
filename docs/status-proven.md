@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-11-29T12:22:51+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 93 of our documents, 413 simulations. Do not edit by hand.
+Generated 2026-11-29T12:45:37+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 93 of our documents, 419 simulations. Do not edit by hand.
 
-**Proven: 507/804 (63.1%)** = 149 real runs + 358 simulated.
+**Proven: 519/804 (64.6%)** = 155 real runs + 364 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
-| CT | 210 | 36 | 78 | 0 | 82 | 4 | 10 | 0 |
+| CT | 210 | 42 | 84 | 0 | 70 | 4 | 10 | 0 |
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | SC | 308 | 64 | 141 | 0 | 48 | 13 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 149 | 358 | 0 | 159 | 23 | 110 | 5 |
+| **All** | 804 | 155 | 364 | 0 | 147 | 23 | 110 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -218,12 +218,12 @@ Generated 2026-11-29T12:22:51+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | PQ | 58180 | Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision Approval | OPEN_NO_FLOW |  |
 | PQ | 58185 | Cancellation Treasury Circular (PP) Central Panel Contract Approved | OPEN_NO_FLOW |  |
 | PQ | 58190 | Cancellation Treasury Circular (PP) Central Panel Contract Rejected | OPEN_NO_FLOW |  |
-| RA | 59100 | Pending Designation of Contract Administrator Submission | OPEN_NO_FLOW |  |
-| RA | 59150 | Pending Designation of Contract Administrator Approval | OPEN_NO_FLOW |  |
-| RA | 59300 | Contract Administrator Designation Application Approved | OPEN_NO_FLOW |  |
-| RA | 59301 | Contract Administrator Designation Application completed | OPEN_NO_FLOW |  |
-| RA | 59350 | Contract Administrator Designation Application Rejected | OPEN_NO_FLOW |  |
-| RA | 59400 | Contract Administrator Designation Application Cancelled | OPEN_NO_FLOW |  |
+| RA | 59100 | Pending Designation of Contract Administrator Submission | SIMULATED | CT260000000002301 |
+| RA | 59150 | Pending Designation of Contract Administrator Approval | RUN | CT260000000002301 |
+| RA | 59300 | Contract Administrator Designation Application Approved | RUN | CT260000000002301 |
+| RA | 59301 | Contract Administrator Designation Application completed | SIMULATED | CT260000000002301 |
+| RA | 59350 | Contract Administrator Designation Application Rejected | RUN | CT260000000002301 |
+| RA | 59400 | Contract Administrator Designation Application Cancelled | SIMULATED | CT260000000002301 |
 | RC | 58600 | Pending Cancel Treasury Circular (PP) Submission | CANNOT_NEVER_USED |  |
 | RC | 58650 | Pending Cancel Treasury Circular (PP) Approval | OPEN_NO_FLOW |  |
 | RC | 58700 | Pending Cancel Treasury Circular (PP) Revision | OPEN_NO_FLOW |  |
@@ -266,12 +266,12 @@ Generated 2026-11-29T12:22:51+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | UF | 55900 | Pending Update Factoring Approval | OPEN_NO_FLOW |  |
 | UF | 55910 | Update Factoring Rejected | OPEN_NO_FLOW |  |
 | UF | 55950 | Update Factoring Approved | OPEN_NO_FLOW |  |
-| XA | 59110 | Pending Remove Designation of Contract Administrator Submission | OPEN_NO_FLOW |  |
-| XA | 59160 | Pending Remove Designation of Contract Administrator Approval | OPEN_NO_FLOW |  |
-| XA | 59310 | Contract Administrator Designation Cancellation Application completed | OPEN_NO_FLOW |  |
-| XA | 59311 | Contract Administrator Designation Cancellation Approved | OPEN_NO_FLOW |  |
-| XA | 59360 | Remove Designation of Contract Administrator Rejected | OPEN_NO_FLOW |  |
-| XA | 59410 | Remove Designation of Contract Administrator Cancelled | OPEN_NO_FLOW |  |
+| XA | 59110 | Pending Remove Designation of Contract Administrator Submission | SIMULATED | CT260000000002301 |
+| XA | 59160 | Pending Remove Designation of Contract Administrator Approval | RUN | CT260000000002301 |
+| XA | 59310 | Contract Administrator Designation Cancellation Application completed | SIMULATED | CT260000000002301 |
+| XA | 59311 | Contract Administrator Designation Cancellation Approved | RUN | CT260000000002301 |
+| XA | 59360 | Remove Designation of Contract Administrator Rejected | RUN | CT260000000002301 |
+| XA | 59410 | Remove Designation of Contract Administrator Cancelled | SIMULATED | CT260000000002301 |
 | XF | 55200 | Pending Remove Factoring Submission | CANNOT_NEVER_USED |  |
 | XF | 55250 | Pending Remove Factoring Acknowledgement | OPEN_NO_FLOW |  |
 | XF | 55260 | Remove Factoring Acknowledgement Rejected | OPEN_NO_FLOW |  |
@@ -758,7 +758,7 @@ Generated 2026-11-29T12:22:51+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | SIMULATED | SQ260000000002371 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |

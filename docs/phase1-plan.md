@@ -158,7 +158,11 @@ Contract Maintenance option. Then on CT260000000002301: **Amendment Without Supp
 name fixed): ct-fd-update / -revise / -reject VERIFIED (FW 54550 → 54600 → 54650 → 54700, 54750); **Notification Setting
 = NT**: ct-notification / -revise / -reject VERIFIED (54860 → 54870 → 54880 → 54910, 54950; review remarks only on the
 Notification Settings menu). Remaining FW/NT statuses simulated. **Coverage 507/804 = 63.1%** (149 real + 358 simulated).
-Next CT: Request Designation of Contract Administrator (RA 6 / XA 6), FU (54000..), CB, COM, RF/UF/XF (factoring).
+Then **RA/XA** on CT260000000002301: ct-admin-designation(-reject) VERIFIED (RA 59300 / 59350, designating 870926145529
+Adi Firdaus) and ct-admin-removal(-reject) VERIFIED (XA 59311 / 59360; only the DESIGNATED officer gets "Remove
+Designation…", the KAT-040 account sees View only while designated). Remaining RA/XA simulated. clickButton falls back
+to a DOM click after 10 s (a modal overlay blocked a confirm "Yes"); openContractOption lists the offered options when one
+is missing. **Coverage 519/804 = 64.6%** (155 real + 364 simulated). Next CT: FU (54000..), CB, COM, RF/UF/XF, CQ/PQ.
 
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);

@@ -1,0 +1,114 @@
+{
+  "flowRunId": "ct-admin-designation-reject_20261129-122509",
+  "flowId": "ct-admin-designation-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T12:25:09+08:00",
+  "updatedAt": "2026-11-29T12:29:04+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-241": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_122510",
+          "startedAt": "2026-11-29T12:25:19+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-admin-designation-reject\\01_CT-241\\2026-11-29_122510",
+          "dbBefore": {
+            "kind": "CT:RA",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T12:25:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Administrator Designation Application for CT260000000002301 has been submitted by Harun Din."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "RA_SUBMITTED",
+      "db": {
+        "kind": "CT:RA",
+        "docNo": "CT260000000002301",
+        "expected": 59150,
+        "statusId": 59150,
+        "en": "Pending Designation of Contract Administrator Approval",
+        "bm": "Menunggu Kelulusan Penetapan Pentadbir Kontrak",
+        "at": "2026-11-29 12:25:35",
+        "ok": true,
+        "checkedAt": "2026-11-29T12:25:41+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-246": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_122510",
+          "startedAt": "2026-11-29T12:25:43+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-admin-designation-reject\\02_CT-246\\2026-11-29_122510",
+          "dbBefore": {
+            "kind": "CT:RA",
+            "docNo": "CT260000000002301",
+            "statusId": 59150
+          },
+          "endedAt": "2026-11-29T12:26:26+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-11-29_122753",
+          "startedAt": "2026-11-29T12:28:38+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-admin-designation-reject\\02_CT-246\\2026-11-29_122753",
+          "dbBefore": {
+            "kind": "CT:RA",
+            "docNo": "CT260000000002301",
+            "statusId": 59150
+          },
+          "endedAt": "2026-11-29T12:29:04+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Administrator Designation Application for CT260000000002301 has been rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review RA\" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "RA_59350",
+      "db": {
+        "kind": "CT:RA",
+        "docNo": "CT260000000002301",
+        "expected": 59350,
+        "statusId": 59350,
+        "en": "Contract Administrator Designation Application Rejected",
+        "bm": "Penetapan Pentadbir Kontrak telah ditolak",
+        "at": "2026-11-29 12:28:58",
+        "ok": true,
+        "checkedAt": "2026-11-29T12:29:04+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

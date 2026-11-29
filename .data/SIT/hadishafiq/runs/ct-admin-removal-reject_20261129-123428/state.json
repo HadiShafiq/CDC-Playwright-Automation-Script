@@ -1,0 +1,99 @@
+{
+  "flowRunId": "ct-admin-removal-reject_20261129-123428",
+  "flowId": "ct-admin-removal-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T12:34:28+08:00",
+  "updatedAt": "2026-11-29T12:35:30+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-243": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_123429",
+          "startedAt": "2026-11-29T12:34:40+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-admin-removal-reject\\01_CT-243\\2026-11-29_123429",
+          "dbBefore": {
+            "kind": "CT:XA",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T12:35:01+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Administrator Designation Cancellation Application for CT260000000002301 has been submitted by Adi Firdaus."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "XA_SUBMITTED",
+      "db": {
+        "kind": "CT:XA",
+        "docNo": "CT260000000002301",
+        "expected": 59160,
+        "statusId": 59160,
+        "en": "Pending Remove Designation of Contract Administrator Approval",
+        "bm": "Menunggu Kelulusan Pembatalan Penetapan Pentadbir Kontrak",
+        "at": "2026-11-29 12:34:55",
+        "ok": true,
+        "checkedAt": "2026-11-29T12:35:01+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-247": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_123429",
+          "startedAt": "2026-11-29T12:35:03+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-admin-removal-reject\\02_CT-247\\2026-11-29_123429",
+          "dbBefore": {
+            "kind": "CT:XA",
+            "docNo": "CT260000000002301",
+            "statusId": 59160
+          },
+          "endedAt": "2026-11-29T12:35:30+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Administrator Designation Cancellation Application for CT260000000002301 has been rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review RA\" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "XA_59360",
+      "db": {
+        "kind": "CT:XA",
+        "docNo": "CT260000000002301",
+        "expected": 59360,
+        "statusId": 59360,
+        "en": "Remove Designation of Contract Administrator Rejected",
+        "bm": "Pembatalan Penetapan Pentadbir Kontrak telah ditolak",
+        "at": "2026-11-29 12:35:24",
+        "ok": true,
+        "checkedAt": "2026-11-29T12:35:30+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

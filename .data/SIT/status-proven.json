@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T12:22:51+08:00",
+ "at": "2026-11-29T12:45:37+08:00",
  "rows": [
   {
    "module": "CD",
@@ -1627,26 +1627,26 @@
    "statusId": 59100,
    "en": "Pending Designation of Contract Administrator Submission",
    "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
    "docType": "RA",
    "statusId": 59150,
    "en": "Pending Designation of Contract Administrator Approval",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
    "docType": "RA",
    "statusId": 59300,
    "en": "Contract Administrator Designation Application Approved",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
@@ -1654,17 +1654,17 @@
    "statusId": 59301,
    "en": "Contract Administrator Designation Application completed",
    "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
    "docType": "RA",
    "statusId": 59350,
    "en": "Contract Administrator Designation Application Rejected",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
@@ -1672,8 +1672,8 @@
    "statusId": 59400,
    "en": "Contract Administrator Designation Application Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
@@ -2059,17 +2059,17 @@
    "statusId": 59110,
    "en": "Pending Remove Designation of Contract Administrator Submission",
    "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
    "docType": "XA",
    "statusId": 59160,
    "en": "Pending Remove Designation of Contract Administrator Approval",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
@@ -2077,26 +2077,26 @@
    "statusId": 59310,
    "en": "Contract Administrator Designation Cancellation Application completed",
    "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
    "docType": "XA",
    "statusId": 59311,
    "en": "Contract Administrator Designation Cancellation Approved",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
    "docType": "XA",
    "statusId": 59360,
    "en": "Remove Designation of Contract Administrator Rejected",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
@@ -2104,8 +2104,8 @@
    "statusId": 59410,
    "en": "Remove Designation of Contract Administrator Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "CT260000000002301"
   },
   {
    "module": "CT",
@@ -6308,7 +6308,7 @@
    "en": "Pending Supplier Response",
    "class": "FLOW",
    "state": "RUN",
-   "evidence": "SQ260000000002366"
+   "evidence": "SQ260000000002365"
   },
   {
    "module": "SC",

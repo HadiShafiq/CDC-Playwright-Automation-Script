@@ -35,7 +35,13 @@ export async function openContractOption(page: Page, ct: string, option: string,
   await row.waitFor({ timeout: 30_000 });
   await row.getByRole('button', { name: 'Option' }).click();
   await pfIdle(page);
-  await page.locator(`xpath=//a[.//span[normalize-space()="${option}"]]`).first().click();
+  const item = page.locator(`xpath=//a[.//span[normalize-space()="${option}"]]`).first();
+  if (!(await item.isVisible({ timeout: 5_000 }).catch(() => false))) {
+    // the Option menu depends on the contract's state (e.g. after an approved designation, SIT 2026-11-29)
+    const offered = (await page.locator('.ui-menu:visible a, .ui-menuitem:visible a').allInnerTexts()).map((t) => t.trim()).filter(Boolean);
+    throw new Error(`${ct}: Option "${option}" is not offered; the menu has: ${offered.join(' | ') || '(nothing)'}`);
+  }
+  await item.click();
   await pfIdle(page);
   log(`${ct}: Contract Maintenance → ${option}`);
 }
