@@ -19,7 +19,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 0 | 0 | 13 | 1 | 14 |
-| CT | 210 | 13 | 0 | 163 | 11 | 23 |
+| CT | 210 | 23 | 0 | 153 | 11 | 23 |
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
@@ -163,19 +163,19 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FD | 50300 | Fulfilment Details Approved | Maklumat Pemenuhan Diluluskan | 77119 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FD/50300-Fulfilment-Details-Approved.spec.ts) |
 | FD | 50400 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 51 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/FD/50400-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
 | FS | 53000 | Pending Suspension Submission | Menunggu Penyerahan Penggantungan Kontrak | 142 (2026-10-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FS/53000-Pending-Suspension-Submission.spec.ts) |
-| FS | 53050 | Pending Suspension Approval | Menunggu Kelulusan Penggantungan | 318 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FS/53050-Pending-Suspension-Approval.spec.ts) |
-| FS | 53100 | Pending Suspension Revision | Menunggu Kaji Semula Penggantungan | 66 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FS/53100-Pending-Suspension-Revision.spec.ts) |
-| FS | 53150 | Pending Suspension Revision Approval | Menunggu Kelulusan Kaji Semula Penggantungan | 63 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FS/53150-Pending-Suspension-Revision-Approval.spec.ts) |
-| FS | 53200 | Contract Suspension Approved | Penggantungan Diluluskan | 824 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FS/53200-Contract-Suspension-Approved.spec.ts) |
-| FS | 53250 | Contract Suspension Rejected | Penggantungan Ditolak | 48 (2026-06-24) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FS/53250-Contract-Suspension-Rejected.spec.ts) |
+| FS | 53050 | Pending Suspension Approval | Menunggu Kelulusan Penggantungan | 318 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FS/53050-Pending-Suspension-Approval.spec.ts) |
+| FS | 53100 | Pending Suspension Revision | Menunggu Kaji Semula Penggantungan | 66 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FS/53100-Pending-Suspension-Revision.spec.ts) |
+| FS | 53150 | Pending Suspension Revision Approval | Menunggu Kelulusan Kaji Semula Penggantungan | 63 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FS/53150-Pending-Suspension-Revision-Approval.spec.ts) |
+| FS | 53200 | Contract Suspension Approved | Penggantungan Diluluskan | 824 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FS/53200-Contract-Suspension-Approved.spec.ts) |
+| FS | 53250 | Contract Suspension Rejected | Penggantungan Ditolak | 48 (2026-06-24) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FS/53250-Contract-Suspension-Rejected.spec.ts) |
 | FS | 53300 | Contract Suspension Cancelled | Penggantungan Dibatalkan | 65 (2026-03-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FS/53300-Contract-Suspension-Cancelled.spec.ts) |
 | FS | 53400 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 2 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/FS/53400-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
 | FT | 52000 | Pending Termination Submission | Menunggu Penyerahan Penamatan | 72 (2026-10-15) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FT/52000-Pending-Termination-Submission.spec.ts) |
-| FT | 52050 | Pending Termination Approval | Menunggu Kelulusan Penamatan | 516 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FT/52050-Pending-Termination-Approval.spec.ts) |
-| FT | 52100 | Pending Termination Revision | Menunggu Kaji Semula Penamatan | 51 (2026-08-06) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FT/52100-Pending-Termination-Revision.spec.ts) |
-| FT | 52150 | Pending Termination Revision Approval | Menunggu Kelulusan Kaji Semula Penamatan | 43 (2026-08-06) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FT/52150-Pending-Termination-Revision-Approval.spec.ts) |
-| FT | 52200 | Pending Termination Letter Printing | Menunggu Cetakan Notis Penamatan | 481 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FT/52200-Pending-Termination-Letter-Printing.spec.ts) |
-| FT | 52250 | Contract Termination Completed | Penamatan Kontrak Diluluskan | 701 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FT/52250-Contract-Termination-Completed.spec.ts) |
+| FT | 52050 | Pending Termination Approval | Menunggu Kelulusan Penamatan | 516 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FT/52050-Pending-Termination-Approval.spec.ts) |
+| FT | 52100 | Pending Termination Revision | Menunggu Kaji Semula Penamatan | 51 (2026-08-06) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FT/52100-Pending-Termination-Revision.spec.ts) |
+| FT | 52150 | Pending Termination Revision Approval | Menunggu Kelulusan Kaji Semula Penamatan | 43 (2026-08-06) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FT/52150-Pending-Termination-Revision-Approval.spec.ts) |
+| FT | 52200 | Pending Termination Letter Printing | Menunggu Cetakan Notis Penamatan | 481 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FT/52200-Pending-Termination-Letter-Printing.spec.ts) |
+| FT | 52250 | Contract Termination Completed | Penamatan Kontrak Diluluskan | 701 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FT/52250-Contract-Termination-Completed.spec.ts) |
 | FT | 52350 | Contract Termination Cancelled | Penamatan Kontrak Dibatalkan | 14 (2026-07-22) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FT/52350-Contract-Termination-Cancelled.spec.ts) |
 | FT | 52400 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 1 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/FT/52400-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
 | FU | 54000 | Pending Fulfilment Details Submission | Menunggu Penyerahan Maklumat Pemenuhan | 1765 (2026-11-13) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54000-Pending-Fulfilment-Details-Submission.spec.ts) |

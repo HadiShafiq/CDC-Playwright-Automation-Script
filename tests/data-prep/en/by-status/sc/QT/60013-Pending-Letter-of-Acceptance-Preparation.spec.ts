@@ -10,7 +10,7 @@ import { flowItems, flowTags, hasInput, reachStatus, runItem, setupFlow, type St
 import { loadRegistry } from '../../../../../../support/core/workflow-registry';
 
 const LANG = 'EN';
-const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60013,"en":"Pending Letter of Acceptance Preparation","bm":"Menunggu Penyediaan Surat Setuju Terima","doc":"QT","kind":"QT","method":"simulate"};
+const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60013,"en":"Pending Letter of Acceptance Preparation","bm":"Menunggu Penyediaan Surat Setuju Terima","doc":"QT","kind":"QT:QT","method":"simulate"};
 const flow = loadRegistry().flows.get("qt-to-recommendation")!;
 
 test.describe("status SC QT 60013 Pending Letter of Acceptance Preparation", { tag: [...flowTags(flow, LANG), '@data-prep', '@by-status', '@status-id-60013', '@module-sc', '@doctype-QT'] }, () => {

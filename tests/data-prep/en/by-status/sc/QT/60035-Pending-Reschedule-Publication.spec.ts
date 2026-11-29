@@ -10,7 +10,7 @@ import { flowItems, flowTags, hasInput, reachStatus, runItem, setupFlow, type St
 import { loadRegistry } from '../../../../../../support/core/workflow-registry';
 
 const LANG = 'EN';
-const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60035,"en":"Pending Reschedule Publication","bm":"Menunggu Penjadualan Semula Tarikh Paparan","doc":"QT","kind":"QT","method":"simulate"};
+const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60035,"en":"Pending Reschedule Publication","bm":"Menunggu Penjadualan Semula Tarikh Paparan","doc":"QT","kind":"QT:QT","method":"simulate"};
 const flow = loadRegistry().flows.get("qt-to-recommendation")!;
 
 test.describe("status SC QT 60035 Pending Reschedule Publication", { tag: [...flowTags(flow, LANG), '@data-prep', '@by-status', '@status-id-60035', '@module-sc', '@doctype-QT'] }, () => {

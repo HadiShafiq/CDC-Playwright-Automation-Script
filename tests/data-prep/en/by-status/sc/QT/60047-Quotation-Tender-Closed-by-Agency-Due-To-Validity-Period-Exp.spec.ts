@@ -10,7 +10,7 @@ import { flowItems, flowTags, hasInput, reachStatus, runItem, setupFlow, type St
 import { loadRegistry } from '../../../../../../support/core/workflow-registry';
 
 const LANG = 'EN';
-const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60047,"en":"Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval","bm":"Sebut Harga/Tender Telah Ditutup Oleh Agensi Disebabkan Tempoh Sah Laku Telah Tamat/Kelulusan Khas","doc":"QT","kind":"QT","method":"simulate"};
+const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60047,"en":"Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval","bm":"Sebut Harga/Tender Telah Ditutup Oleh Agensi Disebabkan Tempoh Sah Laku Telah Tamat/Kelulusan Khas","doc":"QT","kind":"QT:QT","method":"simulate"};
 const flow = loadRegistry().flows.get("qt-to-recommendation")!;
 
 test.describe("status SC QT 60047 Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval", { tag: [...flowTags(flow, LANG), '@data-prep', '@by-status', '@status-id-60047', '@module-sc', '@doctype-QT'] }, () => {

@@ -16,6 +16,7 @@ import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
+import { ctTaskAction, recordTerminationNotice, suspendContract, terminateContract } from './ct/maintenance';
 
 /**
  * Typed step functions for steps that have no Katalon script ("automation": "module" in registry/workflows/*.json).
@@ -197,6 +198,19 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'QT-020': { selfLogin: true, run: async (ctx) => negotiateLoi(ctx, need(ctx, 'QT')) },
   'QT-021': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => prepareLoa(ctx, need(ctx, 'QT')) },
   // CT Amendment With Supplement (FA): Contract Administrator = account of KAT-040 (registry login)
+  // CT maintenance: suspension (FS)
+  'CT-201': { run: async (ctx) => suspendContract(ctx, need(ctx, 'CT')) },
+  'CT-202': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FS', 'Approve', 53050) },
+  'CT-203': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FS', 'Revise', 53050) },
+  'CT-204': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FS', 'Submit', 53100) },
+  'CT-205': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FS', 'Approve', 53150) },
+  'CT-206': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FS', 'Reject', 53050) },
+  // CT maintenance: termination (FT)
+  'CT-211': { run: async (ctx) => terminateContract(ctx, need(ctx, 'CT')) },
+  'CT-214': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FT', 'Revise', 52050) },
+  'CT-215': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FT', 'Submit', 52100) },
+  'CT-216': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FT', 'Approve', 52150) },
+  'CT-213': { run: async (ctx) => recordTerminationNotice(ctx, need(ctx, 'CT')) },
   'CT-101': { run: async (ctx) => createFa(ctx, need(ctx, 'CT')) },
   'CT-102': { run: async (ctx) => faTaskAction(ctx, need(ctx, 'CT'), 'Approve', 51050) },
   'CT-103': { run: async (ctx) => confirmFaMeeting(ctx, need(ctx, 'CT')) },

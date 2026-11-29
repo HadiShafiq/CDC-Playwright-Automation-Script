@@ -10,7 +10,7 @@ import { flowItems, flowTags, hasInput, reachStatus, runItem, setupFlow, type St
 import { loadRegistry } from '../../../../../../support/core/workflow-registry';
 
 const LANG = 'EN';
-const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60043,"en":"Cancelled due to PTJ Code Changed","bm":"Dibatalkan Disebabkan Perubahan Kod PTJ","doc":"QT","kind":"QT","method":"simulate"};
+const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60043,"en":"Cancelled due to PTJ Code Changed","bm":"Dibatalkan Disebabkan Perubahan Kod PTJ","doc":"QT","kind":"QT:QT","method":"simulate"};
 const flow = loadRegistry().flows.get("qt-to-recommendation")!;
 
 test.describe("status SC QT 60043 Cancelled due to PTJ Code Changed", { tag: [...flowTags(flow, LANG), '@data-prep', '@by-status', '@status-id-60043', '@module-sc', '@doctype-QT'] }, () => {

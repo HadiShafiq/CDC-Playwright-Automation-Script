@@ -110,7 +110,12 @@ test('probe @tool', async ({ page }) => {
   await ssoLogin(page, env, user, pw, (m) => console.log(m));
   try {
     await closeAnnouncement(page).catch(() => {});
-    await openTask(page, env.baseURL, doc, (m) => console.log(m));
+    if (process.env.QA_OPTION) {
+      // --option "Suspend Contract": Contract Maintenance → contract → Option → that item (opening the form saves nothing;
+      // checked 2026-11-28 with Amendment With Supplement: no FA row until Save)
+      const { openContractOption } = await import('../../support/modules/ct/amendment');
+      await openContractOption(page, doc, process.env.QA_OPTION, (m) => console.log(m));
+    } else await openTask(page, env.baseURL, doc, (m) => console.log(m));
     await pfIdle(page);
     await page.waitForTimeout(1500);
     let n = 1;

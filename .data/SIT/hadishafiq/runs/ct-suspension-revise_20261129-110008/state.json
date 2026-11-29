@@ -1,0 +1,174 @@
+{
+  "flowRunId": "ct-suspension-revise_20261129-110008",
+  "flowId": "ct-suspension-revise",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T11:00:08+08:00",
+  "updatedAt": "2026-11-29T11:01:41+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002308"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-201": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_110009",
+          "startedAt": "2026-11-29T11:00:19+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-suspension-revise\\01_CT-201\\2026-11-29_110009",
+          "dbBefore": {
+            "kind": "CT:FS",
+            "docNo": "CT260000000002308",
+            "statusId": 53200
+          },
+          "endedAt": "2026-11-29T11:00:42+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Suspension/Activation CT260000000002308 is successfully submitted to Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FS_SUBMITTED",
+      "db": {
+        "kind": "CT:FS",
+        "docNo": "CT260000000002308",
+        "expected": 53050,
+        "statusId": 53050,
+        "en": "Pending Suspension Approval",
+        "bm": "Menunggu Kelulusan Penggantungan",
+        "at": "2026-11-29 11:00:36",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:00:42+08:00"
+      }
+    },
+    "CT-203": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_110009",
+          "startedAt": "2026-11-29T11:00:45+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-suspension-revise\\02_CT-203\\2026-11-29_110009",
+          "dbBefore": {
+            "kind": "CT:FS",
+            "docNo": "CT260000000002308",
+            "statusId": 53050
+          },
+          "endedAt": "2026-11-29T11:01:00+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Suspension/Activation CT260000000002308 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review FS\" of CT260000000002308 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "FS_53100",
+      "db": {
+        "kind": "CT:FS",
+        "docNo": "CT260000000002308",
+        "expected": 53100,
+        "statusId": 53100,
+        "en": "Pending Suspension Revision",
+        "bm": "Menunggu Kaji Semula Penggantungan",
+        "at": "2026-11-29 11:00:54",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:01:00+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-204": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_110009",
+          "startedAt": "2026-11-29T11:01:01+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-suspension-revise\\03_CT-204\\2026-11-29_110009",
+          "dbBefore": {
+            "kind": "CT:FS",
+            "docNo": "CT260000000002308",
+            "statusId": 53100
+          },
+          "endedAt": "2026-11-29T11:01:23+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Suspension/Activation CT260000000002308 is successfully submitted to Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FS_53150",
+      "db": {
+        "kind": "CT:FS",
+        "docNo": "CT260000000002308",
+        "expected": 53150,
+        "statusId": 53150,
+        "en": "Pending Suspension Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula Penggantungan",
+        "at": "2026-11-29 11:01:17",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:01:23+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-205": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_110009",
+          "startedAt": "2026-11-29T11:01:26+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-suspension-revise\\04_CT-205\\2026-11-29_110009",
+          "dbBefore": {
+            "kind": "CT:FS",
+            "docNo": "CT260000000002308",
+            "statusId": 53150
+          },
+          "endedAt": "2026-11-29T11:01:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Suspension/Activation CT260000000002308 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review FS\" of CT260000000002308 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "FS_53200",
+      "db": {
+        "kind": "CT:FS",
+        "docNo": "CT260000000002308",
+        "expected": 53200,
+        "statusId": 53200,
+        "en": "Contract Suspension Approved",
+        "bm": "Penggantungan Diluluskan",
+        "at": "2026-11-29 11:01:36",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:01:41+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

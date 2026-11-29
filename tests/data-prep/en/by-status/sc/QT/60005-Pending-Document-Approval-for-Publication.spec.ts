@@ -9,7 +9,7 @@ import { flowItems, flowTags, hasInput, reachStatus, runItem, setupFlow, type St
 import { loadRegistry } from '../../../../../../support/core/workflow-registry';
 
 const LANG = 'EN';
-const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60005,"en":"Pending Document Approval for Publication","bm":"Menunggu Kelulusan Dokumen untuk Pengiklanan","doc":"QT","kind":"QT","method":"flow"};
+const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60005,"en":"Pending Document Approval for Publication","bm":"Menunggu Kelulusan Dokumen untuk Pengiklanan","doc":"QT","kind":"QT:QT","method":"flow"};
 const flow = loadRegistry().flows.get("qt-to-recommendation-no-bpk")!;
 
 test.describe("status SC QT 60005 Pending Document Approval for Publication", { tag: [...flowTags(flow, LANG), '@data-prep', '@by-status', '@status-id-60005', '@module-sc', '@doctype-QT'] }, () => {

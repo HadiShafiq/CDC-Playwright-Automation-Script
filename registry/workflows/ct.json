@@ -555,6 +555,385 @@
         "verification": "source",
         "evidence": "CT260000000001864 (another team, read only): Review AC/SA done 10:52"
       }
+    },
+    "CT-201": {
+      "title": "Contract Administrator suspends part of the contract (Suspend Contract → submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts suspendContract — screen probed 2026-11-29 (CT260000000002308)",
+      "instructions": "Contract Maintenance → contract → Option → Suspend Contract → last Active item/agency row = Inactive → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FS_SUBMITTED",
+        "description": "FS at 53050 Pending Suspension Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002308 FS → 53050 (\"successfully submitted to Contract Approver\") (run ct-suspension_20261129)",
+        "db": {
+          "kind": "CT:FS",
+          "statusId": 53050,
+          "en": "Pending Suspension Approval",
+          "bm": "Menunggu Kelulusan Penggantungan",
+          "evidence": "CT260000000002190 2026-10-26 12:25:30"
+        }
+      }
+    },
+    "CT-202": {
+      "title": "Contract Approver approves the suspension (Review FS → Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "bpmTask": "Review FS",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction — 2026-11-29",
+      "instructions": "My Task \"Review FS\" → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FS_APPROVED",
+        "description": "FS at 53200 Contract Suspension Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002308 FS 53050 → 53200 (\"is approved\", 690127065209, Sign W/O GPKI) (run ct-suspension_20261129)",
+        "db": {
+          "kind": "CT:FS",
+          "statusId": 53200,
+          "en": "Contract Suspension Approved",
+          "bm": "Penggantungan Diluluskan",
+          "evidence": "CT260000000002190 2026-10-26 12:26:13"
+        }
+      }
+    },
+    "CT-203": {
+      "title": "Contract Approver sends the suspension back for revision (Review FS → Revise)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Revise) — 2026-11-29",
+      "instructions": "My Task → remarks → Revise.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FS_53100",
+        "description": "FS 53050 → 53100 Pending Suspension Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002308 (runs ct-suspension-revise / ct-suspension-reject 20261129)",
+        "db": {
+          "kind": "CT:FS",
+          "statusId": 53100,
+          "en": "Pending Suspension Revision",
+          "bm": "Menunggu Kaji Semula Penggantungan",
+          "evidence": "CT260000000002190 2026-10-26"
+        }
+      },
+      "bpmTask": "Review FS"
+    },
+    "CT-204": {
+      "title": "Contract Administrator resubmits the revised suspension (Revise FS → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Submit) — 2026-11-29",
+      "instructions": "My Task → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FS_53150",
+        "description": "FS 53100 → 53150 Pending Suspension Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002308 (runs ct-suspension-revise / ct-suspension-reject 20261129)",
+        "db": {
+          "kind": "CT:FS",
+          "statusId": 53150,
+          "en": "Pending Suspension Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Penggantungan",
+          "evidence": "CT260000000002190 2026-10-26"
+        }
+      }
+    },
+    "CT-205": {
+      "title": "Contract Approver approves the revised suspension (Review FS → Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Approve) — 2026-11-29",
+      "instructions": "My Task → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FS_53200",
+        "description": "FS 53150 → 53200 Contract Suspension Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002308 (runs ct-suspension-revise / ct-suspension-reject 20261129)",
+        "db": {
+          "kind": "CT:FS",
+          "statusId": 53200,
+          "en": "Contract Suspension Approved",
+          "bm": "Penggantungan Diluluskan",
+          "evidence": "CT260000000002190 2026-10-26"
+        }
+      },
+      "bpmTask": "Review FS"
+    },
+    "CT-206": {
+      "title": "Contract Approver rejects the suspension (Review FS → Reject)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Reject) — 2026-11-29",
+      "instructions": "My Task → remarks → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FS_53250",
+        "description": "FS 53050 → 53250 Contract Suspension Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002308 (runs ct-suspension-revise / ct-suspension-reject 20261129)",
+        "db": {
+          "kind": "CT:FS",
+          "statusId": 53250,
+          "en": "Contract Suspension Rejected",
+          "bm": "Penggantungan Ditolak",
+          "evidence": "CT260000000002190 2026-10-26"
+        }
+      },
+      "bpmTask": "Review FS"
+    },
+    "CT-211": {
+      "title": "Contract Administrator terminates the contract (Termination → submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts terminateContract — screen probed 2026-11-29 (CT260000000002293)",
+      "instructions": "Contract Maintenance → contract → Option → Termination → decision Mutual Terminate, decision date, clause row, remarks → Submit (draft 52000 → task Submit FT).",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FT_SUBMITTED",
+        "description": "FT at 52050 Pending Termination Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002293 FT 52050 → 52100 → 52150 → 52200 (run ct-termination_20261129-110705). Create FT needs File Reference No., Copy Of Mutual Termination Agreement and the Mutual Termination Notice (shows after the clause rows)",
+        "db": {
+          "kind": "CT:FT",
+          "statusId": 52050,
+          "en": "Pending Termination Approval",
+          "bm": "Menunggu Kelulusan Penamatan",
+          "evidence": "CT250000000000410 (another team, read only) 2025-05-05"
+        }
+      }
+    },
+    "CT-214": {
+      "title": "Contract Approver sends the termination back for revision (Review FT → Revise)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Revise) — 2026-11-29",
+      "instructions": "My Task → remarks → Revise.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FT_52100",
+        "description": "FT 52050 → 52100 Pending Termination Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002293 FT 52050 → 52100 → 52150 → 52200 (run ct-termination_20261129-110705). Create FT needs File Reference No., Copy Of Mutual Termination Agreement and the Mutual Termination Notice (shows after the clause rows)",
+        "db": {
+          "kind": "CT:FT",
+          "statusId": 52100,
+          "en": "Pending Termination Revision",
+          "bm": "Menunggu Kaji Semula Penamatan",
+          "evidence": "CT250000000000410 (another team, read only) 2025-05-05"
+        }
+      },
+      "bpmTask": "Review FT"
+    },
+    "CT-215": {
+      "title": "Contract Administrator resubmits the revised termination (Revise FT → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Submit) — 2026-11-29",
+      "instructions": "My Task → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FT_52150",
+        "description": "FT 52100 → 52150 Pending Termination Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002293 FT 52050 → 52100 → 52150 → 52200 (run ct-termination_20261129-110705). Create FT needs File Reference No., Copy Of Mutual Termination Agreement and the Mutual Termination Notice (shows after the clause rows)",
+        "db": {
+          "kind": "CT:FT",
+          "statusId": 52150,
+          "en": "Pending Termination Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Penamatan",
+          "evidence": "CT250000000000410 (another team, read only) 2025-05-05"
+        }
+      }
+    },
+    "CT-216": {
+      "title": "Contract Approver approves the termination (Review FT → Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Approve) — 2026-11-29",
+      "instructions": "My Task → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FT_52200",
+        "description": "FT 52150 → 52200 Pending Termination Letter Printing",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002293 FT 52050 → 52100 → 52150 → 52200 (run ct-termination_20261129-110705). Create FT needs File Reference No., Copy Of Mutual Termination Agreement and the Mutual Termination Notice (shows after the clause rows)",
+        "db": {
+          "kind": "CT:FT",
+          "statusId": 52200,
+          "en": "Pending Termination Letter Printing",
+          "bm": "Menunggu Cetakan Notis Penamatan",
+          "evidence": "CT250000000000410 (another team, read only) 2025-05-05"
+        }
+      },
+      "bpmTask": "Review FT"
+    },
+    "CT-213": {
+      "title": "Contract Administrator records the termination notice delivery (Print And Update FT)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts recordTerminationNotice — screen probed 2026-11-29",
+      "instructions": "My Task \"Print And Update FT\" → receiver name, IC, delivery date, received date → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FT_COMPLETED",
+        "description": "FT at 52250 Contract Termination Completed",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002293 FT 52200 → 52250 (run ct-termination_20261129-110705)",
+        "db": {
+          "kind": "CT:FT",
+          "statusId": 52250,
+          "en": "Contract Termination Completed",
+          "bm": "Penamatan Kontrak Diluluskan",
+          "evidence": "CT250000000000410 2025-05-05 11:07:38"
+        }
+      }
     }
   },
   "flows": [
@@ -603,6 +982,55 @@
         "CT-109",
         "CT-110",
         "CT-111"
+      ]
+    },
+    {
+      "id": "ct-suspension",
+      "submodule": "maintenance",
+      "title": "Contract suspension (FS) submitted and approved (53200)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002308 FS 53050 → 53200 (item row 2 Inactive). Each new suspension takes the next Active row.",
+      "steps": [
+        "CT-201",
+        "CT-202"
+      ]
+    },
+    {
+      "id": "ct-suspension-revise",
+      "submodule": "maintenance",
+      "title": "Contract suspension sent back for revision, resubmitted and approved (53100 → 53150 → 53200)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002308 FS 53050 → 53100 → 53150 → 53200.",
+      "steps": [
+        "CT-201",
+        "CT-203",
+        "CT-204",
+        "CT-205"
+      ]
+    },
+    {
+      "id": "ct-suspension-reject",
+      "submodule": "maintenance",
+      "title": "Contract suspension rejected (53250)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002308 FS 53050 → 53250.",
+      "steps": [
+        "CT-201",
+        "CT-206"
+      ]
+    },
+    {
+      "id": "ct-termination",
+      "submodule": "maintenance",
+      "title": "Contract termination with one revision to letter printing (52200) and completion (52250)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002293 FT 52050 → 52100 → 52150 → 52200 → 52250 (run ct-termination_20261129-110705).",
+      "steps": [
+        "CT-211",
+        "CT-214",
+        "CT-215",
+        "CT-216",
+        "CT-213"
       ]
     }
   ]

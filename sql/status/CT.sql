@@ -16,7 +16,7 @@ select w.doc_type, w.status_id, w.is_current, to_char(w.created_date, 'YYYY-MM-D
        (select m.status_name from ngep_sit.pm_status_desc m where m.status_id = w.status_id and m.language_code = 'ms' and rownum = 1) as status_bm
   from ngep_sit.ct_workflow_status w
  where w.doc_type = 'AC'
-   and w.doc_id in (select a.agreement_id from ngep_sit.ct_agreement a join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{NO}')
+   and w.doc_id in (select a.agreement_id from ngep_sit.ct_agreement a join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{NO}' and not exists (select 1 from ngep_sit.ct_workflow_status w where w.doc_id = a.agreement_id and w.doc_type = 'SA'))
  order by w.created_date, w.workflow_status_id;
 
 -- Status history (SA); the row with is_current = 1 is the current status
@@ -25,7 +25,7 @@ select w.doc_type, w.status_id, w.is_current, to_char(w.created_date, 'YYYY-MM-D
        (select m.status_name from ngep_sit.pm_status_desc m where m.status_id = w.status_id and m.language_code = 'ms' and rownum = 1) as status_bm
   from ngep_sit.ct_workflow_status w
  where w.doc_type = 'SA'
-   and w.doc_id in (select a.agreement_id from ngep_sit.ct_agreement a join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{NO}')
+   and w.doc_id in (select a.agreement_id from ngep_sit.ct_agreement a join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{NO}' and a.agreement_id = (select max(x.agreement_id) keep (dense_rank last order by x.created_date) from ngep_sit.ct_agreement x where x.contract_id = c.contract_id and exists (select 1 from ngep_sit.ct_workflow_status w where w.doc_id = x.agreement_id and w.doc_type = 'SA')))
  order by w.created_date, w.workflow_status_id;
 
 -- Status history (FU); the row with is_current = 1 is the current status

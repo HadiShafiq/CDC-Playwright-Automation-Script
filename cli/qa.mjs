@@ -584,6 +584,7 @@ async function cmdProbe(args) {
     ...(args.user ? { QA_USER: String(args.user) } : {}),
     ...(args.account ? { QA_ACCOUNT: String(args.account) } : {}),
     ...(args.tabs ? { QA_TABS: String(args.tabs) } : {}),
+    ...(args.option ? { QA_OPTION: String(args.option) } : {}),
   });
 }
 /** Simulate a backend-only status on one document: prints the data patch (tester runs it), --check confirms + logs it. */
@@ -913,7 +914,7 @@ ${bold('CR suites')} ${dim('(tests/cr-suites/<CR>/: cr.json → data-prep/ + exe
 ${bold('SIT database')} ${dim('(read-only, via your DBeaver SIT connection)')}
   doc-status --env sit --doc LA260000000004216   Status history EN/BM (whole path) + BPM tasks and who they are assigned to
   sql        --env sit "select … from ngep_sit.…" [--max 200]   One read-only SELECT (anything else is refused)
-  probe      --env sit --doc <no> --user <id> | --account KAT-0xx [--tabs "Menu A,Menu B"]
+  probe      --env sit --doc <no> --user <id> | --account KAT-0xx [--tabs "Menu A,Menu B"] [--option "Suspend Contract"]
                                                  Read a task's screen (menus, buttons + disabled, fields, options, picklists,
                                                  screenshots); clicks only the task and menu items, never Save/Submit/Add
   db-usage   --env sit                          Every status SIT ever wrote → registry/db-usage.json + docs/status-coverage.md (vs the active list)

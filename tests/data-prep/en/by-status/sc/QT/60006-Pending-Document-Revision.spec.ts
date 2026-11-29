@@ -9,7 +9,7 @@ import { flowItems, flowTags, hasInput, reachStatus, runItem, setupFlow, type St
 import { loadRegistry } from '../../../../../../support/core/workflow-registry';
 
 const LANG = 'EN';
-const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60006,"en":"Pending Document Revision","bm":"Menunggu Kaji Semula Dokumen","doc":"QT","kind":"QT","method":"flow"};
+const TARGET: StatusTarget = {"module":"SC","docType":"QT","statusId":60006,"en":"Pending Document Revision","bm":"Menunggu Kaji Semula Dokumen","doc":"QT","kind":"QT:QT","method":"flow"};
 const flow = loadRegistry().flows.get("qt-doc-revision")!;
 
 test.describe("status SC QT 60006 Pending Document Revision", { tag: [...flowTags(flow, LANG), '@data-prep', '@by-status', '@status-id-60006', '@module-sc', '@doctype-QT'] }, () => {

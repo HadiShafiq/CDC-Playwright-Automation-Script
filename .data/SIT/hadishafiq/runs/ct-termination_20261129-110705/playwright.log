@@ -1,0 +1,240 @@
+
+Running 4 tests using 1 worker
+
+[11:07:16] ct-termination/01_CT-211: CT-211 Contract Administrator terminates the contract (Termination → submit) — role Contract Administrator, login: account of KAT-040
+[11:07:16] ct-termination/01_CT-211: CT-211: login 000011113333 (account of KAT-040)
+[11:07:20] ct-termination/01_CT-211: CT-211: Logged in as 000011113333
+[11:07:23] ct-termination/01_CT-211: CT-211: CT260000000002293: Contract Maintenance → Termination
+[11:07:26] ct-termination/01_CT-211: CT-211: termination: Mutual Terminate, decision date today, clause rows 2
+[11:07:28] ct-termination/01_CT-211: CT-211: termination submit: File Reference No. is mandatory. (ERR-100061)
+[11:09:59] ct-termination/01_CT-211: Closed the TERKINI announcement
+[11:10:02] ct-termination/01_CT-211: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 (2.8m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 02 CT-214 Contract Approver sends the termination back for revision (Review FT → Revise) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/02_CT-214 @CT-214
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 03 CT-215 Contract Administrator resubmits the revised termination (Revise FT → Submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/03_CT-215 @CT-215
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 04 CT-216 Contract Approver approves the termination (Review FT → Approve) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/04_CT-216 @CT-216
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 
+
+    Error: termination submit: FT none (expected 52050): File Reference No. is mandatory. (ERR-100061)
+
+       at ..\support\modules\ct\maintenance.ts:138
+
+      136 |     st = await waitLeave(page, ct, 'FT', 52000);
+      137 |   }
+    > 138 |   if (st !== 52050) throw new Error(`termination submit: FT ${st ?? 'none'} (expected 52050): ${msgs.join(' | ') || 'no message'}`);
+          |                           ^
+      139 |   return { messages: [...msgs, `${ct} FT ${st}`].map(clean) };
+      140 | }
+      141 |
+        at terminateContract (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:138:27)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_110706\flows-en-ct.flow-ct-termin-ee149-tract-Termination-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_110706\flows-en-ct.flow-ct-termin-ee149-tract-Termination-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[11:10:49] ct-termination/01_CT-211: CT-211 Contract Administrator terminates the contract (Termination → submit) — role Contract Administrator, login: account of KAT-040
+[11:10:49] ct-termination/01_CT-211: CT-211: login 000011113333 (account of KAT-040)
+[11:10:51] ct-termination/01_CT-211: CT-211: Logged in as 000011113333
+[11:10:55] ct-termination/01_CT-211: CT-211: CT260000000002293: Contract Maintenance → Termination
+[11:10:58] ct-termination/01_CT-211: CT-211: termination: Mutual Terminate, decision date today, clause rows 2
+[11:11:00] ct-termination/01_CT-211: CT-211: termination submit: Copy Of Mutual Termination Agreement is mandatory. (ERR-100022)
+[11:13:31] ct-termination/01_CT-211: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 (2.7m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 02 CT-214 Contract Approver sends the termination back for revision (Review FT → Revise) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/02_CT-214 @CT-214
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 03 CT-215 Contract Administrator resubmits the revised termination (Revise FT → Submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/03_CT-215 @CT-215
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 04 CT-216 Contract Approver approves the termination (Review FT → Approve) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/04_CT-216 @CT-216
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 
+
+    Error: termination submit: FT none (expected 52050): Copy Of Mutual Termination Agreement is mandatory. (ERR-100022)
+
+       at ..\support\modules\ct\maintenance.ts:145
+
+      143 |     st = await waitLeave(page, ct, 'FT', 52000);
+      144 |   }
+    > 145 |   if (st !== 52050) throw new Error(`termination submit: FT ${st ?? 'none'} (expected 52050): ${msgs.join(' | ') || 'no message'}`);
+          |                           ^
+      146 |   return { messages: [...msgs, `${ct} FT ${st}`].map(clean) };
+      147 | }
+      148 |
+        at terminateContract (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:145:27)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_111039\flows-en-ct.flow-ct-termin-ee149-tract-Termination-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_111039\flows-en-ct.flow-ct-termin-ee149-tract-Termination-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[11:14:32] ct-termination/01_CT-211: CT-211 Contract Administrator terminates the contract (Termination → submit) — role Contract Administrator, login: account of KAT-040
+[11:14:32] ct-termination/01_CT-211: CT-211: login 000011113333 (account of KAT-040)
+[11:14:36] ct-termination/01_CT-211: CT-211: Logged in as 000011113333
+[11:14:40] ct-termination/01_CT-211: CT-211: CT260000000002293: Contract Maintenance → Termination
+[11:14:42] ct-termination/01_CT-211: CT-211: termination: Mutual Terminate, decision date today, clause rows 2
+[11:14:44] ct-termination/01_CT-211: CT-211: upload File_pdf_for_testing.pdf via dialog: no message
+[11:14:46] ct-termination/01_CT-211: CT-211: termination submit: Upload notice is mandatory. (ERR-100022)
+[11:17:17] ct-termination/01_CT-211: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 (2.8m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 02 CT-214 Contract Approver sends the termination back for revision (Review FT → Revise) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/02_CT-214 @CT-214
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 03 CT-215 Contract Administrator resubmits the revised termination (Revise FT → Submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/03_CT-215 @CT-215
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 04 CT-216 Contract Approver approves the termination (Review FT → Approve) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/04_CT-216 @CT-216
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 
+
+    Error: termination submit: FT none (expected 52050): Upload notice is mandatory. (ERR-100022)
+
+       at ..\support\modules\ct\maintenance.ts:151
+
+      149 |     st = await waitLeave(page, ct, 'FT', 52000);
+      150 |   }
+    > 151 |   if (st !== 52050) throw new Error(`termination submit: FT ${st ?? 'none'} (expected 52050): ${msgs.join(' | ') || 'no message'}`);
+          |                           ^
+      152 |   return { messages: [...msgs, `${ct} FT ${st}`].map(clean) };
+      153 | }
+      154 |
+        at terminateContract (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:151:27)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_111421\flows-en-ct.flow-ct-termin-ee149-tract-Termination-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_111421\flows-en-ct.flow-ct-termin-ee149-tract-Termination-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[11:18:14] ct-termination/01_CT-211: CT-211 Contract Administrator terminates the contract (Termination → submit) — role Contract Administrator, login: account of KAT-040
+[11:18:14] ct-termination/01_CT-211: CT-211: login 000011113333 (account of KAT-040)
+[11:18:17] ct-termination/01_CT-211: CT-211: Logged in as 000011113333
+[11:18:21] ct-termination/01_CT-211: CT-211: CT260000000002293: Contract Maintenance → Termination
+[11:18:23] ct-termination/01_CT-211: CT-211: termination: Mutual Terminate, decision date today, clause rows 2
+[11:18:25] ct-termination/01_CT-211: CT-211: upload File_pdf_for_testing.pdf via dialog: no message
+[11:18:25] ct-termination/01_CT-211: CT-211: termination uploads: 1
+[11:18:27] ct-termination/01_CT-211: CT-211: termination submit: Upload notice is mandatory. (ERR-100022)
+[11:20:57] ct-termination/01_CT-211: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 (2.7m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 02 CT-214 Contract Approver sends the termination back for revision (Review FT → Revise) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/02_CT-214 @CT-214
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 03 CT-215 Contract Administrator resubmits the revised termination (Revise FT → Submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/03_CT-215 @CT-215
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 04 CT-216 Contract Approver approves the termination (Review FT → Approve) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/04_CT-216 @CT-216
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 
+
+    Error: termination submit: FT none (expected 52050): Upload notice is mandatory. (ERR-100022)
+
+       at ..\support\modules\ct\maintenance.ts:151
+
+      149 |     st = await waitLeave(page, ct, 'FT', 52000);
+      150 |   }
+    > 151 |   if (st !== 52050) throw new Error(`termination submit: FT ${st ?? 'none'} (expected 52050): ${msgs.join(' | ') || 'no message'}`);
+          |                           ^
+      152 |   return { messages: [...msgs, `${ct} FT ${st}`].map(clean) };
+      153 | }
+      154 |
+        at terminateContract (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:151:27)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_111803\flows-en-ct.flow-ct-termin-ee149-tract-Termination-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_111803\flows-en-ct.flow-ct-termin-ee149-tract-Termination-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[11:21:52] ct-termination/01_CT-211: CT-211 Contract Administrator terminates the contract (Termination → submit) — role Contract Administrator, login: account of KAT-040
+[11:21:52] ct-termination/01_CT-211: CT-211: login 000011113333 (account of KAT-040)
+[11:21:55] ct-termination/01_CT-211: CT-211: Logged in as 000011113333
+[11:21:59] ct-termination/01_CT-211: CT-211: CT260000000002293: Contract Maintenance → Termination
+[11:22:01] ct-termination/01_CT-211: CT-211: termination: Mutual Terminate, decision date today, clause rows 2
+[11:22:02] ct-termination/01_CT-211: CT-211: upload File_pdf_for_testing.pdf via dialog: no message
+[11:22:02] ct-termination/01_CT-211: CT-211: termination uploads: 1
+[11:22:04] ct-termination/01_CT-211: CT-211: upload File_pdf_for_testing.pdf via dialog: no message
+[11:22:14] ct-termination/01_CT-211: CT-211: termination submit: Contract Termination for CT260000000002293 is successfully submitted to Ministry Contract Approver.
+[11:22:17] ct-termination/01_CT-211: Closed the TERKINI announcement
+[11:22:18] ct-termination/01_CT-211: DB status CT:FT CT260000000002293: 52050 Pending Termination Approval / Menunggu Kelulusan Penamatan (expected 52050, OK)
+[11:22:19] ct-termination/01_CT-211: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211 (28.3s)
+[11:22:20] ct-termination/02_CT-214: BPM task "Review FT" of CT260000000002293 is open (assigned to 690127065209)
+[11:22:22] ct-termination/02_CT-214: CT-214 Contract Approver sends the termination back for revision (Review FT → Revise) — role Contract Approver, login: officer 690127065209: BPM task "Review FT" of CT260000000002293 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:22:22] ct-termination/02_CT-214: CT-214: login 690127065209 (BPM assignee)
+[11:22:25] ct-termination/02_CT-214: CT-214: Logged in as 690127065209
+[11:22:33] ct-termination/02_CT-214: CT-214: FT Revise: Contract Termination CT260000000002293 is sent for revision.
+[11:22:36] ct-termination/02_CT-214: Closed the TERKINI announcement
+[11:22:37] ct-termination/02_CT-214: DB status CT:FT CT260000000002293: 52100 Pending Termination Revision / Menunggu Kaji Semula Penamatan (expected 52100, OK)
+[11:22:37] ct-termination/02_CT-214: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 02 CT-214 Contract Approver sends the termination back for revision (Review FT → Revise) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/02_CT-214 @CT-214 (18.5s)
+[11:22:39] ct-termination/03_CT-215: CT-215 Contract Administrator resubmits the revised termination (Revise FT → Submit) — role Contract Administrator, login: account of KAT-040
+[11:22:39] ct-termination/03_CT-215: CT-215: login 000011113333 (account of KAT-040)
+[11:22:43] ct-termination/03_CT-215: CT-215: Logged in as 000011113333
+[11:22:50] ct-termination/03_CT-215: CT-215: FT Submit: Contract Termination for CT260000000002293 is successfully submitted to Ministry Contract Approver.
+[11:22:53] ct-termination/03_CT-215: Closed the TERKINI announcement
+[11:22:54] ct-termination/03_CT-215: DB status CT:FT CT260000000002293: 52150 Pending Termination Revision Approval / Menunggu Kelulusan Kaji Semula Penamatan (expected 52150, OK)
+[11:22:55] ct-termination/03_CT-215: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 03 CT-215 Contract Administrator resubmits the revised termination (Revise FT → Submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/03_CT-215 @CT-215 (17.7s)
+[11:22:57] ct-termination/04_CT-216: BPM task "Review FT" of CT260000000002293 is open (assigned to 690127065209)
+[11:22:58] ct-termination/04_CT-216: Waiting for memory before CT-216: 1.1 GB free, need 1.2 GB
+[11:23:29] ct-termination/04_CT-216: CT-216 Contract Approver approves the termination (Review FT → Approve) — role Contract Approver, login: officer 690127065209: BPM task "Review FT" of CT260000000002293 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:23:29] ct-termination/04_CT-216: CT-216: login 690127065209 (BPM assignee)
+[11:23:32] ct-termination/04_CT-216: CT-216: Logged in as 690127065209
+[11:23:38] ct-termination/04_CT-216: CT-216: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[11:23:40] ct-termination/04_CT-216: CT-216: FT Approve: Contract Termination for CT260000000002293 is approved.
+[11:23:45] ct-termination/04_CT-216: Closed the TERKINI announcement
+[11:23:46] ct-termination/04_CT-216: DB status CT:FT CT260000000002293: 52200 Pending Termination Letter Printing / Menunggu Cetakan Notis Penamatan (expected 52200, OK)
+[11:23:47] ct-termination/04_CT-216: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 04 CT-216 Contract Approver approves the termination (Review FT → Approve) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/04_CT-216 @CT-216 (51.8s)
+
+  4 passed (2.1m)
+
+Running 5 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 01 CT-211 Contract Administrator terminates the contract (Termination → submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/01_CT-211 @CT-211
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 02 CT-214 Contract Approver sends the termination back for revision (Review FT → Revise) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/02_CT-214 @CT-214
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 03 CT-215 Contract Administrator resubmits the revised termination (Revise FT → Submit) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/03_CT-215 @CT-215
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 04 CT-216 Contract Approver approves the termination (Review FT → Approve) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/04_CT-216 @CT-216
+[11:25:41] ct-termination/05_CT-213: CT-213 Contract Administrator records the termination notice delivery (Print And Update FT) — role Contract Administrator, login: account of KAT-040
+[11:25:41] ct-termination/05_CT-213: CT-213: login 000011113333 (account of KAT-040)
+[11:25:45] ct-termination/05_CT-213: CT-213: Logged in as 000011113333
+[11:25:52] ct-termination/05_CT-213: CT-213: notice submit: Contract Termination for CT260000000002293 is successfully submitted to Ministry Contract Approver.
+[11:25:55] ct-termination/05_CT-213: Closed the TERKINI announcement
+[11:25:56] ct-termination/05_CT-213: DB status CT:FT CT260000000002293: 52250 Contract Termination Completed / Penamatan Kontrak Diluluskan (expected 52250, OK)
+[11:25:57] ct-termination/05_CT-213: Signed out (SSO logout)
+  ✓  5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-termination [EN] Contract termination with one revision to letter printing (52200) and completion (52250) › 05 CT-213 Contract Administrator records the termination notice delivery (Print And Update FT) @flow-ct-termination @module-ct @lang-en @FLOW @ct-termination/05_CT-213 @CT-213 (17.8s)
+
+  4 skipped
+  1 passed (28.5s)

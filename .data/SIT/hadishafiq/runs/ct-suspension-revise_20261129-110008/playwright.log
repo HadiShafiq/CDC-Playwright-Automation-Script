@@ -1,0 +1,42 @@
+
+Running 4 tests using 1 worker
+
+[11:00:20] ct-suspension-revise/01_CT-201: CT-201 Contract Administrator suspends part of the contract (Suspend Contract → submit) — role Contract Administrator, login: account of KAT-040
+[11:00:20] ct-suspension-revise/01_CT-201: CT-201: login 000011113333 (account of KAT-040)
+[11:00:23] ct-suspension-revise/01_CT-201: CT-201: Logged in as 000011113333
+[11:00:27] ct-suspension-revise/01_CT-201: CT-201: CT260000000002308: Contract Maintenance → Suspend Contract
+[11:00:28] ct-suspension-revise/01_CT-201: CT-201: suspend row: KEMENTERIAN KESIHATAN KUMPULAN PTJ KEMENTERIAN KESIHATAN 42240201 PEJABAT PENGARAH HOSPITA (3 active before)
+[11:00:38] ct-suspension-revise/01_CT-201: CT-201: suspension submit: Contract Suspension/Activation CT260000000002308 is successfully submitted to Contract Approver.
+[11:00:41] ct-suspension-revise/01_CT-201: Closed the TERKINI announcement
+[11:00:42] ct-suspension-revise/01_CT-201: DB status CT:FS CT260000000002308: 53050 Pending Suspension Approval / Menunggu Kelulusan Penggantungan (expected 53050, OK)
+[11:00:43] ct-suspension-revise/01_CT-201: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-suspension-revise [EN] Contract suspension sent back for revision, resubmitted and approved (53100 → 53150 → 53200) › 01 CT-201 Contract Administrator suspends part of the contract (Suspend Contract → submit) @flow-ct-suspension-revise @module-ct @lang-en @FLOW @ct-suspension-revise/01_CT-201 @CT-201 (24.5s)
+[11:00:44] ct-suspension-revise/02_CT-203: BPM task "Review FS" of CT260000000002308 is open (assigned to 690127065209)
+[11:00:46] ct-suspension-revise/02_CT-203: CT-203 Contract Approver sends the suspension back for revision (Review FS → Revise) — role Contract Approver, login: officer 690127065209: BPM task "Review FS" of CT260000000002308 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:00:46] ct-suspension-revise/02_CT-203: CT-203: login 690127065209 (BPM assignee)
+[11:00:49] ct-suspension-revise/02_CT-203: CT-203: Logged in as 690127065209
+[11:00:56] ct-suspension-revise/02_CT-203: CT-203: FS Revise: Contract Suspension/Activation CT260000000002308 is sent for revision.
+[11:00:59] ct-suspension-revise/02_CT-203: Closed the TERKINI announcement
+[11:01:00] ct-suspension-revise/02_CT-203: DB status CT:FS CT260000000002308: 53100 Pending Suspension Revision / Menunggu Kaji Semula Penggantungan (expected 53100, OK)
+[11:01:00] ct-suspension-revise/02_CT-203: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-suspension-revise [EN] Contract suspension sent back for revision, resubmitted and approved (53100 → 53150 → 53200) › 02 CT-203 Contract Approver sends the suspension back for revision (Review FS → Revise) @flow-ct-suspension-revise @module-ct @lang-en @FLOW @ct-suspension-revise/02_CT-203 @CT-203 (17.7s)
+[11:01:02] ct-suspension-revise/03_CT-204: CT-204 Contract Administrator resubmits the revised suspension (Revise FS → Submit) — role Contract Administrator, login: account of KAT-040
+[11:01:02] ct-suspension-revise/03_CT-204: CT-204: login 000011113333 (account of KAT-040)
+[11:01:04] ct-suspension-revise/03_CT-204: CT-204: Logged in as 000011113333
+[11:01:18] ct-suspension-revise/03_CT-204: CT-204: FS Submit: Contract Suspension/Activation CT260000000002308 is successfully submitted to Contract Approver.
+[11:01:22] ct-suspension-revise/03_CT-204: Closed the TERKINI announcement
+[11:01:23] ct-suspension-revise/03_CT-204: DB status CT:FS CT260000000002308: 53150 Pending Suspension Revision Approval / Menunggu Kelulusan Kaji Semula Penggantungan (expected 53150, OK)
+[11:01:23] ct-suspension-revise/03_CT-204: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-suspension-revise [EN] Contract suspension sent back for revision, resubmitted and approved (53100 → 53150 → 53200) › 03 CT-204 Contract Administrator resubmits the revised suspension (Revise FS → Submit) @flow-ct-suspension-revise @module-ct @lang-en @FLOW @ct-suspension-revise/03_CT-204 @CT-204 (22.9s)
+[11:01:25] ct-suspension-revise/04_CT-205: BPM task "Review FS" of CT260000000002308 is open (assigned to 690127065209)
+[11:01:27] ct-suspension-revise/04_CT-205: CT-205 Contract Approver approves the revised suspension (Review FS → Approve) — role Contract Approver, login: officer 690127065209: BPM task "Review FS" of CT260000000002308 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:01:27] ct-suspension-revise/04_CT-205: CT-205: login 690127065209 (BPM assignee)
+[11:01:29] ct-suspension-revise/04_CT-205: CT-205: Logged in as 690127065209
+[11:01:35] ct-suspension-revise/04_CT-205: CT-205: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[11:01:37] ct-suspension-revise/04_CT-205: CT-205: FS Approve: Contract Suspension/Activation CT260000000002308 is approved.
+[11:01:40] ct-suspension-revise/04_CT-205: Closed the TERKINI announcement
+[11:01:41] ct-suspension-revise/04_CT-205: DB status CT:FS CT260000000002308: 53200 Contract Suspension Approved / Penggantungan Diluluskan (expected 53200, OK)
+[11:01:42] ct-suspension-revise/04_CT-205: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-suspension-revise [EN] Contract suspension sent back for revision, resubmitted and approved (53100 → 53150 → 53200) › 04 CT-205 Contract Approver approves the revised suspension (Review FS → Approve) @flow-ct-suspension-revise @module-ct @lang-en @FLOW @ct-suspension-revise/04_CT-205 @CT-205 (18.2s)
+
+  4 passed (1.5m)

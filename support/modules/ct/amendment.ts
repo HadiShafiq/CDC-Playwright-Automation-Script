@@ -168,7 +168,7 @@ export async function faTaskAction(ctx: StageCtx, ct: string, button: string, fr
 }
 
 /** Pick today (or the next open day) in the date picker of `input`. */
-async function pickToday(page: Page, input: string) {
+export async function pickToday(page: Page, input: string) {
   const box = page.locator(input).first();
   if ((await box.inputValue()).trim()) return;
   await box.locator('xpath=following-sibling::button[contains(@class,"ui-datepicker-trigger")]').click();
@@ -275,14 +275,14 @@ export async function confirmFaMeeting(ctx: StageCtx, ct: string, committee = FA
   return { messages: [saved, ...msgs, `${ct} FA ${faStatus(ct)}`].filter(Boolean).map(clean) };
 }
 
-const DECISION_PDF = path.resolve(__dirname, '..', '..', '..', 'fixtures', 'files', 'File_pdf_for_testing.pdf');
+export const DECISION_PDF = path.resolve(__dirname, '..', '..', '..', 'fixtures', 'files', 'File_pdf_for_testing.pdf');
 
 /**
  * Upload through an upload dialog (SIT 2026-11-28, Decision Paper): the upload icon button opens `dialog`
  * (e.g. uploadPbqcDecisionLetterDlg) → file input → its "Upload" (.start) button → Close. Setting the hidden input
  * alone does nothing (ERR-100022 "Decision Paper is mandatory").
  */
-async function dialogUpload(page: Page, dialog: string, file: string, log: (m: string) => void, trigger?: Locator) {
+export async function dialogUpload(page: Page, dialog: string, file: string, log: (m: string) => void, trigger?: Locator) {
   // `dialog` = id suffix of the upload dialog, or '' for "the visible dialog that holds a file input" (opened by `trigger`)
   const dlg = dialog
     ? page.locator(`[id$="${dialog}"]`)

@@ -148,6 +148,14 @@ we hold has been simulated.** The 328 left need documents we do not have (CT CQ/
 CB/COM; SC PD, EPV, PCB, QC, EC, DAR, SE, PTJ, QDR, BD/BSV/BGT/MS…; SM DA/RGS/SPY; CM CE/CU/CMF/CD; PP PP/PE; FL PY/SI/CN/
 A59/RS/FC) or were never written on SIT (110). Next: build flows for those document types, or the user gives document
 numbers already in those workflows (then: simulate-module with QA_SANDBOX=WF=DOC).
+**2026-11-29 (option 1, build flows):** `support/modules/ct/maintenance.ts`. **ct-suspension**, **ct-suspension-revise**,
+**ct-suspension-reject** VERIFIED on CT260000000002308 (FS 53050/53100/53150/53200/53250; each suspension sets the last
+Active item/agency row Inactive). **ct-termination** VERIFIED on CT260000000002293 (FT 52050 → 52100 → 52150 → 52200 →
+52250; needs File Reference No., Copy Of Mutual Termination Agreement, the Mutual Termination Notice upload that shows
+after the clause rows, then the notice delivery record). FS/FT draft/cancel/restructuring statuses simulated (6 OK).
+planSimulation picks the live version when a contract has several versions of a workflow. `qa probe --option "…"` opens a
+Contract Maintenance option. **Coverage 492/804 = 61.2%** (139 real + 353 simulated). Next CT options: Amendment Without
+Supplement (NT/FU?), Request Designation of Contract Administrator (RA/XA), Notification Setting.
 
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);

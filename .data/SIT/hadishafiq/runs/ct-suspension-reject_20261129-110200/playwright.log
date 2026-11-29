@@ -1,0 +1,25 @@
+
+Running 2 tests using 1 worker
+
+[11:02:12] ct-suspension-reject/01_CT-201: CT-201 Contract Administrator suspends part of the contract (Suspend Contract → submit) — role Contract Administrator, login: account of KAT-040
+[11:02:12] ct-suspension-reject/01_CT-201: CT-201: login 000011113333 (account of KAT-040)
+[11:02:16] ct-suspension-reject/01_CT-201: CT-201: Logged in as 000011113333
+[11:02:19] ct-suspension-reject/01_CT-201: CT-201: CT260000000002308: Contract Maintenance → Suspend Contract
+[11:02:20] ct-suspension-reject/01_CT-201: CT-201: suspend row: 2 Service Service 12 721210040000000000 Active (2 active before)
+[11:02:30] ct-suspension-reject/01_CT-201: CT-201: suspension submit: Contract Suspension/Activation CT260000000002308 is successfully submitted to Contract Approver.
+[11:02:34] ct-suspension-reject/01_CT-201: Closed the TERKINI announcement
+[11:02:35] ct-suspension-reject/01_CT-201: DB status CT:FS CT260000000002308: 53050 Pending Suspension Approval / Menunggu Kelulusan Penggantungan (expected 53050, OK)
+[11:02:36] ct-suspension-reject/01_CT-201: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-suspension-reject [EN] Contract suspension rejected (53250) › 01 CT-201 Contract Administrator suspends part of the contract (Suspend Contract → submit) @flow-ct-suspension-reject @module-ct @lang-en @FLOW @ct-suspension-reject/01_CT-201 @CT-201 (25.1s)
+[11:02:37] ct-suspension-reject/02_CT-206: BPM task "Review FS" of CT260000000002308 is open (assigned to 690127065209)
+[11:02:39] ct-suspension-reject/02_CT-206: CT-206 Contract Approver rejects the suspension (Review FS → Reject) — role Contract Approver, login: officer 690127065209: BPM task "Review FS" of CT260000000002308 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:02:39] ct-suspension-reject/02_CT-206: CT-206: login 690127065209 (BPM assignee)
+[11:02:43] ct-suspension-reject/02_CT-206: CT-206: Logged in as 690127065209
+[11:02:48] ct-suspension-reject/02_CT-206: CT-206: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[11:02:50] ct-suspension-reject/02_CT-206: CT-206: FS Reject: Contract Suspension/Activation CT260000000002308 is rejected.
+[11:02:54] ct-suspension-reject/02_CT-206: Closed the TERKINI announcement
+[11:02:55] ct-suspension-reject/02_CT-206: DB status CT:FS CT260000000002308: 53250 Contract Suspension Rejected / Penggantungan Ditolak (expected 53250, OK)
+[11:02:56] ct-suspension-reject/02_CT-206: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-suspension-reject [EN] Contract suspension rejected (53250) › 02 CT-206 Contract Approver rejects the suspension (Review FS → Reject) @flow-ct-suspension-reject @module-ct @lang-en @FLOW @ct-suspension-reject/02_CT-206 @CT-206 (20.4s)
+
+  2 passed (55.1s)

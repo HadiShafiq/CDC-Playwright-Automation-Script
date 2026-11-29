@@ -1,0 +1,293 @@
+{
+  "flowRunId": "ct-termination_20261129-110705",
+  "flowId": "ct-termination",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T11:07:05+08:00",
+  "updatedAt": "2026-11-29T11:25:56+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002293"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-211": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_110706",
+          "startedAt": "2026-11-29T11:07:15+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-termination\\01_CT-211\\2026-11-29_110706",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002293",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T11:09:59+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "File Reference No. is mandatory. (ERR-100061)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100061: File Reference No. is mandatory. (ERR-100061)",
+          "error": "termination submit: FT none (expected 52050): File Reference No. is mandatory. (ERR-100061)"
+        },
+        {
+          "runId": "2026-11-29_111039",
+          "startedAt": "2026-11-29T11:10:48+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-termination\\01_CT-211\\2026-11-29_111039",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002293",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T11:13:27+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Copy Of Mutual Termination Agreement is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Copy Of Mutual Termination Agreement is mandatory. (ERR-100022)",
+          "error": "termination submit: FT none (expected 52050): Copy Of Mutual Termination Agreement is mandatory. (ERR-100022)"
+        },
+        {
+          "runId": "2026-11-29_111421",
+          "startedAt": "2026-11-29T11:14:31+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-termination\\01_CT-211\\2026-11-29_111421",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002293",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T11:17:14+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Upload notice is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Upload notice is mandatory. (ERR-100022)",
+          "error": "termination submit: FT none (expected 52050): Upload notice is mandatory. (ERR-100022)"
+        },
+        {
+          "runId": "2026-11-29_111803",
+          "startedAt": "2026-11-29T11:18:13+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-termination\\01_CT-211\\2026-11-29_111803",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002293",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T11:20:53+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Upload notice is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Upload notice is mandatory. (ERR-100022)",
+          "error": "termination submit: FT none (expected 52050): Upload notice is mandatory. (ERR-100022)"
+        },
+        {
+          "runId": "2026-11-29_112142",
+          "startedAt": "2026-11-29T11:21:51+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-termination\\01_CT-211\\2026-11-29_112142",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002293",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T11:22:18+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Termination for CT260000000002293 is successfully submitted to Ministry Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FT_SUBMITTED",
+      "db": {
+        "kind": "CT:FT",
+        "docNo": "CT260000000002293",
+        "expected": 52050,
+        "statusId": 52050,
+        "en": "Pending Termination Approval",
+        "bm": "Menunggu Kelulusan Penamatan",
+        "at": "2026-11-29 11:22:12",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:22:18+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-214": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_112142",
+          "startedAt": "2026-11-29T11:22:21+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-termination\\02_CT-214\\2026-11-29_112142",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002293",
+            "statusId": 52050
+          },
+          "endedAt": "2026-11-29T11:22:37+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Termination CT260000000002293 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review FT\" of CT260000000002293 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "FT_52100",
+      "db": {
+        "kind": "CT:FT",
+        "docNo": "CT260000000002293",
+        "expected": 52100,
+        "statusId": 52100,
+        "en": "Pending Termination Revision",
+        "bm": "Menunggu Kaji Semula Penamatan",
+        "at": "2026-11-29 11:22:31",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:22:37+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-215": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_112142",
+          "startedAt": "2026-11-29T11:22:38+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-termination\\03_CT-215\\2026-11-29_112142",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002293",
+            "statusId": 52100
+          },
+          "endedAt": "2026-11-29T11:22:54+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Termination for CT260000000002293 is successfully submitted to Ministry Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FT_52150",
+      "db": {
+        "kind": "CT:FT",
+        "docNo": "CT260000000002293",
+        "expected": 52150,
+        "statusId": 52150,
+        "en": "Pending Termination Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula Penamatan",
+        "at": "2026-11-29 11:22:49",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:22:54+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-216": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_112142",
+          "startedAt": "2026-11-29T11:23:28+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-termination\\04_CT-216\\2026-11-29_112142",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002293",
+            "statusId": 52150
+          },
+          "endedAt": "2026-11-29T11:23:46+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Termination for CT260000000002293 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review FT\" of CT260000000002293 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "FT_52200",
+      "db": {
+        "kind": "CT:FT",
+        "docNo": "CT260000000002293",
+        "expected": 52200,
+        "statusId": 52200,
+        "en": "Pending Termination Letter Printing",
+        "bm": "Menunggu Cetakan Notis Penamatan",
+        "at": "2026-11-29 11:23:38",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:23:46+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-213": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_112529",
+          "startedAt": "2026-11-29T11:25:40+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-termination\\05_CT-213\\2026-11-29_112529",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002293",
+            "statusId": 52200
+          },
+          "endedAt": "2026-11-29T11:25:56+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Termination for CT260000000002293 is successfully submitted to Ministry Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FT_COMPLETED",
+      "db": {
+        "kind": "CT:FT",
+        "docNo": "CT260000000002293",
+        "expected": 52250,
+        "statusId": 52250,
+        "en": "Contract Termination Completed",
+        "bm": "Penamatan Kontrak Diluluskan",
+        "at": "2026-11-29 11:25:51",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:25:56+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

@@ -64,7 +64,13 @@ export function planSimulation(no: string, target: number, wfType?: string, outD
   const act = activeStatuses().find((s) => s.module === module && s.docType === wf && s.statusId === target);
   const kind = wf === src.wfTypes[0] && wf === doc && !src.subIds ? doc : `${doc}:${wf}`;
   const idSql = (src.subIds?.[wf] ?? `select ${src.id} from ngep_sit.${src.table} where ${src.no} = '{NO}'`).split("'{NO}'").join(`'${no}'`);
-  const ids = sitQuery(idSql).map((r) => r[0]);
+  let ids = sitQuery(idSql).map((r) => r[0]);
+  if (ids.length > 1) {
+    // several versions of the same workflow (e.g. three suspensions of CT260000000002308, 2026-11-29): the one whose
+    // current row is the newest is the live one
+    const live = sitQuery(`select doc_id from (select doc_id from ngep_sit.${src.workflow} where doc_type = '${wf}' and is_current = 1 and doc_id in (${ids.map(Number).join(', ')}) order by created_date desc) where rownum = 1`);
+    if (live.length) ids = [live[0][0]];
+  }
   if (ids.length !== 1) throw new Error(`simulate: ${no} ${wf}: expected exactly one document id, found ${ids.length}`);
   const docId = Number(ids[0]);
   const cur = sitQuery(`select workflow_status_id, status_id, created_by from ngep_sit.${src.workflow} where doc_type = '${wf}' and doc_id = ${docId} and is_current = 1 order by created_date desc`);

@@ -1,14 +1,13 @@
 {
   "module": "CT",
-  "at": "2026-11-29T10:21:07+08:00",
+  "at": "2026-11-29T11:31:15+08:00",
   "dry": true,
   "sandbox": {
-    "LI": "QT260000000004539",
     "CB": null,
     "COM": null,
     "CQ": null,
-    "FS": null,
-    "FT": null,
+    "FS": "CT260000000002308",
+    "FT": "CT260000000002293",
     "FU": null,
     "FW": null,
     "NT": null,
@@ -205,97 +204,43 @@
       "wf": "FS",
       "status": 53000,
       "en": "Pending Suspension Submission",
-      "result": "no sandbox CT with a FS workflow row"
-    },
-    {
-      "wf": "FS",
-      "status": 53050,
-      "en": "Pending Suspension Approval",
-      "result": "no sandbox CT with a FS workflow row"
-    },
-    {
-      "wf": "FS",
-      "status": 53100,
-      "en": "Pending Suspension Revision",
-      "result": "no sandbox CT with a FS workflow row"
-    },
-    {
-      "wf": "FS",
-      "status": 53150,
-      "en": "Pending Suspension Revision Approval",
-      "result": "no sandbox CT with a FS workflow row"
-    },
-    {
-      "wf": "FS",
-      "status": 53200,
-      "en": "Contract Suspension Approved",
-      "result": "no sandbox CT with a FS workflow row"
-    },
-    {
-      "wf": "FS",
-      "status": 53250,
-      "en": "Contract Suspension Rejected",
-      "result": "no sandbox CT with a FS workflow row"
+      "doc": "CT260000000002308",
+      "result": "plan 53250 → 53000"
     },
     {
       "wf": "FS",
       "status": 53300,
       "en": "Contract Suspension Cancelled",
-      "result": "no sandbox CT with a FS workflow row"
+      "doc": "CT260000000002308",
+      "result": "plan 53250 → 53300"
     },
     {
       "wf": "FS",
       "status": 53400,
       "en": "Cancelled Due to Ministry Restructuring",
-      "result": "no sandbox CT with a FS workflow row"
+      "doc": "CT260000000002308",
+      "result": "plan 53250 → 53400"
     },
     {
       "wf": "FT",
       "status": 52000,
       "en": "Pending Termination Submission",
-      "result": "no sandbox CT with a FT workflow row"
-    },
-    {
-      "wf": "FT",
-      "status": 52050,
-      "en": "Pending Termination Approval",
-      "result": "no sandbox CT with a FT workflow row"
-    },
-    {
-      "wf": "FT",
-      "status": 52100,
-      "en": "Pending Termination Revision",
-      "result": "no sandbox CT with a FT workflow row"
-    },
-    {
-      "wf": "FT",
-      "status": 52150,
-      "en": "Pending Termination Revision Approval",
-      "result": "no sandbox CT with a FT workflow row"
-    },
-    {
-      "wf": "FT",
-      "status": 52200,
-      "en": "Pending Termination Letter Printing",
-      "result": "no sandbox CT with a FT workflow row"
-    },
-    {
-      "wf": "FT",
-      "status": 52250,
-      "en": "Contract Termination Completed",
-      "result": "no sandbox CT with a FT workflow row"
+      "doc": "CT260000000002293",
+      "result": "plan 52250 → 52000"
     },
     {
       "wf": "FT",
       "status": 52350,
       "en": "Contract Termination Cancelled",
-      "result": "no sandbox CT with a FT workflow row"
+      "doc": "CT260000000002293",
+      "result": "plan 52250 → 52350"
     },
     {
       "wf": "FT",
       "status": 52400,
       "en": "Cancelled Due to Ministry Restructuring",
-      "result": "no sandbox CT with a FT workflow row"
+      "doc": "CT260000000002293",
+      "result": "plan 52250 → 52400"
     },
     {
       "wf": "FU",
