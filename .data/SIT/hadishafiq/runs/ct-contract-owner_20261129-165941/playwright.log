@@ -1,0 +1,15 @@
+
+Running 1 test using 1 worker
+
+[16:59:58] ct-contract-owner/01_CT-291: CT-291 Contract owner officer moves the contract to another PTJ (Contract Owner Management → submit) — role Contract owner officer, login: Katalon default account of the step
+[16:59:58] ct-contract-owner/01_CT-291: CT-291: login 580401035583 (role user)
+[17:00:02] ct-contract-owner/01_CT-291: CT-291: Logged in as 580401035583
+[17:00:06] ct-contract-owner/01_CT-291: CT-291: CT260000000002293: Contract Maintenance → Contract Owner Management
+[17:00:09] ct-contract-owner/01_CT-291: CT-291: new contract owner PTJ:  24010103 BAHAGIAN PENTADBIRAN - PUNGUTAN UNIT PERJUDIAN - KEMENTERIAN KEWANGAN
+[17:00:20] ct-contract-owner/01_CT-291: CT-291: COM submit: Contract Owner Management for CT260000000002293 has been submitted by Contract Approver to BAHAGIAN PENTADBIRAN - PUNGUTAN UNIT PERJUDIAN - KEMENTERIAN KEWANGAN.
+[17:00:24] ct-contract-owner/01_CT-291: Closed the TERKINI announcement
+[17:00:25] ct-contract-owner/01_CT-291: DB status CT:COM CT260000000002293: 59200 Contract Owner Management Completed / Pengurusan Pemilik Kontrak Selesai (expected 59200, OK)
+[17:00:26] ct-contract-owner/01_CT-291: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200): contract moved to another PTJ › 01 CT-291 Contract owner officer moves the contract to another PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 (30.9s)
+
+  1 passed (44.4s)

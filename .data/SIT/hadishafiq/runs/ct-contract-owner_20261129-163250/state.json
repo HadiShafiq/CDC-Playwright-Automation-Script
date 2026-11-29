@@ -1,0 +1,75 @@
+{
+  "flowRunId": "ct-contract-owner_20261129-163250",
+  "flowId": "ct-contract-owner",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T16:32:50+08:00",
+  "updatedAt": "2026-11-29T16:38:08+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-291": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-11-29_163251",
+          "startedAt": "2026-11-29T16:33:35+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-contract-owner\\01_CT-291\\2026-11-29_163251",
+          "dbBefore": {
+            "kind": "CT:COM",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T16:34:12+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 20000ms exceeded."
+        },
+        {
+          "runId": "2026-11-29_163525",
+          "startedAt": "2026-11-29T16:35:36+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-contract-owner\\01_CT-291\\2026-11-29_163525",
+          "dbBefore": {
+            "kind": "CT:COM",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T16:36:20+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 20000ms exceeded."
+        },
+        {
+          "runId": "2026-11-29_163720",
+          "startedAt": "2026-11-29T16:37:33+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-contract-owner\\01_CT-291\\2026-11-29_163720",
+          "dbBefore": {
+            "kind": "CT:COM",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T16:38:08+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 20000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

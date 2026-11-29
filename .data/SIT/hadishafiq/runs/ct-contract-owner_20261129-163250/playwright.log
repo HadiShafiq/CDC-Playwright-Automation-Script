@@ -1,0 +1,122 @@
+
+Running 1 test using 1 worker
+
+[16:33:05] ct-contract-owner/01_CT-291: Waiting for memory before CT-291: 0.6 GB free, need 0.7 GB
+[16:33:36] ct-contract-owner/01_CT-291: CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) — role Contract owner officer, login: Katalon default account of the step
+[16:33:36] ct-contract-owner/01_CT-291: CT-291: login 580401035583 (role user)
+[16:33:42] ct-contract-owner/01_CT-291: CT-291: Logged in as 580401035583
+[16:33:46] ct-contract-owner/01_CT-291: CT-291: CT260000000002301: Contract Maintenance → Contract Owner Management
+[16:34:16] ct-contract-owner/01_CT-291: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200), same PTJ › 01 CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 (1.2m)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200), same PTJ › 01 CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 
+
+    TimeoutError: locator.waitFor: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for locator('.ui-dialog').visible().filter({ has: locator('tr[data-ri], input[type=text]') }).last().locator('tr[data-ri]').filter({ hasText: 'CAWANGAN KEWANGAN' }).first() to be visible
+
+
+       at ..\support\modules\ct\maintenance.ts:566
+
+      564 |   }
+      565 |   const row = dlg.locator('tr[data-ri]').filter({ hasText: ptj }).first();
+    > 566 |   await row.waitFor({ timeout: 20_000 });
+          |             ^
+      567 |   log(`new contract owner PTJ: ${(await row.innerText()).replace(/\s+/g, ' ').slice(0, 120)}`);
+      568 |   await row.locator('td').first().click();
+      569 |   await pfIdle(page);
+        at contractOwner (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:566:13)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_163251\flows-en-ct.flow-ct-contra-49b8c--Owner-Management-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_163251\flows-en-ct.flow-ct-contra-49b8c--Owner-Management-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200), same PTJ › 01 CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 
+
+Running 1 test using 1 worker
+
+[16:35:37] ct-contract-owner/01_CT-291: CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) — role Contract owner officer, login: Katalon default account of the step
+[16:35:37] ct-contract-owner/01_CT-291: CT-291: login 580401035583 (role user)
+[16:35:41] ct-contract-owner/01_CT-291: CT-291: Logged in as 580401035583
+[16:35:51] ct-contract-owner/01_CT-291: CT-291: CT260000000002301: Contract Maintenance → Contract Owner Management
+[16:36:20] ct-contract-owner/01_CT-291: Closed the TERKINI announcement
+[16:36:23] ct-contract-owner/01_CT-291: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200), same PTJ › 01 CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 (47.7s)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200), same PTJ › 01 CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 
+
+    TimeoutError: locator.waitFor: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for locator('.ui-dialog').visible().filter({ has: locator('tr[data-ri], input[type=text]') }).last().locator('tr[data-ri]').filter({ hasText: '24010101' }).first() to be visible
+
+
+       at ..\support\modules\ct\maintenance.ts:568
+
+      566 |   }
+      567 |   const row = dlg.locator('tr[data-ri]').filter({ hasText: ptj }).first();
+    > 568 |   await row.waitFor({ timeout: 20_000 });
+          |             ^
+      569 |   log(`new contract owner PTJ: ${(await row.innerText()).replace(/\s+/g, ' ').slice(0, 120)}`);
+      570 |   const box = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+      571 |   if (await box.count()) await box.click();
+        at contractOwner (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:568:13)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_163525\flows-en-ct.flow-ct-contra-49b8c--Owner-Management-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_163525\flows-en-ct.flow-ct-contra-49b8c--Owner-Management-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200), same PTJ › 01 CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 
+
+Running 1 test using 1 worker
+
+[16:37:34] ct-contract-owner/01_CT-291: CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) — role Contract owner officer, login: Katalon default account of the step
+[16:37:35] ct-contract-owner/01_CT-291: CT-291: login 580401035583 (role user)
+[16:37:38] ct-contract-owner/01_CT-291: CT-291: Logged in as 580401035583
+[16:37:42] ct-contract-owner/01_CT-291: CT-291: CT260000000002301: Contract Maintenance → Contract Owner Management
+[16:38:11] ct-contract-owner/01_CT-291: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200), same PTJ › 01 CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 (38.6s)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200), same PTJ › 01 CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 
+
+    TimeoutError: locator.waitFor: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for locator('.ui-dialog').visible().filter({ has: locator('tr[data-ri], input[type=text]') }).last().locator('tr[data-ri]').filter({ hasText: '24010101' }).first() to be visible
+
+
+       at ..\support\modules\ct\maintenance.ts:569
+
+      567 |   }
+      568 |   const row = dlg.locator('tr[data-ri]').filter({ hasText: ptj }).first();
+    > 569 |   await row.waitFor({ timeout: 20_000 });
+          |             ^
+      570 |   log(`new contract owner PTJ: ${(await row.innerText()).replace(/\s+/g, ' ').slice(0, 120)}`);
+      571 |   const box = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+      572 |   if (await box.count()) await box.click();
+        at contractOwner (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:569:13)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_163720\flows-en-ct.flow-ct-contra-49b8c--Owner-Management-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_163720\flows-en-ct.flow-ct-contra-49b8c--Owner-Management-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-contract-owner [EN] Contract owner management completed (COM 59200), same PTJ › 01 CT-291 Contract owner officer confirms the contract owner PTJ (Contract Owner Management → submit) @flow-ct-contract-owner @module-ct @lang-en @FLOW @ct-contract-owner/01_CT-291 @CT-291 

@@ -16,7 +16,7 @@ import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
-import { ackFactoring, changeFactoring, ctTaskAction, endorseFactoring, recordTerminationNotice, removeContractAdmin, requestBankChange, requestContractAdmin, requestFactoring, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
+import { ackFactoring, changeFactoring, contractOwner, ctTaskAction, endorseFactoring, recordTerminationNotice, removeContractAdmin, requestBankChange, requestContractAdmin, requestFactoring, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
 
 /**
  * Typed step functions for steps that have no Katalon script ("automation": "module" in registry/workflows/*.json).
@@ -243,6 +243,9 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   // bank account change (CB): requested by the supplier
   'CT-281': { loginAs: 'firstallied1234', run: async (ctx) => requestBankChange(ctx, need(ctx, 'CT')) },
   'CT-282': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'CB', 'Acknowledge', 55550) },
+  // contract owner management (COM) by the contract owner officer of the PTJ (580401035583 offered the option). The
+  // current PTJ is not offered, so COM moves the contract: run on a TERMINATED sandbox only (user 2026-11-29)
+  'CT-291': { loginAs: '580401035583', run: async (ctx) => contractOwner(ctx, need(ctx, 'CT'), '24010103') },
   // factoring UF
   'CT-261': { loginAs: 'firstallied1234', run: async (ctx) => changeFactoring(ctx, need(ctx, 'CT'), 'UF') },
   'CT-262': { run: async (ctx) => ackFactoring(ctx, need(ctx, 'CT'), 'Acknowledge', 'UF') },

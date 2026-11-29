@@ -535,3 +535,52 @@ export async function requestBankChange(ctx: StageCtx, ct: string): Promise<{ me
   if (st !== 55550) throw new Error(`CB submit: ${st ?? 'none'} (expected 55550): ${msgs.join(' | ') || 'no message'}`);
   return { messages: [...msgs, `${ct} CB ${st}`].map(clean) };
 }
+
+/**
+ * CT-291 (COM, contract owner officer e.g. 580401035583): Contract Owner Management → New Contract Owner Details: PTJ
+ * from the search pop-up = the contract's OWN PTJ (keeps the contract with our contract administrator; a real move to
+ * another PTJ would hand the sandbox to that PTJ) → remarks → Submit → 59200 (path read 2026-11-29 from
+ * CT260000000002190: Create COM → 59200). Screen probed on CT260000000002301.
+ */
+export async function contractOwner(ctx: StageCtx, ct: string, ptj = '24010101'): Promise<{ messages: string[] }> {
+  // `ptj` = PTJ code: the "Add Agencies" pop-up searches by PTJ Code (24010101 = BAHAGIAN PENTADBIRAN - CAWANGAN
+  // KEWANGAN, the PTJ of our contracts) and rows are picked with their checkbox (SIT 2026-11-29)
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, 'COM');
+  await openContractOption(page, ct, 'Contract Owner Management', log);
+  await page.getByText(/new contract owner details/i).first().waitFor({ timeout: 60_000 });
+  // the PTJ search icon after the PTJ box opens a list dialog: search → row → Select
+  const icon = page.locator('xpath=//label[normalize-space()="PTJ"]/following::a[1] | //label[normalize-space()="PTJ"]/following::button[1]').filter({ visible: true }).first();
+  await icon.click();
+  await pfIdle(page);
+  const dlg = page.locator('.ui-dialog').filter({ visible: true }).filter({ has: page.locator('tr[data-ri], input[type=text]') }).last();
+  await dlg.waitFor({ timeout: 20_000 });
+  // the PTJ Code box (not the hidden *_focus inputs of the menus beside it)
+  const search = dlg.locator('input[type=text]:visible:not([id$="_focus"]):not([readonly])').last();
+  if (await search.count()) {
+    await search.fill(ptj);
+    const btn = dlg.getByRole('button', { name: 'Search', exact: true });
+    if (await btn.count()) {
+      await btn.click();
+      await pfIdle(page);
+    }
+  }
+  const row = dlg.locator('tr[data-ri]').filter({ hasText: ptj }).first();
+  await row.waitFor({ timeout: 20_000 });
+  log(`new contract owner PTJ: ${(await row.innerText()).replace(/\s+/g, ' ').slice(0, 120)}`);
+  const box = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+  if (await box.count()) await box.click();
+  else await row.locator('td').first().click();
+  await pfIdle(page);
+  const select = dlg.getByRole('button', { name: 'Select', exact: true });
+  if (await select.count()) {
+    await select.click();
+    await pfIdle(page);
+  }
+  await remark(page, `Contract owner management: move to PTJ ${ptj} (QA automation)`);
+  const msgs = await pressAndConfirm(page, 'Submit', log);
+  log(`COM submit: ${msgs.join(' | ') || 'no message'}`);
+  const st = await waitLeave(page, ct, 'COM', before);
+  if (st !== 59200) throw new Error(`COM submit: ${st ?? 'none'} (expected 59200): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} COM ${st}`].map(clean) };
+}

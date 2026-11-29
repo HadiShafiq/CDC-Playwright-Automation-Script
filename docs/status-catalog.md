@@ -41,7 +41,7 @@ database status it shows, and how to prepare a transaction there for **manual te
 | ct | fd-agreement | `ct-fd-agreement` (5) |
 | ct | group-task | `ct-claim-group-task` (1) |
 | ct | amendment | `ct-amendment-supplement` (11) |
-| ct | maintenance | `ct-suspension` (2), `ct-suspension-revise` (4), `ct-suspension-reject` (2), `ct-termination` (5), `ct-fd-update` (2), `ct-fd-update-revise` (4), `ct-fd-update-reject` (2), `ct-notification` (2), `ct-notification-revise` (4), `ct-notification-reject` (2), `ct-admin-designation` (2), `ct-admin-designation-reject` (2), `ct-admin-removal-reject` (2), `ct-admin-removal` (2), `ct-bank-change` (2) |
+| ct | maintenance | `ct-suspension` (2), `ct-suspension-revise` (4), `ct-suspension-reject` (2), `ct-termination` (5), `ct-fd-update` (2), `ct-fd-update-revise` (4), `ct-fd-update-reject` (2), `ct-notification` (2), `ct-notification-revise` (4), `ct-notification-reject` (2), `ct-admin-designation` (2), `ct-admin-designation-reject` (2), `ct-admin-removal-reject` (2), `ct-admin-removal` (2), `ct-bank-change` (2), `ct-contract-owner` (1) |
 | ct | factoring | `ct-factoring` (3), `ct-factoring-ack-reject` (2), `ct-factoring-reject` (3), `ct-factoring-update` (3), `ct-factoring-update-ack-reject` (2), `ct-factoring-update-reject` (3), `ct-factoring-removal` (3), `ct-factoring-removal-ack-reject` (2), `ct-factoring-removal-reject` (3) |
 | fl | non-contract | `fl-noncontract` (8), `fl-noncontract-partial-debit-note` (8) |
 | fl | contract | `fl-contract` (8), `fl-contract-debit-note` (9) |
@@ -262,6 +262,7 @@ From a Desk-Officer-verified LOA: Fulfilment Details (FD) submit/approve, agreem
 | **XF_55310** | XF → 55310 Remove Factoring Rejected | CT-277 Approver rejects the factoring removal (Reject) (Factoring approver) | CT:XF **55310** Remove Factoring Rejected / Pembatalan Pemfaktoran Ditolak | execution | factoring / `ct-factoring-removal-reject` (3 items) |
 | **CB_SUBMITTED** | CB at 55550 Pending Confirmation Bank Information Update | CT-281 Supplier requests a change of the bank account of the contract (Request Change Bank Account → submit) (Supplier) | CT:CB **55550** Pending Confirmation Bank Information Update / Menunggu Pengesahan Kemaskini Maklumat Bank | execution | maintenance / `ct-bank-change` (1 items) |
 | **CB_COMPLETED** | CB at 55600 Update Bank Info Completed | CT-282 Contract Administrator acknowledges the bank account change (Review CB Request → Acknowledge) (Contract Administrator) | CT:CB **55600** Update Bank Info Completed / Kemaskini Maklumat Bank Selesai | execution | maintenance / `ct-bank-change` (2 items) |
+| **COM_COMPLETED** | COM at 59200 Contract Owner Management Completed | CT-291 Contract owner officer moves the contract to another PTJ (Contract Owner Management → submit) (Contract owner officer) | CT:COM **59200** Contract Owner Management Completed / Pengurusan Pemilik Kontrak Selesai | execution | maintenance / `ct-contract-owner` (1 items) |
 
 ## fl — Fulfilment
 

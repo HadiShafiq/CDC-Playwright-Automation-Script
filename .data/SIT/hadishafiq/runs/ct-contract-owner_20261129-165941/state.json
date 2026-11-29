@@ -1,0 +1,61 @@
+{
+  "flowRunId": "ct-contract-owner_20261129-165941",
+  "flowId": "ct-contract-owner",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T16:59:41+08:00",
+  "updatedAt": "2026-11-29T17:00:25+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002293"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-291": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_165942",
+          "startedAt": "2026-11-29T16:59:57+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-contract-owner\\01_CT-291\\2026-11-29_165942",
+          "dbBefore": {
+            "kind": "CT:COM",
+            "docNo": "CT260000000002293",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T17:00:25+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Owner Management for CT260000000002293 has been submitted by Contract Approver to BAHAGIAN PENTADBIRAN - PUNGUTAN UNIT PERJUDIAN - KEMENTERIAN KEWANGAN."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "COM_COMPLETED",
+      "db": {
+        "kind": "CT:COM",
+        "docNo": "CT260000000002293",
+        "expected": 59200,
+        "statusId": 59200,
+        "en": "Contract Owner Management Completed",
+        "bm": "Pengurusan Pemilik Kontrak Selesai",
+        "at": "2026-11-29 17:00:18",
+        "ok": true,
+        "checkedAt": "2026-11-29T17:00:25+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

@@ -2127,6 +2127,39 @@
           "evidence": "SIT CB paths 55550 → 55600"
         }
       }
+    },
+    "CT-291": {
+      "title": "Contract owner officer moves the contract to another PTJ (Contract Owner Management → submit)",
+      "role": "Contract owner officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts contractOwner — screen probed 2026-11-29 (CT260000000002301, 580401035583)",
+      "instructions": "Contract Maintenance → contract → Option → Contract Owner Management → PTJ (search by PTJ code: 24010103; the current PTJ is not listed) → remarks → Submit. Run on a terminated sandbox contract only.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "COM_COMPLETED",
+        "description": "COM at 59200 Contract Owner Management Completed",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002293 (terminated) COM → 59200, moved to PTJ 24010103 (\"Contract Owner Management … has been submitted … to BAHAGIAN PENTADBIRAN - PUNGUTAN UNIT PERJUDIAN\", 580401035583); the current PTJ 24010101 is not offered (No records found)",
+        "db": {
+          "kind": "CT:COM",
+          "statusId": 59200,
+          "en": "Contract Owner Management Completed",
+          "bm": "Pengurusan Pemilik Kontrak Selesai",
+          "evidence": "CT260000000002190 (another team, read only) 2026-10-26: Create COM (000011112222) → 59200"
+        }
+      }
     }
   },
   "flows": [
@@ -2454,6 +2487,16 @@
       "steps": [
         "CT-281",
         "CT-282"
+      ]
+    },
+    {
+      "id": "ct-contract-owner",
+      "submodule": "maintenance",
+      "title": "Contract owner management completed (COM 59200): contract moved to another PTJ",
+      "verification": "execution",
+      "notes": "The current PTJ (24010101) is not offered, so COM moves ownership (to 24010103). User decision 2026-11-29: run only on a terminated sandbox (CT260000000002293). VERIFIED on SIT 2026-11-29: CT260000000002293 COM 59200.",
+      "steps": [
+        "CT-291"
       ]
     }
   ]

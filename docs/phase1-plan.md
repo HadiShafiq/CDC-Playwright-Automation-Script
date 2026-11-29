@@ -179,6 +179,11 @@ the item on screen only. createSa syncs the hidden selects before Submit → SA 
 **SA 57600 Supplemental Agreement Completed. ct-amendment-supplement VERIFIED end to end.** Remaining CT: FU (54000..),
 CB (supplier "Request Change Bank Account"), COM, CQ/PQ circulars.
 
+**2026-11-29 (CB, COM):** ct-bank-change VERIFIED twice on CT260000000002315 (Maybank → Alliance → Maybank; CB
+55500/55700 simulated; coverage 544/804 = 67.7%). **COM:** the current PTJ is never offered in the PTJ pop-up (searched
+by PTJ code), so Contract Owner Management moves the contract; user decision: terminated sandbox only →
+ct-contract-owner VERIFIED on CT260000000002293 (COM 59200, now owned by PTJ 24010103).
+
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);
 Oracle client sqlplus at `C:\oracle\product\10.2.0\client_1\bin\sqlplus.exe` (or env `SQLPLUS_PATH`); network/VPN to SIT;
