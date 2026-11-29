@@ -1,0 +1,197 @@
+{
+  "flowRunId": "ct-factoring_20261129-131541",
+  "flowId": "ct-factoring",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T13:15:41+08:00",
+  "updatedAt": "2026-11-29T13:37:24+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002315"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-251": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_131543",
+          "startedAt": "2026-11-29T13:15:57+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring\\01_CT-251\\2026-11-29_131543",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T13:16:25+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Factoring LA260000000004240 is successfully submitted for acknowledgment."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "RF_SUBMITTED",
+      "db": {
+        "kind": "CT:RF",
+        "docNo": "CT260000000002315",
+        "expected": 55050,
+        "statusId": 55050,
+        "en": "Pending Factoring Acknowledgement",
+        "bm": "Menunggu Pengesahan Pemfaktoran",
+        "at": "2026-11-29 13:16:18",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:16:25+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-252": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_131831",
+          "startedAt": "2026-11-29T13:18:43+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring\\02_CT-252\\2026-11-29_131831",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55050
+          },
+          "endedAt": "2026-11-29T13:21:30+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750010: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)",
+          "error": "Ack RF Acknowledge: still 55050 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010))"
+        },
+        {
+          "runId": "2026-11-29_132416",
+          "startedAt": "2026-11-29T13:24:27+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring\\02_CT-252\\2026-11-29_132416",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55050
+          },
+          "endedAt": "2026-11-29T13:27:10+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750010: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)",
+          "error": "Ack RF Acknowledge: still 55050 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010))"
+        },
+        {
+          "runId": "2026-11-29_132851",
+          "startedAt": "2026-11-29T13:29:02+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring\\02_CT-252\\2026-11-29_132851",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55050
+          },
+          "endedAt": "2026-11-29T13:29:22+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Factoring LA260000000004240 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "RF_55100",
+      "db": {
+        "kind": "CT:RF",
+        "docNo": "CT260000000002315",
+        "expected": 55100,
+        "statusId": 55100,
+        "en": "Pending Factoring Approval",
+        "bm": "Menunggu Kelulusan Pemfaktoran",
+        "at": "2026-11-29 13:29:16",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:29:22+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-253": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_133101",
+          "startedAt": "2026-11-29T13:32:13+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring\\03_CT-253\\2026-11-29_133101",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55100
+          },
+          "endedAt": "2026-11-29T13:34:59+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "In order to submit the request, you must agree with the Factoring Clause. (ERR-750001)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750001: In order to submit the request, you must agree with the Factoring Clause. (ERR-750001)",
+          "error": "RF Approve: still 55100 (In order to submit the request, you must agree with the Factoring Clause. (ERR-750001); In order to submit the request, you must agree with the Factoring Clause. (ERR-750001))"
+        },
+        {
+          "runId": "2026-11-29_133618",
+          "startedAt": "2026-11-29T13:37:03+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring\\03_CT-253\\2026-11-29_133618",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55100
+          },
+          "endedAt": "2026-11-29T13:37:24+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Factoring LA260000000004240 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "RF_55150",
+      "db": {
+        "kind": "CT:RF",
+        "docNo": "CT260000000002315",
+        "expected": 55150,
+        "statusId": 55150,
+        "en": "Factoring Request Approved",
+        "bm": "Permohonan Pemfaktoran Diluluskan",
+        "at": "2026-11-29 13:37:17",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:37:24+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

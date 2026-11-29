@@ -1,0 +1,177 @@
+
+Running 1 test using 1 worker
+
+[13:15:58] ct-factoring/01_CT-251: CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) — role Supplier, login: Katalon default account of the step
+[13:15:58] ct-factoring/01_CT-251: CT-251: login firstallied1234 (role user)
+[13:16:02] ct-factoring/01_CT-251: CT-251: Logged in as firstallied1234
+[13:16:06] ct-factoring/01_CT-251: CT-251: CT260000000002315: Contract Maintenance → Request Factoring
+[13:16:07] ct-factoring/01_CT-251: CT-251: factoring company: AmBank (M) Berhad; bank account: 034-201-2012894 / Affin Bank Berhad
+[13:16:09] ct-factoring/01_CT-251: CT-251: factoring dates filled: 2
+[13:16:12] ct-factoring/01_CT-251: CT-251: upload File_pdf_for_testing.pdf via dialog: no message
+[13:16:13] ct-factoring/01_CT-251: CT-251: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[13:16:20] ct-factoring/01_CT-251: CT-251: RF submit: Request Factoring LA260000000004240 is successfully submitted for acknowledgment.
+[13:16:24] ct-factoring/01_CT-251: Closed the TERKINI announcement
+[13:16:25] ct-factoring/01_CT-251: DB status CT:RF CT260000000002315: 55050 Pending Factoring Acknowledgement / Menunggu Pengesahan Pemfaktoran (expected 55050, OK)
+[13:16:26] ct-factoring/01_CT-251: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 01 CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/01_CT-251 @CT-251 (29.8s)
+
+  1 passed (43.7s)
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 01 CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/01_CT-251 @CT-251
+[13:18:45] ct-factoring/02_CT-252: CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) — role Contract Administrator, login: account of KAT-040
+[13:18:45] ct-factoring/02_CT-252: CT-252: login 000011113333 (account of KAT-040)
+[13:18:49] ct-factoring/02_CT-252: CT-252: Logged in as 000011113333
+[13:18:55] ct-factoring/02_CT-252: CT-252: selected approver: Hashmuddin Bin Mohammad
+[13:18:58] ct-factoring/02_CT-252: CT-252: Ack RF Acknowledge: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)
+[13:21:30] ct-factoring/02_CT-252: Closed the TERKINI announcement
+[13:21:35] ct-factoring/02_CT-252: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/02_CT-252 @CT-252 (2.9m)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/02_CT-252 @CT-252 
+
+    Error: Ack RF Acknowledge: still 55050 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010))
+
+       at ..\support\modules\ct\maintenance.ts:433
+
+      431 |   log(`Ack RF ${button}: ${msgs.join(' | ') || 'no message'}`);
+      432 |   const st = await waitLeave(page, ct, 'RF', 55050);
+    > 433 |   if (st === 55050) throw new Error(`Ack RF ${button}: still 55050 (${msgs.join(' | ') || 'no message'})`);
+          |                           ^
+      434 |   return { messages: [...msgs, `${ct} RF ${st}`].map(clean) };
+      435 | }
+      436 |
+        at ackFactoring (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:433:27)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_131831\flows-en-ct.flow-ct-factor-c7dad-rover-Ack-RF-→-Acknowledge--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_131831\flows-en-ct.flow-ct-factor-c7dad-rover-Ack-RF-→-Acknowledge--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/02_CT-252 @CT-252 
+  1 skipped
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 01 CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/01_CT-251 @CT-251
+[13:24:28] ct-factoring/02_CT-252: CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) — role Contract Administrator, login: account of KAT-040
+[13:24:28] ct-factoring/02_CT-252: CT-252: login 000011113333 (account of KAT-040)
+[13:24:31] ct-factoring/02_CT-252: CT-252: Logged in as 000011113333
+[13:24:37] ct-factoring/02_CT-252: CT-252: selected approver: Hashmuddin Bin Mohammad
+[13:24:39] ct-factoring/02_CT-252: CT-252: Ack RF Acknowledge: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)
+[13:27:10] ct-factoring/02_CT-252: Closed the TERKINI announcement
+[13:27:13] ct-factoring/02_CT-252: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/02_CT-252 @CT-252 (2.8m)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/02_CT-252 @CT-252 
+
+    Error: Ack RF Acknowledge: still 55050 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010))
+
+       at ..\support\modules\ct\maintenance.ts:435
+
+      433 |   log(`Ack RF ${button}: ${msgs.join(' | ') || 'no message'}`);
+      434 |   const st = await waitLeave(page, ct, 'RF', 55050);
+    > 435 |   if (st === 55050) throw new Error(`Ack RF ${button}: still 55050 (${msgs.join(' | ') || 'no message'})`);
+          |                           ^
+      436 |   return { messages: [...msgs, `${ct} RF ${st}`].map(clean) };
+      437 | }
+      438 |
+        at ackFactoring (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:435:27)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_132416\flows-en-ct.flow-ct-factor-c7dad-rover-Ack-RF-→-Acknowledge--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_132416\flows-en-ct.flow-ct-factor-c7dad-rover-Ack-RF-→-Acknowledge--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/02_CT-252 @CT-252 
+  1 skipped
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 01 CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/01_CT-251 @CT-251
+[13:29:04] ct-factoring/02_CT-252: CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) — role Contract Administrator, login: account of KAT-040
+[13:29:04] ct-factoring/02_CT-252: CT-252: login 000011113333 (account of KAT-040)
+[13:29:08] ct-factoring/02_CT-252: CT-252: Logged in as 000011113333
+[13:29:15] ct-factoring/02_CT-252: CT-252: selected approver: Hashmuddin Bin Mohammad (server requests during the transfer: 0)
+[13:29:17] ct-factoring/02_CT-252: CT-252: Ack RF Acknowledge: Request Factoring LA260000000004240 is acknowledged.
+[13:29:21] ct-factoring/02_CT-252: Closed the TERKINI announcement
+[13:29:22] ct-factoring/02_CT-252: DB status CT:RF CT260000000002315: 55100 Pending Factoring Approval / Menunggu Kelulusan Pemfaktoran (expected 55100, OK)
+[13:29:23] ct-factoring/02_CT-252: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/02_CT-252 @CT-252 (21.0s)
+
+  1 skipped
+  1 passed (31.8s)
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 01 CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/01_CT-251 @CT-251
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/02_CT-252 @CT-252
+[13:31:13] ct-factoring/03_CT-253: Waiting for memory before CT-253: 1.2 GB free, need 1.2 GB
+[13:32:16] ct-factoring/03_CT-253: CT-253 Approver endorses the factoring request (Endorse RF → Approve) — role Factoring approver (chosen at Ack RF), login: Katalon default account of the step
+[13:32:16] ct-factoring/03_CT-253: CT-253: login 580401035583 (role user)
+[13:32:20] ct-factoring/03_CT-253: CT-253: Logged in as 580401035583
+[13:32:28] ct-factoring/03_CT-253: CT-253: RF Approve: In order to submit the request, you must agree with the Factoring Clause. (ERR-750001)
+[13:34:59] ct-factoring/03_CT-253: Closed the TERKINI announcement
+[13:35:02] ct-factoring/03_CT-253: Signed out (SSO logout)
+  ✘  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 03 CT-253 Approver endorses the factoring request (Endorse RF → Approve) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/03_CT-253 @CT-253 (3.8m)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 03 CT-253 Approver endorses the factoring request (Endorse RF → Approve) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/03_CT-253 @CT-253 
+
+    Error: RF Approve: still 55100 (In order to submit the request, you must agree with the Factoring Clause. (ERR-750001); In order to submit the request, you must agree with the Factoring Clause. (ERR-750001))
+
+       at ..\support\modules\ct\maintenance.ts:98
+
+       96 |   log(`${wf} ${button}: ${msgs.join(' | ') || 'no message'}`);
+       97 |   const st = await waitLeave(page, ct, wf, from);
+    >  98 |   if (st === from) throw new Error(`${wf} ${button}: still ${from} (${msgs.join(' | ') || 'no message'}; ${(await pageMessages(page)).join(' | ')})`);
+          |                          ^
+       99 |   return { messages: [...msgs, `${ct} ${wf} ${st}`].map(clean) };
+      100 | }
+      101 |
+        at ctTaskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:98:26)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_133101\flows-en-ct.flow-ct-factor-e2602-quest-Endorse-RF-→-Approve--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_133101\flows-en-ct.flow-ct-factor-e2602-quest-Endorse-RF-→-Approve--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 03 CT-253 Approver endorses the factoring request (Endorse RF → Approve) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/03_CT-253 @CT-253 
+  2 skipped
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 01 CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/01_CT-251 @CT-251
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/02_CT-252 @CT-252
+[13:36:33] ct-factoring/03_CT-253: Waiting for memory before CT-253: 1.0 GB free, need 1.2 GB
+[13:37:04] ct-factoring/03_CT-253: CT-253 Approver endorses the factoring request (Endorse RF → Approve) — role Factoring approver (chosen at Ack RF), login: Katalon default account of the step
+[13:37:04] ct-factoring/03_CT-253: CT-253: login 580401035583 (role user)
+[13:37:08] ct-factoring/03_CT-253: CT-253: Logged in as 580401035583
+[13:37:15] ct-factoring/03_CT-253: CT-253: factoring clause ticked: 1
+[13:37:16] ct-factoring/03_CT-253: CT-253: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[13:37:19] ct-factoring/03_CT-253: CT-253: RF Approve: Request Factoring LA260000000004240 is approved.
+[13:37:23] ct-factoring/03_CT-253: Closed the TERKINI announcement
+[13:37:24] ct-factoring/03_CT-253: DB status CT:RF CT260000000002315: 55150 Factoring Request Approved / Permohonan Pemfaktoran Diluluskan (expected 55150, OK)
+[13:37:25] ct-factoring/03_CT-253: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring [EN] Factoring requested by the supplier, acknowledged and endorsed (RF 55150) › 03 CT-253 Approver endorses the factoring request (Endorse RF → Approve) @flow-ct-factoring @module-ct @lang-en @FLOW @ct-factoring/03_CT-253 @CT-253 (52.3s)
+
+  2 skipped
+  1 passed (1.1m)

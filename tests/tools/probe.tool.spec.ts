@@ -120,6 +120,9 @@ test('probe @tool', async ({ page }) => {
     await page.waitForTimeout(1500);
     let n = 1;
     await read(page, 'task', n++);
+    // QA_JS_READ: a page expression for diagnosis. The probe never saves: only pass expressions that read or that change
+    // the page in the browser alone (e.g. move a picklist item), never ones that press Save / Submit
+    if (process.env.QA_JS_READ) console.log(`\n===== JS =====\n${JSON.stringify(await page.evaluate(process.env.QA_JS_READ), null, 1)}`);
     for (const t of (process.env.QA_TABS ?? '').split(',').map((s) => s.trim()).filter(Boolean)) {
       const item = page.locator('li.ui-tabmenuitem:visible a, ul.ui-tabs-nav li:visible a', { hasText: new RegExp(`^\\s*${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'i') }).first();
       if (!(await item.count())) {

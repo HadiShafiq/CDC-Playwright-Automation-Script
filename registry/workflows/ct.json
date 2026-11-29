@@ -1538,6 +1538,177 @@
           "evidence": "CT260000000002190 (another team, read only) 2026-10-27: XA 59160 → 59311"
         }
       }
+    },
+    "CT-251": {
+      "title": "Supplier requests factoring of the contract payments (Request Factoring → submit)",
+      "role": "Supplier",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts requestFactoring — screen probed 2026-11-29 (CT260000000002315, firstallied1234)",
+      "instructions": "Supplier: Contract Maintenance → contract → Option → Request Factoring → company, bank account, reference no., effective/end dates, agreement copy, agree → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "RF_SUBMITTED",
+        "description": "RF at 55050 Pending Factoring Acknowledgement",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 RF → 55050 (\"Request Factoring LA260000000004240 is successfully submitted for acknowledgment\", firstallied1234, soft cert Sign; run ct-factoring_20261129)",
+        "db": {
+          "kind": "CT:RF",
+          "statusId": 55050,
+          "en": "Pending Factoring Acknowledgement",
+          "bm": "Menunggu Pengesahan Pemfaktoran",
+          "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Create RF (supplier) → 55050 → Ack RF (000011113333, task on the LA number) → 55100 → Endorse RF (580401035583) → 55150"
+        }
+      }
+    },
+    "CT-252": {
+      "title": "Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ackFactoring — screen probed 2026-11-29 (LA260000000004240)",
+      "instructions": "My Task \"Ack RF\" (LA number) → approver Hashmuddin Bin Mohammad → remarks → Acknowledge.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "RF_55100",
+        "description": "RF 55050 → 55100 Pending Factoring Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 RF 55050 → 55100 (\"is acknowledged\"); the approver must be moved with a DOUBLE-CLICK (click + Add showed it selected but the server kept an empty list: ERR-750010 three times)",
+        "db": {
+          "kind": "CT:RF",
+          "statusId": 55100,
+          "en": "Pending Factoring Approval",
+          "bm": "Menunggu Kelulusan Pemfaktoran",
+          "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Ack RF 000011113333 (task on the LA number) → 55100"
+        }
+      }
+    },
+    "CT-256": {
+      "title": "Contract Administrator rejects the factoring request (Ack RF → Reject)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ackFactoring — screen probed 2026-11-29 (LA260000000004240)",
+      "instructions": "My Task \"Ack RF\" (LA number) → remarks → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "RF_55060",
+        "description": "RF 55050 → 55060 Factoring Acknowledgement Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Ack RF 000011113333 (task on the LA number) → 55100",
+        "db": {
+          "kind": "CT:RF",
+          "statusId": 55060,
+          "en": "Factoring Acknowledgement Rejected",
+          "bm": "Pengesahan Pemfaktoran Ditolak",
+          "observeOnly": true,
+          "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Ack RF 000011113333 (task on the LA number) → 55100"
+        }
+      }
+    },
+    "CT-253": {
+      "title": "Approver endorses the factoring request (Endorse RF → Approve)",
+      "role": "Factoring approver (chosen at Ack RF)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (task on the LA number) — screen probed 2026-11-29: Approve / Reject",
+      "instructions": "580401035583: My Task \"Endorse RF\" (LA number) → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "RF_55150",
+        "description": "RF 55100 → 55150 Factoring Request Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 RF 55100 → 55150 (\"is approved\", 580401035583; the factoring clause must be ticked, ERR-750001)",
+        "db": {
+          "kind": "CT:RF",
+          "statusId": 55150,
+          "en": "Factoring Request Approved",
+          "bm": "Permohonan Pemfaktoran Diluluskan",
+          "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Endorse RF 580401035583 → 55150"
+        }
+      }
+    },
+    "CT-257": {
+      "title": "Approver rejects the factoring request (Endorse RF → Reject)",
+      "role": "Factoring approver (chosen at Ack RF)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (task on the LA number) — screen probed 2026-11-29: Approve / Reject",
+      "instructions": "580401035583: My Task \"Endorse RF\" (LA number) → remarks → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "RF_55110",
+        "description": "RF 55100 → 55110 Factoring Request Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Endorse RF 580401035583 → 55150",
+        "db": {
+          "kind": "CT:RF",
+          "statusId": 55110,
+          "en": "Factoring Request Rejected",
+          "bm": "Permohonan Pemfaktoran Ditolak",
+          "observeOnly": true,
+          "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Endorse RF 580401035583 → 55150"
+        }
+      }
     }
   },
   "flows": [
@@ -1749,6 +1920,41 @@
       "steps": [
         "CT-243",
         "CT-244"
+      ]
+    },
+    {
+      "id": "ct-factoring",
+      "submodule": "factoring",
+      "title": "Factoring requested by the supplier, acknowledged and endorsed (RF 55150)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 RF 55050 → 55100 → 55150 (run ct-factoring_20261129-131541). Supplier firstallied1234 requests (AmBank (M) Berhad); Ack RF by the contract administrator (approver moved with a double-click); Endorse RF by 580401035583 (factoring clause ticked).",
+      "steps": [
+        "CT-251",
+        "CT-252",
+        "CT-253"
+      ]
+    },
+    {
+      "id": "ct-factoring-ack-reject",
+      "submodule": "factoring",
+      "title": "Factoring request rejected at acknowledgement (RF 55060)",
+      "verification": "unverified",
+      "notes": "Built 2026-11-29 on CT260000000002315.",
+      "steps": [
+        "CT-251",
+        "CT-256"
+      ]
+    },
+    {
+      "id": "ct-factoring-reject",
+      "submodule": "factoring",
+      "title": "Factoring request rejected by the approver (RF 55110)",
+      "verification": "unverified",
+      "notes": "Built 2026-11-29 on CT260000000002315.",
+      "steps": [
+        "CT-251",
+        "CT-252",
+        "CT-257"
       ]
     }
   ]

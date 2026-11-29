@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { currentStatus } from '../../core/doc-status';
+import { sitQuery } from '../../core/sit-db';
 import { pageMessages, pfIdle, pfSelect, pressAndConfirm } from '../qt/pf';
 import type { StageCtx } from '../qt/stages';
 import { openTask } from '../qt/tasklist';
@@ -78,11 +79,12 @@ export async function suspendContract(ctx: StageCtx, ct: string): Promise<{ mess
  * A reviewer task on a contract workflow (Review FS / Revise FS …): open the contract's task from My Task, remarks,
  * press `button` (Approve / Revise / Reject / Submit) and answer its dialogs; the status must leave `from`.
  */
-export async function ctTaskAction(ctx: StageCtx, ct: string, wf: string, button: string, from: number, menu?: string): Promise<{ messages: string[] }> {
+export async function ctTaskAction(ctx: StageCtx, ct: string, wf: string, button: string, from: number, menu?: string, taskDoc?: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   const before = ctWfStatus(ct, wf);
   if (before !== from) throw new Error(`${ct} ${wf} is at ${before ?? 'none'}, not ${from}: nothing to ${button}`);
-  await openTask(page, ctx.baseURL, ct, log);
+  // factoring tasks (Ack RF, Endorse RF) are keyed on the LA number, not the contract (SIT 2026-11-29)
+  await openTask(page, ctx.baseURL, taskDoc ?? ct, log);
   await page.getByRole('button', { name: button, exact: true }).first().waitFor({ timeout: 60_000 });
   // the remarks box of some reviews lives on one menu only (Notification Setting: "Notification Settings", SIT 2026-11-29)
   if (menu) {
@@ -320,4 +322,150 @@ export async function removeContractAdmin(ctx: StageCtx, ct: string): Promise<{ 
   const st = await waitLeave(page, ct, 'XA', before);
   if (st !== 59160) throw new Error(`XA submit: ${st ?? 'none'} (expected 59160): ${msgs.join(' | ') || 'no message'}`);
   return { messages: [...msgs, `${ct} XA ${st}`].map(clean) };
+}
+
+/** Pick the first open day `months` months after the current one in the date picker of `input`. */
+async function pickMonthsAhead(page: Page, input: string, months: number) {
+  const box = page.locator(input).first();
+  await box.locator('xpath=following-sibling::button[contains(@class,"ui-datepicker-trigger")]').click();
+  const picker = page.locator('#ui-datepicker-div');
+  await picker.waitFor({ state: 'visible' });
+  for (let i = 0; i < months; i++) {
+    await picker.locator('a.ui-datepicker-next').click();
+    await page.waitForTimeout(200);
+  }
+  await picker.locator('td:not(.ui-datepicker-other-month):not(.ui-datepicker-unselectable):not(.ui-state-disabled) a').first().click();
+  await pfIdle(page);
+}
+
+/**
+ * CT-251 (Create RF, supplier of the contract): Contract Maintenance → Option → Request Factoring → Factoring Company
+ * (AmBank (M) Berhad, the company most used on SIT), bank account, Reference No. for Factoring Notification Letter,
+ * effective date (today) and end date (one month on), Copy Of Factoring Agreement (attach dialog), "I here by Agree" →
+ * remarks → Submit → 55050. Path read 2026-11-29 from CT260000000002326 (Create RF supplier → Ack RF contract
+ * administrator, task keyed on the LA number → Endorse RF 580401035583 → 55150). Screen probed on CT260000000002315.
+ */
+export async function requestFactoring(ctx: StageCtx, ct: string, company = /^AmBank \(M\) Berhad/i): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, 'RF');
+  if (before && [55000, 55050, 55100].includes(before)) throw new Error(`${ct} already has a factoring request in progress (RF ${before})`);
+  await openContractOption(page, ct, 'Request Factoring', log);
+  await page.locator('select[id$="factoringId_input"]').waitFor({ state: 'attached', timeout: 60_000 });
+  const fc = await page.evaluate((re) => {
+    const s = document.querySelector('select[id$="factoringId_input"]') as HTMLSelectElement;
+    const o = [...s.options].find((x) => new RegExp(re, 'i').test(x.text.trim()));
+    return { id: s.id.replace(/_input$/, ''), name: o?.text.trim() ?? '' };
+  }, company.source);
+  if (!fc.name) throw new Error(`factoring company ${company} not offered`);
+  await pfSelect(page, fc.id, fc.name);
+  await pfIdle(page);
+  const bank = await page.evaluate(() => {
+    const s = document.querySelector('select[id$="bankName_input"]') as HTMLSelectElement | null;
+    if (!s) return null;
+    const o = [...s.options].find((x) => x.value && !/Select One/i.test(x.text));
+    return { id: s.id.replace(/_input$/, ''), name: o?.text.trim() ?? '', cur: s.selectedOptions[0]?.text.trim() ?? '' };
+  });
+  if (bank?.name && (!bank.cur || /Select One/i.test(bank.cur))) {
+    await pfSelect(page, bank.id, bank.name);
+    await pfIdle(page);
+  }
+  log(`factoring company: ${fc.name}; bank account: ${bank?.name || bank?.cur || '-'}`);
+  const ref = page.locator('input[id$="authRefNo"]').first();
+  if (!(await ref.inputValue()).trim()) await ref.fill(`QA/RF/${ct.slice(-6)}/${Date.now() % 100000}`);
+  // effective date today, end date one month on (empty pickers in order: effective, end)
+  const dates = await page.evaluate(() =>
+    [...document.querySelectorAll('input[type=text]')].filter((e) => (e as HTMLElement).offsetParent && !(e as HTMLInputElement).value && (e.nextElementSibling as HTMLElement | null)?.classList.contains('ui-datepicker-trigger')).map((e) => e.id),
+  );
+  if (dates[0]) await pickToday(page, `[id="${dates[0]}"]`);
+  if (dates[1]) await pickMonthsAhead(page, `[id="${dates[1]}"]`, 1);
+  log(`factoring dates filled: ${dates.length}`);
+  const attach = page.locator('xpath=//*[contains(normalize-space(text()),"Copy Of Factoring Agreement")]/following::button[1]').filter({ visible: true });
+  await dialogUpload(page, '', DECISION_PDF, log, attach.first());
+  const agree = page.locator('.ui-chkbox:visible').filter({ hasNot: page.locator('input:disabled') }).last();
+  if (!(await agree.locator('input').isChecked())) {
+    await agree.locator('.ui-chkbox-box').click();
+    await pfIdle(page);
+  }
+  await remark(page, 'Factoring request (QA automation)');
+  const msgs = await pressAndConfirm(page, 'Submit', log);
+  log(`RF submit: ${msgs.join(' | ') || 'no message'}`);
+  const st = await waitLeave(page, ct, 'RF', before);
+  if (st !== 55050) throw new Error(`RF submit: ${st ?? 'none'} (expected 55050): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} RF ${st}`].map(clean) };
+}
+
+/** The LA (letter of acceptance) number of a contract: factoring tasks are keyed on it. */
+export function laOfContract(ct: string): string {
+  return sitQuery(`select l.loa_no from ngep_sit.ct_contract c join ngep_sit.sc_loa l on l.loa_id = c.loa_id where c.contract_no = '${ct.replace(/'/g, '')}'`)[0]?.[0] ?? '';
+}
+
+/** Move `approver` into Selected Approver of the visible picklist (click item → Add; double-click as fallback). */
+async function chooseApprover(page: Page, approver: string, log: (m: string) => void) {
+  const selected = page.locator('ul.ui-picklist-target li.ui-picklist-item');
+  if (await selected.filter({ hasText: approver }).count()) return;
+  const item = page.locator(`xpath=//ul[contains(@class,"ui-picklist-source")]/li[contains(@class,"ui-picklist-item") and normalize-space()="${approver}"]`).filter({ visible: true }).first();
+  // diagnosis (2026-11-29, ERR-750010 with the approver shown as selected): count the server requests of the transfer
+  let requests = 0;
+  const count = () => requests++;
+  page.on('request', count);
+  // double-click is PrimeFaces' own transfer gesture (item click + Add looked the same but the server kept an empty list)
+  await item.dblclick();
+  await pfIdle(page);
+  if (!(await selected.filter({ hasText: approver }).first().waitFor({ timeout: 5_000 }).then(() => true).catch(() => false))) {
+    await item.click();
+    await page.locator('button.ui-picklist-button-add[title="Add"]').filter({ visible: true }).first().click();
+    await pfIdle(page);
+  }
+  await page.waitForTimeout(1000);
+  page.off('request', count);
+  log(`selected approver: ${(await selected.allInnerTexts()).join(', ')} (server requests during the transfer: ${requests})`);
+}
+
+/**
+ * CT-252 / CT-256 (Ack RF, Contract Administrator; task keyed on the LA number): choose the endorsing approver
+ * (Hashmuddin Bin Mohammad = 580401035583, who endorsed CT260000000002326's RF) → remarks → Acknowledge → 55100, or
+ * Reject → 55060. Screen probed 2026-11-29 (LA260000000004240): Acknowledge / Reject, approver picklist empty.
+ */
+export async function ackFactoring(ctx: StageCtx, ct: string, button: 'Acknowledge' | 'Reject', approver = 'Hashmuddin Bin Mohammad'): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  if (ctWfStatus(ct, 'RF') !== 55050) throw new Error(`${ct} RF is at ${ctWfStatus(ct, 'RF') ?? 'none'}, not 55050`);
+  const la = laOfContract(ct);
+  await openTask(page, ctx.baseURL, la, log);
+  await page.getByRole('button', { name: button, exact: true }).first().waitFor({ timeout: 60_000 });
+  // remarks FIRST: the remarks box re-renders the form on blur, which put the picklist back to the server's empty list
+  // (ERR-750010 "Approver is mandatory" with the approver shown as selected, SIT 2026-11-29); the approver is chosen last
+  await remark(page, `${button} factoring (QA automation)`);
+  if (button === 'Acknowledge') await chooseApprover(page, approver, log);
+  const msgs = await pressAndConfirm(page, button, log);
+  log(`Ack RF ${button}: ${msgs.join(' | ') || 'no message'}`);
+  const st = await waitLeave(page, ct, 'RF', 55050);
+  if (st === 55050) throw new Error(`Ack RF ${button}: still 55050 (${msgs.join(' | ') || 'no message'})`);
+  return { messages: [...msgs, `${ct} RF ${st}`].map(clean) };
+}
+
+/**
+ * CT-253 / CT-257 (Endorse RF, the approver chosen at Ack RF; task keyed on the LA number): remarks → tick the factoring
+ * clause ("you must agree with the Factoring Clause", ERR-750001 on SIT 2026-11-29) → Approve (→ 55150) or Reject
+ * (→ 55110). Also used for the endorse step of UF / XF with their own statuses.
+ */
+export async function endorseFactoring(ctx: StageCtx, ct: string, wf: 'RF' | 'UF' | 'XF', button: 'Approve' | 'Reject', from: number): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  if (ctWfStatus(ct, wf) !== from) throw new Error(`${ct} ${wf} is at ${ctWfStatus(ct, wf) ?? 'none'}, not ${from}`);
+  await openTask(page, ctx.baseURL, laOfContract(ct), log);
+  await page.getByRole('button', { name: button, exact: true }).first().waitFor({ timeout: 60_000 });
+  await remark(page, `${button} factoring (QA automation)`);
+  const boxes = page.locator('.ui-chkbox:visible').filter({ hasNot: page.locator('input:disabled') });
+  let ticked = 0;
+  for (let i = 0; i < (await boxes.count()); i++) {
+    if (await boxes.nth(i).locator('input').isChecked()) continue;
+    await boxes.nth(i).locator('.ui-chkbox-box').click();
+    await pfIdle(page);
+    ticked++;
+  }
+  log(`factoring clause ticked: ${ticked}`);
+  const msgs = await pressAndConfirm(page, button, log);
+  log(`${wf} ${button}: ${msgs.join(' | ') || 'no message'}`);
+  const st = await waitLeave(page, ct, wf, from);
+  if (st === from) throw new Error(`${wf} ${button}: still ${from} (${msgs.join(' | ') || 'no message'})`);
+  return { messages: [...msgs, `${ct} ${wf} ${st}`].map(clean) };
 }

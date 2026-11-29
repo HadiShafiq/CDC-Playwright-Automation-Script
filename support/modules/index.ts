@@ -16,7 +16,7 @@ import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
-import { ctTaskAction, recordTerminationNotice, removeContractAdmin, requestContractAdmin, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
+import { ackFactoring, ctTaskAction, endorseFactoring, recordTerminationNotice, removeContractAdmin, requestContractAdmin, requestFactoring, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
 
 /**
  * Typed step functions for steps that have no Katalon script ("automation": "module" in registry/workflows/*.json).
@@ -233,6 +233,13 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'CT-243': { loginAs: '870926145529', run: async (ctx) => removeContractAdmin(ctx, need(ctx, 'CT')) },
   'CT-244': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'XA', 'Approve', 59160) },
   'CT-247': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'XA', 'Reject', 59160) },
+  // CT factoring (RF / UF / XF): requested by the supplier of the contract (FIRST ALLIED for the QT contract)
+  'CT-251': { loginAs: 'firstallied1234', run: async (ctx) => requestFactoring(ctx, need(ctx, 'CT')) },
+  'CT-252': { run: async (ctx) => ackFactoring(ctx, need(ctx, 'CT'), 'Acknowledge') },
+  'CT-256': { run: async (ctx) => ackFactoring(ctx, need(ctx, 'CT'), 'Reject') },
+  // Endorse RF: the approver chosen at Ack RF (Hashmuddin Bin Mohammad = 580401035583); task keyed on the LA number
+  'CT-253': { loginAs: '580401035583', run: async (ctx) => endorseFactoring(ctx, need(ctx, 'CT'), 'RF', 'Approve', 55100) },
+  'CT-257': { loginAs: '580401035583', run: async (ctx) => endorseFactoring(ctx, need(ctx, 'CT'), 'RF', 'Reject', 55100) },
   'CT-101': { run: async (ctx) => createFa(ctx, need(ctx, 'CT')) },
   'CT-102': { run: async (ctx) => faTaskAction(ctx, need(ctx, 'CT'), 'Approve', 51050) },
   'CT-103': { run: async (ctx) => confirmFaMeeting(ctx, need(ctx, 'CT')) },
