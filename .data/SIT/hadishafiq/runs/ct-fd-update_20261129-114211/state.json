@@ -1,0 +1,105 @@
+{
+  "flowRunId": "ct-fd-update_20261129-114211",
+  "flowId": "ct-fd-update",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T11:42:11+08:00",
+  "updatedAt": "2026-11-29T11:47:59+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-221": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_114211",
+          "startedAt": "2026-11-29T11:42:21+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-update\\01_CT-221\\2026-11-29_114211",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T11:45:07+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment Without Supplement CT260000000002301 is successfully submitted to Contract Approver."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "FU submit: none (expected 54050): Amendment Without Supplement CT260000000002301 is successfully submitted to Contract Approver.",
+          "reconciled": {
+            "by": "hadishafiq",
+            "at": "2026-11-29T11:47:22+08:00",
+            "decision": "went through",
+            "values": {}
+          }
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "db": {
+        "kind": "CT:FW",
+        "docNo": "CT260000000002301",
+        "expected": 54550,
+        "statusId": 54550,
+        "en": "Pending Amendment Without Supplemental Approval",
+        "bm": "Menunggu Kelulusan Pindaan Tanpa Kontrak Tambahan",
+        "at": "2026-11-29 11:42:38",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:47:39+08:00"
+      }
+    },
+    "CT-222": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_114727",
+          "startedAt": "2026-11-29T11:47:41+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-update\\02_CT-222\\2026-11-29_114727",
+          "dbBefore": {
+            "kind": "CT:FW",
+            "docNo": "CT260000000002301",
+            "statusId": 54550
+          },
+          "endedAt": "2026-11-29T11:47:59+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment Without Supplement CT260000000002301 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review FA\" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "FW_54700",
+      "db": {
+        "kind": "CT:FW",
+        "docNo": "CT260000000002301",
+        "expected": 54700,
+        "statusId": 54700,
+        "en": "Amendment Without Supplemental Approved",
+        "bm": "Pindaan Tanpa Kontrak Tambahan Diluluskan",
+        "at": "2026-11-29 11:47:53",
+        "ok": true,
+        "checkedAt": "2026-11-29T11:47:59+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

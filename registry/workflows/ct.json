@@ -934,6 +934,410 @@
           "evidence": "CT250000000000410 2025-05-05 11:07:38"
         }
       }
+    },
+    "CT-221": {
+      "title": "Contract Administrator submits an amendment without supplement (Amendment Without Supplement → submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts updateFulfilmentDetails — screen probed 2026-11-29 (CT260000000002301)",
+      "instructions": "Contract Maintenance → contract → Option → Amendment Without Supplement → Delivery / Service Period + 1 → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FW_SUBMITTED",
+        "description": "FW at 54550 Pending Fulfilment Details Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 Amendment Without Supplement → FW 54550 (\"successfully submitted to Contract Approver\"; task Review FA → 690127065209). The step expected FU at first (mapping fixed)",
+        "db": {
+          "kind": "CT:FW",
+          "statusId": 54550,
+          "en": "Pending Amendment Without Supplemental Approval",
+          "bm": "Menunggu Kelulusan Pindaan Tanpa Kontrak Tambahan",
+          "evidence": "CT210000000001170 (another team, read only): FW 54500 → 54550 → 54600 → 54650 → 54700 / 54750 / 54800"
+        }
+      }
+    },
+    "CT-222": {
+      "title": "Contract Approver approves the amendment without supplement (Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Approve) — 2026-11-29",
+      "instructions": "My Task → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FW_54700",
+        "description": "FW 54550 → 54700 Fulfilment Details Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 FW (runs ct-fd-update / -revise / -reject 20261129)",
+        "db": {
+          "kind": "CT:FW",
+          "statusId": 54700,
+          "en": "Amendment Without Supplemental Approved",
+          "bm": "Pindaan Tanpa Kontrak Tambahan Diluluskan",
+          "evidence": "CT210000000001170 (another team, read only): FW 54500 → 54550 → 54600 → 54650 → 54700 / 54750 / 54800"
+        }
+      }
+    },
+    "CT-223": {
+      "title": "Contract Approver sends the amendment without supplement back for revision (Revise)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Revise) — 2026-11-29",
+      "instructions": "My Task → remarks → Revise.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FW_54600",
+        "description": "FW 54550 → 54600 Pending Fulfilment Details Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 FW (runs ct-fd-update / -revise / -reject 20261129)",
+        "db": {
+          "kind": "CT:FW",
+          "statusId": 54600,
+          "en": "Pending Amendment Without Supplemental Revision",
+          "bm": "Menunggu Kaji Semula Pindaan Tanpa Kontrak Tambahan",
+          "evidence": "CT210000000001170 (another team, read only): FW 54500 → 54550 → 54600 → 54650 → 54700 / 54750 / 54800"
+        }
+      }
+    },
+    "CT-224": {
+      "title": "Contract Administrator resubmits the revised amendment without supplement (Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Submit) — 2026-11-29",
+      "instructions": "My Task → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FW_54650",
+        "description": "FW 54600 → 54650 Pending Fulfilment Details Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 FW (runs ct-fd-update / -revise / -reject 20261129)",
+        "db": {
+          "kind": "CT:FW",
+          "statusId": 54650,
+          "en": "Pending Amendment Without Supplemental Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Pindaan Tanpa Kontrak Tambahan",
+          "evidence": "CT210000000001170 (another team, read only): FW 54500 → 54550 → 54600 → 54650 → 54700 / 54750 / 54800"
+        }
+      }
+    },
+    "CT-225": {
+      "title": "Contract Approver approves the revised amendment without supplement (Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Approve) — 2026-11-29",
+      "instructions": "My Task → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FW_54700",
+        "description": "FW 54650 → 54700 Fulfilment Details Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 FW (runs ct-fd-update / -revise / -reject 20261129)",
+        "db": {
+          "kind": "CT:FW",
+          "statusId": 54700,
+          "en": "Amendment Without Supplemental Approved",
+          "bm": "Pindaan Tanpa Kontrak Tambahan Diluluskan",
+          "evidence": "CT210000000001170 (another team, read only): FW 54500 → 54550 → 54600 → 54650 → 54700 / 54750 / 54800"
+        }
+      }
+    },
+    "CT-226": {
+      "title": "Contract Approver rejects the amendment without supplement (Reject)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Reject) — 2026-11-29",
+      "instructions": "My Task → remarks → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FW_54750",
+        "description": "FW 54550 → 54750 Fulfilment Details Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 FW (runs ct-fd-update / -revise / -reject 20261129)",
+        "db": {
+          "kind": "CT:FW",
+          "statusId": 54750,
+          "en": "Amendment Without Supplemental Rejected",
+          "bm": "Pindaan Tanpa Kontrak Tambahan Ditolak",
+          "evidence": "CT210000000001170 (another team, read only): FW 54500 → 54550 → 54600 → 54650 → 54700 / 54750 / 54800"
+        }
+      }
+    },
+    "CT-231": {
+      "title": "Contract Administrator changes the notification setting (Notification Setting → submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts updateNotificationSetting — screen probed 2026-11-29 (CT260000000002301)",
+      "instructions": "Contract Maintenance → contract → Option → Notification Setting → Notification Settings: contract notification days + 1 → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "NT_SUBMITTED",
+        "description": "NT at 54860 Pending Notification Setting Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 NT (runs ct-notification / -revise / -reject 20261129); review remarks are on the Notification Settings menu (ERR-100022 otherwise)",
+        "db": {
+          "kind": "CT:NT",
+          "statusId": 54860,
+          "en": "Pending Notification Setting Approval",
+          "bm": "Menunggu Kelulusan Penetapan Tempoh Notifikasi",
+          "evidence": "NT path 54850 → 54860 → 54870/54880 → 54910 / 54950 (registry/active-statuses.json); built 2026-11-29"
+        }
+      }
+    },
+    "CT-232": {
+      "title": "Contract Approver approves the notification setting (Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Approve) — 2026-11-29",
+      "instructions": "My Task → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "NT_54910",
+        "description": "NT 54860 → 54910 Notification Setting Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 NT (runs ct-notification / -revise / -reject 20261129); review remarks are on the Notification Settings menu (ERR-100022 otherwise)",
+        "db": {
+          "kind": "CT:NT",
+          "statusId": 54910,
+          "en": "Notification Setting Approved",
+          "bm": "Penetapan Tempoh Notifikasi Diluluskan",
+          "evidence": "NT path 54850 → 54860 → 54870/54880 → 54910 / 54950 (registry/active-statuses.json); built 2026-11-29"
+        }
+      }
+    },
+    "CT-233": {
+      "title": "Contract Approver sends the notification setting back for revision (Revise)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Revise) — 2026-11-29",
+      "instructions": "My Task → remarks → Revise.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "NT_54870",
+        "description": "NT 54860 → 54870 Pending Notification Setting Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 NT (runs ct-notification / -revise / -reject 20261129); review remarks are on the Notification Settings menu (ERR-100022 otherwise)",
+        "db": {
+          "kind": "CT:NT",
+          "statusId": 54870,
+          "en": "Pending Notification Setting Revision",
+          "bm": "Menunggu Penyerahan Kaji Semula Penetapan Tempoh Notifikasi",
+          "evidence": "NT path 54850 → 54860 → 54870/54880 → 54910 / 54950 (registry/active-statuses.json); built 2026-11-29"
+        }
+      }
+    },
+    "CT-234": {
+      "title": "Contract Administrator resubmits the revised notification setting (Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Submit) — 2026-11-29",
+      "instructions": "My Task → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "NT_54880",
+        "description": "NT 54870 → 54880 Pending Notification Setting Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 NT (runs ct-notification / -revise / -reject 20261129); review remarks are on the Notification Settings menu (ERR-100022 otherwise)",
+        "db": {
+          "kind": "CT:NT",
+          "statusId": 54880,
+          "en": "Pending Notification Setting Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Penetapan Tempoh Notifikasi",
+          "evidence": "NT path 54850 → 54860 → 54870/54880 → 54910 / 54950 (registry/active-statuses.json); built 2026-11-29"
+        }
+      }
+    },
+    "CT-235": {
+      "title": "Contract Approver approves the revised notification setting (Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Approve) — 2026-11-29",
+      "instructions": "My Task → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "NT_54910",
+        "description": "NT 54880 → 54910 Notification Setting Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 NT (runs ct-notification / -revise / -reject 20261129); review remarks are on the Notification Settings menu (ERR-100022 otherwise)",
+        "db": {
+          "kind": "CT:NT",
+          "statusId": 54910,
+          "en": "Notification Setting Approved",
+          "bm": "Penetapan Tempoh Notifikasi Diluluskan",
+          "evidence": "NT path 54850 → 54860 → 54870/54880 → 54910 / 54950 (registry/active-statuses.json); built 2026-11-29"
+        }
+      }
+    },
+    "CT-236": {
+      "title": "Contract Approver rejects the notification setting (Reject)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction (Reject) — 2026-11-29",
+      "instructions": "My Task → remarks → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "NT_54950",
+        "description": "NT 54860 → 54950 Notification Setting Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002301 NT (runs ct-notification / -revise / -reject 20261129); review remarks are on the Notification Settings menu (ERR-100022 otherwise)",
+        "db": {
+          "kind": "CT:NT",
+          "statusId": 54950,
+          "en": "Notification Setting Rejected",
+          "bm": "Penetapan Tempoh Notifikasi Ditolak",
+          "evidence": "NT path 54850 → 54860 → 54870/54880 → 54910 / 54950 (registry/active-statuses.json); built 2026-11-29"
+        }
+      }
     }
   },
   "flows": [
@@ -1031,6 +1435,76 @@
         "CT-215",
         "CT-216",
         "CT-213"
+      ]
+    },
+    {
+      "id": "ct-fd-update",
+      "submodule": "maintenance",
+      "title": "Amendment without supplement (Amendment Without Supplement) approved (FW 54700)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 FW 54550 → 54700. (Amendment Without Supplement writes workflow FW; flow ids kept from the first build)",
+      "steps": [
+        "CT-221",
+        "CT-222"
+      ]
+    },
+    {
+      "id": "ct-fd-update-revise",
+      "submodule": "maintenance",
+      "title": "Amendment without supplement revised, resubmitted and approved (54600 → 54650 → 54700)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 FW 54550 → 54600 → 54650 → 54700. (Amendment Without Supplement writes workflow FW; flow ids kept from the first build)",
+      "steps": [
+        "CT-221",
+        "CT-223",
+        "CT-224",
+        "CT-225"
+      ]
+    },
+    {
+      "id": "ct-fd-update-reject",
+      "submodule": "maintenance",
+      "title": "Amendment without supplement rejected (54750)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 FW 54550 → 54750. (Amendment Without Supplement writes workflow FW; flow ids kept from the first build)",
+      "steps": [
+        "CT-221",
+        "CT-226"
+      ]
+    },
+    {
+      "id": "ct-notification",
+      "submodule": "maintenance",
+      "title": "Notification setting change approved (NT 54910)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 NT 54860 → 54910.",
+      "steps": [
+        "CT-231",
+        "CT-232"
+      ]
+    },
+    {
+      "id": "ct-notification-revise",
+      "submodule": "maintenance",
+      "title": "Notification setting revised, resubmitted and approved (54870 → 54880 → 54910)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 NT 54860 → 54870 → 54880 → 54910.",
+      "steps": [
+        "CT-231",
+        "CT-233",
+        "CT-234",
+        "CT-235"
+      ]
+    },
+    {
+      "id": "ct-notification-reject",
+      "submodule": "maintenance",
+      "title": "Notification setting change rejected (54950)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002301 NT 54860 → 54950.",
+      "steps": [
+        "CT-231",
+        "CT-236"
       ]
     }
   ]

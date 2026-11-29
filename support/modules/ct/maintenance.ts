@@ -31,8 +31,15 @@ async function waitLeave(page: Page, ct: string, wf: string, from: number | unde
 
 /** Fill the first empty remarks box of the form (outside dialogs). */
 async function remark(page: Page, text: string) {
-  const box = page.locator('textarea[id$="textAreaId"]:visible').first();
-  if ((await box.count()) && !(await box.inputValue()).trim()) await box.fill(text);
+  // the usual remarks box ends in textAreaId; some screens (Notification Setting review, SIT 2026-11-29: "Remarks is
+  // mandatory" ERR-100022) use another id → the first empty, enabled, visible textarea outside dialogs
+  let box = page.locator('textarea[id$="textAreaId"]:visible').first();
+  if (!(await box.count()))
+    box = page.locator('textarea:visible:enabled:not([readonly])').filter({ hasNot: page.locator('xpath=ancestor::*[contains(@class,"ui-dialog")]') }).last();
+  if ((await box.count()) && !(await box.inputValue()).trim()) {
+    await box.fill(text);
+    await box.blur();
+  }
 }
 
 /**
@@ -71,12 +78,17 @@ export async function suspendContract(ctx: StageCtx, ct: string): Promise<{ mess
  * A reviewer task on a contract workflow (Review FS / Revise FS …): open the contract's task from My Task, remarks,
  * press `button` (Approve / Revise / Reject / Submit) and answer its dialogs; the status must leave `from`.
  */
-export async function ctTaskAction(ctx: StageCtx, ct: string, wf: string, button: string, from: number): Promise<{ messages: string[] }> {
+export async function ctTaskAction(ctx: StageCtx, ct: string, wf: string, button: string, from: number, menu?: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   const before = ctWfStatus(ct, wf);
   if (before !== from) throw new Error(`${ct} ${wf} is at ${before ?? 'none'}, not ${from}: nothing to ${button}`);
   await openTask(page, ctx.baseURL, ct, log);
   await page.getByRole('button', { name: button, exact: true }).first().waitFor({ timeout: 60_000 });
+  // the remarks box of some reviews lives on one menu only (Notification Setting: "Notification Settings", SIT 2026-11-29)
+  if (menu) {
+    await page.locator('li.ui-tabmenuitem:visible a', { hasText: menu }).first().click();
+    await pfIdle(page);
+  }
   await remark(page, `${button} (QA automation)`);
   const msgs = await pressAndConfirm(page, button, log);
   log(`${wf} ${button}: ${msgs.join(' | ') || 'no message'}`);
@@ -189,4 +201,75 @@ export async function recordTerminationNotice(ctx: StageCtx, ct: string): Promis
   const st = await waitLeave(page, ct, 'FT', 52200);
   if (st !== 52250) throw new Error(`notice submit: FT ${st ?? 'none'} (expected 52250): ${msgs.join(' | ') || 'no message'}`);
   return { messages: [...msgs, `${ct} FT ${st}`].map(clean) };
+}
+
+/**
+ * CT-221 (Amendment Without Supplement = FW amendment without supplemental, Contract Administrator): Delivery / Service Period
+ * + 1 day (a harmless change; each update adds one) → remarks → Submit → 54550 (a draft 54500 is submitted from its task).
+ * Approver preselected (Shamsul Azri). Screen probed 2026-11-29 on CT260000000002301.
+ */
+export async function updateFulfilmentDetails(ctx: StageCtx, ct: string): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, 'FW');
+  if (before && [54550, 54600, 54650].includes(before)) throw new Error(`${ct} already has a fulfilment details update in progress (FW ${before})`);
+  const msgs: string[] = [];
+  if (before !== 54500) {
+    await openContractOption(page, ct, 'Amendment Without Supplement', log);
+    const period = page.locator('input[id$="dperiod"]').first();
+    await period.waitFor({ timeout: 60_000 });
+    const days = Number((await period.inputValue()).replace(/\D/g, '')) || 60;
+    await period.fill(String(days + 1));
+    await period.blur();
+    await pfIdle(page);
+    log(`delivery / service period ${days} → ${days + 1} days`);
+    await remark(page, 'Fulfilment details update: delivery period + 1 day (QA automation)');
+    msgs.push(...(await pressAndConfirm(page, 'Submit', log)));
+    log(`FW submit: ${msgs.join(' | ') || 'no message'}`);
+  }
+  let st = await waitLeave(page, ct, 'FW', before);
+  if (st === 54500) {
+    await openTask(page, ctx.baseURL, ct, log);
+    await page.getByRole('button', { name: 'Submit', exact: true }).first().waitFor({ timeout: 60_000 });
+    msgs.push(...(await pressAndConfirm(page, 'Submit', log)));
+    st = await waitLeave(page, ct, 'FW', 54500);
+  }
+  if (st !== 54550) throw new Error(`FW submit: ${st ?? 'none'} (expected 54550): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} FW ${st}`].map(clean) };
+}
+
+/**
+ * CT-231 (Notification Setting = NT, Contract Administrator): Notification Settings menu → "Contract Notification" days
+ * + 1 (a harmless change; each update adds one) → remarks → Submit → 54860. Approver preselected (Shamsul Azri). Screen
+ * probed 2026-11-29 on CT260000000002301 (six day fields, default 30/30/30/30/7/30).
+ */
+export async function updateNotificationSetting(ctx: StageCtx, ct: string): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, 'NT');
+  if (before && [54860, 54870, 54880].includes(before)) throw new Error(`${ct} already has a notification setting change in progress (NT ${before})`);
+  const msgs: string[] = [];
+  if (before !== 54850) {
+    await openContractOption(page, ct, 'Notification Setting', log);
+    await page.locator('li.ui-tabmenuitem:visible a', { hasText: /^\s*Notification Settings\s*$/ }).first().click();
+    await pfIdle(page);
+    const days = page.locator('xpath=//*[contains(normalize-space(),"Days before contract expiry date")]/preceding::input[@type="text"][1]').filter({ visible: true }).first();
+    await days.waitFor({ timeout: 30_000 });
+    const n = Number((await days.inputValue()).replace(/\D/g, '')) || 30;
+    await days.fill(String(n + 1));
+    await days.blur();
+    await pfIdle(page);
+    log(`contract notification ${n} → ${n + 1} days`);
+    const box = page.locator('textarea:visible:enabled').last();
+    if ((await box.count()) && !(await box.inputValue()).trim()) await box.fill('Notification setting: contract notification + 1 day (QA automation)');
+    msgs.push(...(await pressAndConfirm(page, 'Submit', log)));
+    log(`NT submit: ${msgs.join(' | ') || 'no message'}`);
+  }
+  let st = await waitLeave(page, ct, 'NT', before);
+  if (st === 54850) {
+    await openTask(page, ctx.baseURL, ct, log);
+    await page.getByRole('button', { name: 'Submit', exact: true }).first().waitFor({ timeout: 60_000 });
+    msgs.push(...(await pressAndConfirm(page, 'Submit', log)));
+    st = await waitLeave(page, ct, 'NT', 54850);
+  }
+  if (st !== 54860) throw new Error(`NT submit: ${st ?? 'none'} (expected 54860): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} NT ${st}`].map(clean) };
 }

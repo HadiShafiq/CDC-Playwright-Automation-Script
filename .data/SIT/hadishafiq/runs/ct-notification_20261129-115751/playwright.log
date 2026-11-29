@@ -1,0 +1,25 @@
+
+Running 2 tests using 1 worker
+
+[11:58:03] ct-notification/01_CT-231: Waiting for memory before CT-231: 0.9 GB free, need 1.2 GB
+[11:58:35] ct-notification/01_CT-231: CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) — role Contract Administrator, login: account of KAT-040
+[11:58:35] ct-notification/01_CT-231: CT-231: login 000011113333 (account of KAT-040)
+[11:58:38] ct-notification/01_CT-231: CT-231: Logged in as 000011113333
+[11:58:41] ct-notification/01_CT-231: CT-231: CT260000000002301: Contract Maintenance → Notification Setting
+[11:58:43] ct-notification/01_CT-231: CT-231: contract notification 30 → 31 days
+[11:58:52] ct-notification/01_CT-231: CT-231: NT submit: Notification Setting CT260000000002301 is successfully submitted to Contract Approver.
+[11:58:56] ct-notification/01_CT-231: Closed the TERKINI announcement
+[11:58:57] ct-notification/01_CT-231: DB status CT:NT CT260000000002301: 54860 Pending Notification Setting Approval / Menunggu Kelulusan Penetapan Tempoh Notifikasi (expected 54860, OK)
+[11:58:58] ct-notification/01_CT-231: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification [EN] Notification setting change approved (NT 54910) › 01 CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) @flow-ct-notification @module-ct @lang-en @FLOW @ct-notification/01_CT-231 @CT-231 (55.5s)
+[11:59:01] ct-notification/02_CT-232: CT-232 Contract Approver approves the notification setting (Approve) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:59:01] ct-notification/02_CT-232: CT-232: login 690127065209 (BPM assignee)
+[11:59:03] ct-notification/02_CT-232: CT-232: Logged in as 690127065209
+[11:59:09] ct-notification/02_CT-232: CT-232: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[11:59:11] ct-notification/02_CT-232: CT-232: NT Approve: Notification Setting CT260000000002301 is approved.
+[11:59:15] ct-notification/02_CT-232: Closed the TERKINI announcement
+[11:59:16] ct-notification/02_CT-232: DB status CT:NT CT260000000002301: 54910 Notification Setting Approved / Penetapan Tempoh Notifikasi Diluluskan (expected 54910, OK)
+[11:59:17] ct-notification/02_CT-232: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification [EN] Notification setting change approved (NT 54910) › 02 CT-232 Contract Approver approves the notification setting (Approve) @flow-ct-notification @module-ct @lang-en @FLOW @ct-notification/02_CT-232 @CT-232 (18.7s)
+
+  2 passed (1.4m)

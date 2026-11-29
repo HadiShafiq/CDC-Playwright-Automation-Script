@@ -154,8 +154,11 @@ Active item/agency row Inactive). **ct-termination** VERIFIED on CT2600000000022
 52250; needs File Reference No., Copy Of Mutual Termination Agreement, the Mutual Termination Notice upload that shows
 after the clause rows, then the notice delivery record). FS/FT draft/cancel/restructuring statuses simulated (6 OK).
 planSimulation picks the live version when a contract has several versions of a workflow. `qa probe --option "…"` opens a
-Contract Maintenance option. **Coverage 492/804 = 61.2%** (139 real + 353 simulated). Next CT options: Amendment Without
-Supplement (NT/FU?), Request Designation of Contract Administrator (RA/XA), Notification Setting.
+Contract Maintenance option. Then on CT260000000002301: **Amendment Without Supplement = workflow FW** (not FU; db-schema
+name fixed): ct-fd-update / -revise / -reject VERIFIED (FW 54550 → 54600 → 54650 → 54700, 54750); **Notification Setting
+= NT**: ct-notification / -revise / -reject VERIFIED (54860 → 54870 → 54880 → 54910, 54950; review remarks only on the
+Notification Settings menu). Remaining FW/NT statuses simulated. **Coverage 507/804 = 63.1%** (149 real + 358 simulated).
+Next CT: Request Designation of Contract Administrator (RA 6 / XA 6), FU (54000..), CB, COM, RF/UF/XF (factoring).
 
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);

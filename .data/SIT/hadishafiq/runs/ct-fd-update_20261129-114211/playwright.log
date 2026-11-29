@@ -1,0 +1,57 @@
+
+Running 2 tests using 1 worker
+
+[11:42:22] ct-fd-update/01_CT-221: CT-221 Contract Administrator updates the fulfilment details (Amendment Without Supplement → submit) — role Contract Administrator, login: account of KAT-040
+[11:42:22] ct-fd-update/01_CT-221: CT-221: login 000011113333 (account of KAT-040)
+[11:42:26] ct-fd-update/01_CT-221: CT-221: Logged in as 000011113333
+[11:42:30] ct-fd-update/01_CT-221: CT-221: CT260000000002301: Contract Maintenance → Amendment Without Supplement
+[11:42:31] ct-fd-update/01_CT-221: CT-221: delivery / service period 60 → 61 days
+[11:42:40] ct-fd-update/01_CT-221: CT-221: FU submit: Amendment Without Supplement CT260000000002301 is successfully submitted to Contract Approver.
+[11:45:10] ct-fd-update/01_CT-221: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update [EN] Fulfilment details update (Amendment Without Supplement) approved (FU 54200) › 01 CT-221 Contract Administrator updates the fulfilment details (Amendment Without Supplement → submit) @flow-ct-fd-update @module-ct @lang-en @FLOW @ct-fd-update/01_CT-221 @CT-221 (2.8m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update [EN] Fulfilment details update (Amendment Without Supplement) approved (FU 54200) › 02 CT-222 Contract Approver approves the fulfilment details update (Approve) @flow-ct-fd-update @module-ct @lang-en @FLOW @ct-fd-update/02_CT-222 @CT-222
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update [EN] Fulfilment details update (Amendment Without Supplement) approved (FU 54200) › 01 CT-221 Contract Administrator updates the fulfilment details (Amendment Without Supplement → submit) @flow-ct-fd-update @module-ct @lang-en @FLOW @ct-fd-update/01_CT-221 @CT-221 
+
+    Error: FU submit: none (expected 54050): Amendment Without Supplement CT260000000002301 is successfully submitted to Contract Approver.
+
+       at ..\support\modules\ct\maintenance.ts:224
+
+      222 |     st = await waitLeave(page, ct, 'FU', 54000);
+      223 |   }
+    > 224 |   if (st !== 54050) throw new Error(`FU submit: ${st ?? 'none'} (expected 54050): ${msgs.join(' | ') || 'no message'}`);
+          |                           ^
+      225 |   return { messages: [...msgs, `${ct} FU ${st}`].map(clean) };
+      226 | }
+      227 |
+        at updateFulfilmentDetails (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:224:27)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_114211\flows-en-ct.flow-ct-fd-upd-185ad-ithout-Supplement-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_114211\flows-en-ct.flow-ct-fd-upd-185ad-ithout-Supplement-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update [EN] Fulfilment details update (Amendment Without Supplement) approved (FU 54200) › 01 CT-221 Contract Administrator updates the fulfilment details (Amendment Without Supplement → submit) @flow-ct-fd-update @module-ct @lang-en @FLOW @ct-fd-update/01_CT-221 @CT-221 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[11:47:39] ct-fd-update/01_CT-221: DB status CT:FW CT260000000002301: 54550 Pending Amendment Without Supplemental Approval / Menunggu Kelulusan Pindaan Tanpa Kontrak Tambahan (expected 54550, OK)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update [EN] Amendment without supplement (Amendment Without Supplement) approved (FW 54700) › 01 CT-221 Contract Administrator submits an amendment without supplement (Amendment Without Supplement → submit) @flow-ct-fd-update @module-ct @lang-en @FLOW @ct-fd-update/01_CT-221 @CT-221 (1.6s)
+[11:47:42] ct-fd-update/02_CT-222: CT-222 Contract Approver approves the amendment without supplement (Approve) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:47:42] ct-fd-update/02_CT-222: CT-222: login 690127065209 (BPM assignee)
+[11:47:45] ct-fd-update/02_CT-222: CT-222: Logged in as 690127065209
+[11:47:51] ct-fd-update/02_CT-222: CT-222: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[11:47:54] ct-fd-update/02_CT-222: CT-222: FW Approve: Amendment Without Supplement CT260000000002301 is approved.
+[11:47:58] ct-fd-update/02_CT-222: Closed the TERKINI announcement
+[11:47:59] ct-fd-update/02_CT-222: DB status CT:FW CT260000000002301: 54700 Amendment Without Supplemental Approved / Pindaan Tanpa Kontrak Tambahan Diluluskan (expected 54700, OK)
+[11:47:59] ct-fd-update/02_CT-222: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update [EN] Amendment without supplement (Amendment Without Supplement) approved (FW 54700) › 02 CT-222 Contract Approver approves the amendment without supplement (Approve) @flow-ct-fd-update @module-ct @lang-en @FLOW @ct-fd-update/02_CT-222 @CT-222 (20.6s)
+
+  2 passed (32.2s)

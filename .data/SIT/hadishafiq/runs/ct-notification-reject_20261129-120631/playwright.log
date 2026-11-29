@@ -1,0 +1,40 @@
+
+Running 2 tests using 1 worker
+
+[12:06:43] ct-notification-reject/01_CT-231: CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) — role Contract Administrator, login: account of KAT-040
+[12:06:43] ct-notification-reject/01_CT-231: CT-231: login 000011113333 (account of KAT-040)
+[12:06:47] ct-notification-reject/01_CT-231: CT-231: Logged in as 000011113333
+[12:06:53] ct-notification-reject/01_CT-231: Closed the TERKINI announcement
+[12:06:56] ct-notification-reject/01_CT-231: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-reject [EN] Notification setting change rejected (54950) › 01 CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) @flow-ct-notification-reject @module-ct @lang-en @FLOW @ct-notification-reject/01_CT-231 @CT-231 (14.2s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-reject [EN] Notification setting change rejected (54950) › 02 CT-236 Contract Approver rejects the notification setting (Reject) @flow-ct-notification-reject @module-ct @lang-en @FLOW @ct-notification-reject/02_CT-236 @CT-236
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-reject [EN] Notification setting change rejected (54950) › 01 CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) @flow-ct-notification-reject @module-ct @lang-en @FLOW @ct-notification-reject/01_CT-231 @CT-231 
+
+    Error: CT260000000002301 already has a notification setting change in progress (NT 54860)
+
+       at ..\support\modules\ct\maintenance.ts:243
+
+      241 |   const { page, log } = ctx;
+      242 |   const before = ctWfStatus(ct, 'NT');
+    > 243 |   if (before && [54860, 54870, 54880].includes(before)) throw new Error(`${ct} already has a notification setting change in progress (NT ${before})`);
+          |                                                               ^
+      244 |   const msgs: string[] = [];
+      245 |   if (before !== 54850) {
+      246 |     await openContractOption(page, ct, 'Notification Setting', log);
+        at updateNotificationSetting (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:243:63)
+        at Object.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\index.ts:222:60)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:29)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_120633\flows-en-ct.flow-ct-notifi-808d6-ification-Setting-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_120633\flows-en-ct.flow-ct-notifi-808d6-ification-Setting-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-reject [EN] Notification setting change rejected (54950) › 01 CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) @flow-ct-notification-reject @module-ct @lang-en @FLOW @ct-notification-reject/01_CT-231 @CT-231 
+  1 did not run

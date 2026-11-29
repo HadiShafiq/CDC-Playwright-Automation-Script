@@ -1,0 +1,24 @@
+
+Running 2 tests using 1 worker
+
+[12:14:05] ct-notification-reject/01_CT-231: CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) — role Contract Administrator, login: account of KAT-040
+[12:14:05] ct-notification-reject/01_CT-231: CT-231: login 000011113333 (account of KAT-040)
+[12:14:08] ct-notification-reject/01_CT-231: CT-231: Logged in as 000011113333
+[12:14:12] ct-notification-reject/01_CT-231: CT-231: CT260000000002301: Contract Maintenance → Notification Setting
+[12:14:13] ct-notification-reject/01_CT-231: CT-231: contract notification 32 → 33 days
+[12:14:23] ct-notification-reject/01_CT-231: CT-231: NT submit: Notification Setting CT260000000002301 is successfully submitted to Contract Approver.
+[12:14:26] ct-notification-reject/01_CT-231: Closed the TERKINI announcement
+[12:14:27] ct-notification-reject/01_CT-231: DB status CT:NT CT260000000002301: 54860 Pending Notification Setting Approval / Menunggu Kelulusan Penetapan Tempoh Notifikasi (expected 54860, OK)
+[12:14:28] ct-notification-reject/01_CT-231: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-reject [EN] Notification setting change rejected (54950) › 01 CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) @flow-ct-notification-reject @module-ct @lang-en @FLOW @ct-notification-reject/01_CT-231 @CT-231 (24.3s)
+[12:14:31] ct-notification-reject/02_CT-236: CT-236 Contract Approver rejects the notification setting (Reject) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[12:14:31] ct-notification-reject/02_CT-236: CT-236: login 690127065209 (BPM assignee)
+[12:14:33] ct-notification-reject/02_CT-236: CT-236: Logged in as 690127065209
+[12:14:39] ct-notification-reject/02_CT-236: CT-236: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[12:14:41] ct-notification-reject/02_CT-236: CT-236: NT Reject: Notification Setting CT260000000002301 is rejected.
+[12:14:45] ct-notification-reject/02_CT-236: Closed the TERKINI announcement
+[12:14:46] ct-notification-reject/02_CT-236: DB status CT:NT CT260000000002301: 54950 Notification Setting Rejected / Penetapan Tempoh Notifikasi Ditolak (expected 54950, OK)
+[12:14:46] ct-notification-reject/02_CT-236: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-reject [EN] Notification setting change rejected (54950) › 02 CT-236 Contract Approver rejects the notification setting (Reject) @flow-ct-notification-reject @module-ct @lang-en @FLOW @ct-notification-reject/02_CT-236 @CT-236 (18.1s)
+
+  2 passed (52.1s)

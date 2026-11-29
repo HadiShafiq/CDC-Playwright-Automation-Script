@@ -1,0 +1,40 @@
+
+Running 4 tests using 1 worker
+
+[11:48:17] ct-fd-update-revise/01_CT-221: CT-221 Contract Administrator submits an amendment without supplement (Amendment Without Supplement → submit) — role Contract Administrator, login: account of KAT-040
+[11:48:17] ct-fd-update-revise/01_CT-221: CT-221: login 000011113333 (account of KAT-040)
+[11:48:20] ct-fd-update-revise/01_CT-221: CT-221: Logged in as 000011113333
+[11:48:23] ct-fd-update-revise/01_CT-221: CT-221: CT260000000002301: Contract Maintenance → Amendment Without Supplement
+[11:48:24] ct-fd-update-revise/01_CT-221: CT-221: delivery / service period 61 → 62 days
+[11:48:33] ct-fd-update-revise/01_CT-221: CT-221: FW submit: Amendment Without Supplement CT260000000002301 is successfully submitted to Contract Approver.
+[11:48:37] ct-fd-update-revise/01_CT-221: Closed the TERKINI announcement
+[11:48:38] ct-fd-update-revise/01_CT-221: DB status CT:FW CT260000000002301: 54550 Pending Amendment Without Supplemental Approval / Menunggu Kelulusan Pindaan Tanpa Kontrak Tambahan (expected 54550, OK)
+[11:48:38] ct-fd-update-revise/01_CT-221: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update-revise [EN] Amendment without supplement revised, resubmitted and approved (54600 → 54650 → 54700) › 01 CT-221 Contract Administrator submits an amendment without supplement (Amendment Without Supplement → submit) @flow-ct-fd-update-revise @module-ct @lang-en @FLOW @ct-fd-update-revise/01_CT-221 @CT-221 (22.7s)
+[11:48:41] ct-fd-update-revise/02_CT-223: CT-223 Contract Approver sends the amendment without supplement back for revision (Revise) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:48:41] ct-fd-update-revise/02_CT-223: CT-223: login 690127065209 (BPM assignee)
+[11:48:44] ct-fd-update-revise/02_CT-223: CT-223: Logged in as 690127065209
+[11:48:50] ct-fd-update-revise/02_CT-223: CT-223: FW Revise: Amendment Without Supplement CT260000000002301 is sent for revision.
+[11:48:53] ct-fd-update-revise/02_CT-223: Closed the TERKINI announcement
+[11:48:55] ct-fd-update-revise/02_CT-223: DB status CT:FW CT260000000002301: 54600 Pending Amendment Without Supplemental Revision / Menunggu Kaji Semula Pindaan Tanpa Kontrak Tambahan (expected 54600, OK)
+[11:48:55] ct-fd-update-revise/02_CT-223: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update-revise [EN] Amendment without supplement revised, resubmitted and approved (54600 → 54650 → 54700) › 02 CT-223 Contract Approver sends the amendment without supplement back for revision (Revise) @flow-ct-fd-update-revise @module-ct @lang-en @FLOW @ct-fd-update-revise/02_CT-223 @CT-223 (16.9s)
+[11:48:57] ct-fd-update-revise/03_CT-224: CT-224 Contract Administrator resubmits the revised amendment without supplement (Submit) — role Contract Administrator, login: account of KAT-040
+[11:48:57] ct-fd-update-revise/03_CT-224: CT-224: login 000011113333 (account of KAT-040)
+[11:49:00] ct-fd-update-revise/03_CT-224: CT-224: Logged in as 000011113333
+[11:49:07] ct-fd-update-revise/03_CT-224: CT-224: FW Submit: Amendment Without Supplement CT260000000002301 is successfully submitted to Contract Approver.
+[11:49:11] ct-fd-update-revise/03_CT-224: Closed the TERKINI announcement
+[11:49:12] ct-fd-update-revise/03_CT-224: DB status CT:FW CT260000000002301: 54650 Pending Amendment Without Supplemental Revision Approval / Menunggu Kelulusan Kaji Semula Pindaan Tanpa Kontrak Tambahan (expected 54650, OK)
+[11:49:13] ct-fd-update-revise/03_CT-224: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update-revise [EN] Amendment without supplement revised, resubmitted and approved (54600 → 54650 → 54700) › 03 CT-224 Contract Administrator resubmits the revised amendment without supplement (Submit) @flow-ct-fd-update-revise @module-ct @lang-en @FLOW @ct-fd-update-revise/03_CT-224 @CT-224 (17.3s)
+[11:49:15] ct-fd-update-revise/04_CT-225: CT-225 Contract Approver approves the revised amendment without supplement (Approve) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:49:15] ct-fd-update-revise/04_CT-225: CT-225: login 690127065209 (BPM assignee)
+[11:49:18] ct-fd-update-revise/04_CT-225: CT-225: Logged in as 690127065209
+[11:49:23] ct-fd-update-revise/04_CT-225: CT-225: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[11:49:25] ct-fd-update-revise/04_CT-225: CT-225: FW Approve: Amendment Without Supplement CT260000000002301 is approved.
+[11:49:29] ct-fd-update-revise/04_CT-225: Closed the TERKINI announcement
+[11:49:30] ct-fd-update-revise/04_CT-225: DB status CT:FW CT260000000002301: 54700 Amendment Without Supplemental Approved / Pindaan Tanpa Kontrak Tambahan Diluluskan (expected 54700, OK)
+[11:49:31] ct-fd-update-revise/04_CT-225: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update-revise [EN] Amendment without supplement revised, resubmitted and approved (54600 → 54650 → 54700) › 04 CT-225 Contract Approver approves the revised amendment without supplement (Approve) @flow-ct-fd-update-revise @module-ct @lang-en @FLOW @ct-fd-update-revise/04_CT-225 @CT-225 (18.3s)
+
+  4 passed (1.4m)

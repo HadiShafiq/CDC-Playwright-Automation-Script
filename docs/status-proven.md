@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-11-29T11:38:11+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 93 of our documents, 408 simulations. Do not edit by hand.
+Generated 2026-11-29T12:22:51+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 93 of our documents, 413 simulations. Do not edit by hand.
 
-**Proven: 492/804 (61.2%)** = 139 real runs + 353 simulated.
+**Proven: 507/804 (63.1%)** = 149 real runs + 358 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
-| CT | 210 | 26 | 73 | 0 | 96 | 5 | 10 | 0 |
+| CT | 210 | 36 | 78 | 0 | 82 | 4 | 10 | 0 |
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | SC | 308 | 64 | 141 | 0 | 48 | 13 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 139 | 353 | 0 | 173 | 24 | 110 | 5 |
+| **All** | 804 | 149 | 358 | 0 | 159 | 23 | 110 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -183,22 +183,22 @@ Generated 2026-11-29T11:38:11+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FU | 54200 | Fulfilment Details Approved | OPEN_NO_FLOW |  |
 | FU | 54250 | Fulfilment Details Rejected | OPEN_NO_FLOW |  |
 | FU | 54300 | Fulfilment Details Cancelled | OPEN_NO_FLOW |  |
-| FW | 54500 | Pending Amendment Without Supplemental Submission | OPEN_NO_FLOW |  |
-| FW | 54550 | Pending Amendment Without Supplemental Approval | OPEN_NO_FLOW |  |
-| FW | 54600 | Pending Amendment Without Supplemental Revision | OPEN_NO_FLOW |  |
-| FW | 54650 | Pending Amendment Without Supplemental Revision Approval | OPEN_NO_FLOW |  |
-| FW | 54700 | Amendment Without Supplemental Approved | OPEN_NO_FLOW |  |
-| FW | 54750 | Amendment Without Supplemental Rejected | OPEN_NO_FLOW |  |
-| FW | 54800 | Amendment Without Supplemental Cancelled | OPEN_NO_FLOW |  |
-| FW | 54900 | Cancelled Due to Ministry Restructuring | OPEN_SYSTEM |  |
+| FW | 54500 | Pending Amendment Without Supplemental Submission | SIMULATED | CT260000000002301 |
+| FW | 54550 | Pending Amendment Without Supplemental Approval | RUN | CT260000000002301 |
+| FW | 54600 | Pending Amendment Without Supplemental Revision | RUN | CT260000000002301 |
+| FW | 54650 | Pending Amendment Without Supplemental Revision Approval | RUN | CT260000000002301 |
+| FW | 54700 | Amendment Without Supplemental Approved | RUN | CT260000000002301 |
+| FW | 54750 | Amendment Without Supplemental Rejected | RUN | CT260000000002301 |
+| FW | 54800 | Amendment Without Supplemental Cancelled | SIMULATED | CT260000000002301 |
+| FW | 54900 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002301 |
 | LA | 50301 | Letter of Acceptance Verified | CANNOT_NEVER_USED |  |
-| NT | 54850 | Pending Notification Setting Submission | OPEN_NO_FLOW |  |
-| NT | 54860 | Pending Notification Setting Approval | OPEN_NO_FLOW |  |
-| NT | 54870 | Pending Notification Setting Revision | OPEN_NO_FLOW |  |
-| NT | 54880 | Pending Notification Setting Revision Approval | OPEN_NO_FLOW |  |
-| NT | 54910 | Notification Setting Approved | OPEN_NO_FLOW |  |
-| NT | 54950 | Notification Setting Rejected | OPEN_NO_FLOW |  |
-| NT | 54990 | Notification Setting Cancelled | OPEN_NO_FLOW |  |
+| NT | 54850 | Pending Notification Setting Submission | SIMULATED | CT260000000002301 |
+| NT | 54860 | Pending Notification Setting Approval | RUN | CT260000000002301 |
+| NT | 54870 | Pending Notification Setting Revision | RUN | CT260000000002301 |
+| NT | 54880 | Pending Notification Setting Revision Approval | RUN | CT260000000002301 |
+| NT | 54910 | Notification Setting Approved | RUN | CT260000000002301 |
+| NT | 54950 | Notification Setting Rejected | RUN | CT260000000002301 |
+| NT | 54990 | Notification Setting Cancelled | SIMULATED | CT260000000002301 |
 | PQ | 58100 | Pending Treasury Circular (PP) Central Panel Contract Creation Submission | OPEN_NO_FLOW |  |
 | PQ | 58105 | Pending Treasury Circular (PP) Central Panel Contract Creation Approval | OPEN_NO_FLOW |  |
 | PQ | 58110 | Pending Treasury Circular (PP) Central Panel Contract Creation Revision | OPEN_NO_FLOW |  |
@@ -758,7 +758,7 @@ Generated 2026-11-29T11:38:11+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | SIMULATED | SQ260000000002371 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |

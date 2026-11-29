@@ -16,7 +16,7 @@ import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
-import { ctTaskAction, recordTerminationNotice, suspendContract, terminateContract } from './ct/maintenance';
+import { ctTaskAction, recordTerminationNotice, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
 
 /**
  * Typed step functions for steps that have no Katalon script ("automation": "module" in registry/workflows/*.json).
@@ -211,6 +211,20 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'CT-215': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FT', 'Submit', 52100) },
   'CT-216': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FT', 'Approve', 52150) },
   'CT-213': { run: async (ctx) => recordTerminationNotice(ctx, need(ctx, 'CT')) },
+  // CT maintenance: Amendment Without Supplement (FW)
+  'CT-221': { run: async (ctx) => updateFulfilmentDetails(ctx, need(ctx, 'CT')) },
+  'CT-222': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FW', 'Approve', 54550) },
+  'CT-223': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FW', 'Revise', 54550) },
+  'CT-224': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FW', 'Submit', 54600) },
+  'CT-225': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FW', 'Approve', 54650) },
+  'CT-226': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FW', 'Reject', 54550) },
+  // CT maintenance: Notification Setting (NT)
+  'CT-231': { run: async (ctx) => updateNotificationSetting(ctx, need(ctx, 'CT')) },
+  'CT-232': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'NT', 'Approve', 54860, 'Notification Settings') },
+  'CT-233': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'NT', 'Revise', 54860, 'Notification Settings') },
+  'CT-234': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'NT', 'Submit', 54870, 'Notification Settings') },
+  'CT-235': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'NT', 'Approve', 54880, 'Notification Settings') },
+  'CT-236': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'NT', 'Reject', 54860, 'Notification Settings') },
   'CT-101': { run: async (ctx) => createFa(ctx, need(ctx, 'CT')) },
   'CT-102': { run: async (ctx) => faTaskAction(ctx, need(ctx, 'CT'), 'Approve', 51050) },
   'CT-103': { run: async (ctx) => confirmFaMeeting(ctx, need(ctx, 'CT')) },

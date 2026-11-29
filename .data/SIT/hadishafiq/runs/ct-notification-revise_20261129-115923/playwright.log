@@ -1,0 +1,169 @@
+
+Running 4 tests using 1 worker
+
+[11:59:34] ct-notification-revise/01_CT-231: CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) — role Contract Administrator, login: account of KAT-040
+[11:59:34] ct-notification-revise/01_CT-231: CT-231: login 000011113333 (account of KAT-040)
+[11:59:37] ct-notification-revise/01_CT-231: CT-231: Logged in as 000011113333
+[11:59:41] ct-notification-revise/01_CT-231: CT-231: CT260000000002301: Contract Maintenance → Notification Setting
+[11:59:42] ct-notification-revise/01_CT-231: CT-231: contract notification 31 → 32 days
+[11:59:51] ct-notification-revise/01_CT-231: CT-231: NT submit: Notification Setting CT260000000002301 is successfully submitted to Contract Approver.
+[11:59:54] ct-notification-revise/01_CT-231: Closed the TERKINI announcement
+[11:59:55] ct-notification-revise/01_CT-231: DB status CT:NT CT260000000002301: 54860 Pending Notification Setting Approval / Menunggu Kelulusan Penetapan Tempoh Notifikasi (expected 54860, OK)
+[11:59:56] ct-notification-revise/01_CT-231: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 01 CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/01_CT-231 @CT-231 (23.4s)
+[11:59:58] ct-notification-revise/02_CT-233: CT-233 Contract Approver sends the notification setting back for revision (Revise) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:59:58] ct-notification-revise/02_CT-233: CT-233: login 690127065209 (BPM assignee)
+[12:00:01] ct-notification-revise/02_CT-233: CT-233: Logged in as 690127065209
+[12:00:08] ct-notification-revise/02_CT-233: CT-233: NT Revise: Remarks is mandatory. (ERR-100022)
+[12:02:39] ct-notification-revise/02_CT-233: Closed the TERKINI announcement
+[12:02:42] ct-notification-revise/02_CT-233: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 (2.8m)
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 03 CT-234 Contract Administrator resubmits the revised notification setting (Submit) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/03_CT-234 @CT-234
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 04 CT-235 Contract Approver approves the revised notification setting (Approve) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/04_CT-235 @CT-235
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 
+
+    Error: NT Revise: still 54860 (Remarks is mandatory. (ERR-100022); Remarks is mandatory. (ERR-100022))
+
+       at ..\support\modules\ct\maintenance.ts:84
+
+      82 |   log(`${wf} ${button}: ${msgs.join(' | ') || 'no message'}`);
+      83 |   const st = await waitLeave(page, ct, wf, from);
+    > 84 |   if (st === from) throw new Error(`${wf} ${button}: still ${from} (${msgs.join(' | ') || 'no message'}; ${(await pageMessages(page)).join(' | ')})`);
+         |                          ^
+      85 |   return { messages: [...msgs, `${ct} ${wf} ${st}`].map(clean) };
+      86 | }
+      87 |
+        at ctTaskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:84:26)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_115924\flows-en-ct.flow-ct-notifi-a21ba-g-back-for-revision-Revise--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_115924\flows-en-ct.flow-ct-notifi-a21ba-g-back-for-revision-Revise--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 
+  2 did not run
+  1 passed (3.3m)
+
+Running 4 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 01 CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/01_CT-231 @CT-231
+[12:03:39] ct-notification-revise/02_CT-233: CT-233 Contract Approver sends the notification setting back for revision (Revise) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[12:03:39] ct-notification-revise/02_CT-233: CT-233: login 690127065209 (BPM assignee)
+[12:03:42] ct-notification-revise/02_CT-233: CT-233: Logged in as 690127065209
+[12:03:49] ct-notification-revise/02_CT-233: CT-233: NT Revise: Remarks is mandatory. (ERR-100022)
+[12:06:20] ct-notification-revise/02_CT-233: Closed the TERKINI announcement
+[12:06:24] ct-notification-revise/02_CT-233: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 (2.8m)
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 03 CT-234 Contract Administrator resubmits the revised notification setting (Submit) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/03_CT-234 @CT-234
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 04 CT-235 Contract Approver approves the revised notification setting (Approve) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/04_CT-235 @CT-235
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 
+
+    Error: NT Revise: still 54860 (Remarks is mandatory. (ERR-100022); Remarks is mandatory. (ERR-100022))
+
+       at ..\support\modules\ct\maintenance.ts:91
+
+      89 |   log(`${wf} ${button}: ${msgs.join(' | ') || 'no message'}`);
+      90 |   const st = await waitLeave(page, ct, wf, from);
+    > 91 |   if (st === from) throw new Error(`${wf} ${button}: still ${from} (${msgs.join(' | ') || 'no message'}; ${(await pageMessages(page)).join(' | ')})`);
+         |                          ^
+      92 |   return { messages: [...msgs, `${ct} ${wf} ${st}`].map(clean) };
+      93 | }
+      94 |
+        at ctTaskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:91:26)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_120323\flows-en-ct.flow-ct-notifi-a21ba-g-back-for-revision-Revise--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_120323\flows-en-ct.flow-ct-notifi-a21ba-g-back-for-revision-Revise--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 
+  1 skipped
+  2 did not run
+
+Running 4 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 01 CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/01_CT-231 @CT-231
+[12:09:21] ct-notification-revise/02_CT-233: CT-233 Contract Approver sends the notification setting back for revision (Revise) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[12:09:21] ct-notification-revise/02_CT-233: CT-233: login 690127065209 (BPM assignee)
+[12:09:24] ct-notification-revise/02_CT-233: CT-233: Logged in as 690127065209
+[12:09:30] ct-notification-revise/02_CT-233: CT-233: NT Revise: Remarks is mandatory. (ERR-100022)
+[12:12:02] ct-notification-revise/02_CT-233: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 (2.7m)
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 03 CT-234 Contract Administrator resubmits the revised notification setting (Submit) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/03_CT-234 @CT-234
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 04 CT-235 Contract Approver approves the revised notification setting (Approve) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/04_CT-235 @CT-235
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 
+
+    Error: NT Revise: still 54860 (Remarks is mandatory. (ERR-100022); Remarks is mandatory. (ERR-100022))
+
+       at ..\support\modules\ct\maintenance.ts:91
+
+      89 |   log(`${wf} ${button}: ${msgs.join(' | ') || 'no message'}`);
+      90 |   const st = await waitLeave(page, ct, wf, from);
+    > 91 |   if (st === from) throw new Error(`${wf} ${button}: still ${from} (${msgs.join(' | ') || 'no message'}; ${(await pageMessages(page)).join(' | ')})`);
+         |                          ^
+      92 |   return { messages: [...msgs, `${ct} ${wf} ${st}`].map(clean) };
+      93 | }
+      94 |
+        at ctTaskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:91:26)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_120906\flows-en-ct.flow-ct-notifi-a21ba-g-back-for-revision-Revise--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_120906\flows-en-ct.flow-ct-notifi-a21ba-g-back-for-revision-Revise--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 
+  1 skipped
+  2 did not run
+
+Running 4 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 01 CT-231 Contract Administrator changes the notification setting (Notification Setting → submit) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/01_CT-231 @CT-231
+[12:12:56] ct-notification-revise/02_CT-233: CT-233 Contract Approver sends the notification setting back for revision (Revise) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[12:12:56] ct-notification-revise/02_CT-233: CT-233: login 690127065209 (BPM assignee)
+[12:12:59] ct-notification-revise/02_CT-233: CT-233: Logged in as 690127065209
+[12:13:06] ct-notification-revise/02_CT-233: CT-233: NT Revise: Notification Setting CT260000000002301 is sent for revision.
+[12:13:10] ct-notification-revise/02_CT-233: Closed the TERKINI announcement
+[12:13:11] ct-notification-revise/02_CT-233: DB status CT:NT CT260000000002301: 54870 Pending Notification Setting Revision / Menunggu Penyerahan Kaji Semula Penetapan Tempoh Notifikasi (expected 54870, OK)
+[12:13:12] ct-notification-revise/02_CT-233: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 02 CT-233 Contract Approver sends the notification setting back for revision (Revise) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/02_CT-233 @CT-233 (18.5s)
+[12:13:13] ct-notification-revise/03_CT-234: CT-234 Contract Administrator resubmits the revised notification setting (Submit) — role Contract Administrator, login: account of KAT-040
+[12:13:13] ct-notification-revise/03_CT-234: CT-234: login 000011113333 (account of KAT-040)
+[12:13:15] ct-notification-revise/03_CT-234: CT-234: Logged in as 000011113333
+[12:13:23] ct-notification-revise/03_CT-234: CT-234: NT Submit: Notification Setting CT260000000002301 is successfully submitted to Contract Approver.
+[12:13:26] ct-notification-revise/03_CT-234: Closed the TERKINI announcement
+[12:13:28] ct-notification-revise/03_CT-234: DB status CT:NT CT260000000002301: 54880 Pending Notification Setting Revision Approval / Menunggu Kelulusan Kaji Semula Penetapan Tempoh Notifikasi (expected 54880, OK)
+[12:13:28] ct-notification-revise/03_CT-234: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 03 CT-234 Contract Administrator resubmits the revised notification setting (Submit) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/03_CT-234 @CT-234 (16.7s)
+[12:13:31] ct-notification-revise/04_CT-235: CT-235 Contract Approver approves the revised notification setting (Approve) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[12:13:31] ct-notification-revise/04_CT-235: CT-235: login 690127065209 (BPM assignee)
+[12:13:33] ct-notification-revise/04_CT-235: CT-235: Logged in as 690127065209
+[12:13:39] ct-notification-revise/04_CT-235: CT-235: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[12:13:41] ct-notification-revise/04_CT-235: CT-235: NT Approve: Notification Setting CT260000000002301 is approved.
+[12:13:45] ct-notification-revise/04_CT-235: Closed the TERKINI announcement
+[12:13:46] ct-notification-revise/04_CT-235: DB status CT:NT CT260000000002301: 54910 Notification Setting Approved / Penetapan Tempoh Notifikasi Diluluskan (expected 54910, OK)
+[12:13:47] ct-notification-revise/04_CT-235: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-notification-revise [EN] Notification setting revised, resubmitted and approved (54870 → 54880 → 54910) › 04 CT-235 Contract Approver approves the revised notification setting (Approve) @flow-ct-notification-revise @module-ct @lang-en @FLOW @ct-notification-revise/04_CT-235 @CT-235 (18.5s)
+
+  1 skipped
+  3 passed (1.1m)

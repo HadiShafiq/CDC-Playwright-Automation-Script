@@ -19,7 +19,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 0 | 0 | 13 | 1 | 14 |
-| CT | 210 | 23 | 0 | 153 | 11 | 23 |
+| CT | 210 | 33 | 0 | 143 | 11 | 23 |
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
@@ -186,20 +186,20 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FU | 54250 | Fulfilment Details Rejected | Maklumat Pemenuhan Ditolak | 97 (2026-10-30) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54250-Fulfilment-Details-Rejected.spec.ts) |
 | FU | 54300 | Fulfilment Details Cancelled | Maklumat Pemenuhan Dibatalkan | 175 (2026-11-11) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54300-Fulfilment-Details-Cancelled.spec.ts) |
 | FW | 54500 | Pending Amendment Without Supplemental Submission | Menunggu Penyerahan Pindaan Tanpa Kontrak Tambahan | 459 (2026-10-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FW/54500-Pending-Amendment-Without-Supplemental-Submission.spec.ts) |
-| FW | 54550 | Pending Amendment Without Supplemental Approval | Menunggu Kelulusan Pindaan Tanpa Kontrak Tambahan | 998 (2026-10-24) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FW/54550-Pending-Amendment-Without-Supplemental-Approval.spec.ts) |
-| FW | 54600 | Pending Amendment Without Supplemental Revision | Menunggu Kaji Semula Pindaan Tanpa Kontrak Tambahan | 311 (2026-10-24) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FW/54600-Pending-Amendment-Without-Supplemental-Revision.spec.ts) |
-| FW | 54650 | Pending Amendment Without Supplemental Revision Approval | Menunggu Kelulusan Kaji Semula Pindaan Tanpa Kontrak Tambahan | 286 (2026-10-24) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FW/54650-Pending-Amendment-Without-Supplemental-Revision-Approval.spec.ts) |
-| FW | 54700 | Amendment Without Supplemental Approved | Pindaan Tanpa Kontrak Tambahan Diluluskan | 815 (2026-10-24) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FW/54700-Amendment-Without-Supplemental-Approved.spec.ts) |
-| FW | 54750 | Amendment Without Supplemental Rejected | Pindaan Tanpa Kontrak Tambahan Ditolak | 77 (2026-04-21) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FW/54750-Amendment-Without-Supplemental-Rejected.spec.ts) |
+| FW | 54550 | Pending Amendment Without Supplemental Approval | Menunggu Kelulusan Pindaan Tanpa Kontrak Tambahan | 998 (2026-10-24) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FW/54550-Pending-Amendment-Without-Supplemental-Approval.spec.ts) |
+| FW | 54600 | Pending Amendment Without Supplemental Revision | Menunggu Kaji Semula Pindaan Tanpa Kontrak Tambahan | 311 (2026-10-24) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FW/54600-Pending-Amendment-Without-Supplemental-Revision.spec.ts) |
+| FW | 54650 | Pending Amendment Without Supplemental Revision Approval | Menunggu Kelulusan Kaji Semula Pindaan Tanpa Kontrak Tambahan | 286 (2026-10-24) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FW/54650-Pending-Amendment-Without-Supplemental-Revision-Approval.spec.ts) |
+| FW | 54700 | Amendment Without Supplemental Approved | Pindaan Tanpa Kontrak Tambahan Diluluskan | 815 (2026-10-24) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FW/54700-Amendment-Without-Supplemental-Approved.spec.ts) |
+| FW | 54750 | Amendment Without Supplemental Rejected | Pindaan Tanpa Kontrak Tambahan Ditolak | 77 (2026-04-21) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FW/54750-Amendment-Without-Supplemental-Rejected.spec.ts) |
 | FW | 54800 | Amendment Without Supplemental Cancelled | Pindaan Tanpa Kontrak Tambahan Dibatalkan | 90 (2026-04-20) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FW/54800-Amendment-Without-Supplemental-Cancelled.spec.ts) |
 | FW | 54900 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 1 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/FW/54900-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
 | LA | 50301 | Letter of Acceptance Verified | Surat Setuju Terima Telah Disahkan | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/ct/LA/50301-Letter-of-Acceptance-Verified.spec.ts) |
 | NT | 54850 | Pending Notification Setting Submission | Menunggu Penyerahan Penetapan Tempoh Notifikasi | 297 (2026-06-22) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/NT/54850-Pending-Notification-Setting-Submission.spec.ts) |
-| NT | 54860 | Pending Notification Setting Approval | Menunggu Kelulusan Penetapan Tempoh Notifikasi | 476 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/NT/54860-Pending-Notification-Setting-Approval.spec.ts) |
-| NT | 54870 | Pending Notification Setting Revision | Menunggu Penyerahan Kaji Semula Penetapan Tempoh Notifikasi | 196 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/NT/54870-Pending-Notification-Setting-Revision.spec.ts) |
-| NT | 54880 | Pending Notification Setting Revision Approval | Menunggu Kelulusan Kaji Semula Penetapan Tempoh Notifikasi | 185 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/NT/54880-Pending-Notification-Setting-Revision-Approval.spec.ts) |
-| NT | 54910 | Notification Setting Approved | Penetapan Tempoh Notifikasi Diluluskan | 397 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/NT/54910-Notification-Setting-Approved.spec.ts) |
-| NT | 54950 | Notification Setting Rejected | Penetapan Tempoh Notifikasi Ditolak | 38 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/NT/54950-Notification-Setting-Rejected.spec.ts) |
+| NT | 54860 | Pending Notification Setting Approval | Menunggu Kelulusan Penetapan Tempoh Notifikasi | 476 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/NT/54860-Pending-Notification-Setting-Approval.spec.ts) |
+| NT | 54870 | Pending Notification Setting Revision | Menunggu Penyerahan Kaji Semula Penetapan Tempoh Notifikasi | 196 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/NT/54870-Pending-Notification-Setting-Revision.spec.ts) |
+| NT | 54880 | Pending Notification Setting Revision Approval | Menunggu Kelulusan Kaji Semula Penetapan Tempoh Notifikasi | 185 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/NT/54880-Pending-Notification-Setting-Revision-Approval.spec.ts) |
+| NT | 54910 | Notification Setting Approved | Penetapan Tempoh Notifikasi Diluluskan | 397 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/NT/54910-Notification-Setting-Approved.spec.ts) |
+| NT | 54950 | Notification Setting Rejected | Penetapan Tempoh Notifikasi Ditolak | 38 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/NT/54950-Notification-Setting-Rejected.spec.ts) |
 | NT | 54990 | Notification Setting Cancelled | Penetapan Tempoh Notifikasi Dibatalkan | 94 (2026-01-12) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/NT/54990-Notification-Setting-Cancelled.spec.ts) |
 | PQ | 58100 | Pending Treasury Circular (PP) Central Panel Contract Creation Submission | Menunggu Penyerahan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat | 617 (2026-10-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/PQ/58100-Pending-Treasury-Circular-PP-Central-Panel-Contract-Creation.spec.ts) |
 | PQ | 58105 | Pending Treasury Circular (PP) Central Panel Contract Creation Approval | Menunggu Kelulusan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat | 587 (2026-11-17) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/PQ/58105-Pending-Treasury-Circular-PP-Central-Panel-Contract-Creation.spec.ts) |

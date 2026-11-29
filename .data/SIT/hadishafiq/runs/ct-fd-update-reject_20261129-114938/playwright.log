@@ -1,0 +1,24 @@
+
+Running 2 tests using 1 worker
+
+[11:49:49] ct-fd-update-reject/01_CT-221: CT-221 Contract Administrator submits an amendment without supplement (Amendment Without Supplement → submit) — role Contract Administrator, login: account of KAT-040
+[11:49:49] ct-fd-update-reject/01_CT-221: CT-221: login 000011113333 (account of KAT-040)
+[11:49:52] ct-fd-update-reject/01_CT-221: CT-221: Logged in as 000011113333
+[11:49:56] ct-fd-update-reject/01_CT-221: CT-221: CT260000000002301: Contract Maintenance → Amendment Without Supplement
+[11:49:57] ct-fd-update-reject/01_CT-221: CT-221: delivery / service period 62 → 63 days
+[11:50:06] ct-fd-update-reject/01_CT-221: CT-221: FW submit: Amendment Without Supplement CT260000000002301 is successfully submitted to Contract Approver.
+[11:50:09] ct-fd-update-reject/01_CT-221: Closed the TERKINI announcement
+[11:50:10] ct-fd-update-reject/01_CT-221: DB status CT:FW CT260000000002301: 54550 Pending Amendment Without Supplemental Approval / Menunggu Kelulusan Pindaan Tanpa Kontrak Tambahan (expected 54550, OK)
+[11:50:11] ct-fd-update-reject/01_CT-221: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update-reject [EN] Amendment without supplement rejected (54750) › 01 CT-221 Contract Administrator submits an amendment without supplement (Amendment Without Supplement → submit) @flow-ct-fd-update-reject @module-ct @lang-en @FLOW @ct-fd-update-reject/01_CT-221 @CT-221 (23.2s)
+[11:50:13] ct-fd-update-reject/02_CT-226: CT-226 Contract Approver rejects the amendment without supplement (Reject) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[11:50:13] ct-fd-update-reject/02_CT-226: CT-226: login 690127065209 (BPM assignee)
+[11:50:16] ct-fd-update-reject/02_CT-226: CT-226: Logged in as 690127065209
+[11:50:21] ct-fd-update-reject/02_CT-226: CT-226: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[11:50:23] ct-fd-update-reject/02_CT-226: CT-226: FW Reject: Amendment Without Supplement CT260000000002301 is rejected.
+[11:50:29] ct-fd-update-reject/02_CT-226: Closed the TERKINI announcement
+[11:50:30] ct-fd-update-reject/02_CT-226: DB status CT:FW CT260000000002301: 54750 Amendment Without Supplemental Rejected / Pindaan Tanpa Kontrak Tambahan Ditolak (expected 54750, OK)
+[11:50:30] ct-fd-update-reject/02_CT-226: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-update-reject [EN] Amendment without supplement rejected (54750) › 02 CT-226 Contract Approver rejects the amendment without supplement (Reject) @flow-ct-fd-update-reject @module-ct @lang-en @FLOW @ct-fd-update-reject/02_CT-226 @CT-226 (19.3s)
+
+  2 passed (51.6s)

@@ -1,0 +1,99 @@
+{
+  "flowRunId": "ct-notification-reject_20261129-121353",
+  "flowId": "ct-notification-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T12:13:53+08:00",
+  "updatedAt": "2026-11-29T12:14:46+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-231": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_121354",
+          "startedAt": "2026-11-29T12:14:04+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-notification-reject\\01_CT-231\\2026-11-29_121354",
+          "dbBefore": {
+            "kind": "CT:NT",
+            "docNo": "CT260000000002301",
+            "statusId": 54910
+          },
+          "endedAt": "2026-11-29T12:14:27+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Notification Setting CT260000000002301 is successfully submitted to Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "NT_SUBMITTED",
+      "db": {
+        "kind": "CT:NT",
+        "docNo": "CT260000000002301",
+        "expected": 54860,
+        "statusId": 54860,
+        "en": "Pending Notification Setting Approval",
+        "bm": "Menunggu Kelulusan Penetapan Tempoh Notifikasi",
+        "at": "2026-11-29 12:14:21",
+        "ok": true,
+        "checkedAt": "2026-11-29T12:14:27+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-236": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_121354",
+          "startedAt": "2026-11-29T12:14:30+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-notification-reject\\02_CT-236\\2026-11-29_121354",
+          "dbBefore": {
+            "kind": "CT:NT",
+            "docNo": "CT260000000002301",
+            "statusId": 54860
+          },
+          "endedAt": "2026-11-29T12:14:46+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Notification Setting CT260000000002301 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review FA\" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "NT_54950",
+      "db": {
+        "kind": "CT:NT",
+        "docNo": "CT260000000002301",
+        "expected": 54950,
+        "statusId": 54950,
+        "en": "Notification Setting Rejected",
+        "bm": "Penetapan Tempoh Notifikasi Ditolak",
+        "at": "2026-11-29 12:14:40",
+        "ok": true,
+        "checkedAt": "2026-11-29T12:14:46+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

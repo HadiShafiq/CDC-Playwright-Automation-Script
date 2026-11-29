@@ -1,16 +1,13 @@
 {
   "module": "CT",
-  "at": "2026-11-29T11:33:28+08:00",
+  "at": "2026-11-29T12:19:39+08:00",
   "dry": false,
   "sandbox": {
     "CB": null,
     "COM": null,
     "CQ": null,
-    "FS": "CT260000000002308",
-    "FT": "CT260000000002293",
     "FU": null,
-    "FW": null,
-    "NT": null,
+    "NT": "CT260000000002301",
     "PQ": null,
     "RA": null,
     "RC": null,
@@ -504,6 +501,69 @@
       "result": "OK; restored to 57750"
     },
     {
+      "wf": "FS",
+      "status": 53000,
+      "en": "Pending Suspension Submission",
+      "doc": "CT260000000002308",
+      "result": "OK; restored to 53250"
+    },
+    {
+      "wf": "FS",
+      "status": 53300,
+      "en": "Contract Suspension Cancelled",
+      "doc": "CT260000000002308",
+      "result": "OK; restored to 53250"
+    },
+    {
+      "wf": "FS",
+      "status": 53400,
+      "en": "Cancelled Due to Ministry Restructuring",
+      "doc": "CT260000000002308",
+      "result": "OK; restored to 53250"
+    },
+    {
+      "wf": "FT",
+      "status": 52000,
+      "en": "Pending Termination Submission",
+      "doc": "CT260000000002293",
+      "result": "OK; restored to 52250"
+    },
+    {
+      "wf": "FT",
+      "status": 52350,
+      "en": "Contract Termination Cancelled",
+      "doc": "CT260000000002293",
+      "result": "OK; restored to 52250"
+    },
+    {
+      "wf": "FT",
+      "status": 52400,
+      "en": "Cancelled Due to Ministry Restructuring",
+      "doc": "CT260000000002293",
+      "result": "OK; restored to 52250"
+    },
+    {
+      "wf": "FW",
+      "status": 54500,
+      "en": "Pending Amendment Without Supplemental Submission",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 54750"
+    },
+    {
+      "wf": "FW",
+      "status": 54800,
+      "en": "Amendment Without Supplemental Cancelled",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 54750"
+    },
+    {
+      "wf": "FW",
+      "status": 54900,
+      "en": "Cancelled Due to Ministry Restructuring",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 54750"
+    },
+    {
       "wf": "CB",
       "status": 55500,
       "en": "Pending Update Bank Info Submission",
@@ -684,48 +744,6 @@
       "result": "no document type mapped"
     },
     {
-      "wf": "FS",
-      "status": 53000,
-      "en": "Pending Suspension Submission",
-      "doc": "CT260000000002308",
-      "result": "OK; restored to 53250"
-    },
-    {
-      "wf": "FS",
-      "status": 53300,
-      "en": "Contract Suspension Cancelled",
-      "doc": "CT260000000002308",
-      "result": "OK; restored to 53250"
-    },
-    {
-      "wf": "FS",
-      "status": 53400,
-      "en": "Cancelled Due to Ministry Restructuring",
-      "doc": "CT260000000002308",
-      "result": "OK; restored to 53250"
-    },
-    {
-      "wf": "FT",
-      "status": 52000,
-      "en": "Pending Termination Submission",
-      "doc": "CT260000000002293",
-      "result": "OK; restored to 52250"
-    },
-    {
-      "wf": "FT",
-      "status": 52350,
-      "en": "Contract Termination Cancelled",
-      "doc": "CT260000000002293",
-      "result": "OK; restored to 52250"
-    },
-    {
-      "wf": "FT",
-      "status": 52400,
-      "en": "Cancelled Due to Ministry Restructuring",
-      "doc": "CT260000000002293",
-      "result": "OK; restored to 52250"
-    },
-    {
       "wf": "FU",
       "status": 54000,
       "en": "Pending Fulfilment Details Submission",
@@ -768,54 +786,6 @@
       "result": "no sandbox CT with a FU workflow row"
     },
     {
-      "wf": "FW",
-      "status": 54500,
-      "en": "Pending Amendment Without Supplemental Submission",
-      "result": "no sandbox CT with a FW workflow row"
-    },
-    {
-      "wf": "FW",
-      "status": 54550,
-      "en": "Pending Amendment Without Supplemental Approval",
-      "result": "no sandbox CT with a FW workflow row"
-    },
-    {
-      "wf": "FW",
-      "status": 54600,
-      "en": "Pending Amendment Without Supplemental Revision",
-      "result": "no sandbox CT with a FW workflow row"
-    },
-    {
-      "wf": "FW",
-      "status": 54650,
-      "en": "Pending Amendment Without Supplemental Revision Approval",
-      "result": "no sandbox CT with a FW workflow row"
-    },
-    {
-      "wf": "FW",
-      "status": 54700,
-      "en": "Amendment Without Supplemental Approved",
-      "result": "no sandbox CT with a FW workflow row"
-    },
-    {
-      "wf": "FW",
-      "status": 54750,
-      "en": "Amendment Without Supplemental Rejected",
-      "result": "no sandbox CT with a FW workflow row"
-    },
-    {
-      "wf": "FW",
-      "status": 54800,
-      "en": "Amendment Without Supplemental Cancelled",
-      "result": "no sandbox CT with a FW workflow row"
-    },
-    {
-      "wf": "FW",
-      "status": 54900,
-      "en": "Cancelled Due to Ministry Restructuring",
-      "result": "no sandbox CT with a FW workflow row"
-    },
-    {
       "wf": "LA",
       "status": 50301,
       "en": "Letter of Acceptance Verified",
@@ -825,43 +795,15 @@
       "wf": "NT",
       "status": 54850,
       "en": "Pending Notification Setting Submission",
-      "result": "no sandbox CT with a NT workflow row"
-    },
-    {
-      "wf": "NT",
-      "status": 54860,
-      "en": "Pending Notification Setting Approval",
-      "result": "no sandbox CT with a NT workflow row"
-    },
-    {
-      "wf": "NT",
-      "status": 54870,
-      "en": "Pending Notification Setting Revision",
-      "result": "no sandbox CT with a NT workflow row"
-    },
-    {
-      "wf": "NT",
-      "status": 54880,
-      "en": "Pending Notification Setting Revision Approval",
-      "result": "no sandbox CT with a NT workflow row"
-    },
-    {
-      "wf": "NT",
-      "status": 54910,
-      "en": "Notification Setting Approved",
-      "result": "no sandbox CT with a NT workflow row"
-    },
-    {
-      "wf": "NT",
-      "status": 54950,
-      "en": "Notification Setting Rejected",
-      "result": "no sandbox CT with a NT workflow row"
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 54950"
     },
     {
       "wf": "NT",
       "status": 54990,
       "en": "Notification Setting Cancelled",
-      "result": "no sandbox CT with a NT workflow row"
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 54950"
     },
     {
       "wf": "PQ",
