@@ -1,12 +1,9 @@
 {
   "module": "CT",
-  "at": "2026-11-29T14:44:04+08:00",
+  "at": "2026-11-29T16:24:03+08:00",
   "dry": false,
   "sandbox": {
-    "RF": "CT260000000002315",
-    "UF": "CT260000000002315",
-    "XF": "CT260000000002315",
-    "CB": null,
+    "CB": "CT260000000002315",
     "COM": null,
     "CQ": null,
     "FU": null,
@@ -617,28 +614,60 @@
       "result": "OK; restored to 59311"
     },
     {
+      "wf": "RF",
+      "status": 55000,
+      "en": "Pending Factoring Submission",
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55110"
+    },
+    {
+      "wf": "RF",
+      "status": 55160,
+      "en": "Cancelled Due to Ministry Restructuring",
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55110"
+    },
+    {
+      "wf": "UF",
+      "status": 55800,
+      "en": "Pending Update Factoring Submission",
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55910"
+    },
+    {
+      "wf": "UF",
+      "status": 55870,
+      "en": "Cancelled Due to Ministry Restructuring",
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55910"
+    },
+    {
+      "wf": "XF",
+      "status": 55200,
+      "en": "Pending Remove Factoring Submission",
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55350"
+    },
+    {
+      "wf": "XF",
+      "status": 55400,
+      "en": "Cancelled Due to Ministry Restructuring",
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55350"
+    },
+    {
       "wf": "CB",
       "status": 55500,
       "en": "Pending Update Bank Info Submission",
-      "result": "no sandbox CT with a CB workflow row"
-    },
-    {
-      "wf": "CB",
-      "status": 55550,
-      "en": "Pending Confirmation Bank Information Update",
-      "result": "no sandbox CT with a CB workflow row"
-    },
-    {
-      "wf": "CB",
-      "status": 55600,
-      "en": "Update Bank Info Completed",
-      "result": "no sandbox CT with a CB workflow row"
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55600"
     },
     {
       "wf": "CB",
       "status": 55700,
       "en": "Cancelled Due to Ministry Restructuring",
-      "result": "no sandbox CT with a CB workflow row"
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55600"
     },
     {
       "wf": "COM",
@@ -993,48 +1022,6 @@
       "status": 58850,
       "en": "Cancel Treasury Circular (PP) Rejected",
       "result": "no sandbox CX with a RC workflow row"
-    },
-    {
-      "wf": "RF",
-      "status": 55000,
-      "en": "Pending Factoring Submission",
-      "doc": "CT260000000002315",
-      "result": "OK; restored to 55110"
-    },
-    {
-      "wf": "RF",
-      "status": 55160,
-      "en": "Cancelled Due to Ministry Restructuring",
-      "doc": "CT260000000002315",
-      "result": "OK; restored to 55110"
-    },
-    {
-      "wf": "UF",
-      "status": 55800,
-      "en": "Pending Update Factoring Submission",
-      "doc": "CT260000000002315",
-      "result": "OK; restored to 55910"
-    },
-    {
-      "wf": "UF",
-      "status": 55870,
-      "en": "Cancelled Due to Ministry Restructuring",
-      "doc": "CT260000000002315",
-      "result": "OK; restored to 55910"
-    },
-    {
-      "wf": "XF",
-      "status": 55200,
-      "en": "Pending Remove Factoring Submission",
-      "doc": "CT260000000002315",
-      "result": "OK; restored to 55350"
-    },
-    {
-      "wf": "XF",
-      "status": 55400,
-      "en": "Cancelled Due to Ministry Restructuring",
-      "doc": "CT260000000002315",
-      "result": "OK; restored to 55350"
     }
   ]
 }

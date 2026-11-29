@@ -506,3 +506,32 @@ export async function endorseFactoring(ctx: StageCtx, ct: string, wf: 'RF' | 'UF
   if (st === from) throw new Error(`${wf} ${button}: still ${from} (${msgs.join(' | ') || 'no message'})`);
   return { messages: [...msgs, `${ct} ${wf} ${st}`].map(clean) };
 }
+
+/**
+ * CT-281 (CB, supplier of the contract): Request Change Bank Account → the other bank account of the company (each run
+ * switches, so a second run puts the first account back) → remarks → Submit → 55550 Pending Confirmation. CB path read
+ * 2026-11-29 from SIT (55550 → 55600); screen probed on CT260000000002315 (firstallied1234: two accounts).
+ */
+export async function requestBankChange(ctx: StageCtx, ct: string): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, 'CB');
+  if (before && [55500, 55550].includes(before)) throw new Error(`${ct} already has a bank account change in progress (CB ${before})`);
+  await openContractOption(page, ct, 'Request Change Bank Account', log);
+  await page.locator('select[id$="accountId_input"]').waitFor({ state: 'attached', timeout: 60_000 });
+  const pick = await page.evaluate(() => {
+    const s = document.querySelector('select[id$="accountId_input"]') as HTMLSelectElement;
+    const cur = s.selectedOptions[0]?.text.trim() ?? '';
+    const o = [...s.options].find((x) => x.value && !/Select One/i.test(x.text) && x.text.trim() !== cur);
+    return { id: s.id.replace(/_input$/, ''), cur, next: o?.text.trim() ?? '' };
+  });
+  if (!pick.next) throw new Error(`${ct}: the supplier has no other bank account to switch to (current ${pick.cur})`);
+  await pfSelect(page, pick.id, pick.next);
+  await pfIdle(page);
+  log(`bank account ${pick.cur} → ${pick.next}`);
+  await remark(page, 'Change of bank account (QA automation)');
+  const msgs = await pressAndConfirm(page, 'Submit', log);
+  log(`CB submit: ${msgs.join(' | ') || 'no message'}`);
+  const st = await waitLeave(page, ct, 'CB', before);
+  if (st !== 55550) throw new Error(`CB submit: ${st ?? 'none'} (expected 55550): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} CB ${st}`].map(clean) };
+}

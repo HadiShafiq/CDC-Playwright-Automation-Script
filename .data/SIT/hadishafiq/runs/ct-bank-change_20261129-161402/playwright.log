@@ -1,0 +1,69 @@
+
+Running 2 tests using 1 worker
+
+[16:14:14] ct-bank-change/01_CT-281: CT-281 Supplier requests a change of the bank account of the contract (Request Change Bank Account → submit) — role Supplier, login: Katalon default account of the step
+[16:14:14] ct-bank-change/01_CT-281: CT-281: login firstallied1234 (role user)
+[16:14:18] ct-bank-change/01_CT-281: CT-281: Logged in as firstallied1234
+[16:14:22] ct-bank-change/01_CT-281: CT-281: CT260000000002315: Contract Maintenance → Request Change Bank Account
+[16:14:23] ct-bank-change/01_CT-281: CT-281: bank account 657568568577445456/ALLIANCE INVESTMENT BANK BERHAD - SPI → 564548117277/MALAYAN BANKING BERHAD
+[16:14:24] ct-bank-change/01_CT-281: CT-281: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[16:14:25] ct-bank-change/01_CT-281: CT-281: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Record has already been updated by other user. Plea" -> Sign
+[16:14:25] ct-bank-change/01_CT-281: CT-281: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Record has already been updated by other user. Plea" -> Sign
+[16:14:27] ct-bank-change/01_CT-281: CT-281: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Record has already been updated by other user. Plea" -> Sign
+[16:14:29] ct-bank-change/01_CT-281: CT-281: CB submit: Record has already been updated by other user. Please retrieve the information again (ERR-100048) | Record has already been updated by other user. Please retrieve the information again (ERR-100048)
+[16:17:03] ct-bank-change/01_CT-281: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-bank-change [EN] Change of the contract bank account requested by the supplier and confirmed (CB 55600) › 01 CT-281 Supplier requests a change of the bank account of the contract (Request Change Bank Account → submit) @flow-ct-bank-change @module-ct @lang-en @FLOW @ct-bank-change/01_CT-281 @CT-281 (2.8m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-bank-change [EN] Change of the contract bank account requested by the supplier and confirmed (CB 55600) › 02 CT-282 Contract Administrator acknowledges the bank account change (Review CB Request → Acknowledge) @flow-ct-bank-change @module-ct @lang-en @FLOW @ct-bank-change/02_CT-282 @CT-282
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-bank-change [EN] Change of the contract bank account requested by the supplier and confirmed (CB 55600) › 01 CT-281 Supplier requests a change of the bank account of the contract (Request Change Bank Account → submit) @flow-ct-bank-change @module-ct @lang-en @FLOW @ct-bank-change/01_CT-281 @CT-281 
+
+    Error: CB submit: 55600 (expected 55550): Record has already been updated by other user. Please retrieve the information again (ERR-100048) | Record has already been updated by other user. Please retrieve the information again (ERR-100048)
+
+       at ..\support\modules\ct\maintenance.ts:535
+
+      533 |   log(`CB submit: ${msgs.join(' | ') || 'no message'}`);
+      534 |   const st = await waitLeave(page, ct, 'CB', before);
+    > 535 |   if (st !== 55550) throw new Error(`CB submit: ${st ?? 'none'} (expected 55550): ${msgs.join(' | ') || 'no message'}`);
+          |                           ^
+      536 |   return { messages: [...msgs, `${ct} CB ${st}`].map(clean) };
+      537 | }
+      538 |
+        at requestBankChange (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:535:27)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_161403\flows-en-ct.flow-ct-bank-c-d48f0-ange-Bank-Account-→-submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_161403\flows-en-ct.flow-ct-bank-c-d48f0-ange-Bank-Account-→-submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-bank-change [EN] Change of the contract bank account requested by the supplier and confirmed (CB 55600) › 01 CT-281 Supplier requests a change of the bank account of the contract (Request Change Bank Account → submit) @flow-ct-bank-change @module-ct @lang-en @FLOW @ct-bank-change/01_CT-281 @CT-281 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[16:18:34] ct-bank-change/01_CT-281: CT-281 Supplier requests a change of the bank account of the contract (Request Change Bank Account → submit) — role Supplier, login: Katalon default account of the step
+[16:18:34] ct-bank-change/01_CT-281: CT-281: login firstallied1234 (role user)
+[16:18:38] ct-bank-change/01_CT-281: CT-281: Logged in as firstallied1234
+[16:18:42] ct-bank-change/01_CT-281: CT-281: CT260000000002315: Contract Maintenance → Request Change Bank Account
+[16:18:43] ct-bank-change/01_CT-281: CT-281: bank account 657568568577445456/ALLIANCE INVESTMENT BANK BERHAD - SPI → 564548117277/MALAYAN BANKING BERHAD
+[16:18:44] ct-bank-change/01_CT-281: CT-281: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[16:18:51] ct-bank-change/01_CT-281: CT-281: CB submit: Change Of Supplier Bank Account for contract CT260000000002315 is successfully submitted for acknowledgment.
+[16:18:55] ct-bank-change/01_CT-281: Closed the TERKINI announcement
+[16:18:56] ct-bank-change/01_CT-281: DB status CT:CB CT260000000002315: 55550 Pending Confirmation Bank Information Update / Menunggu Pengesahan Kemaskini Maklumat Bank (expected 55550, OK)
+[16:18:57] ct-bank-change/01_CT-281: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-bank-change [EN] Change of the contract bank account requested by the supplier and confirmed (CB 55600) › 01 CT-281 Supplier requests a change of the bank account of the contract (Request Change Bank Account → submit) @flow-ct-bank-change @module-ct @lang-en @FLOW @ct-bank-change/01_CT-281 @CT-281 (24.1s)
+[16:18:58] ct-bank-change/02_CT-282: CT-282 Contract Administrator acknowledges the bank account change (Review CB Request → Acknowledge) — role Contract Administrator, login: account of KAT-040
+[16:18:58] ct-bank-change/02_CT-282: CT-282: login 000011113333 (account of KAT-040)
+[16:19:02] ct-bank-change/02_CT-282: CT-282: Logged in as 000011113333
+[16:19:08] ct-bank-change/02_CT-282: CT-282: CB Acknowledge: Change Of Supplier Bank Account for contract CT260000000002315 is acknowledged.
+[16:19:12] ct-bank-change/02_CT-282: Closed the TERKINI announcement
+[16:19:13] ct-bank-change/02_CT-282: DB status CT:CB CT260000000002315: 55600 Update Bank Info Completed / Kemaskini Maklumat Bank Selesai (expected 55600, OK)
+[16:19:13] ct-bank-change/02_CT-282: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-bank-change [EN] Change of the contract bank account requested by the supplier and confirmed (CB 55600) › 02 CT-282 Contract Administrator acknowledges the bank account change (Review CB Request → Acknowledge) @flow-ct-bank-change @module-ct @lang-en @FLOW @ct-bank-change/02_CT-282 @CT-282 (16.7s)
+
+  2 passed (54.6s)

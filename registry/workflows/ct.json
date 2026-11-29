@@ -2059,6 +2059,74 @@
           "evidence": "XF path 55250 → 55300 / 55260 → 55350 / 55310 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
         }
       }
+    },
+    "CT-281": {
+      "title": "Supplier requests a change of the bank account of the contract (Request Change Bank Account → submit)",
+      "role": "Supplier",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts requestBankChange — screen probed 2026-11-29 (CT260000000002315, firstallied1234)",
+      "instructions": "Supplier: Contract Maintenance → contract → Option → Request Change Bank Account → the other account → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CB_SUBMITTED",
+        "description": "CB at 55550 Pending Confirmation Bank Information Update",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 CB → 55550 (\"Change Of Supplier Bank Account … successfully submitted for acknowledgment\"; Maybank → Alliance Investment Bank); task Review CB Request → 000011113333",
+        "db": {
+          "kind": "CT:CB",
+          "statusId": 55550,
+          "en": "Pending Confirmation Bank Information Update",
+          "bm": "Menunggu Pengesahan Kemaskini Maklumat Bank",
+          "evidence": "SIT CB paths (e.g. doc 99572, 2025-07-25): 55550 → 55600"
+        }
+      }
+    },
+    "CT-282": {
+      "title": "Contract Administrator acknowledges the bank account change (Review CB Request → Acknowledge)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction — screen probed 2026-11-29 (Acknowledge only, no reject)",
+      "instructions": "My Task \"Review CB Request\" → remarks → Acknowledge.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CB_COMPLETED",
+        "description": "CB at 55600 Update Bank Info Completed",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 CB 55550 → 55600 twice (Maybank → Alliance → Maybank, runs ct-bank-change 20261129); a new request straight after a completed one was refused once ERR-100048 \"Record has already been updated by other user\" (nothing saved), the retry passed",
+        "db": {
+          "kind": "CT:CB",
+          "statusId": 55600,
+          "en": "Update Bank Info Completed",
+          "bm": "Kemaskini Maklumat Bank Selesai",
+          "evidence": "SIT CB paths 55550 → 55600"
+        }
+      }
     }
   },
   "flows": [
@@ -2375,6 +2443,17 @@
         "CT-271",
         "CT-272",
         "CT-277"
+      ]
+    },
+    {
+      "id": "ct-bank-change",
+      "submodule": "maintenance",
+      "title": "Change of the contract bank account requested by the supplier and confirmed (CB 55600)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 CB 55550 → 55600 (run twice: the second run put the original Maybank account back).",
+      "steps": [
+        "CT-281",
+        "CT-282"
       ]
     }
   ]

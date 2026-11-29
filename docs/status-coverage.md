@@ -19,7 +19,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 0 | 0 | 13 | 1 | 14 |
-| CT | 210 | 56 | 0 | 120 | 11 | 23 |
+| CT | 210 | 58 | 0 | 118 | 11 | 23 |
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
@@ -95,8 +95,8 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | AC | 56980 | Pending Final Agreement Revision Cancelled | Menunggu Kaji Semula Perjanjian Dibatalkan | 2 (2021-02-27) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/AC/56980-Pending-Final-Agreement-Revision-Cancelled.spec.ts) |
 | AC | 56985 | Pending Final Agreement Revision Approval Cancelled | Menunggu Kelulusan Kaji Semula  Perjanjian Dibatalkan | 4 (2021-02-27) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/AC/56985-Pending-Final-Agreement-Revision-Approval-Cancelled.spec.ts) |
 | CB | 55500 | Pending Update Bank Info Submission | Menunggu Penyerahan Kemaskini Maklumat Bank | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/ct/CB/55500-Pending-Update-Bank-Info-Submission.spec.ts) |
-| CB | 55550 | Pending Confirmation Bank Information Update | Menunggu Pengesahan Kemaskini Maklumat Bank | 50 (2026-10-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CB/55550-Pending-Confirmation-Bank-Information-Update.spec.ts) |
-| CB | 55600 | Update Bank Info Completed | Kemaskini Maklumat Bank Selesai | 44 (2025-07-25) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CB/55600-Update-Bank-Info-Completed.spec.ts) |
+| CB | 55550 | Pending Confirmation Bank Information Update | Menunggu Pengesahan Kemaskini Maklumat Bank | 50 (2026-10-16) | FLOW | [flow](../tests/data-prep/en/by-status/ct/CB/55550-Pending-Confirmation-Bank-Information-Update.spec.ts) |
+| CB | 55600 | Update Bank Info Completed | Kemaskini Maklumat Bank Selesai | 44 (2025-07-25) | FLOW | [flow](../tests/data-prep/en/by-status/ct/CB/55600-Update-Bank-Info-Completed.spec.ts) |
 | CB | 55700 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 1 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/CB/55700-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
 | COM | 59000 | Pending Contract Owner Submission | Menunggu Penyerahan Pemilik Kontrak | 53 (2026-02-01) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/COM/59000-Pending-Contract-Owner-Submission.spec.ts) |
 | COM | 59200 | Contract Owner Management Completed | Pengurusan Pemilik Kontrak Selesai | 87 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/COM/59200-Contract-Owner-Management-Completed.spec.ts) |

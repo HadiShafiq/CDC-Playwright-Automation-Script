@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-11-29T15:29:14+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 94 of our documents, 425 simulations. Do not edit by hand.
+Generated 2026-11-29T16:28:06+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 94 of our documents, 427 simulations. Do not edit by hand.
 
-**Proven: 540/804 (67.2%)** = 170 real runs + 370 simulated.
+**Proven: 544/804 (67.7%)** = 172 real runs + 372 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
-| CT | 210 | 57 | 90 | 0 | 55 | 1 | 7 | 0 |
+| CT | 210 | 59 | 92 | 0 | 53 | 0 | 6 | 0 |
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | SC | 308 | 64 | 141 | 0 | 48 | 13 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 170 | 370 | 0 | 132 | 20 | 107 | 5 |
+| **All** | 804 | 172 | 372 | 0 | 130 | 19 | 106 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -92,10 +92,10 @@ Generated 2026-11-29T15:29:14+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | AC | 56975 | Pending Final Agreement Approval Cancelled | SIMULATED | CT260000000002301 |
 | AC | 56980 | Pending Final Agreement Revision Cancelled | SIMULATED | CT260000000002301 |
 | AC | 56985 | Pending Final Agreement Revision Approval Cancelled | SIMULATED | CT260000000002301 |
-| CB | 55500 | Pending Update Bank Info Submission | CANNOT_NEVER_USED |  |
-| CB | 55550 | Pending Confirmation Bank Information Update | OPEN_NO_FLOW |  |
-| CB | 55600 | Update Bank Info Completed | OPEN_NO_FLOW |  |
-| CB | 55700 | Cancelled Due to Ministry Restructuring | OPEN_SYSTEM |  |
+| CB | 55500 | Pending Update Bank Info Submission | SIMULATED | CT260000000002315 |
+| CB | 55550 | Pending Confirmation Bank Information Update | RUN | CT260000000002315 |
+| CB | 55600 | Update Bank Info Completed | RUN | CT260000000002315 |
+| CB | 55700 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002315 |
 | COM | 59000 | Pending Contract Owner Submission | OPEN_NO_FLOW |  |
 | COM | 59200 | Contract Owner Management Completed | OPEN_NO_FLOW |  |
 | COM | 59250 | Contract Owner Management Cancelled | OPEN_NO_FLOW |  |

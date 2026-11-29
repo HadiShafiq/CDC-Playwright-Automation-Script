@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T15:29:14+08:00",
+ "at": "2026-11-29T16:28:06+08:00",
  "rows": [
   {
    "module": "CD",
@@ -493,26 +493,26 @@
    "statusId": 55500,
    "en": "Pending Update Bank Info Submission",
    "class": "NEVER_USED",
-   "state": "CANNOT_NEVER_USED",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "CT260000000002315"
   },
   {
    "module": "CT",
    "docType": "CB",
    "statusId": 55550,
    "en": "Pending Confirmation Bank Information Update",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "CT260000000002315"
   },
   {
    "module": "CT",
    "docType": "CB",
    "statusId": 55600,
    "en": "Update Bank Info Completed",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "CT260000000002315"
   },
   {
    "module": "CT",
@@ -520,8 +520,8 @@
    "statusId": 55700,
    "en": "Cancelled Due to Ministry Restructuring",
    "class": "SYSTEM",
-   "state": "OPEN_SYSTEM",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "CT260000000002315"
   },
   {
    "module": "CT",

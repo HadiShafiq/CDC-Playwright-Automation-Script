@@ -1,0 +1,99 @@
+{
+  "flowRunId": "ct-bank-change_20261129-161035",
+  "flowId": "ct-bank-change",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T16:10:35+08:00",
+  "updatedAt": "2026-11-29T16:13:53+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002315"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-281": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_161037",
+          "startedAt": "2026-11-29T16:10:52+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-bank-change\\01_CT-281\\2026-11-29_161037",
+          "dbBefore": {
+            "kind": "CT:CB",
+            "docNo": "CT260000000002315",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T16:11:13+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Change Of Supplier Bank Account for contract CT260000000002315 is successfully submitted for acknowledgment."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CB_SUBMITTED",
+      "db": {
+        "kind": "CT:CB",
+        "docNo": "CT260000000002315",
+        "expected": 55550,
+        "statusId": 55550,
+        "en": "Pending Confirmation Bank Information Update",
+        "bm": "Menunggu Pengesahan Kemaskini Maklumat Bank",
+        "at": "2026-11-29 16:11:07",
+        "ok": true,
+        "checkedAt": "2026-11-29T16:11:13+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-282": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_161328",
+          "startedAt": "2026-11-29T16:13:36+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-bank-change\\02_CT-282\\2026-11-29_161328",
+          "dbBefore": {
+            "kind": "CT:CB",
+            "docNo": "CT260000000002315",
+            "statusId": 55550
+          },
+          "endedAt": "2026-11-29T16:13:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Change Of Supplier Bank Account for contract CT260000000002315 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "CB_COMPLETED",
+      "db": {
+        "kind": "CT:CB",
+        "docNo": "CT260000000002315",
+        "expected": 55600,
+        "statusId": 55600,
+        "en": "Update Bank Info Completed",
+        "bm": "Kemaskini Maklumat Bank Selesai",
+        "at": "2026-11-29 16:13:47",
+        "ok": true,
+        "checkedAt": "2026-11-29T16:13:53+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

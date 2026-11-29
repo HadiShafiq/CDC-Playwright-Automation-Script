@@ -16,7 +16,7 @@ import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
-import { ackFactoring, changeFactoring, ctTaskAction, endorseFactoring, recordTerminationNotice, removeContractAdmin, requestContractAdmin, requestFactoring, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
+import { ackFactoring, changeFactoring, ctTaskAction, endorseFactoring, recordTerminationNotice, removeContractAdmin, requestBankChange, requestContractAdmin, requestFactoring, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
 
 /**
  * Typed step functions for steps that have no Katalon script ("automation": "module" in registry/workflows/*.json).
@@ -240,6 +240,9 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   // Endorse RF: the approver chosen at Ack RF (Hashmuddin Bin Mohammad = 580401035583); task keyed on the LA number
   'CT-253': { loginAs: '580401035583', run: async (ctx) => endorseFactoring(ctx, need(ctx, 'CT'), 'RF', 'Approve', 55100) },
   'CT-257': { loginAs: '580401035583', run: async (ctx) => endorseFactoring(ctx, need(ctx, 'CT'), 'RF', 'Reject', 55100) },
+  // bank account change (CB): requested by the supplier
+  'CT-281': { loginAs: 'firstallied1234', run: async (ctx) => requestBankChange(ctx, need(ctx, 'CT')) },
+  'CT-282': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'CB', 'Acknowledge', 55550) },
   // factoring UF
   'CT-261': { loginAs: 'firstallied1234', run: async (ctx) => changeFactoring(ctx, need(ctx, 'CT'), 'UF') },
   'CT-262': { run: async (ctx) => ackFactoring(ctx, need(ctx, 'CT'), 'Acknowledge', 'UF') },
