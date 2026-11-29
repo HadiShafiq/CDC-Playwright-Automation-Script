@@ -1,0 +1,34 @@
+
+Running 3 tests using 1 worker
+
+[13:44:50] ct-factoring-update-reject/01_CT-261: CT-261 Supplier submits the factoring update (Factoring Update → submit) — role Supplier, login: Katalon default account of the step
+[13:44:50] ct-factoring-update-reject/01_CT-261: CT-261: login firstallied1234 (role user)
+[13:44:54] ct-factoring-update-reject/01_CT-261: CT-261: Logged in as firstallied1234
+[13:44:58] ct-factoring-update-reject/01_CT-261: CT-261: CT260000000002315: Contract Maintenance → Factoring Update
+[13:44:59] ct-factoring-update-reject/01_CT-261: CT-261: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[13:45:06] ct-factoring-update-reject/01_CT-261: CT-261: UF submit: Update Factoring LA260000000004240 is successfully submitted for acknowledgment.
+[13:45:10] ct-factoring-update-reject/01_CT-261: Closed the TERKINI announcement
+[13:45:11] ct-factoring-update-reject/01_CT-261: DB status CT:UF CT260000000002315: 55850 Pending Update Factoring Acknowledgement / Menunggu Pengesahan Kemaskini Pemfaktoran (expected 55850, OK)
+[13:45:12] ct-factoring-update-reject/01_CT-261: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-update-reject [EN] Factoring update rejected by the approver (UF 55910) › 01 CT-261 Supplier submits the factoring update (Factoring Update → submit) @flow-ct-factoring-update-reject @module-ct @lang-en @FLOW @ct-factoring-update-reject/01_CT-261 @CT-261 (23.0s)
+[13:45:13] ct-factoring-update-reject/02_CT-262: CT-262 Contract Administrator acknowledges the factoring update (Acknowledge) — role Contract Administrator, login: account of KAT-040
+[13:45:13] ct-factoring-update-reject/02_CT-262: CT-262: login 000011113333 (account of KAT-040)
+[13:45:16] ct-factoring-update-reject/02_CT-262: CT-262: Logged in as 000011113333
+[13:45:23] ct-factoring-update-reject/02_CT-262: CT-262: selected approver: Hashmuddin Bin Mohammad (server requests during the transfer: 0)
+[13:45:25] ct-factoring-update-reject/02_CT-262: CT-262: Ack UF Acknowledge: Update Factoring LA260000000004240 is acknowledged.
+[13:45:30] ct-factoring-update-reject/02_CT-262: Closed the TERKINI announcement
+[13:45:31] ct-factoring-update-reject/02_CT-262: DB status CT:UF CT260000000002315: 55900 Pending Update Factoring Approval / Menunggu Kelulusan Kemaskini Pemfaktoran (expected 55900, OK)
+[13:45:32] ct-factoring-update-reject/02_CT-262: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-update-reject [EN] Factoring update rejected by the approver (UF 55910) › 02 CT-262 Contract Administrator acknowledges the factoring update (Acknowledge) @flow-ct-factoring-update-reject @module-ct @lang-en @FLOW @ct-factoring-update-reject/02_CT-262 @CT-262 (20.2s)
+[13:45:33] ct-factoring-update-reject/03_CT-267: CT-267 Approver rejects the factoring update (Reject) — role Factoring approver, login: Katalon default account of the step
+[13:45:33] ct-factoring-update-reject/03_CT-267: CT-267: login 580401035583 (role user)
+[13:45:36] ct-factoring-update-reject/03_CT-267: CT-267: Logged in as 580401035583
+[13:45:42] ct-factoring-update-reject/03_CT-267: CT-267: factoring clause ticked: 1
+[13:45:43] ct-factoring-update-reject/03_CT-267: CT-267: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[13:45:45] ct-factoring-update-reject/03_CT-267: CT-267: UF Reject: Update Factoring LA260000000004240 is rejected.
+[13:45:49] ct-factoring-update-reject/03_CT-267: Closed the TERKINI announcement
+[13:45:50] ct-factoring-update-reject/03_CT-267: DB status CT:UF CT260000000002315: 55910 Update Factoring Rejected / Kemaskini Pemfaktoran Ditolak (expected 55910, OK)
+[13:45:51] ct-factoring-update-reject/03_CT-267: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-update-reject [EN] Factoring update rejected by the approver (UF 55910) › 03 CT-267 Approver rejects the factoring update (Reject) @flow-ct-factoring-update-reject @module-ct @lang-en @FLOW @ct-factoring-update-reject/03_CT-267 @CT-267 (19.5s)
+
+  3 passed (1.2m)

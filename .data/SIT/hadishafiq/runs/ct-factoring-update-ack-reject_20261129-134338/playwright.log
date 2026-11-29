@@ -1,0 +1,23 @@
+
+Running 2 tests using 1 worker
+
+[13:43:51] ct-factoring-update-ack-reject/01_CT-261: CT-261 Supplier submits the factoring update (Factoring Update → submit) — role Supplier, login: Katalon default account of the step
+[13:43:51] ct-factoring-update-ack-reject/01_CT-261: CT-261: login firstallied1234 (role user)
+[13:43:54] ct-factoring-update-ack-reject/01_CT-261: CT-261: Logged in as firstallied1234
+[13:43:58] ct-factoring-update-ack-reject/01_CT-261: CT-261: CT260000000002315: Contract Maintenance → Factoring Update
+[13:44:00] ct-factoring-update-ack-reject/01_CT-261: CT-261: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[13:44:07] ct-factoring-update-ack-reject/01_CT-261: CT-261: UF submit: Update Factoring LA260000000004240 is successfully submitted for acknowledgment.
+[13:44:10] ct-factoring-update-ack-reject/01_CT-261: Closed the TERKINI announcement
+[13:44:11] ct-factoring-update-ack-reject/01_CT-261: DB status CT:UF CT260000000002315: 55850 Pending Update Factoring Acknowledgement / Menunggu Pengesahan Kemaskini Pemfaktoran (expected 55850, OK)
+[13:44:12] ct-factoring-update-ack-reject/01_CT-261: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-update-ack-reject [EN] Factoring update rejected at acknowledgement (UF 55860) › 01 CT-261 Supplier submits the factoring update (Factoring Update → submit) @flow-ct-factoring-update-ack-reject @module-ct @lang-en @FLOW @ct-factoring-update-ack-reject/01_CT-261 @CT-261 (22.6s)
+[13:44:14] ct-factoring-update-ack-reject/02_CT-266: CT-266 Contract Administrator rejects the factoring update at acknowledgement (Reject) — role Contract Administrator, login: account of KAT-040
+[13:44:14] ct-factoring-update-ack-reject/02_CT-266: CT-266: login 000011113333 (account of KAT-040)
+[13:44:17] ct-factoring-update-ack-reject/02_CT-266: CT-266: Logged in as 000011113333
+[13:44:24] ct-factoring-update-ack-reject/02_CT-266: CT-266: Ack UF Reject: Update Factoring LA260000000004240 is rejected.
+[13:44:28] ct-factoring-update-ack-reject/02_CT-266: Closed the TERKINI announcement
+[13:44:29] ct-factoring-update-ack-reject/02_CT-266: DB status CT:UF CT260000000002315: 55860 Update Factoring Acknowledgement Rejected / Pengesahan Kemaskini Pemfaktoran Ditolak (expected 55860, OK)
+[13:44:29] ct-factoring-update-ack-reject/02_CT-266: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-update-ack-reject [EN] Factoring update rejected at acknowledgement (UF 55860) › 02 CT-266 Contract Administrator rejects the factoring update at acknowledgement (Reject) @flow-ct-factoring-update-ack-reject @module-ct @lang-en @FLOW @ct-factoring-update-ack-reject/02_CT-266 @CT-266 (17.1s)
+
+  2 passed (49.8s)

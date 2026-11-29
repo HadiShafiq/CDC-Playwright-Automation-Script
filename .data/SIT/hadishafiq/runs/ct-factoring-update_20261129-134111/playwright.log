@@ -1,0 +1,35 @@
+
+Running 3 tests using 1 worker
+
+[13:41:25] ct-factoring-update/01_CT-261: Waiting for memory before CT-261: 0.8 GB free, need 1.2 GB
+[13:42:26] ct-factoring-update/01_CT-261: CT-261 Supplier submits the factoring update (Factoring Update → submit) — role Supplier, login: Katalon default account of the step
+[13:42:26] ct-factoring-update/01_CT-261: CT-261: login firstallied1234 (role user)
+[13:42:29] ct-factoring-update/01_CT-261: CT-261: Logged in as firstallied1234
+[13:42:33] ct-factoring-update/01_CT-261: CT-261: CT260000000002315: Contract Maintenance → Factoring Update
+[13:42:35] ct-factoring-update/01_CT-261: CT-261: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[13:42:42] ct-factoring-update/01_CT-261: CT-261: UF submit: Update Factoring LA260000000004240 is successfully submitted for acknowledgment.
+[13:42:46] ct-factoring-update/01_CT-261: Closed the TERKINI announcement
+[13:42:47] ct-factoring-update/01_CT-261: DB status CT:UF CT260000000002315: 55850 Pending Update Factoring Acknowledgement / Menunggu Pengesahan Kemaskini Pemfaktoran (expected 55850, OK)
+[13:42:48] ct-factoring-update/01_CT-261: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-update [EN] Factoring update acknowledged and endorsed (UF 55950) › 01 CT-261 Supplier submits the factoring update (Factoring Update → submit) @flow-ct-factoring-update @module-ct @lang-en @FLOW @ct-factoring-update/01_CT-261 @CT-261 (1.4m)
+[13:42:49] ct-factoring-update/02_CT-262: CT-262 Contract Administrator acknowledges the factoring update (Acknowledge) — role Contract Administrator, login: account of KAT-040
+[13:42:49] ct-factoring-update/02_CT-262: CT-262: login 000011113333 (account of KAT-040)
+[13:42:53] ct-factoring-update/02_CT-262: CT-262: Logged in as 000011113333
+[13:43:00] ct-factoring-update/02_CT-262: CT-262: selected approver: Hashmuddin Bin Mohammad (server requests during the transfer: 0)
+[13:43:02] ct-factoring-update/02_CT-262: CT-262: Ack UF Acknowledge: Update Factoring LA260000000004240 is acknowledged.
+[13:43:06] ct-factoring-update/02_CT-262: Closed the TERKINI announcement
+[13:43:07] ct-factoring-update/02_CT-262: DB status CT:UF CT260000000002315: 55900 Pending Update Factoring Approval / Menunggu Kelulusan Kemaskini Pemfaktoran (expected 55900, OK)
+[13:43:08] ct-factoring-update/02_CT-262: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-update [EN] Factoring update acknowledged and endorsed (UF 55950) › 02 CT-262 Contract Administrator acknowledges the factoring update (Acknowledge) @flow-ct-factoring-update @module-ct @lang-en @FLOW @ct-factoring-update/02_CT-262 @CT-262 (19.7s)
+[13:43:10] ct-factoring-update/03_CT-263: CT-263 Approver endorses the factoring update (Approve) — role Factoring approver, login: Katalon default account of the step
+[13:43:10] ct-factoring-update/03_CT-263: CT-263: login 580401035583 (role user)
+[13:43:13] ct-factoring-update/03_CT-263: CT-263: Logged in as 580401035583
+[13:43:19] ct-factoring-update/03_CT-263: CT-263: factoring clause ticked: 1
+[13:43:19] ct-factoring-update/03_CT-263: CT-263: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[13:43:22] ct-factoring-update/03_CT-263: CT-263: UF Approve: Update Factoring LA260000000004240 is approved.
+[13:43:26] ct-factoring-update/03_CT-263: Closed the TERKINI announcement
+[13:43:29] ct-factoring-update/03_CT-263: DB status CT:UF CT260000000002315: 55950 Update Factoring Approved / Kemaskini Pemfaktoran Diluluskan (expected 55950, OK)
+[13:43:30] ct-factoring-update/03_CT-263: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-update [EN] Factoring update acknowledged and endorsed (UF 55950) › 03 CT-263 Approver endorses the factoring update (Approve) @flow-ct-factoring-update @module-ct @lang-en @FLOW @ct-factoring-update/03_CT-263 @CT-263 (22.2s)
+
+  3 passed (2.3m)

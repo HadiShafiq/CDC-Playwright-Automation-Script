@@ -1,0 +1,37 @@
+
+Running 3 tests using 1 worker
+
+[13:49:34] ct-factoring-removal/01_CT-271: Waiting for memory before CT-271: 1.0 GB free, need 1.2 GB
+[13:50:05] ct-factoring-removal/01_CT-271: CT-271 Supplier submits the factoring removal (Remove Factoring → submit) — role Supplier, login: Katalon default account of the step
+[13:50:05] ct-factoring-removal/01_CT-271: CT-271: login firstallied1234 (role user)
+[13:50:08] ct-factoring-removal/01_CT-271: CT-271: Logged in as firstallied1234
+[13:50:12] ct-factoring-removal/01_CT-271: CT-271: CT260000000002315: Contract Maintenance → Remove Factoring
+[13:50:14] ct-factoring-removal/01_CT-271: CT-271: upload File_pdf_for_testing.pdf via dialog: no message
+[13:50:15] ct-factoring-removal/01_CT-271: CT-271: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[13:50:22] ct-factoring-removal/01_CT-271: CT-271: XF submit: Remove Factoring LA260000000004240 is successfully submitted for acknowledgment.
+[13:50:25] ct-factoring-removal/01_CT-271: Closed the TERKINI announcement
+[13:50:26] ct-factoring-removal/01_CT-271: DB status CT:XF CT260000000002315: 55250 Pending Remove Factoring Acknowledgement / Menunggu Pengesahan Pembatalan Pemfaktoran (expected 55250, OK)
+[13:50:27] ct-factoring-removal/01_CT-271: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-removal [EN] Factoring removal acknowledged and endorsed (XF 55350) › 01 CT-271 Supplier submits the factoring removal (Remove Factoring → submit) @flow-ct-factoring-removal @module-ct @lang-en @FLOW @ct-factoring-removal/01_CT-271 @CT-271 (53.8s)
+[13:50:27] ct-factoring-removal/02_CT-272: Waiting for memory before CT-272: 1.1 GB free, need 1.2 GB
+[13:51:29] ct-factoring-removal/02_CT-272: CT-272 Contract Administrator acknowledges the factoring removal (Acknowledge) — role Contract Administrator, login: account of KAT-040
+[13:51:29] ct-factoring-removal/02_CT-272: CT-272: login 000011113333 (account of KAT-040)
+[13:51:31] ct-factoring-removal/02_CT-272: CT-272: Logged in as 000011113333
+[13:51:39] ct-factoring-removal/02_CT-272: CT-272: Ack XF Acknowledge: Remove Factoring LA260000000004240 is acknowledged.
+[13:51:43] ct-factoring-removal/02_CT-272: Closed the TERKINI announcement
+[13:51:44] ct-factoring-removal/02_CT-272: DB status CT:XF CT260000000002315: 55300 Pending Remove Factoring Approval / Menunggu Kelulusan Pembatalan Pemfaktoran (expected 55300, OK)
+[13:51:45] ct-factoring-removal/02_CT-272: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-removal [EN] Factoring removal acknowledged and endorsed (XF 55350) › 02 CT-272 Contract Administrator acknowledges the factoring removal (Acknowledge) @flow-ct-factoring-removal @module-ct @lang-en @FLOW @ct-factoring-removal/02_CT-272 @CT-272 (1.3m)
+[13:51:45] ct-factoring-removal/03_CT-273: Waiting for memory before CT-273: 1.1 GB free, need 1.2 GB
+[13:52:16] ct-factoring-removal/03_CT-273: CT-273 Approver endorses the factoring removal (Approve) — role Factoring approver, login: Katalon default account of the step
+[13:52:16] ct-factoring-removal/03_CT-273: CT-273: login 580401035583 (role user)
+[13:52:19] ct-factoring-removal/03_CT-273: CT-273: Logged in as 580401035583
+[13:52:25] ct-factoring-removal/03_CT-273: CT-273: factoring clause ticked: 0
+[13:52:25] ct-factoring-removal/03_CT-273: CT-273: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[13:52:27] ct-factoring-removal/03_CT-273: CT-273: XF Approve: Remove Factoring LA260000000004240 is approved.
+[13:52:31] ct-factoring-removal/03_CT-273: Closed the TERKINI announcement
+[13:52:32] ct-factoring-removal/03_CT-273: DB status CT:XF CT260000000002315: 55350 Remove Factoring Approved / Pembatalan Pemfaktoran Diluluskan (expected 55350, OK)
+[13:52:33] ct-factoring-removal/03_CT-273: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-removal [EN] Factoring removal acknowledged and endorsed (XF 55350) › 03 CT-273 Approver endorses the factoring removal (Approve) @flow-ct-factoring-removal @module-ct @lang-en @FLOW @ct-factoring-removal/03_CT-273 @CT-273 (48.0s)
+
+  3 passed (3.2m)

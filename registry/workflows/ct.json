@@ -1709,6 +1709,344 @@
           "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Endorse RF 580401035583 → 55150"
         }
       }
+    },
+    "CT-261": {
+      "title": "Supplier submits the factoring update (Factoring Update → submit)",
+      "role": "Supplier",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Supplier: Contract Maintenance → Factoring Update → new reference no., agree → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "UF_SUBMITTED",
+        "description": "UF → 55850 Pending Update Factoring Acknowledgement",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:UF",
+          "statusId": 55850,
+          "en": "Pending Update Factoring Acknowledgement",
+          "bm": "Menunggu Pengesahan Kemaskini Pemfaktoran",
+          "evidence": "UF path 55850 → 55900 / 55860 → 55950 / 55910 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
+    },
+    "CT-262": {
+      "title": "Contract Administrator acknowledges the factoring update (Acknowledge)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Ack task on the LA number → approver (double-click) → Acknowledge.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "UF_55900",
+        "description": "UF → 55900 Pending Update Factoring Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:UF",
+          "statusId": 55900,
+          "en": "Pending Update Factoring Approval",
+          "bm": "Menunggu Kelulusan Kemaskini Pemfaktoran",
+          "evidence": "UF path 55850 → 55900 / 55860 → 55950 / 55910 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
+    },
+    "CT-263": {
+      "title": "Approver endorses the factoring update (Approve)",
+      "role": "Factoring approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Endorse task on the LA number → factoring clause → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "UF_55950",
+        "description": "UF → 55950 Update Factoring Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:UF",
+          "statusId": 55950,
+          "en": "Update Factoring Approved",
+          "bm": "Kemaskini Pemfaktoran Diluluskan",
+          "evidence": "UF path 55850 → 55900 / 55860 → 55950 / 55910 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
+    },
+    "CT-266": {
+      "title": "Contract Administrator rejects the factoring update at acknowledgement (Reject)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Ack task on the LA number → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "UF_55860",
+        "description": "UF → 55860 Update Factoring Acknowledgement Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:UF",
+          "statusId": 55860,
+          "en": "Update Factoring Acknowledgement Rejected",
+          "bm": "Pengesahan Kemaskini Pemfaktoran Ditolak",
+          "evidence": "UF path 55850 → 55900 / 55860 → 55950 / 55910 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
+    },
+    "CT-267": {
+      "title": "Approver rejects the factoring update (Reject)",
+      "role": "Factoring approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Endorse task on the LA number → factoring clause → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "UF_55910",
+        "description": "UF → 55910 Update Factoring Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:UF",
+          "statusId": 55910,
+          "en": "Update Factoring Rejected",
+          "bm": "Kemaskini Pemfaktoran Ditolak",
+          "evidence": "UF path 55850 → 55900 / 55860 → 55950 / 55910 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
+    },
+    "CT-271": {
+      "title": "Supplier submits the factoring removal (Remove Factoring → submit)",
+      "role": "Supplier",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Supplier: Contract Maintenance → Remove Factoring → removal letter copy → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "XF_SUBMITTED",
+        "description": "XF → 55250 Pending Remove Factoring Acknowledgement",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:XF",
+          "statusId": 55250,
+          "en": "Pending Remove Factoring Acknowledgement",
+          "bm": "Menunggu Pengesahan Pembatalan Pemfaktoran",
+          "evidence": "XF path 55250 → 55300 / 55260 → 55350 / 55310 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
+    },
+    "CT-272": {
+      "title": "Contract Administrator acknowledges the factoring removal (Acknowledge)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Ack task on the LA number → approver (double-click) → Acknowledge.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "XF_55300",
+        "description": "XF → 55300 Pending Remove Factoring Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:XF",
+          "statusId": 55300,
+          "en": "Pending Remove Factoring Approval",
+          "bm": "Menunggu Kelulusan Pembatalan Pemfaktoran",
+          "evidence": "XF path 55250 → 55300 / 55260 → 55350 / 55310 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
+    },
+    "CT-273": {
+      "title": "Approver endorses the factoring removal (Approve)",
+      "role": "Factoring approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Endorse task on the LA number → factoring clause → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "XF_55350",
+        "description": "XF → 55350 Remove Factoring Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:XF",
+          "statusId": 55350,
+          "en": "Remove Factoring Approved",
+          "bm": "Pembatalan Pemfaktoran Diluluskan",
+          "evidence": "XF path 55250 → 55300 / 55260 → 55350 / 55310 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
+    },
+    "CT-276": {
+      "title": "Contract Administrator rejects the factoring removal at acknowledgement (Reject)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Ack task on the LA number → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "XF_55260",
+        "description": "XF → 55260 Remove Factoring Acknowledgement Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:XF",
+          "statusId": 55260,
+          "en": "Remove Factoring Acknowledgement Rejected",
+          "bm": "Pengesahan Pembatalan Pemfaktoran Ditolak",
+          "evidence": "XF path 55250 → 55300 / 55260 → 55350 / 55310 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
+    },
+    "CT-277": {
+      "title": "Approver rejects the factoring removal (Reject)",
+      "role": "Factoring approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts — 2026-11-29",
+      "instructions": "Endorse task on the LA number → factoring clause → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "XF_55310",
+        "description": "XF → 55310 Remove Factoring Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 (runs ct-factoring-update*, ct-factoring-removal* 20261129)",
+        "db": {
+          "kind": "CT:XF",
+          "statusId": 55310,
+          "en": "Remove Factoring Rejected",
+          "bm": "Pembatalan Pemfaktoran Ditolak",
+          "evidence": "XF path 55250 → 55300 / 55260 → 55350 / 55310 (registry/active-statuses.json); like RF on CT260000000002315 2026-11-29"
+        }
+      }
     }
   },
   "flows": [
@@ -1955,6 +2293,76 @@
         "CT-251",
         "CT-252",
         "CT-257"
+      ]
+    },
+    {
+      "id": "ct-factoring-update",
+      "submodule": "factoring",
+      "title": "Factoring update acknowledged and endorsed (UF 55950)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 UF 55850 → 55900 → 55950.",
+      "steps": [
+        "CT-261",
+        "CT-262",
+        "CT-263"
+      ]
+    },
+    {
+      "id": "ct-factoring-update-ack-reject",
+      "submodule": "factoring",
+      "title": "Factoring update rejected at acknowledgement (UF 55860)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 UF 55850 → 55860.",
+      "steps": [
+        "CT-261",
+        "CT-266"
+      ]
+    },
+    {
+      "id": "ct-factoring-update-reject",
+      "submodule": "factoring",
+      "title": "Factoring update rejected by the approver (UF 55910)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 UF 55850 → 55900 → 55910.",
+      "steps": [
+        "CT-261",
+        "CT-262",
+        "CT-267"
+      ]
+    },
+    {
+      "id": "ct-factoring-removal",
+      "submodule": "factoring",
+      "title": "Factoring removal acknowledged and endorsed (XF 55350)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 XF 55250 → 55300 → 55350 (factoring removed).",
+      "steps": [
+        "CT-271",
+        "CT-272",
+        "CT-273"
+      ]
+    },
+    {
+      "id": "ct-factoring-removal-ack-reject",
+      "submodule": "factoring",
+      "title": "Factoring removal rejected at acknowledgement (XF 55260)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 XF 55250 → 55260.",
+      "steps": [
+        "CT-271",
+        "CT-276"
+      ]
+    },
+    {
+      "id": "ct-factoring-removal-reject",
+      "submodule": "factoring",
+      "title": "Factoring removal rejected by the approver (XF 55310)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 XF 55250 → 55300 → 55310.",
+      "steps": [
+        "CT-271",
+        "CT-272",
+        "CT-277"
       ]
     }
   ]

@@ -426,21 +426,58 @@ async function chooseApprover(page: Page, approver: string, log: (m: string) => 
  * (Hashmuddin Bin Mohammad = 580401035583, who endorsed CT260000000002326's RF) → remarks → Acknowledge → 55100, or
  * Reject → 55060. Screen probed 2026-11-29 (LA260000000004240): Acknowledge / Reject, approver picklist empty.
  */
-export async function ackFactoring(ctx: StageCtx, ct: string, button: 'Acknowledge' | 'Reject', approver = 'Hashmuddin Bin Mohammad'): Promise<{ messages: string[] }> {
+/** Status after the supplier's submit (= pending acknowledgement) per factoring workflow. */
+export const FACTORING_SUBMITTED: Record<'RF' | 'UF' | 'XF', number> = { RF: 55050, UF: 55850, XF: 55250 };
+
+export async function ackFactoring(ctx: StageCtx, ct: string, button: 'Acknowledge' | 'Reject', wf: 'RF' | 'UF' | 'XF' = 'RF', approver = 'Hashmuddin Bin Mohammad'): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
-  if (ctWfStatus(ct, 'RF') !== 55050) throw new Error(`${ct} RF is at ${ctWfStatus(ct, 'RF') ?? 'none'}, not 55050`);
+  const from = FACTORING_SUBMITTED[wf];
+  if (ctWfStatus(ct, wf) !== from) throw new Error(`${ct} ${wf} is at ${ctWfStatus(ct, wf) ?? 'none'}, not ${from}`);
   const la = laOfContract(ct);
   await openTask(page, ctx.baseURL, la, log);
   await page.getByRole('button', { name: button, exact: true }).first().waitFor({ timeout: 60_000 });
-  // remarks FIRST: the remarks box re-renders the form on blur, which put the picklist back to the server's empty list
-  // (ERR-750010 "Approver is mandatory" with the approver shown as selected, SIT 2026-11-29); the approver is chosen last
   await remark(page, `${button} factoring (QA automation)`);
+  // the approver must be moved with a double-click (chooseApprover); click + Add left the server list empty (ERR-750010)
   if (button === 'Acknowledge') await chooseApprover(page, approver, log);
   const msgs = await pressAndConfirm(page, button, log);
-  log(`Ack RF ${button}: ${msgs.join(' | ') || 'no message'}`);
-  const st = await waitLeave(page, ct, 'RF', 55050);
-  if (st === 55050) throw new Error(`Ack RF ${button}: still 55050 (${msgs.join(' | ') || 'no message'})`);
-  return { messages: [...msgs, `${ct} RF ${st}`].map(clean) };
+  log(`Ack ${wf} ${button}: ${msgs.join(' | ') || 'no message'}`);
+  const st = await waitLeave(page, ct, wf, from);
+  if (st === from) throw new Error(`Ack ${wf} ${button}: still ${from} (${msgs.join(' | ') || 'no message'})`);
+  return { messages: [...msgs, `${ct} ${wf} ${st}`].map(clean) };
+}
+
+/**
+ * CT-261 (UF, supplier): Factoring Update → the form comes back filled; new Reference No. for the notification letter,
+ * "I here by Agree" → remarks → Submit → 55850. CT-271 (XF, supplier): Remove Factoring → Copy for Letter of
+ * Confirmation for Removal of Factoring (attach dialog) → remarks → Submit → 55250. Screens probed 2026-11-29 on
+ * CT260000000002315 after RF 55150.
+ */
+export async function changeFactoring(ctx: StageCtx, ct: string, wf: 'UF' | 'XF'): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, wf);
+  if (before === FACTORING_SUBMITTED[wf] || (wf === 'UF' && before === 55900) || (wf === 'XF' && before === 55300)) throw new Error(`${ct} already has a ${wf} in progress (${before})`);
+  await openContractOption(page, ct, wf === 'UF' ? 'Factoring Update' : 'Remove Factoring', log);
+  await page.getByRole('button', { name: 'Submit', exact: true }).first().waitFor({ timeout: 60_000 });
+  if (wf === 'UF') {
+    const ref = page.locator('input[id$="authRefNo"]').first();
+    await ref.fill(`QA/UF/${ct.slice(-6)}/${Date.now() % 100000}`);
+    await ref.blur();
+    await pfIdle(page);
+    const agree = page.locator('.ui-chkbox:visible').filter({ hasNot: page.locator('input:disabled') }).last();
+    if (!(await agree.locator('input').isChecked())) {
+      await agree.locator('.ui-chkbox-box').click();
+      await pfIdle(page);
+    }
+  } else {
+    const attach = page.locator('xpath=//*[contains(normalize-space(text()),"Removal of Factoring") or contains(normalize-space(text()),"Letter of Confirmation for Removal")]/following::button[1]').filter({ visible: true });
+    await dialogUpload(page, '', DECISION_PDF, log, attach.first());
+  }
+  await remark(page, `${wf === 'UF' ? 'Factoring update' : 'Remove factoring'} (QA automation)`);
+  const msgs = await pressAndConfirm(page, 'Submit', log);
+  log(`${wf} submit: ${msgs.join(' | ') || 'no message'}`);
+  const st = await waitLeave(page, ct, wf, before);
+  if (st !== FACTORING_SUBMITTED[wf]) throw new Error(`${wf} submit: ${st ?? 'none'} (expected ${FACTORING_SUBMITTED[wf]}): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} ${wf} ${st}`].map(clean) };
 }
 
 /**

@@ -1,0 +1,36 @@
+
+Running 3 tests using 1 worker
+
+[13:47:12] ct-factoring-removal-reject/01_CT-271: CT-271 Supplier submits the factoring removal (Remove Factoring → submit) — role Supplier, login: Katalon default account of the step
+[13:47:12] ct-factoring-removal-reject/01_CT-271: CT-271: login firstallied1234 (role user)
+[13:47:15] ct-factoring-removal-reject/01_CT-271: CT-271: Logged in as firstallied1234
+[13:47:19] ct-factoring-removal-reject/01_CT-271: CT-271: CT260000000002315: Contract Maintenance → Remove Factoring
+[13:47:22] ct-factoring-removal-reject/01_CT-271: CT-271: upload File_pdf_for_testing.pdf via dialog: no message
+[13:47:23] ct-factoring-removal-reject/01_CT-271: CT-271: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[13:47:29] ct-factoring-removal-reject/01_CT-271: CT-271: XF submit: Remove Factoring LA260000000004240 is successfully submitted for acknowledgment.
+[13:47:33] ct-factoring-removal-reject/01_CT-271: Closed the TERKINI announcement
+[13:47:34] ct-factoring-removal-reject/01_CT-271: DB status CT:XF CT260000000002315: 55250 Pending Remove Factoring Acknowledgement / Menunggu Pengesahan Pembatalan Pemfaktoran (expected 55250, OK)
+[13:47:35] ct-factoring-removal-reject/01_CT-271: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-removal-reject [EN] Factoring removal rejected by the approver (XF 55310) › 01 CT-271 Supplier submits the factoring removal (Remove Factoring → submit) @flow-ct-factoring-removal-reject @module-ct @lang-en @FLOW @ct-factoring-removal-reject/01_CT-271 @CT-271 (24.1s)
+[13:47:36] ct-factoring-removal-reject/02_CT-272: CT-272 Contract Administrator acknowledges the factoring removal (Acknowledge) — role Contract Administrator, login: account of KAT-040
+[13:47:36] ct-factoring-removal-reject/02_CT-272: CT-272: login 000011113333 (account of KAT-040)
+[13:47:40] ct-factoring-removal-reject/02_CT-272: CT-272: Logged in as 000011113333
+[13:47:47] ct-factoring-removal-reject/02_CT-272: CT-272: selected approver: Hashmuddin Bin Mohammad (server requests during the transfer: 0)
+[13:47:49] ct-factoring-removal-reject/02_CT-272: CT-272: Ack XF Acknowledge: Remove Factoring LA260000000004240 is acknowledged.
+[13:47:55] ct-factoring-removal-reject/02_CT-272: Closed the TERKINI announcement
+[13:47:56] ct-factoring-removal-reject/02_CT-272: DB status CT:XF CT260000000002315: 55300 Pending Remove Factoring Approval / Menunggu Kelulusan Pembatalan Pemfaktoran (expected 55300, OK)
+[13:47:56] ct-factoring-removal-reject/02_CT-272: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-removal-reject [EN] Factoring removal rejected by the approver (XF 55310) › 02 CT-272 Contract Administrator acknowledges the factoring removal (Acknowledge) @flow-ct-factoring-removal-reject @module-ct @lang-en @FLOW @ct-factoring-removal-reject/02_CT-272 @CT-272 (21.5s)
+[13:47:57] ct-factoring-removal-reject/03_CT-277: Waiting for memory before CT-277: 1.2 GB free, need 1.2 GB
+[13:48:58] ct-factoring-removal-reject/03_CT-277: CT-277 Approver rejects the factoring removal (Reject) — role Factoring approver, login: Katalon default account of the step
+[13:48:58] ct-factoring-removal-reject/03_CT-277: CT-277: login 580401035583 (role user)
+[13:49:00] ct-factoring-removal-reject/03_CT-277: CT-277: Logged in as 580401035583
+[13:49:06] ct-factoring-removal-reject/03_CT-277: CT-277: factoring clause ticked: 0
+[13:49:07] ct-factoring-removal-reject/03_CT-277: CT-277: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[13:49:09] ct-factoring-removal-reject/03_CT-277: CT-277: XF Reject: Remove Factoring LA260000000004240 is rejected.
+[13:49:13] ct-factoring-removal-reject/03_CT-277: Closed the TERKINI announcement
+[13:49:14] ct-factoring-removal-reject/03_CT-277: DB status CT:XF CT260000000002315: 55310 Remove Factoring Rejected / Pembatalan Pemfaktoran Ditolak (expected 55310, OK)
+[13:49:14] ct-factoring-removal-reject/03_CT-277: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-removal-reject [EN] Factoring removal rejected by the approver (XF 55310) › 03 CT-277 Approver rejects the factoring removal (Reject) @flow-ct-factoring-removal-reject @module-ct @lang-en @FLOW @ct-factoring-removal-reject/03_CT-277 @CT-277 (1.3m)
+
+  3 passed (2.2m)

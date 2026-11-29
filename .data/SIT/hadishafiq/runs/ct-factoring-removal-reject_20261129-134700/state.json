@@ -1,0 +1,137 @@
+{
+  "flowRunId": "ct-factoring-removal-reject_20261129-134700",
+  "flowId": "ct-factoring-removal-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T13:47:00+08:00",
+  "updatedAt": "2026-11-29T13:49:14+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002315"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-271": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134701",
+          "startedAt": "2026-11-29T13:47:11+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-removal-reject\\01_CT-271\\2026-11-29_134701",
+          "dbBefore": {
+            "kind": "CT:XF",
+            "docNo": "CT260000000002315",
+            "statusId": 55260
+          },
+          "endedAt": "2026-11-29T13:47:34+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Remove Factoring LA260000000004240 is successfully submitted for acknowledgment."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "XF_SUBMITTED",
+      "db": {
+        "kind": "CT:XF",
+        "docNo": "CT260000000002315",
+        "expected": 55250,
+        "statusId": 55250,
+        "en": "Pending Remove Factoring Acknowledgement",
+        "bm": "Menunggu Pengesahan Pembatalan Pemfaktoran",
+        "at": "2026-11-29 13:47:28",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:47:34+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-272": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134701",
+          "startedAt": "2026-11-29T13:47:35+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-removal-reject\\02_CT-272\\2026-11-29_134701",
+          "dbBefore": {
+            "kind": "CT:XF",
+            "docNo": "CT260000000002315",
+            "statusId": 55250
+          },
+          "endedAt": "2026-11-29T13:47:56+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Remove Factoring LA260000000004240 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "XF_55300",
+      "db": {
+        "kind": "CT:XF",
+        "docNo": "CT260000000002315",
+        "expected": 55300,
+        "statusId": 55300,
+        "en": "Pending Remove Factoring Approval",
+        "bm": "Menunggu Kelulusan Pembatalan Pemfaktoran",
+        "at": "2026-11-29 13:47:47",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:47:56+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-277": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134701",
+          "startedAt": "2026-11-29T13:48:57+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-removal-reject\\03_CT-277\\2026-11-29_134701",
+          "dbBefore": {
+            "kind": "CT:XF",
+            "docNo": "CT260000000002315",
+            "statusId": 55300
+          },
+          "endedAt": "2026-11-29T13:49:14+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Remove Factoring LA260000000004240 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "XF_55310",
+      "db": {
+        "kind": "CT:XF",
+        "docNo": "CT260000000002315",
+        "expected": 55310,
+        "statusId": 55310,
+        "en": "Remove Factoring Rejected",
+        "bm": "Pembatalan Pemfaktoran Ditolak",
+        "at": "2026-11-29 13:49:08",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:49:14+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

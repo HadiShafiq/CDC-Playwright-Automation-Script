@@ -163,6 +163,15 @@ Adi Firdaus) and ct-admin-removal(-reject) VERIFIED (XA 59311 / 59360; only the 
 Designation…", the KAT-040 account sees View only while designated). Remaining RA/XA simulated. clickButton falls back
 to a DOM click after 10 s (a modal overlay blocked a confirm "Yes"); openContractOption lists the offered options when one
 is missing. **Coverage 519/804 = 64.6%** (155 real + 364 simulated). Next CT: FU (54000..), CB, COM, RF/UF/XF, CQ/PQ.
+**Factoring (2026-11-29, CT260000000002315, supplier firstallied1234):** ct-factoring (RF 55050 → 55100 → 55150),
+ct-factoring-update (+ -ack-reject, -reject: UF 55950 / 55860 / 55910), ct-factoring-removal (+ -ack-reject, -reject:
+XF 55350 / 55260 / 55310) all VERIFIED. Supplier options: Request Factoring → after approval Factoring Update / Remove
+Factoring (+ Request Change Bank Account = CB). Ack task by the contract administrator and Endorse task by 580401035583
+are keyed on the LA number. **Picklist approver must be moved with a DOUBLE-CLICK** (click + Add looked selected but the
+server kept an empty list → ERR-750010): this is likely also the fix for CT-110 (SA), not retried yet. Endorse needs the
+factoring clause ticked (ERR-750001). The last run was stopped by Claude Code for low PC memory AFTER it completed.
+**Not run yet:** ct-factoring-ack-reject / ct-factoring-reject (RF 55060 / 55110, a new RF on CT…2315 now that factoring
+is removed), CT-110 SA retry with the double-click, recount + simulation of the remaining RF/UF/XF statuses.
 
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);

@@ -1,0 +1,137 @@
+{
+  "flowRunId": "ct-factoring-removal_20261129-134922",
+  "flowId": "ct-factoring-removal",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T13:49:22+08:00",
+  "updatedAt": "2026-11-29T13:52:32+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002315"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-271": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134923",
+          "startedAt": "2026-11-29T13:50:04+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-removal\\01_CT-271\\2026-11-29_134923",
+          "dbBefore": {
+            "kind": "CT:XF",
+            "docNo": "CT260000000002315",
+            "statusId": 55310
+          },
+          "endedAt": "2026-11-29T13:50:26+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Remove Factoring LA260000000004240 is successfully submitted for acknowledgment."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "XF_SUBMITTED",
+      "db": {
+        "kind": "CT:XF",
+        "docNo": "CT260000000002315",
+        "expected": 55250,
+        "statusId": 55250,
+        "en": "Pending Remove Factoring Acknowledgement",
+        "bm": "Menunggu Pengesahan Pembatalan Pemfaktoran",
+        "at": "2026-11-29 13:50:20",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:50:26+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-272": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134923",
+          "startedAt": "2026-11-29T13:51:27+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-removal\\02_CT-272\\2026-11-29_134923",
+          "dbBefore": {
+            "kind": "CT:XF",
+            "docNo": "CT260000000002315",
+            "statusId": 55250
+          },
+          "endedAt": "2026-11-29T13:51:44+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Remove Factoring LA260000000004240 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "XF_55300",
+      "db": {
+        "kind": "CT:XF",
+        "docNo": "CT260000000002315",
+        "expected": 55300,
+        "statusId": 55300,
+        "en": "Pending Remove Factoring Approval",
+        "bm": "Menunggu Kelulusan Pembatalan Pemfaktoran",
+        "at": "2026-11-29 13:51:38",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:51:44+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-273": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134923",
+          "startedAt": "2026-11-29T13:52:15+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-removal\\03_CT-273\\2026-11-29_134923",
+          "dbBefore": {
+            "kind": "CT:XF",
+            "docNo": "CT260000000002315",
+            "statusId": 55300
+          },
+          "endedAt": "2026-11-29T13:52:32+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Remove Factoring LA260000000004240 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "XF_55350",
+      "db": {
+        "kind": "CT:XF",
+        "docNo": "CT260000000002315",
+        "expected": 55350,
+        "statusId": 55350,
+        "en": "Remove Factoring Approved",
+        "bm": "Pembatalan Pemfaktoran Diluluskan",
+        "at": "2026-11-29 13:52:26",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:52:32+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

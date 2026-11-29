@@ -1,0 +1,137 @@
+{
+  "flowRunId": "ct-factoring-update-reject_20261129-134438",
+  "flowId": "ct-factoring-update-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T13:44:38+08:00",
+  "updatedAt": "2026-11-29T13:45:50+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002315"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-261": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134439",
+          "startedAt": "2026-11-29T13:44:49+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-update-reject\\01_CT-261\\2026-11-29_134439",
+          "dbBefore": {
+            "kind": "CT:UF",
+            "docNo": "CT260000000002315",
+            "statusId": 55860
+          },
+          "endedAt": "2026-11-29T13:45:11+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Update Factoring LA260000000004240 is successfully submitted for acknowledgment."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "UF_SUBMITTED",
+      "db": {
+        "kind": "CT:UF",
+        "docNo": "CT260000000002315",
+        "expected": 55850,
+        "statusId": 55850,
+        "en": "Pending Update Factoring Acknowledgement",
+        "bm": "Menunggu Pengesahan Kemaskini Pemfaktoran",
+        "at": "2026-11-29 13:45:05",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:45:11+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-262": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134439",
+          "startedAt": "2026-11-29T13:45:12+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-update-reject\\02_CT-262\\2026-11-29_134439",
+          "dbBefore": {
+            "kind": "CT:UF",
+            "docNo": "CT260000000002315",
+            "statusId": 55850
+          },
+          "endedAt": "2026-11-29T13:45:31+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Update Factoring LA260000000004240 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "UF_55900",
+      "db": {
+        "kind": "CT:UF",
+        "docNo": "CT260000000002315",
+        "expected": 55900,
+        "statusId": 55900,
+        "en": "Pending Update Factoring Approval",
+        "bm": "Menunggu Kelulusan Kemaskini Pemfaktoran",
+        "at": "2026-11-29 13:45:23",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:45:31+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-267": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134439",
+          "startedAt": "2026-11-29T13:45:32+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-update-reject\\03_CT-267\\2026-11-29_134439",
+          "dbBefore": {
+            "kind": "CT:UF",
+            "docNo": "CT260000000002315",
+            "statusId": 55900
+          },
+          "endedAt": "2026-11-29T13:45:50+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Update Factoring LA260000000004240 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "UF_55910",
+      "db": {
+        "kind": "CT:UF",
+        "docNo": "CT260000000002315",
+        "expected": 55910,
+        "statusId": 55910,
+        "en": "Update Factoring Rejected",
+        "bm": "Kemaskini Pemfaktoran Ditolak",
+        "at": "2026-11-29 13:45:44",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:45:50+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

@@ -19,7 +19,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 0 | 0 | 13 | 1 | 14 |
-| CT | 210 | 42 | 2 | 132 | 11 | 23 |
+| CT | 210 | 52 | 2 | 122 | 11 | 23 |
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
@@ -262,12 +262,12 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | SA | 57980 | Pending Final Supplemental Agreement Revision | Menunggu Kaji Semula Perjanjian Tambahan Dibatalkan | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/ct/SA/57980-Pending-Final-Supplemental-Agreement-Revision.spec.ts) |
 | SA | 57985 | Pending Final Supplemental Agreement Revision Approval Cancelled | Menunggu Kelulusan Kaji Semula  Perjanjian Tambahan Dibatalkan | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/ct/SA/57985-Pending-Final-Supplemental-Agreement-Revision-Approval-Cance.spec.ts) |
 | UF | 55800 | Pending Update Factoring Submission | Menunggu Penyerahan Kemaskini Pemfaktoran | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/ct/UF/55800-Pending-Update-Factoring-Submission.spec.ts) |
-| UF | 55850 | Pending Update Factoring Acknowledgement | Menunggu Pengesahan Kemaskini Pemfaktoran | 122 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/UF/55850-Pending-Update-Factoring-Acknowledgement.spec.ts) |
-| UF | 55860 | Update Factoring Acknowledgement Rejected | Pengesahan Kemaskini Pemfaktoran Ditolak | 16 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/UF/55860-Update-Factoring-Acknowledgement-Rejected.spec.ts) |
+| UF | 55850 | Pending Update Factoring Acknowledgement | Menunggu Pengesahan Kemaskini Pemfaktoran | 122 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/UF/55850-Pending-Update-Factoring-Acknowledgement.spec.ts) |
+| UF | 55860 | Update Factoring Acknowledgement Rejected | Pengesahan Kemaskini Pemfaktoran Ditolak | 16 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/UF/55860-Update-Factoring-Acknowledgement-Rejected.spec.ts) |
 | UF | 55870 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 0 | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/UF/55870-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
-| UF | 55900 | Pending Update Factoring Approval | Menunggu Kelulusan Kemaskini Pemfaktoran | 97 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/UF/55900-Pending-Update-Factoring-Approval.spec.ts) |
-| UF | 55910 | Update Factoring Rejected | Kemaskini Pemfaktoran Ditolak | 1 (2020-12-29) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/UF/55910-Update-Factoring-Rejected.spec.ts) |
-| UF | 55950 | Update Factoring Approved | Kemaskini Pemfaktoran Diluluskan | 91 (2026-10-26) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/UF/55950-Update-Factoring-Approved.spec.ts) |
+| UF | 55900 | Pending Update Factoring Approval | Menunggu Kelulusan Kemaskini Pemfaktoran | 97 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/UF/55900-Pending-Update-Factoring-Approval.spec.ts) |
+| UF | 55910 | Update Factoring Rejected | Kemaskini Pemfaktoran Ditolak | 1 (2020-12-29) | FLOW | [flow](../tests/data-prep/en/by-status/ct/UF/55910-Update-Factoring-Rejected.spec.ts) |
+| UF | 55950 | Update Factoring Approved | Kemaskini Pemfaktoran Diluluskan | 91 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/UF/55950-Update-Factoring-Approved.spec.ts) |
 | XA | 59110 | Pending Remove Designation of Contract Administrator Submission | Menunggu Penyerahan Pembatalan Penetapan Pentadbir Kontrak | 100 (2026-04-28) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/XA/59110-Pending-Remove-Designation-of-Contract-Administrator-Submiss.spec.ts) |
 | XA | 59160 | Pending Remove Designation of Contract Administrator Approval | Menunggu Kelulusan Pembatalan Penetapan Pentadbir Kontrak | 91 (2026-10-27) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XA/59160-Pending-Remove-Designation-of-Contract-Administrator-Approva.spec.ts) |
 | XA | 59310 | Contract Administrator Designation Cancellation Application completed | Permohonan Pembatalan Penetapan Pentadbir Kontrak selesai | 92 (2026-09-27) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/XA/59310-Contract-Administrator-Designation-Cancellation-Application-.spec.ts) |
@@ -275,11 +275,11 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | XA | 59360 | Remove Designation of Contract Administrator Rejected | Pembatalan Penetapan Pentadbir Kontrak telah ditolak | 33 (2024-09-30) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XA/59360-Remove-Designation-of-Contract-Administrator-Rejected.spec.ts) |
 | XA | 59410 | Remove Designation of Contract Administrator Cancelled | Pembatalan Penetapan Pentadbir Kontrak telah dibatalkan | 34 (2025-11-07) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/XA/59410-Remove-Designation-of-Contract-Administrator-Cancelled.spec.ts) |
 | XF | 55200 | Pending Remove Factoring Submission | Menunggu Penyerahan Pembatalan Pemfaktoran | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/ct/XF/55200-Pending-Remove-Factoring-Submission.spec.ts) |
-| XF | 55250 | Pending Remove Factoring Acknowledgement | Menunggu Pengesahan Pembatalan Pemfaktoran | 61 (2026-10-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/XF/55250-Pending-Remove-Factoring-Acknowledgement.spec.ts) |
-| XF | 55260 | Remove Factoring Acknowledgement Rejected | Pengesahan Pembatalan Pemfaktoran Ditolak | 8 (2025-03-24) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/XF/55260-Remove-Factoring-Acknowledgement-Rejected.spec.ts) |
-| XF | 55300 | Pending Remove Factoring Approval | Menunggu Kelulusan Pembatalan Pemfaktoran | 43 (2026-10-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/XF/55300-Pending-Remove-Factoring-Approval.spec.ts) |
-| XF | 55310 | Remove Factoring Rejected | Pembatalan Pemfaktoran Ditolak | 5 (2024-07-09) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/XF/55310-Remove-Factoring-Rejected.spec.ts) |
-| XF | 55350 | Remove Factoring Approved | Pembatalan Pemfaktoran Diluluskan | 34 (2026-10-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/XF/55350-Remove-Factoring-Approved.spec.ts) |
+| XF | 55250 | Pending Remove Factoring Acknowledgement | Menunggu Pengesahan Pembatalan Pemfaktoran | 61 (2026-10-19) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XF/55250-Pending-Remove-Factoring-Acknowledgement.spec.ts) |
+| XF | 55260 | Remove Factoring Acknowledgement Rejected | Pengesahan Pembatalan Pemfaktoran Ditolak | 8 (2025-03-24) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XF/55260-Remove-Factoring-Acknowledgement-Rejected.spec.ts) |
+| XF | 55300 | Pending Remove Factoring Approval | Menunggu Kelulusan Pembatalan Pemfaktoran | 43 (2026-10-19) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XF/55300-Pending-Remove-Factoring-Approval.spec.ts) |
+| XF | 55310 | Remove Factoring Rejected | Pembatalan Pemfaktoran Ditolak | 5 (2024-07-09) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XF/55310-Remove-Factoring-Rejected.spec.ts) |
+| XF | 55350 | Remove Factoring Approved | Pembatalan Pemfaktoran Diluluskan | 34 (2026-10-19) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XF/55350-Remove-Factoring-Approved.spec.ts) |
 | XF | 55400 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 0 | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/XF/55400-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
 
 ## FL

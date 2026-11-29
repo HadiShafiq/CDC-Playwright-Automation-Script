@@ -1,0 +1,99 @@
+{
+  "flowRunId": "ct-factoring-removal-ack-reject_20261129-134600",
+  "flowId": "ct-factoring-removal-ack-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T13:46:00+08:00",
+  "updatedAt": "2026-11-29T13:46:51+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002315"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-271": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134601",
+          "startedAt": "2026-11-29T13:46:11+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-removal-ack-reject\\01_CT-271\\2026-11-29_134601",
+          "dbBefore": {
+            "kind": "CT:XF",
+            "docNo": "CT260000000002315",
+            "statusId": null
+          },
+          "endedAt": "2026-11-29T13:46:33+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Remove Factoring LA260000000004240 is successfully submitted for acknowledgment."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "XF_SUBMITTED",
+      "db": {
+        "kind": "CT:XF",
+        "docNo": "CT260000000002315",
+        "expected": 55250,
+        "statusId": 55250,
+        "en": "Pending Remove Factoring Acknowledgement",
+        "bm": "Menunggu Pengesahan Pembatalan Pemfaktoran",
+        "at": "2026-11-29 13:46:27",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:46:33+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-276": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_134601",
+          "startedAt": "2026-11-29T13:46:35+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-removal-ack-reject\\02_CT-276\\2026-11-29_134601",
+          "dbBefore": {
+            "kind": "CT:XF",
+            "docNo": "CT260000000002315",
+            "statusId": 55250
+          },
+          "endedAt": "2026-11-29T13:46:51+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Remove Factoring LA260000000004240 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "XF_55260",
+      "db": {
+        "kind": "CT:XF",
+        "docNo": "CT260000000002315",
+        "expected": 55260,
+        "statusId": 55260,
+        "en": "Remove Factoring Acknowledgement Rejected",
+        "bm": "Pengesahan Pembatalan Pemfaktoran Ditolak",
+        "at": "2026-11-29 13:46:45",
+        "ok": true,
+        "checkedAt": "2026-11-29T13:46:51+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}
