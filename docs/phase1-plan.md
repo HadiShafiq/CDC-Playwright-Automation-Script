@@ -139,8 +139,15 @@ CT subIds AC = agreements without SA rows, SA = newest agreement with SA rows (b
 = newest LOI of the QT (LI rows hang on SC_LOI.LOI_ID).
 **2026-11-29:** SC module run: SF 30 OK (QT260000000004524) + LI 13 OK (QT260000000004539, given with the new
 `QA_SANDBOX=LI=QT260000000004539`: two stale IN-PROGRESS run records of 2026-11-25 keep that QT in the "busy" list).
-All restored, no mismatch. **Coverage 458/804 = 57.0%** (129 real + 329 simulated). Remaining SC sub-workflows without
-a sandbox: DAR, EC, EPV, PCB, PD, PTJ, QC, QDR, SE; CT: CB, COM, FS, FT, FU, FW, NT, RA, RF, UF, XA, XF, CQ/PQ, RC.
+All restored, no mismatch. Then FL: CO 41530 + IN ×6 on our DO-shaped invoice 01400K003S2600003 (planSimulation /
+checkSimulation now pick the doc type that has the workflow when a number fits several types); and with
+`QA_METHODS=simulate,flow,never-used-type` the flow statuses blocked by data: SM SR ×10 (site visit, rejects, cancel) on
+KR-25112026-0001 and FL PA 46000/46002 on PA260000000006421. All OK, restored, no mismatch.
+**Coverage 476/804 = 59.2%** (129 real + 347 simulated); OPEN_FLOW_EXISTS = 0. **Every status whose document type
+we hold has been simulated.** The 328 left need documents we do not have (CT CQ/PQ circulars, FS/FT/FW/FU/NT/RF/UF/XF/RA/XA/
+CB/COM; SC PD, EPV, PCB, QC, EC, DAR, SE, PTJ, QDR, BD/BSV/BGT/MS…; SM DA/RGS/SPY; CM CE/CU/CMF/CD; PP PP/PE; FL PY/SI/CN/
+A59/RS/FC) or were never written on SIT (110). Next: build flows for those document types, or the user gives document
+numbers already in those workflows (then: simulate-module with QA_SANDBOX=WF=DOC).
 
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);

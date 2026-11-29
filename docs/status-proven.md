@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-11-29T09:58:41+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 93 of our documents, 383 simulations. Do not edit by hand.
+Generated 2026-11-29T10:28:44+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 93 of our documents, 402 simulations. Do not edit by hand.
 
-**Proven: 458/804 (57.0%)** = 129 real runs + 329 simulated.
+**Proven: 476/804 (59.2%)** = 129 real runs + 347 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
 | CT | 210 | 16 | 67 | 0 | 110 | 7 | 10 | 0 |
-| FL | 165 | 40 | 89 | 2 | 5 | 8 | 18 | 3 |
+| FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | SC | 308 | 64 | 141 | 0 | 48 | 13 | 40 | 2 |
-| SM | 74 | 7 | 32 | 10 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 129 | 329 | 12 | 190 | 29 | 110 | 5 |
+| SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
+| **All** | 804 | 129 | 347 | 0 | 187 | 26 | 110 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -361,19 +361,19 @@ Generated 2026-11-29T09:58:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FN | 43910 | Cancelled by Year End Process | SIMULATED | FN260000000005812 |
 | FN | 43911 | Closed Due To AP59 | SIMULATED | FN260000000005812 |
 | FN | 43912 | Cancelled Due To Ministry Restructuring | SIMULATED | FN260000000005812 |
-| IN | 44000 | Pending Invoice Creation | OPEN_NO_FLOW |  |
+| IN | 44000 | Pending Invoice Creation | SIMULATED | 01400K003S2600003 |
 | IN | 44005 | Submitted | RUN | 01400K003S2600003 |
 | IN | 44010 | Pending Cancellation Approval | RUN | 01400K003S2600003 |
 | IN | 44015 | Pending Modification Approval | RUN | 01400K003S2600003 |
-| IN | 44017 | Pending Revision (Invoice Cancellation) | OPEN_NO_FLOW |  |
-| IN | 44100 | Awaiting iGFMAS Response | OPEN_SYSTEM |  |
-| IN | 44130 | Pending Cancellation Submission | OPEN_NO_FLOW |  |
+| IN | 44017 | Pending Revision (Invoice Cancellation) | SIMULATED | 01400K003S2600003 |
+| IN | 44100 | Awaiting iGFMAS Response | SIMULATED | 01400K003S2600003 |
+| IN | 44130 | Pending Cancellation Submission | SIMULATED | 01400K003S2600003 |
 | IN | 44900 | Cancelled | RUN | 01400K003S2600003 |
-| IN | 44910 | Closed Due To AP59 | OPEN_SYSTEM |  |
-| IN | 44911 | Cancelled by Year End Process | OPEN_SYSTEM |  |
-| PA | 46000 | Pending Payment Match | OPEN_FLOW_EXISTS |  |
+| IN | 44910 | Closed Due To AP59 | SIMULATED | 01400K003S2600003 |
+| IN | 44911 | Cancelled by Year End Process | SIMULATED | 01400K003S2600003 |
+| PA | 46000 | Pending Payment Match | SIMULATED | PA260000000006421 |
 | PA | 46001 | Pending Payment Instruction Query from iGFMAS | RUN | PA260000000006413 |
-| PA | 46002 | Pending Payment Instruction Query Verification | OPEN_FLOW_EXISTS |  |
+| PA | 46002 | Pending Payment Instruction Query Verification | SIMULATED | PA260000000006421 |
 | PA | 46003 | Pending Revision (Invoice Cancellation) | SIMULATED | PA260000000006414 |
 | PA | 46005 | Payment Instruction Completed | RUN | PA260000000006413 |
 | PA | 46100 | Awaiting iGFMAS Response | RUN | PA260000000006421 |
@@ -556,7 +556,7 @@ Generated 2026-11-29T09:58:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | LA | 62501 | Pending Letter Of Acceptance Approval | SIMULATED | LA260000000004238 |
 | LA | 62502 | Pending Letter of Acceptance Revision | SIMULATED | LA260000000004238 |
 | LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
-| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
+| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004227 |
 | LA | 62506 | Letter of Acceptance Completed | RUN | LA260000000004226 |
 | LA | 62507 | Letter of Acceptance Rejected | SIMULATED | LA260000000004238 |
 | LA | 62508 | Pending Letter of Acceptance Revision Approval | SIMULATED | LA260000000004238 |
@@ -758,7 +758,7 @@ Generated 2026-11-29T09:58:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | SIMULATED | SQ260000000002371 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |
@@ -821,21 +821,21 @@ Generated 2026-11-29T09:58:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SR | 20100 | Pending Application Declaration | RUN | KU-02112026-0021 |
 | SR | 20101 | Pending Supporting Document Verification | RUN | KN-24112026-0035 |
 | SR | 20102 | Pending Application Verification | SIMULATED | KN-24112026-0035 |
-| SR | 20103 | Pending Review Site Visit Report - Before Approval | OPEN_FLOW_EXISTS |  |
+| SR | 20103 | Pending Review Site Visit Report - Before Approval | SIMULATED | KR-25112026-0001 |
 | SR | 20104 | Pending Review Application | RUN | KR-25112026-0001 |
-| SR | 20105 | Pending Site Visit | OPEN_FLOW_EXISTS |  |
+| SR | 20105 | Pending Site Visit | SIMULATED | KR-25112026-0001 |
 | SR | 20106 | Pending Re-Site Visit | SIMULATED | KN-24112026-0035 |
 | SR | 20107 | Pending Reply Enquiry by Processing Officer | SIMULATED | KN-24112026-0035 |
 | SR | 20108 | Pending Application Approval | RUN | KN-24112026-0035 |
 | SR | 20109 | Pending Application Re-Approval | SIMULATED | KN-24112026-0035 |
-| SR | 20110 | Pending Site Visit Assignment - Before Approval | OPEN_FLOW_EXISTS |  |
+| SR | 20110 | Pending Site Visit Assignment - Before Approval | SIMULATED | KR-25112026-0001 |
 | SR | 20111 | Pending  Re-Site Visit Assignment | SIMULATED | KN-24112026-0035 |
-| SR | 20112 | Rejected by Processing Officer | OPEN_FLOW_EXISTS |  |
-| SR | 20113 | Rejected by Approver | OPEN_FLOW_EXISTS |  |
+| SR | 20112 | Rejected by Processing Officer | SIMULATED | KR-25112026-0001 |
+| SR | 20113 | Rejected by Approver | SIMULATED | KR-25112026-0001 |
 | SR | 20114 | Pending Payment Processing Fee | RUN | KR-25112026-0001 |
 | SR | 20115 | Pending Application Rejection | SIMULATED | KN-24112026-0035 |
-| SR | 20116 | Pending Review Site Visit Report - After Approval | OPEN_FLOW_EXISTS |  |
-| SR | 20117 | Pending Site Visit Assignment - After Approval | OPEN_FLOW_EXISTS |  |
+| SR | 20116 | Pending Review Site Visit Report - After Approval | SIMULATED | KR-25112026-0001 |
+| SR | 20117 | Pending Site Visit Assignment - After Approval | SIMULATED | KR-25112026-0001 |
 | SR | 20118 | Rejected by system - No response to inquiry | SIMULATED | KN-24112026-0035 |
 | SR | 20119 | Auto-cancelled by System due to No Payment for Registration Fee | SIMULATED | KN-24112026-0035 |
 | SR | 20120 | Auto-deleted by System due to No Payment for Processing Fee | SIMULATED | KN-24112026-0035 |
@@ -848,7 +848,7 @@ Generated 2026-11-29T09:58:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SR | 20188 | Delete Company | SIMULATED | KN-24112026-0035 |
 | SR | 20189 | Deleted by Contractor | SIMULATED | KN-24112026-0035 |
 | SR | 20190 | Deleted by Consultant | SIMULATED | KN-24112026-0035 |
-| SR | 20191 | MOF Account Cancelled by Contractor | OPEN_FLOW_EXISTS |  |
+| SR | 20191 | MOF Account Cancelled by Contractor | SIMULATED | KR-25112026-0001 |
 | SR | 20192 | MOF Account Cancelled by Consultant | SIMULATED | KN-24112026-0035 |
 | SR | 20193 | Cancelled Pre-Registration Account | SIMULATED | KN-24112026-0035 |
 | SR | 20198 | Pending Certificate Generation | SIMULATED | KN-24112026-0035 |
@@ -860,10 +860,10 @@ Generated 2026-11-29T09:58:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SR | 20251 | Pending Payment Registration Fee | RUN | KR-25112026-0001 |
 | SR | 20252 | Pending Payment Soft Cert Fee | SIMULATED | KN-24112026-0035 |
 | SR | 20299 | Updated Successfully | SIMULATED | KN-24112026-0035 |
-| SR | 20301 | Pending Review Cancellation | OPEN_FLOW_EXISTS |  |
+| SR | 20301 | Pending Review Cancellation | SIMULATED | KR-25112026-0001 |
 | SR | 20311 | Cancelled by system due to not activate the activation link within the given period | SIMULATED | KN-24112026-0035 |
 | SR | 20312 | Auto-deleted by system due to MOF Account has been cancelled | SIMULATED | KN-24112026-0035 |
 | SR | 20398 | Pending Revise Application | SIMULATED | KN-24112026-0035 |
-| SR | 20399 | Cancellation Approved | OPEN_FLOW_EXISTS |  |
+| SR | 20399 | Cancellation Approved | SIMULATED | KR-25112026-0001 |
 | SR | 20400 | Application auto-rejected by system due to not submit supporting document (Offline) within pre-defined period | SIMULATED | KN-24112026-0035 |
 | SR | 97350 | Cancelled Pre-Registration Account | SIMULATED | KN-24112026-0035 |

@@ -77,7 +77,16 @@ ${no} ${r.kind}: now ${r.statusId} ${r.en} / ${r.bm} → ${r.ok ? 'SIMULATED OK'
     const dry = process.env.QA_DRY === '1';
     const tester = process.env.QA_TESTER || 'tester';
     const specs = JSON.parse(fs.readFileSync(path.join(ROOT, 'registry', 'status-specs.json'), 'utf8')).index as Record<string, { spec: string; method: string }>;
-    const simulate = new Set(Object.values(specs).filter((s) => s.method === 'simulate').map((s) => {
+    // QA_METHODS="simulate,flow,never-used-type": also check statuses whose spec method is a flow (blocked by data, e.g.
+    // SM site visit) or a never-used status of a type we have; statuses already reached by a real run are skipped
+    const methods = new Set((process.env.QA_METHODS ?? 'simulate').split(',').map((s) => s.trim()));
+    const provenFile = path.join(ROOT, '.data', 'SIT', 'status-proven.json');
+    const realRun = new Set<string>(
+      methods.size > 1 && fs.existsSync(provenFile)
+        ? (JSON.parse(fs.readFileSync(provenFile, 'utf8')).rows as { module: string; docType: string; statusId: number; state: string }[]).filter((r) => r.state === 'RUN').map((r) => `${r.module}|${r.docType}|${r.statusId}`)
+        : [],
+    );
+    const simulate = new Set(Object.values(specs).filter((s) => methods.has(s.method)).map((s) => {
       const m = s.spec.match(/by-status\/([^/]+)\/([^/]+)\/(\d+)-/);
       return m ? `${m[1].toUpperCase()}|${m[2]}|${m[3]}` : '';
     }));
@@ -112,7 +121,7 @@ ${no} ${r.kind}: now ${r.statusId} ${r.en} / ${r.bm} → ${r.ok ? 'SIMULATED OK'
     // statuses already proven OK by an earlier (non-dry) run of this module are not simulated again
     const prevFile = path.join(ROOT, '.data', 'SIT', 'simulate', `module-${M}.json`);
     const proven = new Set<string>(fs.existsSync(prevFile) ? (JSON.parse(fs.readFileSync(prevFile, 'utf8')).results as { wf: string; status: number; result: string }[]).filter((r) => /^OK/.test(r.result)).map((r) => `${r.wf}|${r.status}`) : []);
-    const list = activeStatuses().filter((s) => s.module === M && simulate.has(`${M}|${s.docType}|${s.statusId}`) && !proven.has(`${s.docType}|${s.statusId}`));
+    const list = activeStatuses().filter((s) => s.module === M && simulate.has(`${M}|${s.docType}|${s.statusId}`) && !proven.has(`${s.docType}|${s.statusId}`) && !realRun.has(`${M}|${s.docType}|${s.statusId}`));
     const sandbox: Record<string, string | null> = {};
     // QA_SANDBOX="LI=QT260000000004539,…": a sandbox given by the tester for a workflow type (e.g. a finished document whose
     // old run record still says in-progress); it is still checked by planSimulation before any patch

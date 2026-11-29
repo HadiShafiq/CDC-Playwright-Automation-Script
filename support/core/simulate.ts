@@ -50,7 +50,10 @@ export interface SimulationPlan {
 }
 
 export function planSimulation(no: string, target: number, wfType?: string, outDir = path.join(ROOT, '.data', 'SIT', 'simulate')): SimulationPlan {
-  const doc = DOC_TYPES.find((t) => looksLike(t, no));
+  // a number can fit several types (an invoice in the DO shape 01400K003S2600003, SIT 2026-11-25): with a workflow type
+  // given, take the type that has that workflow
+  const fits = DOC_TYPES.filter((t) => looksLike(t, no));
+  const doc = (wfType && fits.find((t) => dbSchema().documents[t]?.wfTypes.includes(wfType))) || fits[0];
   if (!doc) throw new Error(`simulate: "${no}" is not a document number`);
   const src = dbSchema().documents[doc];
   if (!src) throw new Error(`simulate: ${doc} has no database mapping`);
@@ -94,7 +97,8 @@ export function planSimulation(no: string, target: number, wfType?: string, outD
 
 /** Is the document at the target now? When it is, the simulation is logged once in knowledge/data-change-audit.md. */
 export function checkSimulation(no: string, target: number, wfType: string | undefined, tester: string, sqlFile?: string): { ok: boolean; statusId: number | null; en: string; bm: string; kind: string } {
-  const doc = DOC_TYPES.find((t) => looksLike(t, no))!;
+  const fits = DOC_TYPES.filter((t) => looksLike(t, no));
+  const doc = ((wfType && fits.find((t) => dbSchema().documents[t]?.wfTypes.includes(wfType))) || fits[0])!;
   const src = dbSchema().documents[doc];
   const wf = wfType || src.wfTypes[0];
   const kind = wf === src.wfTypes[0] && wf === doc && !src.subIds ? doc : `${doc}:${wf}`;

@@ -1,30 +1,127 @@
 {
   "module": "SC",
-  "at": "2026-11-29T09:45:40+08:00",
+  "at": "2026-11-29T10:22:26+08:00",
   "dry": true,
   "sandbox": {
     "LI": "QT260000000004539",
-    "CMT": "QT260000000004524",
     "DAR": null,
     "EC": null,
     "EPV": null,
-    "FEC": "QT260000000004524",
     "PCB": null,
     "PD": null,
-    "PI": "PI260000000000804",
     "PTJ": null,
     "QC": null,
     "QDR": null,
-    "SE": null,
-    "SF": "QT260000000004524"
+    "SE": null
   },
   "results": [
     {
-      "wf": "CMT",
-      "status": 60202,
-      "en": "Committee Formation Completed",
-      "doc": "QT260000000004524",
-      "result": "already there (real status)"
+      "wf": "A1",
+      "status": 62600,
+      "en": "Pending Submission",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "A2",
+      "status": 62601,
+      "en": "Completed",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63350,
+      "en": "Pending Online Bidding",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63351,
+      "en": "Online Bidding Started",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63352,
+      "en": "Online Bidding Completed",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63353,
+      "en": "Online Bidding Paused",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63354,
+      "en": "Online Bidding Cancelled",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63355,
+      "en": "Pending Reschedule Bidding",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63357,
+      "en": "Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any)",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BGT",
+      "status": 60100,
+      "en": "Pending Approval",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BGT",
+      "status": 60101,
+      "en": "Approved",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BGT",
+      "status": 60102,
+      "en": "Rejected",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BGT",
+      "status": 60103,
+      "en": "Pending Revision",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60550,
+      "en": "Pending",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60551,
+      "en": "Completed",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60552,
+      "en": "Cancel",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60553,
+      "en": "Postpone",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60554,
+      "en": "Request Rejected",
+      "result": "no document type mapped"
     },
     {
       "wf": "DAR",
@@ -153,109 +250,28 @@
       "result": "no sandbox QT with a EPV workflow row"
     },
     {
-      "wf": "FEC",
-      "status": 62154,
-      "en": "Financial Proposal Evaluation Completed",
-      "doc": "QT260000000004524",
-      "result": "already there (real status)"
+      "wf": "MS",
+      "status": 62650,
+      "en": "Pending",
+      "result": "no document type mapped"
     },
     {
-      "wf": "LI",
-      "status": 62400,
-      "en": "Pending Letter Of Intent Submission",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62400"
-    },
-    {
-      "wf": "LI",
-      "status": 62401,
-      "en": "Pending Letter Of Intent Approval",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62401"
-    },
-    {
-      "wf": "LI",
-      "status": 62402,
-      "en": "Pending Letter Of Intent Revision",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62402"
-    },
-    {
-      "wf": "LI",
-      "status": 62403,
-      "en": "Pending Supplier Acknowledgement",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62403"
-    },
-    {
-      "wf": "LI",
-      "status": 62404,
-      "en": "Pending Letter Of Intent Negotiation",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62404"
-    },
-    {
-      "wf": "LI",
-      "status": 62405,
-      "en": "Letter Of Intent Completed",
-      "doc": "QT260000000004539",
-      "result": "already there (real status)"
-    },
-    {
-      "wf": "LI",
-      "status": 62406,
-      "en": "Letter of Intent Rejected",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62406"
-    },
-    {
-      "wf": "LI",
-      "status": 62407,
-      "en": "Pending Letter Of Intent Revision Approval",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62407"
-    },
-    {
-      "wf": "LI",
-      "status": 62408,
+      "wf": "MS",
+      "status": 62651,
       "en": "Cancelled",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62408"
+      "result": "no document type mapped"
     },
     {
-      "wf": "LI",
-      "status": 62409,
-      "en": "Proceed Manual Due To Ministry Restructuring",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62409"
+      "wf": "MS",
+      "status": 62652,
+      "en": "Done",
+      "result": "no document type mapped"
     },
     {
-      "wf": "LI",
-      "status": 62411,
-      "en": "Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any)",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62411"
-    },
-    {
-      "wf": "LI",
-      "status": 62412,
-      "en": "QT Cancellation Request From User Approved By BPK,MoF",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62412"
-    },
-    {
-      "wf": "LI",
-      "status": 62413,
-      "en": "Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62413"
-    },
-    {
-      "wf": "LI",
-      "status": 62414,
-      "en": "Cancelled (Not agree with extension validity period)",
-      "doc": "QT260000000004539",
-      "result": "plan 62405 → 62414"
+      "wf": "MS",
+      "status": 62653,
+      "en": "Postpone",
+      "result": "no document type mapped"
     },
     {
       "wf": "PCB",
@@ -396,11 +412,16 @@
       "result": "no sandbox PD with a PD workflow row"
     },
     {
-      "wf": "PI",
-      "status": 60753,
+      "wf": "PR",
+      "status": 61600,
+      "en": "Pending",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "PR",
+      "status": 61601,
       "en": "Completed",
-      "doc": "PI260000000000804",
-      "result": "already there (real status)"
+      "result": "no document type mapped"
     },
     {
       "wf": "PTJ",
@@ -511,6 +532,24 @@
       "result": "no sandbox QT with a QDR workflow row"
     },
     {
+      "wf": "QTA",
+      "status": 63400,
+      "en": "Prepare",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "QTA",
+      "status": 63401,
+      "en": "Pending Approval",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "QTA",
+      "status": 63402,
+      "en": "Completed",
+      "result": "no document type mapped"
+    },
+    {
       "wf": "SE",
       "status": 63550,
       "en": "Pending Specification Preparation",
@@ -547,221 +586,28 @@
       "result": "no sandbox QT with a SE workflow row"
     },
     {
-      "wf": "SF",
-      "status": 62200,
-      "en": "Pending Confirmation Finalization Committee",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62200"
+      "wf": "TD",
+      "status": 60500,
+      "en": "Pending Submission",
+      "result": "no document type mapped"
     },
     {
-      "wf": "SF",
-      "status": 62201,
-      "en": "Pending Supplier Finalization Decision",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62201"
+      "wf": "TD",
+      "status": 60501,
+      "en": "Completed",
+      "result": "no document type mapped"
     },
     {
-      "wf": "SF",
-      "status": 62202,
-      "en": "Pending Escalation to BPK",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62202"
+      "wf": "TS",
+      "status": 60450,
+      "en": "Pending Submission",
+      "result": "no document type mapped"
     },
     {
-      "wf": "SF",
-      "status": 62203,
-      "en": "Supplier Finalization Completed",
-      "doc": "QT260000000004524",
-      "result": "already there (real status)"
-    },
-    {
-      "wf": "SF",
-      "status": 62204,
-      "en": "Pending Bidding Coordination",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62204"
-    },
-    {
-      "wf": "SF",
-      "status": 62205,
-      "en": "Pending Bidding",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62205"
-    },
-    {
-      "wf": "SF",
-      "status": 62206,
-      "en": "Pending Bidding Escalation",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62206"
-    },
-    {
-      "wf": "SF",
-      "status": 62207,
-      "en": "Pending Confirmation Finalization Committee After Bidding",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62207"
-    },
-    {
-      "wf": "SF",
-      "status": 62208,
-      "en": "Pending Supplier Finalization After Bidding",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62208"
-    },
-    {
-      "wf": "SF",
-      "status": 62209,
-      "en": "Pending Multiple LOI Recommendation",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62209"
-    },
-    {
-      "wf": "SF",
-      "status": 62210,
-      "en": "Pending Supplier Finalization Endorsement",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62210"
-    },
-    {
-      "wf": "SF",
-      "status": 62211,
-      "en": "Pending Supplier Finalization Sign Off",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62211"
-    },
-    {
-      "wf": "SF",
-      "status": 62214,
-      "en": "Proceed Manual Due To Ministry Restructuring",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62214"
-    },
-    {
-      "wf": "SF",
-      "status": 62215,
-      "en": "Proceed Manual Due To PTJ Code Changed",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62215"
-    },
-    {
-      "wf": "SF",
-      "status": 62216,
-      "en": "Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62216"
-    },
-    {
-      "wf": "SF",
-      "status": 62217,
-      "en": "Pending Confirmation Finalization Committee (Reverse LOI Status)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62217"
-    },
-    {
-      "wf": "SF",
-      "status": 62218,
-      "en": "Supplier Finalization Preparation (Reverse LOI Status)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62218"
-    },
-    {
-      "wf": "SF",
-      "status": 62219,
-      "en": "Pending Supplier Finalization Endorsement (Reverse LOI Status)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62219"
-    },
-    {
-      "wf": "SF",
-      "status": 62220,
-      "en": "Pending Supplier Finalization Sign Off (Reverse LOI Status)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62220"
-    },
-    {
-      "wf": "SF",
-      "status": 62221,
-      "en": "Pending Confirmation Finalization Committee (Reverse LOA Status)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62221"
-    },
-    {
-      "wf": "SF",
-      "status": 62222,
-      "en": "Supplier Finalization Preparation (Reverse LOA Status)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62222"
-    },
-    {
-      "wf": "SF",
-      "status": 62223,
-      "en": "Pending Supplier Finalization Endorsement (Reverse LOA Status)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62223"
-    },
-    {
-      "wf": "SF",
-      "status": 62224,
-      "en": "Pending Supplier Finalization Sign Off (Reverse LOA Status)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62224"
-    },
-    {
-      "wf": "SF",
-      "status": 62225,
-      "en": "Letter of Intent Cancelled (Reverse LOI)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62225"
-    },
-    {
-      "wf": "SF",
-      "status": 62226,
-      "en": "Letter of Acceptance Cancelled (Reverse LOA)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62226"
-    },
-    {
-      "wf": "SF",
-      "status": 62227,
-      "en": "Pending Letter of Acceptance Acknowledgement (Supplier Action)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62227"
-    },
-    {
-      "wf": "SF",
-      "status": 62228,
-      "en": "Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62228"
-    },
-    {
-      "wf": "SF",
-      "status": 62229,
-      "en": "Pending Supplier Finalization Decision (Revision)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62229"
-    },
-    {
-      "wf": "SF",
-      "status": 62230,
-      "en": "Pending Supplier Finalization After Bidding (Revision)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62230"
-    },
-    {
-      "wf": "SF",
-      "status": 62231,
-      "en": "Pending Multiple LOI Recommendation (Revision)",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62231"
-    },
-    {
-      "wf": "SF",
-      "status": 62233,
-      "en": "Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding",
-      "doc": "QT260000000004524",
-      "result": "plan 62203 → 62233"
+      "wf": "TS",
+      "status": 60451,
+      "en": "Completed",
+      "result": "no document type mapped"
     }
   ]
 }
