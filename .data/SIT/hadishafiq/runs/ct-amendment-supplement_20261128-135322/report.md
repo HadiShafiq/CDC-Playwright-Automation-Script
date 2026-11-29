@@ -9,7 +9,7 @@
 | Language | EN |
 | CR | - |
 | Status | **FAILED** |
-| Started / updated | 2026-11-28T13:53:22+08:00 / 2026-11-28T16:05:12+08:00 |
+| Started / updated | 2026-11-28T13:53:22+08:00 / 2026-11-29T14:32:16+08:00 |
 | Documents | CT CT260000000002328 |
 
 ## Items
@@ -25,7 +25,7 @@
 | 7 | CT-107 Contract Administrator prepares and submits the supplemental contract letter (Prepare LOA) | VERIFIED (2 attempts) | FA_LETTER_SUBMITTED |  | account of KAT-040 |   |
 | 8 | CT-108 Supplier acknowledges the supplemental contract letter (Ack FA) | VERIFIED (3 attempts) | FA_LETTER_ACKNOWLEDGED |  | Katalon default account of the step |   |
 | 9 | CT-109 Contract Administrator verifies the supplier acknowledgement (Verify FA) | VERIFIED | FA_COMPLETED |  | account of KAT-040 |   |
-| 10 | CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) | FAILED (8 attempts) |  |  | account of KAT-040 | APPLICATION_VALIDATION (medium): the application showed ERR-750010: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010) <br>SA submit: still 57750 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)) |
+| 10 | CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) | FAILED (9 attempts) |  |  | account of KAT-040 | APPLICATION_VALIDATION (medium): the application showed ERR-750010: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010) <br>SA submit: still 57750 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)) |
 | 11 | CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) | not run |  |  |  |   |
 
 ## Application messages per step
@@ -101,5 +101,8 @@
 - error: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)
 
 **CT-110** attempt 2026-11-28T16:02:26+08:00 → failed · evidence `evidence\SIT\FLOW\ct-amendment-supplement\10_CT-110\2026-11-28_160139`
+- error: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)
+
+**CT-110** attempt 2026-11-29T14:29:33+08:00 → failed · evidence `evidence\SIT\FLOW\ct-amendment-supplement\10_CT-110\2026-11-29_142916`
 - error: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)
 

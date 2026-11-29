@@ -1,0 +1,135 @@
+{
+  "flowRunId": "ct-factoring-reject_20261129-142717",
+  "flowId": "ct-factoring-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T14:27:17+08:00",
+  "updatedAt": "2026-11-29T14:28:31+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002315"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-251": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_142718",
+          "startedAt": "2026-11-29T14:27:24+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-reject\\01_CT-251\\2026-11-29_142718",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55060
+          },
+          "endedAt": "2026-11-29T14:27:50+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Factoring LA260000000004240 is successfully submitted for acknowledgment."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "RF_SUBMITTED",
+      "db": {
+        "kind": "CT:RF",
+        "docNo": "CT260000000002315",
+        "expected": 55050,
+        "statusId": 55050,
+        "en": "Pending Factoring Acknowledgement",
+        "bm": "Menunggu Pengesahan Pemfaktoran",
+        "at": "2026-11-29 14:27:44",
+        "ok": true,
+        "checkedAt": "2026-11-29T14:27:50+08:00"
+      }
+    },
+    "CT-252": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_142718",
+          "startedAt": "2026-11-29T14:27:51+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-reject\\02_CT-252\\2026-11-29_142718",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55050
+          },
+          "endedAt": "2026-11-29T14:28:10+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Factoring LA260000000004240 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "RF_55100",
+      "db": {
+        "kind": "CT:RF",
+        "docNo": "CT260000000002315",
+        "expected": 55100,
+        "statusId": 55100,
+        "en": "Pending Factoring Approval",
+        "bm": "Menunggu Kelulusan Pemfaktoran",
+        "at": "2026-11-29 14:28:03",
+        "ok": true,
+        "checkedAt": "2026-11-29T14:28:10+08:00"
+      }
+    },
+    "CT-257": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_142718",
+          "startedAt": "2026-11-29T14:28:11+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-reject\\03_CT-257\\2026-11-29_142718",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55100
+          },
+          "endedAt": "2026-11-29T14:28:31+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Factoring LA260000000004240 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "RF_55110",
+      "db": {
+        "kind": "CT:RF",
+        "docNo": "CT260000000002315",
+        "expected": 55110,
+        "statusId": 55110,
+        "en": "Factoring Request Rejected",
+        "bm": "Permohonan Pemfaktoran Ditolak",
+        "at": "2026-11-29 14:28:24",
+        "ok": true,
+        "checkedAt": "2026-11-29T14:28:31+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

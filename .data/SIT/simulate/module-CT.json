@@ -1,19 +1,17 @@
 {
   "module": "CT",
-  "at": "2026-11-29T12:42:10+08:00",
+  "at": "2026-11-29T14:44:04+08:00",
   "dry": false,
   "sandbox": {
+    "RF": "CT260000000002315",
+    "UF": "CT260000000002315",
+    "XF": "CT260000000002315",
     "CB": null,
     "COM": null,
     "CQ": null,
     "FU": null,
     "PQ": null,
-    "RA": "CT260000000002301",
-    "RC": null,
-    "RF": null,
-    "UF": null,
-    "XA": "CT260000000002301",
-    "XF": null
+    "RC": null
   },
   "results": [
     {
@@ -577,6 +575,48 @@
       "result": "OK; restored to 54950"
     },
     {
+      "wf": "RA",
+      "status": 59100,
+      "en": "Pending Designation of Contract Administrator Submission",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59300"
+    },
+    {
+      "wf": "RA",
+      "status": 59301,
+      "en": "Contract Administrator Designation Application completed",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59300"
+    },
+    {
+      "wf": "RA",
+      "status": 59400,
+      "en": "Contract Administrator Designation Application Cancelled",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59300"
+    },
+    {
+      "wf": "XA",
+      "status": 59110,
+      "en": "Pending Remove Designation of Contract Administrator Submission",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59311"
+    },
+    {
+      "wf": "XA",
+      "status": 59310,
+      "en": "Contract Administrator Designation Cancellation Application completed",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59311"
+    },
+    {
+      "wf": "XA",
+      "status": 59410,
+      "en": "Remove Designation of Contract Administrator Cancelled",
+      "doc": "CT260000000002301",
+      "result": "OK; restored to 59311"
+    },
+    {
       "wf": "CB",
       "status": 55500,
       "en": "Pending Update Bank Info Submission",
@@ -919,27 +959,6 @@
       "result": "no sandbox TC with a PQ workflow row"
     },
     {
-      "wf": "RA",
-      "status": 59100,
-      "en": "Pending Designation of Contract Administrator Submission",
-      "doc": "CT260000000002301",
-      "result": "OK; restored to 59300"
-    },
-    {
-      "wf": "RA",
-      "status": 59301,
-      "en": "Contract Administrator Designation Application completed",
-      "doc": "CT260000000002301",
-      "result": "OK; restored to 59300"
-    },
-    {
-      "wf": "RA",
-      "status": 59400,
-      "en": "Contract Administrator Designation Application Cancelled",
-      "doc": "CT260000000002301",
-      "result": "OK; restored to 59300"
-    },
-    {
       "wf": "RC",
       "status": 58600,
       "en": "Pending Cancel Treasury Circular (PP) Submission",
@@ -979,148 +998,43 @@
       "wf": "RF",
       "status": 55000,
       "en": "Pending Factoring Submission",
-      "result": "no sandbox CT with a RF workflow row"
-    },
-    {
-      "wf": "RF",
-      "status": 55050,
-      "en": "Pending Factoring Acknowledgement",
-      "result": "no sandbox CT with a RF workflow row"
-    },
-    {
-      "wf": "RF",
-      "status": 55060,
-      "en": "Factoring Acknowledgement Rejected",
-      "result": "no sandbox CT with a RF workflow row"
-    },
-    {
-      "wf": "RF",
-      "status": 55100,
-      "en": "Pending Factoring Approval",
-      "result": "no sandbox CT with a RF workflow row"
-    },
-    {
-      "wf": "RF",
-      "status": 55110,
-      "en": "Factoring Request Rejected",
-      "result": "no sandbox CT with a RF workflow row"
-    },
-    {
-      "wf": "RF",
-      "status": 55150,
-      "en": "Factoring Request Approved",
-      "result": "no sandbox CT with a RF workflow row"
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55110"
     },
     {
       "wf": "RF",
       "status": 55160,
       "en": "Cancelled Due to Ministry Restructuring",
-      "result": "no sandbox CT with a RF workflow row"
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55110"
     },
     {
       "wf": "UF",
       "status": 55800,
       "en": "Pending Update Factoring Submission",
-      "result": "no sandbox CT with a UF workflow row"
-    },
-    {
-      "wf": "UF",
-      "status": 55850,
-      "en": "Pending Update Factoring Acknowledgement",
-      "result": "no sandbox CT with a UF workflow row"
-    },
-    {
-      "wf": "UF",
-      "status": 55860,
-      "en": "Update Factoring Acknowledgement Rejected",
-      "result": "no sandbox CT with a UF workflow row"
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55910"
     },
     {
       "wf": "UF",
       "status": 55870,
       "en": "Cancelled Due to Ministry Restructuring",
-      "result": "no sandbox CT with a UF workflow row"
-    },
-    {
-      "wf": "UF",
-      "status": 55900,
-      "en": "Pending Update Factoring Approval",
-      "result": "no sandbox CT with a UF workflow row"
-    },
-    {
-      "wf": "UF",
-      "status": 55910,
-      "en": "Update Factoring Rejected",
-      "result": "no sandbox CT with a UF workflow row"
-    },
-    {
-      "wf": "UF",
-      "status": 55950,
-      "en": "Update Factoring Approved",
-      "result": "no sandbox CT with a UF workflow row"
-    },
-    {
-      "wf": "XA",
-      "status": 59110,
-      "en": "Pending Remove Designation of Contract Administrator Submission",
-      "doc": "CT260000000002301",
-      "result": "OK; restored to 59311"
-    },
-    {
-      "wf": "XA",
-      "status": 59310,
-      "en": "Contract Administrator Designation Cancellation Application completed",
-      "doc": "CT260000000002301",
-      "result": "OK; restored to 59311"
-    },
-    {
-      "wf": "XA",
-      "status": 59410,
-      "en": "Remove Designation of Contract Administrator Cancelled",
-      "doc": "CT260000000002301",
-      "result": "OK; restored to 59311"
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55910"
     },
     {
       "wf": "XF",
       "status": 55200,
       "en": "Pending Remove Factoring Submission",
-      "result": "no sandbox CT with a XF workflow row"
-    },
-    {
-      "wf": "XF",
-      "status": 55250,
-      "en": "Pending Remove Factoring Acknowledgement",
-      "result": "no sandbox CT with a XF workflow row"
-    },
-    {
-      "wf": "XF",
-      "status": 55260,
-      "en": "Remove Factoring Acknowledgement Rejected",
-      "result": "no sandbox CT with a XF workflow row"
-    },
-    {
-      "wf": "XF",
-      "status": 55300,
-      "en": "Pending Remove Factoring Approval",
-      "result": "no sandbox CT with a XF workflow row"
-    },
-    {
-      "wf": "XF",
-      "status": 55310,
-      "en": "Remove Factoring Rejected",
-      "result": "no sandbox CT with a XF workflow row"
-    },
-    {
-      "wf": "XF",
-      "status": 55350,
-      "en": "Remove Factoring Approved",
-      "result": "no sandbox CT with a XF workflow row"
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55350"
     },
     {
       "wf": "XF",
       "status": 55400,
       "en": "Cancelled Due to Ministry Restructuring",
-      "result": "no sandbox CT with a XF workflow row"
+      "doc": "CT260000000002315",
+      "result": "OK; restored to 55350"
     }
   ]
 }

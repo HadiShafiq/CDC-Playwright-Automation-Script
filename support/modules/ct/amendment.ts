@@ -565,14 +565,15 @@ export async function createSa(ctx: StageCtx, ct: string, approver = 'Shamsul Az
     await page.waitForTimeout(1000);
   }
   {
+    // DOUBLE-CLICK is the transfer the server picks up: item click + Add moved it on screen only and Submit was refused
+    // ERR-750010 (found on Ack RF 2026-11-29, where the double-click passed at once)
     const item = page.locator(`xpath=//ul[contains(@class,"ui-picklist-source")]/li[contains(@class,"ui-picklist-item") and normalize-space()="${approver}"]`).filter({ visible: true }).first();
-    await item.click();
-    await page.locator('button.ui-picklist-button-add[title="Add"]').filter({ visible: true }).first().click();
+    await item.dblclick();
     await pfIdle(page);
-    // the picklist moves items with a fade animation: wait for the target, else double-click the item (also moves it)
     const inTarget = selected.filter({ hasText: approver }).first();
     if (!(await inTarget.waitFor({ timeout: 5_000 }).then(() => true).catch(() => false))) {
-      await item.dblclick().catch(() => {});
+      await item.click();
+      await page.locator('button.ui-picklist-button-add[title="Add"]').filter({ visible: true }).first().click();
       await pfIdle(page);
       await inTarget.waitFor({ timeout: 5_000 }).catch(() => {});
     }

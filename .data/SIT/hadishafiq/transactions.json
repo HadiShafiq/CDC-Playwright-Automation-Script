@@ -1595,18 +1595,18 @@
     "env": "SIT",
     "tester": "hadishafiq",
     "module": "ct",
-    "checkpoint": "XF_55350",
+    "checkpoint": "RF_55110",
     "verification": "verified",
     "createdBy": {
       "flowRunId": "ct-fd-agreement_20261125-120548",
       "stepId": "KAT-040"
     },
     "lastStep": {
-      "flowRunId": "ct-factoring-removal_20261129-134922",
-      "stepId": "CT-273"
+      "flowRunId": "ct-factoring-reject_20261129-142717",
+      "stepId": "CT-257"
     },
     "createdAt": "2026-11-25T12:07:24+08:00",
-    "lastVerifiedAt": "2026-11-29T13:52:32+08:00",
+    "lastVerifiedAt": "2026-11-29T14:28:31+08:00",
     "parents": [
       "LA260000000004240"
     ],
@@ -1984,6 +1984,29 @@
     "parents": [
       "LA260000000004254"
     ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "LA260000000004258",
+    "docType": "LA",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "direct-loa",
+    "checkpoint": "LA_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dloa-oneoff-product_2026-11-29_141744",
+      "stepId": "KAT-001"
+    },
+    "lastStep": {
+      "flowRunId": "dloa-oneoff-product_2026-11-29_141744",
+      "stepId": "KAT-001"
+    },
+    "createdAt": "2026-11-29T14:23:04+08:00",
+    "lastVerifiedAt": "2026-11-29T14:23:04+08:00",
+    "parents": [],
     "reuse": "available",
     "cr": null,
     "notes": []

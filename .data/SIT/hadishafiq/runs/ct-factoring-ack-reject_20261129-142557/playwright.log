@@ -1,0 +1,26 @@
+
+Running 2 tests using 1 worker
+
+[14:26:11] ct-factoring-ack-reject/01_CT-251: CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) — role Supplier, login: Katalon default account of the step
+[14:26:11] ct-factoring-ack-reject/01_CT-251: CT-251: login firstallied1234 (role user)
+[14:26:16] ct-factoring-ack-reject/01_CT-251: CT-251: Logged in as firstallied1234
+[14:26:20] ct-factoring-ack-reject/01_CT-251: CT-251: CT260000000002315: Contract Maintenance → Request Factoring
+[14:26:22] ct-factoring-ack-reject/01_CT-251: CT-251: factoring company: AmBank (M) Berhad; bank account: 034-201-2012894 / Affin Bank Berhad
+[14:26:24] ct-factoring-ack-reject/01_CT-251: CT-251: factoring dates filled: 2
+[14:26:26] ct-factoring-ack-reject/01_CT-251: CT-251: upload File_pdf_for_testing.pdf via dialog: no message
+[14:26:27] ct-factoring-ack-reject/01_CT-251: CT-251: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[14:26:34] ct-factoring-ack-reject/01_CT-251: CT-251: RF submit: Request Factoring LA260000000004240 is successfully submitted for acknowledgment.
+[14:26:38] ct-factoring-ack-reject/01_CT-251: Closed the TERKINI announcement
+[14:26:39] ct-factoring-ack-reject/01_CT-251: DB status CT:RF CT260000000002315: 55050 Pending Factoring Acknowledgement / Menunggu Pengesahan Pemfaktoran (expected 55050, OK)
+[14:26:40] ct-factoring-ack-reject/01_CT-251: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-ack-reject [EN] Factoring request rejected at acknowledgement (RF 55060) › 01 CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) @flow-ct-factoring-ack-reject @module-ct @lang-en @FLOW @ct-factoring-ack-reject/01_CT-251 @CT-251 (31.4s)
+[14:26:41] ct-factoring-ack-reject/02_CT-256: CT-256 Contract Administrator rejects the factoring request (Ack RF → Reject) — role Contract Administrator, login: account of KAT-040
+[14:26:41] ct-factoring-ack-reject/02_CT-256: CT-256: login 000011113333 (account of KAT-040)
+[14:26:45] ct-factoring-ack-reject/02_CT-256: CT-256: Logged in as 000011113333
+[14:26:54] ct-factoring-ack-reject/02_CT-256: CT-256: Ack RF Reject: Request Factoring LA260000000004240 is rejected.
+[14:26:57] ct-factoring-ack-reject/02_CT-256: Closed the TERKINI announcement
+[14:26:59] ct-factoring-ack-reject/02_CT-256: DB status CT:RF CT260000000002315: 55060 Factoring Acknowledgement Rejected / Pengesahan Pemfaktoran Ditolak (expected 55060, OK)
+[14:26:59] ct-factoring-ack-reject/02_CT-256: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-ack-reject [EN] Factoring request rejected at acknowledgement (RF 55060) › 02 CT-256 Contract Administrator rejects the factoring request (Ack RF → Reject) @flow-ct-factoring-ack-reject @module-ct @lang-en @FLOW @ct-factoring-ack-reject/02_CT-256 @CT-256 (19.8s)
+
+  2 passed (1.0m)

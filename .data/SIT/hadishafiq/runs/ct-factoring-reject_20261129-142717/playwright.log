@@ -1,0 +1,37 @@
+
+Running 3 tests using 1 worker
+
+[14:27:25] ct-factoring-reject/01_CT-251: CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) — role Supplier, login: Katalon default account of the step
+[14:27:25] ct-factoring-reject/01_CT-251: CT-251: login firstallied1234 (role user)
+[14:27:28] ct-factoring-reject/01_CT-251: CT-251: Logged in as firstallied1234
+[14:27:32] ct-factoring-reject/01_CT-251: CT-251: CT260000000002315: Contract Maintenance → Request Factoring
+[14:27:34] ct-factoring-reject/01_CT-251: CT-251: factoring company: AmBank (M) Berhad; bank account: 034-201-2012894 / Affin Bank Berhad
+[14:27:36] ct-factoring-reject/01_CT-251: CT-251: factoring dates filled: 2
+[14:27:38] ct-factoring-reject/01_CT-251: CT-251: upload File_pdf_for_testing.pdf via dialog: no message
+[14:27:39] ct-factoring-reject/01_CT-251: CT-251: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[14:27:45] ct-factoring-reject/01_CT-251: CT-251: RF submit: Request Factoring LA260000000004240 is successfully submitted for acknowledgment.
+[14:27:49] ct-factoring-reject/01_CT-251: Closed the TERKINI announcement
+[14:27:50] ct-factoring-reject/01_CT-251: DB status CT:RF CT260000000002315: 55050 Pending Factoring Acknowledgement / Menunggu Pengesahan Pemfaktoran (expected 55050, OK)
+[14:27:51] ct-factoring-reject/01_CT-251: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-reject [EN] Factoring request rejected by the approver (RF 55110) › 01 CT-251 Supplier requests factoring of the contract payments (Request Factoring → submit) @flow-ct-factoring-reject @module-ct @lang-en @FLOW @ct-factoring-reject/01_CT-251 @CT-251 (27.9s)
+[14:27:52] ct-factoring-reject/02_CT-252: CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) — role Contract Administrator, login: account of KAT-040
+[14:27:52] ct-factoring-reject/02_CT-252: CT-252: login 000011113333 (account of KAT-040)
+[14:27:56] ct-factoring-reject/02_CT-252: CT-252: Logged in as 000011113333
+[14:28:03] ct-factoring-reject/02_CT-252: CT-252: selected approver: Hashmuddin Bin Mohammad (server requests during the transfer: 0)
+[14:28:05] ct-factoring-reject/02_CT-252: CT-252: Ack RF Acknowledge: Request Factoring LA260000000004240 is acknowledged.
+[14:28:09] ct-factoring-reject/02_CT-252: Closed the TERKINI announcement
+[14:28:10] ct-factoring-reject/02_CT-252: DB status CT:RF CT260000000002315: 55100 Pending Factoring Approval / Menunggu Kelulusan Pemfaktoran (expected 55100, OK)
+[14:28:10] ct-factoring-reject/02_CT-252: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-reject [EN] Factoring request rejected by the approver (RF 55110) › 02 CT-252 Contract Administrator acknowledges the factoring request and chooses the approver (Ack RF → Acknowledge) @flow-ct-factoring-reject @module-ct @lang-en @FLOW @ct-factoring-reject/02_CT-252 @CT-252 (19.6s)
+[14:28:12] ct-factoring-reject/03_CT-257: CT-257 Approver rejects the factoring request (Endorse RF → Reject) — role Factoring approver (chosen at Ack RF), login: Katalon default account of the step
+[14:28:12] ct-factoring-reject/03_CT-257: CT-257: login 580401035583 (role user)
+[14:28:16] ct-factoring-reject/03_CT-257: CT-257: Logged in as 580401035583
+[14:28:22] ct-factoring-reject/03_CT-257: CT-257: factoring clause ticked: 1
+[14:28:23] ct-factoring-reject/03_CT-257: CT-257: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[14:28:25] ct-factoring-reject/03_CT-257: CT-257: RF Reject: Request Factoring LA260000000004240 is rejected.
+[14:28:29] ct-factoring-reject/03_CT-257: Closed the TERKINI announcement
+[14:28:31] ct-factoring-reject/03_CT-257: DB status CT:RF CT260000000002315: 55110 Factoring Request Rejected / Permohonan Pemfaktoran Ditolak (expected 55110, OK)
+[14:28:31] ct-factoring-reject/03_CT-257: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-factoring-reject [EN] Factoring request rejected by the approver (RF 55110) › 03 CT-257 Approver rejects the factoring request (Endorse RF → Reject) @flow-ct-factoring-reject @module-ct @lang-en @FLOW @ct-factoring-reject/03_CT-257 @CT-257 (20.8s)
+
+  3 passed (1.2m)

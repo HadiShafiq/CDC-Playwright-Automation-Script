@@ -1631,14 +1631,13 @@
           "en": null,
           "bm": null
         },
-        "verification": "source",
-        "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Ack RF 000011113333 (task on the LA number) → 55100",
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 RF 55050 → 55060 (ack reject) and 55100 → 55110 (endorse reject), new RF after the factoring removal (runs ct-factoring-ack-reject / ct-factoring-reject 20261129)",
         "db": {
           "kind": "CT:RF",
           "statusId": 55060,
           "en": "Factoring Acknowledgement Rejected",
           "bm": "Pengesahan Pemfaktoran Ditolak",
-          "observeOnly": true,
           "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Ack RF 000011113333 (task on the LA number) → 55100"
         }
       }
@@ -1698,14 +1697,13 @@
           "en": null,
           "bm": null
         },
-        "verification": "source",
-        "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Endorse RF 580401035583 → 55150",
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002315 RF 55050 → 55060 (ack reject) and 55100 → 55110 (endorse reject), new RF after the factoring removal (runs ct-factoring-ack-reject / ct-factoring-reject 20261129)",
         "db": {
           "kind": "CT:RF",
           "statusId": 55110,
           "en": "Factoring Request Rejected",
           "bm": "Permohonan Pemfaktoran Ditolak",
-          "observeOnly": true,
           "evidence": "CT260000000002326 (another team, read only) 2026-11-27: Endorse RF 580401035583 → 55150"
         }
       }
@@ -2276,8 +2274,8 @@
       "id": "ct-factoring-ack-reject",
       "submodule": "factoring",
       "title": "Factoring request rejected at acknowledgement (RF 55060)",
-      "verification": "unverified",
-      "notes": "Built 2026-11-29 on CT260000000002315.",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 RF 55050 → 55060.",
       "steps": [
         "CT-251",
         "CT-256"
@@ -2287,8 +2285,8 @@
       "id": "ct-factoring-reject",
       "submodule": "factoring",
       "title": "Factoring request rejected by the approver (RF 55110)",
-      "verification": "unverified",
-      "notes": "Built 2026-11-29 on CT260000000002315.",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-11-29: CT260000000002315 RF 55050 → 55100 → 55110.",
       "steps": [
         "CT-251",
         "CT-252",

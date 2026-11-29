@@ -1,0 +1,98 @@
+{
+  "flowRunId": "ct-factoring-ack-reject_20261129-142557",
+  "flowId": "ct-factoring-ack-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-29T14:25:57+08:00",
+  "updatedAt": "2026-11-29T14:26:59+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002315"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-251": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_142558",
+          "startedAt": "2026-11-29T14:26:09+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-ack-reject\\01_CT-251\\2026-11-29_142558",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55150
+          },
+          "endedAt": "2026-11-29T14:26:39+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Factoring LA260000000004240 is successfully submitted for acknowledgment."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "RF_SUBMITTED",
+      "db": {
+        "kind": "CT:RF",
+        "docNo": "CT260000000002315",
+        "expected": 55050,
+        "statusId": 55050,
+        "en": "Pending Factoring Acknowledgement",
+        "bm": "Menunggu Pengesahan Pemfaktoran",
+        "at": "2026-11-29 14:26:32",
+        "ok": true,
+        "checkedAt": "2026-11-29T14:26:39+08:00"
+      }
+    },
+    "CT-256": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_142558",
+          "startedAt": "2026-11-29T14:26:40+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-factoring-ack-reject\\02_CT-256\\2026-11-29_142558",
+          "dbBefore": {
+            "kind": "CT:RF",
+            "docNo": "CT260000000002315",
+            "statusId": 55050
+          },
+          "endedAt": "2026-11-29T14:26:59+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Factoring LA260000000004240 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "RF_55060",
+      "db": {
+        "kind": "CT:RF",
+        "docNo": "CT260000000002315",
+        "expected": 55060,
+        "statusId": 55060,
+        "en": "Factoring Acknowledgement Rejected",
+        "bm": "Pengesahan Pemfaktoran Ditolak",
+        "at": "2026-11-29 14:26:52",
+        "ok": true,
+        "checkedAt": "2026-11-29T14:26:59+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

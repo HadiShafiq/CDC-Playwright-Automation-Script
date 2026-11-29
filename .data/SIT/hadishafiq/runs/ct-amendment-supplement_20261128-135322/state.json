@@ -7,7 +7,7 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-11-28T13:53:22+08:00",
-  "updatedAt": "2026-11-28T16:05:12+08:00",
+  "updatedAt": "2026-11-29T14:32:16+08:00",
   "from": null,
   "to": null,
   "docs": {
@@ -614,6 +614,21 @@
           "result": "failed",
           "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-supplement\\10_CT-110\\2026-11-28_160139",
           "endedAt": "2026-11-28T16:05:12+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750010: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)",
+          "error": "SA submit: still 57750 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010))"
+        },
+        {
+          "runId": "2026-11-29_142916",
+          "startedAt": "2026-11-29T14:29:33+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-supplement\\10_CT-110\\2026-11-29_142916",
+          "endedAt": "2026-11-29T14:32:16+08:00",
           "messages": [
             {
               "severity": "error",

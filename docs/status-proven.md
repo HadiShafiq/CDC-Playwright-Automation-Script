@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-11-29T12:45:37+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 93 of our documents, 419 simulations. Do not edit by hand.
+Generated 2026-11-29T14:48:17+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 94 of our documents, 425 simulations. Do not edit by hand.
 
-**Proven: 519/804 (64.6%)** = 155 real runs + 364 simulated.
+**Proven: 540/804 (67.2%)** = 170 real runs + 370 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
-| CT | 210 | 42 | 84 | 0 | 70 | 4 | 10 | 0 |
+| CT | 210 | 57 | 90 | 0 | 55 | 1 | 7 | 0 |
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | SC | 308 | 64 | 141 | 0 | 48 | 13 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 155 | 364 | 0 | 147 | 23 | 110 | 5 |
+| **All** | 804 | 170 | 370 | 0 | 132 | 20 | 107 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -230,13 +230,13 @@ Generated 2026-11-29T12:45:37+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | RC | 58750 | Pending Cancel Treasury Circular (PP) Revision Approval | OPEN_NO_FLOW |  |
 | RC | 58800 | Cancel Treasury Circular (PP) Approved | OPEN_NO_FLOW |  |
 | RC | 58850 | Cancel Treasury Circular (PP) Rejected | OPEN_NO_FLOW |  |
-| RF | 55000 | Pending Factoring Submission | CANNOT_NEVER_USED |  |
-| RF | 55050 | Pending Factoring Acknowledgement | OPEN_NO_FLOW |  |
-| RF | 55060 | Factoring Acknowledgement Rejected | OPEN_NO_FLOW |  |
-| RF | 55100 | Pending Factoring Approval | OPEN_NO_FLOW |  |
-| RF | 55110 | Factoring Request Rejected | OPEN_NO_FLOW |  |
-| RF | 55150 | Factoring Request Approved | OPEN_NO_FLOW |  |
-| RF | 55160 | Cancelled Due to Ministry Restructuring | OPEN_SYSTEM |  |
+| RF | 55000 | Pending Factoring Submission | SIMULATED | CT260000000002315 |
+| RF | 55050 | Pending Factoring Acknowledgement | RUN | CT260000000002315 |
+| RF | 55060 | Factoring Acknowledgement Rejected | RUN | CT260000000002315 |
+| RF | 55100 | Pending Factoring Approval | RUN | CT260000000002315 |
+| RF | 55110 | Factoring Request Rejected | RUN | CT260000000002315 |
+| RF | 55150 | Factoring Request Approved | RUN | CT260000000002315 |
+| RF | 55160 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002315 |
 | SA | 57000 | Pending Draft Supplemental Agreement Creation | SIMULATED | CT260000000002328 |
 | SA | 57050 | Pending Draft Supplemental Agreement Approval | SIMULATED | CT260000000002328 |
 | SA | 57100 | Pending Draft Supplemental Agreement Revision | SIMULATED | CT260000000002328 |
@@ -259,26 +259,26 @@ Generated 2026-11-29T12:45:37+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SA | 57975 | Pending Final Supplemental Agreement Approval Cancelled | SIMULATED | CT260000000002328 |
 | SA | 57980 | Pending Final Supplemental Agreement Revision | SIMULATED | CT260000000002328 |
 | SA | 57985 | Pending Final Supplemental Agreement Revision Approval Cancelled | SIMULATED | CT260000000002328 |
-| UF | 55800 | Pending Update Factoring Submission | CANNOT_NEVER_USED |  |
-| UF | 55850 | Pending Update Factoring Acknowledgement | OPEN_NO_FLOW |  |
-| UF | 55860 | Update Factoring Acknowledgement Rejected | OPEN_NO_FLOW |  |
-| UF | 55870 | Cancelled Due to Ministry Restructuring | OPEN_SYSTEM |  |
-| UF | 55900 | Pending Update Factoring Approval | OPEN_NO_FLOW |  |
-| UF | 55910 | Update Factoring Rejected | OPEN_NO_FLOW |  |
-| UF | 55950 | Update Factoring Approved | OPEN_NO_FLOW |  |
+| UF | 55800 | Pending Update Factoring Submission | SIMULATED | CT260000000002315 |
+| UF | 55850 | Pending Update Factoring Acknowledgement | RUN | CT260000000002315 |
+| UF | 55860 | Update Factoring Acknowledgement Rejected | RUN | CT260000000002315 |
+| UF | 55870 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002315 |
+| UF | 55900 | Pending Update Factoring Approval | RUN | CT260000000002315 |
+| UF | 55910 | Update Factoring Rejected | RUN | CT260000000002315 |
+| UF | 55950 | Update Factoring Approved | RUN | CT260000000002315 |
 | XA | 59110 | Pending Remove Designation of Contract Administrator Submission | SIMULATED | CT260000000002301 |
 | XA | 59160 | Pending Remove Designation of Contract Administrator Approval | RUN | CT260000000002301 |
 | XA | 59310 | Contract Administrator Designation Cancellation Application completed | SIMULATED | CT260000000002301 |
 | XA | 59311 | Contract Administrator Designation Cancellation Approved | RUN | CT260000000002301 |
 | XA | 59360 | Remove Designation of Contract Administrator Rejected | RUN | CT260000000002301 |
 | XA | 59410 | Remove Designation of Contract Administrator Cancelled | SIMULATED | CT260000000002301 |
-| XF | 55200 | Pending Remove Factoring Submission | CANNOT_NEVER_USED |  |
-| XF | 55250 | Pending Remove Factoring Acknowledgement | OPEN_NO_FLOW |  |
-| XF | 55260 | Remove Factoring Acknowledgement Rejected | OPEN_NO_FLOW |  |
-| XF | 55300 | Pending Remove Factoring Approval | OPEN_NO_FLOW |  |
-| XF | 55310 | Remove Factoring Rejected | OPEN_NO_FLOW |  |
-| XF | 55350 | Remove Factoring Approved | OPEN_NO_FLOW |  |
-| XF | 55400 | Cancelled Due to Ministry Restructuring | OPEN_SYSTEM |  |
+| XF | 55200 | Pending Remove Factoring Submission | SIMULATED | CT260000000002315 |
+| XF | 55250 | Pending Remove Factoring Acknowledgement | RUN | CT260000000002315 |
+| XF | 55260 | Remove Factoring Acknowledgement Rejected | RUN | CT260000000002315 |
+| XF | 55300 | Pending Remove Factoring Approval | RUN | CT260000000002315 |
+| XF | 55310 | Remove Factoring Rejected | RUN | CT260000000002315 |
+| XF | 55350 | Remove Factoring Approved | RUN | CT260000000002315 |
+| XF | 55400 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002315 |
 
 ## FL
 

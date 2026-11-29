@@ -170,8 +170,13 @@ Factoring (+ Request Change Bank Account = CB). Ack task by the contract adminis
 are keyed on the LA number. **Picklist approver must be moved with a DOUBLE-CLICK** (click + Add looked selected but the
 server kept an empty list → ERR-750010): this is likely also the fix for CT-110 (SA), not retried yet. Endorse needs the
 factoring clause ticked (ERR-750001). The last run was stopped by Claude Code for low PC memory AFTER it completed.
-**Not run yet:** ct-factoring-ack-reject / ct-factoring-reject (RF 55060 / 55110, a new RF on CT…2315 now that factoring
-is removed), CT-110 SA retry with the double-click, recount + simulation of the remaining RF/UF/XF statuses.
+Then ct-factoring-ack-reject (RF 55060) and ct-factoring-reject (RF 55110) VERIFIED with a new RF after the removal;
+remaining RF/UF/XF statuses simulated (QA_SANDBOX=RF/UF/XF=CT260000000002315: stale BLOCKED fl-contract runs of
+2026-11-25 keep that contract in the busy list). **All 21 factoring statuses proven. Coverage 540/804 = 67.2%**
+(170 real + 370 simulated). **CT-110 (SA) still refused ERR-750010 with the double-click too** (7th attempt): after the
+draft save the approver comes back from the server as selected, yet Submit says none → not the RF picklist problem;
+stopped trying (rabbit hole). Next: a person submits SA once while we watch, or read how KAT-042 (AC, same portlet)
+differs. Remaining CT: FU (54000..), CB (supplier "Request Change Bank Account"), COM, CQ/PQ circulars.
 
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);

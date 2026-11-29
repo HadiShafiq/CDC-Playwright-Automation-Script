@@ -19,7 +19,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 0 | 0 | 13 | 1 | 14 |
-| CT | 210 | 52 | 2 | 122 | 11 | 23 |
+| CT | 210 | 54 | 0 | 122 | 11 | 23 |
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
@@ -234,9 +234,9 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | RC | 58850 | Cancel Treasury Circular (PP) Rejected | Pembatalan Pekeliling Perbendaharaan (PP) Ditolak | 22 (2026-10-14) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/RC/58850-Cancel-Treasury-Circular-PP-Rejected.spec.ts) |
 | RF | 55000 | Pending Factoring Submission | Menunggu Penyerahan Pemfaktoran | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/ct/RF/55000-Pending-Factoring-Submission.spec.ts) |
 | RF | 55050 | Pending Factoring Acknowledgement | Menunggu Pengesahan Pemfaktoran | 451 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RF/55050-Pending-Factoring-Acknowledgement.spec.ts) |
-| RF | 55060 | Factoring Acknowledgement Rejected | Pengesahan Pemfaktoran Ditolak | 39 (2026-07-01) | FLOW_MANUAL | [flow](../tests/data-prep/en/by-status/ct/RF/55060-Factoring-Acknowledgement-Rejected.spec.ts) |
+| RF | 55060 | Factoring Acknowledgement Rejected | Pengesahan Pemfaktoran Ditolak | 39 (2026-07-01) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RF/55060-Factoring-Acknowledgement-Rejected.spec.ts) |
 | RF | 55100 | Pending Factoring Approval | Menunggu Kelulusan Pemfaktoran | 374 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RF/55100-Pending-Factoring-Approval.spec.ts) |
-| RF | 55110 | Factoring Request Rejected | Permohonan Pemfaktoran Ditolak | 18 (2026-07-08) | FLOW_MANUAL | [flow](../tests/data-prep/en/by-status/ct/RF/55110-Factoring-Request-Rejected.spec.ts) |
+| RF | 55110 | Factoring Request Rejected | Permohonan Pemfaktoran Ditolak | 18 (2026-07-08) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RF/55110-Factoring-Request-Rejected.spec.ts) |
 | RF | 55150 | Factoring Request Approved | Permohonan Pemfaktoran Diluluskan | 1993 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RF/55150-Factoring-Request-Approved.spec.ts) |
 | RF | 55160 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 0 | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/RF/55160-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
 | SA | 57000 | Pending Draft Supplemental Agreement Creation | Menunggu Penciptaan Draf Perjanjian Tambahan | 127 (2021-04-30) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/SA/57000-Pending-Draft-Supplemental-Agreement-Creation.spec.ts) |
