@@ -133,6 +133,15 @@ New read-only tools for mapping screens (use them before writing a new step): `n
 picklists, screenshots in %TEMP%\qa-probe; clicks only the task and menu items) and `npm run qa -- sql --env sit
 "select …"` (one SELECT; sitQuery now also folds line breaks and sets DEFINE OFF).
 
+**2026-11-28 17:00 (paused by the user) — status simulation with the new sandboxes:** CT module run: FA 23 + SA 21
+OK on CT260000000002328 (all restored, no mismatch; `.data/SIT/simulate/module-CT.json`). Fixed `registry/db-schema.json`:
+CT subIds AC = agreements without SA rows, SA = newest agreement with SA rows (both returned 2 ids before); QT subIds LI
+= newest LOI of the QT (LI rows hang on SC_LOI.LOI_ID).
+**2026-11-29:** SC module run: SF 30 OK (QT260000000004524) + LI 13 OK (QT260000000004539, given with the new
+`QA_SANDBOX=LI=QT260000000004539`: two stale IN-PROGRESS run records of 2026-11-25 keep that QT in the "busy" list).
+All restored, no mismatch. **Coverage 458/804 = 57.0%** (129 real + 329 simulated). Remaining SC sub-workflows without
+a sandbox: DAR, EC, EPV, PCB, PD, PTJ, QC, QDR, SE; CT: CB, COM, FS, FT, FU, FW, NT, RA, RF, UF, XA, XF, CQ/PQ, RC.
+
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);
 Oracle client sqlplus at `C:\oracle\product\10.2.0\client_1\bin\sqlplus.exe` (or env `SQLPLUS_PATH`); network/VPN to SIT;

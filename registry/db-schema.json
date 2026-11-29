@@ -37,7 +37,11 @@
         "PTJ": "PTJ special approval",
         "QDR": "Desk Officer maintenance",
         "EPV": "EPV approval"
-      }
+      },
+      "subIds": {
+        "LI": "select l.loi_id from ngep_sit.sc_loi l join ngep_sit.sc_loi_loa x on x.loi_loa_id = l.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where q.qt_no = '{NO}' and l.loi_id = (select max(l2.loi_id) keep (dense_rank last order by l2.created_date) from ngep_sit.sc_loi l2 where l2.loi_loa_id = x.loi_loa_id)"
+      },
+      "subIdsNote": "LI = the newest LOI of the QT (SC_LOI → SC_LOI_LOA.DOC_ID = SC_QT.QT_ID); every other QT workflow type uses the QT id. Added 2026-11-28 (LI rows of LI260000000000781 were not found through the QT id)."
     },
     "SQ": {
       "name": "Simple Quote",
@@ -113,8 +117,8 @@
       ],
       "subIds": {
         "FD": "select v.contract_ver_id from ngep_sit.ct_contract_ver v join ngep_sit.ct_contract c on c.contract_id = v.contract_id where c.contract_no = '{NO}'",
-        "AC": "select a.agreement_id from ngep_sit.ct_agreement a join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{NO}'",
-        "SA": "select a.agreement_id from ngep_sit.ct_agreement a join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{NO}'",
+        "AC": "select a.agreement_id from ngep_sit.ct_agreement a join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{NO}' and not exists (select 1 from ngep_sit.ct_workflow_status w where w.doc_id = a.agreement_id and w.doc_type = 'SA')",
+        "SA": "select a.agreement_id from ngep_sit.ct_agreement a join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{NO}' and a.agreement_id = (select max(x.agreement_id) keep (dense_rank last order by x.created_date) from ngep_sit.ct_agreement x where x.contract_id = c.contract_id and exists (select 1 from ngep_sit.ct_workflow_status w where w.doc_id = x.agreement_id and w.doc_type = 'SA'))",
         "FU": "select v.contract_ver_id from ngep_sit.ct_contract_ver v join ngep_sit.ct_contract c on c.contract_id = v.contract_id where c.contract_no = '{NO}' and v.doc_type = 'FU'",
         "FA": "select v.contract_ver_id from ngep_sit.ct_contract_ver v join ngep_sit.ct_contract c on c.contract_id = v.contract_id where c.contract_no = '{NO}' and v.doc_type = 'FA'",
         "NT": "select v.contract_ver_id from ngep_sit.ct_contract_ver v join ngep_sit.ct_contract c on c.contract_id = v.contract_id where c.contract_no = '{NO}' and v.doc_type = 'NT'",
@@ -148,7 +152,8 @@
         "UF": "Factoring (UF)",
         "RF": "Factoring (RF)",
         "XF": "Remove Factoring"
-      }
+      },
+      "subIdsNote": "AC = agreements without SA rows; SA = the newest agreement with SA rows (one id, for simulation). Fixed 2026-11-28: CT260000000002328 has one AC and one SA agreement, and the old query returned both."
     },
     "CR": {
       "name": "Contract Request",

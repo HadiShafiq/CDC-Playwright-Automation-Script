@@ -114,6 +114,12 @@ ${no} ${r.kind}: now ${r.statusId} ${r.en} / ${r.bm} → ${r.ok ? 'SIMULATED OK'
     const proven = new Set<string>(fs.existsSync(prevFile) ? (JSON.parse(fs.readFileSync(prevFile, 'utf8')).results as { wf: string; status: number; result: string }[]).filter((r) => /^OK/.test(r.result)).map((r) => `${r.wf}|${r.status}`) : []);
     const list = activeStatuses().filter((s) => s.module === M && simulate.has(`${M}|${s.docType}|${s.statusId}`) && !proven.has(`${s.docType}|${s.statusId}`));
     const sandbox: Record<string, string | null> = {};
+    // QA_SANDBOX="LI=QT260000000004539,…": a sandbox given by the tester for a workflow type (e.g. a finished document whose
+    // old run record still says in-progress); it is still checked by planSimulation before any patch
+    for (const pair of (process.env.QA_SANDBOX ?? '').split(',').map((s) => s.trim()).filter(Boolean)) {
+      const [wf, doc] = pair.split('=').map((s) => s.trim());
+      if (wf && doc) sandbox[wf] = doc;
+    }
     const out: { wf: string; status: number; en: string; doc?: string; result: string }[] = [];
     for (const s of list) {
       const k = kindOfWorkflow(M, s.docType);

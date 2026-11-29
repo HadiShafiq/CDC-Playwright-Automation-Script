@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-11-28T16:08:35+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 93 of our documents, 296 simulations. Do not edit by hand.
+Generated 2026-11-29T09:58:41+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 93 of our documents, 383 simulations. Do not edit by hand.
 
-**Proven: 380/804 (47.3%)** = 130 real runs + 250 simulated.
+**Proven: 458/804 (57.0%)** = 129 real runs + 329 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
-| CT | 210 | 17 | 23 | 0 | 139 | 9 | 22 | 0 |
+| CT | 210 | 16 | 67 | 0 | 110 | 7 | 10 | 0 |
 | FL | 165 | 40 | 89 | 2 | 5 | 8 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
-| SC | 308 | 64 | 106 | 0 | 68 | 19 | 49 | 2 |
+| SC | 308 | 64 | 141 | 0 | 48 | 13 | 40 | 2 |
 | SM | 74 | 7 | 32 | 10 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 130 | 250 | 12 | 239 | 37 | 131 | 5 |
+| **All** | 804 | 129 | 329 | 12 | 190 | 29 | 110 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -122,38 +122,38 @@ Generated 2026-11-28T16:08:35+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CRA | 97050 | Pending Contract Admin Administrative Approval | CANNOT_NEVER_USED |  |
 | CRA | 97100 | Pending Contract Admin Administrative Revision | CANNOT_NEVER_USED |  |
 | CRA | 97150 | Pending Contract Admin Administrative Revision  Approval | CANNOT_NEVER_USED |  |
-| FA | 51000 | Pending Amendment With Supplemental Submission | RUN | CT260000000002328 |
+| FA | 51000 | Pending Amendment With Supplemental Submission | SIMULATED | CT260000000002328 |
 | FA | 51050 | Pending Amendment With Supplemental Approval | RUN | CT260000000002328 |
-| FA | 51100 | Pending Amendment With Supplemental Revision | OPEN_NO_FLOW |  |
-| FA | 51150 | Pending Amendment With Supplemental Revision Approval | OPEN_NO_FLOW |  |
+| FA | 51100 | Pending Amendment With Supplemental Revision | SIMULATED | CT260000000002328 |
+| FA | 51150 | Pending Amendment With Supplemental Revision Approval | SIMULATED | CT260000000002328 |
 | FA | 51200 | Pending Meeting Confirmation | RUN | CT260000000002328 |
-| FA | 51210 | Pending Meeting Confirmation Revision | OPEN_NO_FLOW |  |
+| FA | 51210 | Pending Meeting Confirmation Revision | SIMULATED | CT260000000002328 |
 | FA | 51250 | Pending Decision by the Approving Authority at the Ministry / Jabatan Level | RUN | CT260000000002328 |
-| FA | 51260 | Pending Decision by the Approving Authority at the Ministry / Jabatan Level Revision | OPEN_NO_FLOW |  |
+| FA | 51260 | Pending Decision by the Approving Authority at the Ministry / Jabatan Level Revision | SIMULATED | CT260000000002328 |
 | FA | 51300 | Pending Verification | RUN | CT260000000002328 |
 | FA | 51320 | Pending Chairperson Sign Off | RUN | CT260000000002328 |
 | FA | 51400 | Pending Supplemental Contract Letter Submission | RUN | CT260000000002328 |
-| FA | 51405 | Pending Supplemental Contract Letter Approval | OPEN_NO_FLOW |  |
-| FA | 51410 | Pending Supplemental Contract Letter Revision | OPEN_NO_FLOW |  |
-| FA | 51420 | Pending Supplemental Contract Letter Revision Approval | OPEN_NO_FLOW |  |
+| FA | 51405 | Pending Supplemental Contract Letter Approval | SIMULATED | CT260000000002328 |
+| FA | 51410 | Pending Supplemental Contract Letter Revision | SIMULATED | CT260000000002328 |
+| FA | 51420 | Pending Supplemental Contract Letter Revision Approval | SIMULATED | CT260000000002328 |
 | FA | 51450 | Pending Supplemental Contract Letter Acknowledgement | RUN | CT260000000002328 |
 | FA | 51500 | Pending Verification Acknowledgement of Supplemental Contract Letter | RUN | CT260000000002328 |
-| FA | 51600 | Amendment With Supplemental Contract Rejected | OPEN_NO_FLOW |  |
-| FA | 51650 | Amendment With Supplemental Contract Cancelled | OPEN_NO_FLOW |  |
+| FA | 51600 | Amendment With Supplemental Contract Rejected | SIMULATED | CT260000000002328 |
+| FA | 51650 | Amendment With Supplemental Contract Cancelled | SIMULATED | CT260000000002328 |
 | FA | 51700 | Supplemental Contract Letter Completed | RUN | CT260000000002328 |
-| FA | 51750 | Supplemental Contract Letter Rejected | CANNOT_NEVER_USED |  |
-| FA | 51800 | Pending Decision by the Approving Authority at the Ministry of Finance Level | OPEN_NO_FLOW |  |
-| FA | 51850 | Pending Cancellation Acknowledgement Amendment With Supplemental Contract | OPEN_NO_FLOW |  |
-| FA | 51900 | Cancelled Due to Ministry Restructuring | OPEN_SYSTEM |  |
-| FA | 51950 | Pending Rejection Acknowledgement of Supplemental Contract Letter | OPEN_NO_FLOW |  |
-| FA | 51960 | Cancelled due to Disciplinary Action | OPEN_NO_FLOW |  |
-| FA | 51961 | Cancelled due to Bumiputera Status has been Cancelled | OPEN_NO_FLOW |  |
-| FA | 51970 | Rejected due to Disciplinary Action | OPEN_NO_FLOW |  |
-| FA | 51971 | Rejected due to Bumiputera Status has been Cancelled | OPEN_NO_FLOW |  |
-| FA | 51980 | Revised due to Disciplinary Action | CANNOT_NEVER_USED |  |
-| FA | 51981 | Revised due to Bumiputera Status has been Cancelled | CANNOT_NEVER_USED |  |
-| FA | 51990 | Pending Cancellation Acknowledgement due to Disciplinary Action | OPEN_NO_FLOW |  |
-| FA | 51991 | Pending Cancellation Acknowledgement due to Bumiputera Status has been Cancelled | OPEN_NO_FLOW |  |
+| FA | 51750 | Supplemental Contract Letter Rejected | SIMULATED | CT260000000002328 |
+| FA | 51800 | Pending Decision by the Approving Authority at the Ministry of Finance Level | SIMULATED | CT260000000002328 |
+| FA | 51850 | Pending Cancellation Acknowledgement Amendment With Supplemental Contract | SIMULATED | CT260000000002328 |
+| FA | 51900 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002328 |
+| FA | 51950 | Pending Rejection Acknowledgement of Supplemental Contract Letter | SIMULATED | CT260000000002328 |
+| FA | 51960 | Cancelled due to Disciplinary Action | SIMULATED | CT260000000002328 |
+| FA | 51961 | Cancelled due to Bumiputera Status has been Cancelled | SIMULATED | CT260000000002328 |
+| FA | 51970 | Rejected due to Disciplinary Action | SIMULATED | CT260000000002328 |
+| FA | 51971 | Rejected due to Bumiputera Status has been Cancelled | SIMULATED | CT260000000002328 |
+| FA | 51980 | Revised due to Disciplinary Action | SIMULATED | CT260000000002328 |
+| FA | 51981 | Revised due to Bumiputera Status has been Cancelled | SIMULATED | CT260000000002328 |
+| FA | 51990 | Pending Cancellation Acknowledgement due to Disciplinary Action | SIMULATED | CT260000000002328 |
+| FA | 51991 | Pending Cancellation Acknowledgement due to Bumiputera Status has been Cancelled | SIMULATED | CT260000000002328 |
 | FD | 50050 | Pending Fulfilment Details Creation | RUN | CT260000000002293 |
 | FD | 50150 | Pending Fulfilment Details Approval | RUN | CT260000000002293 |
 | FD | 50200 | Pending Fulfilment Details Revision | SIMULATED | CT260000000002301 |
@@ -237,28 +237,28 @@ Generated 2026-11-28T16:08:35+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | RF | 55110 | Factoring Request Rejected | OPEN_NO_FLOW |  |
 | RF | 55150 | Factoring Request Approved | OPEN_NO_FLOW |  |
 | RF | 55160 | Cancelled Due to Ministry Restructuring | OPEN_SYSTEM |  |
-| SA | 57000 | Pending Draft Supplemental Agreement Creation | OPEN_NO_FLOW |  |
-| SA | 57050 | Pending Draft Supplemental Agreement Approval | OPEN_NO_FLOW |  |
-| SA | 57100 | Pending Draft Supplemental Agreement Revision | CANNOT_NEVER_USED |  |
-| SA | 57150 | Pending Draft Supplemental Agreement Revision Approval | CANNOT_NEVER_USED |  |
-| SA | 57250 | Pending Final Supplemental Agreement Update | OPEN_NO_FLOW |  |
-| SA | 57300 | Pending Final Supplemental Agreement Approval | OPEN_NO_FLOW |  |
-| SA | 57350 | Pending Final Supplemental Agreement Revision | CANNOT_NEVER_USED |  |
-| SA | 57400 | Pending Final Supplemental Agreement Revision Approval | CANNOT_NEVER_USED |  |
-| SA | 57600 | Supplemental Agreement Completed | OPEN_NO_FLOW |  |
-| SA | 57700 | Cancelled Due to Ministry Restructuring | OPEN_SYSTEM |  |
+| SA | 57000 | Pending Draft Supplemental Agreement Creation | SIMULATED | CT260000000002328 |
+| SA | 57050 | Pending Draft Supplemental Agreement Approval | SIMULATED | CT260000000002328 |
+| SA | 57100 | Pending Draft Supplemental Agreement Revision | SIMULATED | CT260000000002328 |
+| SA | 57150 | Pending Draft Supplemental Agreement Revision Approval | SIMULATED | CT260000000002328 |
+| SA | 57250 | Pending Final Supplemental Agreement Update | SIMULATED | CT260000000002328 |
+| SA | 57300 | Pending Final Supplemental Agreement Approval | SIMULATED | CT260000000002328 |
+| SA | 57350 | Pending Final Supplemental Agreement Revision | SIMULATED | CT260000000002328 |
+| SA | 57400 | Pending Final Supplemental Agreement Revision Approval | SIMULATED | CT260000000002328 |
+| SA | 57600 | Supplemental Agreement Completed | SIMULATED | CT260000000002328 |
+| SA | 57700 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002328 |
 | SA | 57750 | Pending Supplemental Agreement Creation | RUN | CT260000000002328 |
-| SA | 57800 | Pending Supplemental  Agreement Approval | OPEN_NO_FLOW |  |
-| SA | 57850 | Pending Supplemental Agreement Revision | OPEN_NO_FLOW |  |
-| SA | 57900 | Pending Supplemental Agreement Revision Approval | OPEN_NO_FLOW |  |
-| SA | 57950 | Pending Draft Supplemental Agreement Creation Cancelled | OPEN_NO_FLOW |  |
-| SA | 57955 | Pending Draft Supplemental Agreement Approval Cancelled | OPEN_NO_FLOW |  |
-| SA | 57960 | Pending Draft Supplemental Agreement Revision Cancelled | CANNOT_NEVER_USED |  |
-| SA | 57965 | Pending Draft Supplemental Agreement Revision Approval Cancelled | CANNOT_NEVER_USED |  |
-| SA | 57970 | Pending Final Supplemental Agreement Update Cancelled | OPEN_NO_FLOW |  |
-| SA | 57975 | Pending Final Supplemental Agreement Approval Cancelled | CANNOT_NEVER_USED |  |
-| SA | 57980 | Pending Final Supplemental Agreement Revision | CANNOT_NEVER_USED |  |
-| SA | 57985 | Pending Final Supplemental Agreement Revision Approval Cancelled | CANNOT_NEVER_USED |  |
+| SA | 57800 | Pending Supplemental  Agreement Approval | SIMULATED | CT260000000002328 |
+| SA | 57850 | Pending Supplemental Agreement Revision | SIMULATED | CT260000000002328 |
+| SA | 57900 | Pending Supplemental Agreement Revision Approval | SIMULATED | CT260000000002328 |
+| SA | 57950 | Pending Draft Supplemental Agreement Creation Cancelled | SIMULATED | CT260000000002328 |
+| SA | 57955 | Pending Draft Supplemental Agreement Approval Cancelled | SIMULATED | CT260000000002328 |
+| SA | 57960 | Pending Draft Supplemental Agreement Revision Cancelled | SIMULATED | CT260000000002328 |
+| SA | 57965 | Pending Draft Supplemental Agreement Revision Approval Cancelled | SIMULATED | CT260000000002328 |
+| SA | 57970 | Pending Final Supplemental Agreement Update Cancelled | SIMULATED | CT260000000002328 |
+| SA | 57975 | Pending Final Supplemental Agreement Approval Cancelled | SIMULATED | CT260000000002328 |
+| SA | 57980 | Pending Final Supplemental Agreement Revision | SIMULATED | CT260000000002328 |
+| SA | 57985 | Pending Final Supplemental Agreement Revision Approval Cancelled | SIMULATED | CT260000000002328 |
 | UF | 55800 | Pending Update Factoring Submission | CANNOT_NEVER_USED |  |
 | UF | 55850 | Pending Update Factoring Acknowledgement | OPEN_NO_FLOW |  |
 | UF | 55860 | Update Factoring Acknowledgement Rejected | OPEN_NO_FLOW |  |
@@ -510,7 +510,7 @@ Generated 2026-11-28T16:08:35+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | BSV | 60554 | Request Rejected | CANNOT_NEVER_USED |  |
 | CMT | 60200 | Pending Committee Formation Submission | RUN | QT260000000004539 |
 | CMT | 60201 | Pending Committee Formation Approval | RUN | QT260000000004536 |
-| CMT | 60202 | Committee Formation Completed | RUN | QT260000000004536 |
+| CMT | 60202 | Committee Formation Completed | RUN | QT260000000004524 |
 | CMT | 60203 | Pending Committee Formation Revision | SIMULATED | QT260000000004524 |
 | CMT | 60204 | Pending Committee Formation Revision Approval | SIMULATED | QT260000000004524 |
 | CMT | 60205 | Pending Appoint Finalization Committee Secretary | RUN | QT260000000004539 |
@@ -576,18 +576,18 @@ Generated 2026-11-28T16:08:35+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | LA | 62605 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | SIMULATED | LA260000000004238 |
 | LI | 62400 | Pending Letter Of Intent Submission | RUN | LI260000000000781 |
 | LI | 62401 | Pending Letter Of Intent Approval | RUN | LI260000000000781 |
-| LI | 62402 | Pending Letter Of Intent Revision | OPEN_NO_FLOW |  |
+| LI | 62402 | Pending Letter Of Intent Revision | SIMULATED | QT260000000004539 |
 | LI | 62403 | Pending Supplier Acknowledgement | RUN | LI260000000000781 |
 | LI | 62404 | Pending Letter Of Intent Negotiation | RUN | LI260000000000781 |
-| LI | 62405 | Letter Of Intent Completed | RUN | LI260000000000781 |
-| LI | 62406 | Letter of Intent Rejected | OPEN_NO_FLOW |  |
-| LI | 62407 | Pending Letter Of Intent Revision Approval | OPEN_NO_FLOW |  |
-| LI | 62408 | Cancelled | OPEN_NO_FLOW |  |
-| LI | 62409 | Proceed Manual Due To Ministry Restructuring | OPEN_SYSTEM |  |
-| LI | 62411 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | OPEN_SYSTEM |  |
-| LI | 62412 | QT Cancellation Request From User Approved By BPK,MoF | CANNOT_NEVER_USED |  |
-| LI | 62413 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | OPEN_SYSTEM |  |
-| LI | 62414 | Cancelled (Not agree with extension validity period) | OPEN_SYSTEM |  |
+| LI | 62405 | Letter Of Intent Completed | RUN | QT260000000004539 |
+| LI | 62406 | Letter of Intent Rejected | SIMULATED | QT260000000004539 |
+| LI | 62407 | Pending Letter Of Intent Revision Approval | SIMULATED | QT260000000004539 |
+| LI | 62408 | Cancelled | SIMULATED | QT260000000004539 |
+| LI | 62409 | Proceed Manual Due To Ministry Restructuring | SIMULATED | QT260000000004539 |
+| LI | 62411 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004539 |
+| LI | 62412 | QT Cancellation Request From User Approved By BPK,MoF | SIMULATED | QT260000000004539 |
+| LI | 62413 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | SIMULATED | QT260000000004539 |
+| LI | 62414 | Cancelled (Not agree with extension validity period) | SIMULATED | QT260000000004539 |
 | MS | 62650 | Pending | CANNOT_NEVER_USED |  |
 | MS | 62651 | Cancelled | CANNOT_NEVER_USED |  |
 | MS | 62652 | Done | CANNOT_NEVER_USED |  |
@@ -650,15 +650,15 @@ Generated 2026-11-28T16:08:35+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QDR | 63462 | Desk Officer Maintenance Rejected | OPEN_NO_FLOW |  |
 | QDR | 63463 | Cancel Due To Ministry Restructuring | OPEN_SYSTEM |  |
 | QDR | 63464 | Proceed Manual Due To Ministry Restructuring | OPEN_SYSTEM |  |
-| QT | 60002 | Pending Quotation / Tender Submission | RUN | QT260000000004537 |
+| QT | 60002 | Pending Quotation / Tender Submission | RUN | QT260000000004524 |
 | QT | 60003 | Pending Specification Preparation | RUN | QT260000000004524 |
 | QT | 60004 | Pending Document Preparation | RUN | QT260000000004524 |
 | QT | 60005 | Pending Document Approval for Publication | RUN | QT260000000004524 |
 | QT | 60006 | Pending Document Revision | RUN | QT260000000004538 |
 | QT | 60007 | Pending Notice Publishing | RUN | QT260000000004524 |
 | QT | 60008 | Pending Briefing / Site Visit Registration | SIMULATED | QT260000000004524 |
-| QT | 60009 | Pending Proposal Preparation | RUN | QT260000000004539 |
-| QT | 60010 | Pending Proposal Evaluation | RUN | QT260000000004539 |
+| QT | 60009 | Pending Proposal Preparation | RUN | QT260000000004524 |
+| QT | 60010 | Pending Proposal Evaluation | RUN | QT260000000004524 |
 | QT | 60011 | Pending Supplier Finalization | RUN | QT260000000004539 |
 | QT | 60012 | Pending Letter of Intent Preparation | RUN | QT260000000004539 |
 | QT | 60013 | Pending Letter of Acceptance Preparation | RUN | QT260000000004539 |
@@ -668,9 +668,9 @@ Generated 2026-11-28T16:08:35+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QT | 60017 | Re-Finalization | SIMULATED | QT260000000004524 |
 | QT | 60018 | Cancelled Due To Migration | SIMULATED | QT260000000004524 |
 | QT | 60022 | Quotation / Tender Closed | RUN | QT260000000004524 |
-| QT | 60023 | Pending Recommendation | RUN | QT260000000004539 |
-| QT | 60024 | Pending Quotation / Tender Approval | RUN | QT260000000004536 |
-| QT | 60025 | Pending Specification Endorsement | RUN | QT260000000004536 |
+| QT | 60023 | Pending Recommendation | RUN | QT260000000004524 |
+| QT | 60024 | Pending Quotation / Tender Approval | RUN | QT260000000004524 |
+| QT | 60025 | Pending Specification Endorsement | RUN | QT260000000004524 |
 | QT | 60026 | Pending Specification Sign Off | RUN | QT260000000004524 |
 | QT | 60027 | Pending Specification Preparation (Revision) | SIMULATED | QT260000000004524 |
 | QT | 60028 | Pending Specification Approval | SIMULATED | QT260000000004524 |
@@ -725,40 +725,40 @@ Generated 2026-11-28T16:08:35+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SE | 63553 | Pending Specification Preparation (Revision) | OPEN_NO_FLOW |  |
 | SE | 63554 | Completed | OPEN_NO_FLOW |  |
 | SE | 63556 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | OPEN_SYSTEM |  |
-| SF | 62200 | Pending Confirmation Finalization Committee | RUN | QT260000000004524 |
-| SF | 62201 | Pending Supplier Finalization Decision | RUN | QT260000000004524 |
-| SF | 62202 | Pending Escalation to BPK | OPEN_NO_FLOW |  |
+| SF | 62200 | Pending Confirmation Finalization Committee | RUN | QT260000000004539 |
+| SF | 62201 | Pending Supplier Finalization Decision | RUN | QT260000000004539 |
+| SF | 62202 | Pending Escalation to BPK | SIMULATED | QT260000000004524 |
 | SF | 62203 | Supplier Finalization Completed | RUN | QT260000000004524 |
-| SF | 62204 | Pending Bidding Coordination | OPEN_NO_FLOW |  |
-| SF | 62205 | Pending Bidding | OPEN_NO_FLOW |  |
-| SF | 62206 | Pending Bidding Escalation | OPEN_NO_FLOW |  |
-| SF | 62207 | Pending Confirmation Finalization Committee After Bidding | OPEN_NO_FLOW |  |
-| SF | 62208 | Pending Supplier Finalization After Bidding | OPEN_NO_FLOW |  |
-| SF | 62209 | Pending Multiple LOI Recommendation | OPEN_NO_FLOW |  |
-| SF | 62210 | Pending Supplier Finalization Endorsement | RUN | QT260000000004524 |
+| SF | 62204 | Pending Bidding Coordination | SIMULATED | QT260000000004524 |
+| SF | 62205 | Pending Bidding | SIMULATED | QT260000000004524 |
+| SF | 62206 | Pending Bidding Escalation | SIMULATED | QT260000000004524 |
+| SF | 62207 | Pending Confirmation Finalization Committee After Bidding | SIMULATED | QT260000000004524 |
+| SF | 62208 | Pending Supplier Finalization After Bidding | SIMULATED | QT260000000004524 |
+| SF | 62209 | Pending Multiple LOI Recommendation | SIMULATED | QT260000000004524 |
+| SF | 62210 | Pending Supplier Finalization Endorsement | RUN | QT260000000004539 |
 | SF | 62211 | Pending Supplier Finalization Sign Off | RUN | QT260000000004539 |
-| SF | 62213 | Pending LOI Preparation / Acknowledgement or Negotiation | RUN | QT260000000004539 |
-| SF | 62214 | Proceed Manual Due To Ministry Restructuring | OPEN_SYSTEM |  |
-| SF | 62215 | Proceed Manual Due To PTJ Code Changed | CANNOT_NEVER_USED |  |
-| SF | 62216 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | OPEN_SYSTEM |  |
-| SF | 62217 | Pending Confirmation Finalization Committee (Reverse LOI Status) | OPEN_NO_FLOW |  |
-| SF | 62218 | Supplier Finalization Preparation (Reverse LOI Status) | OPEN_NO_FLOW |  |
-| SF | 62219 | Pending Supplier Finalization Endorsement (Reverse LOI Status) | CANNOT_NEVER_USED |  |
-| SF | 62220 | Pending Supplier Finalization Sign Off (Reverse LOI Status) | CANNOT_NEVER_USED |  |
-| SF | 62221 | Pending Confirmation Finalization Committee (Reverse LOA Status) | OPEN_NO_FLOW |  |
-| SF | 62222 | Supplier Finalization Preparation (Reverse LOA Status) | OPEN_NO_FLOW |  |
-| SF | 62223 | Pending Supplier Finalization Endorsement (Reverse LOA Status) | CANNOT_NEVER_USED |  |
-| SF | 62224 | Pending Supplier Finalization Sign Off (Reverse LOA Status) | CANNOT_NEVER_USED |  |
-| SF | 62225 | Letter of Intent Cancelled (Reverse LOI) | CANNOT_NEVER_USED |  |
-| SF | 62226 | Letter of Acceptance Cancelled (Reverse LOA) | CANNOT_NEVER_USED |  |
-| SF | 62227 | Pending Letter of Acceptance Acknowledgement (Supplier Action) | CANNOT_NEVER_USED |  |
-| SF | 62228 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | OPEN_NO_FLOW |  |
-| SF | 62229 | Pending Supplier Finalization Decision (Revision) | OPEN_NO_FLOW |  |
-| SF | 62230 | Pending Supplier Finalization After Bidding (Revision) | OPEN_NO_FLOW |  |
-| SF | 62231 | Pending Multiple LOI Recommendation (Revision) | OPEN_NO_FLOW |  |
-| SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | OPEN_NO_FLOW |  |
+| SF | 62213 | Pending LOI Preparation / Acknowledgement or Negotiation | RUN | QT260000000004524 |
+| SF | 62214 | Proceed Manual Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
+| SF | 62215 | Proceed Manual Due To PTJ Code Changed | SIMULATED | QT260000000004524 |
+| SF | 62216 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
+| SF | 62217 | Pending Confirmation Finalization Committee (Reverse LOI Status) | SIMULATED | QT260000000004524 |
+| SF | 62218 | Supplier Finalization Preparation (Reverse LOI Status) | SIMULATED | QT260000000004524 |
+| SF | 62219 | Pending Supplier Finalization Endorsement (Reverse LOI Status) | SIMULATED | QT260000000004524 |
+| SF | 62220 | Pending Supplier Finalization Sign Off (Reverse LOI Status) | SIMULATED | QT260000000004524 |
+| SF | 62221 | Pending Confirmation Finalization Committee (Reverse LOA Status) | SIMULATED | QT260000000004524 |
+| SF | 62222 | Supplier Finalization Preparation (Reverse LOA Status) | SIMULATED | QT260000000004524 |
+| SF | 62223 | Pending Supplier Finalization Endorsement (Reverse LOA Status) | SIMULATED | QT260000000004524 |
+| SF | 62224 | Pending Supplier Finalization Sign Off (Reverse LOA Status) | SIMULATED | QT260000000004524 |
+| SF | 62225 | Letter of Intent Cancelled (Reverse LOI) | SIMULATED | QT260000000004524 |
+| SF | 62226 | Letter of Acceptance Cancelled (Reverse LOA) | SIMULATED | QT260000000004524 |
+| SF | 62227 | Pending Letter of Acceptance Acknowledgement (Supplier Action) | SIMULATED | QT260000000004524 |
+| SF | 62228 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | SIMULATED | QT260000000004524 |
+| SF | 62229 | Pending Supplier Finalization Decision (Revision) | SIMULATED | QT260000000004524 |
+| SF | 62230 | Pending Supplier Finalization After Bidding (Revision) | SIMULATED | QT260000000004524 |
+| SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
+| SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | SIMULATED | SQ260000000002371 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |
@@ -774,7 +774,7 @@ Generated 2026-11-28T16:08:35+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | TEC | 62101 | Pending Technical Proposal Evaluation | RUN | QT260000000004539 |
 | TEC | 62103 | Pending Technical Proposal Evaluation Endorsement | RUN | QT260000000004539 |
 | TEC | 62104 | Pending Technical Proposal Evaluation Sign Off | RUN | QT260000000004539 |
-| TEC | 62105 | Technical Proposal Evaluation Completed | RUN | QT260000000004539 |
+| TEC | 62105 | Technical Proposal Evaluation Completed | RUN | QT260000000004524 |
 | TEC | 62106 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | TEC | 62108 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
 | TEC | 62109 | Pending Technical Proposal Evaluation (Revision) | SIMULATED | QT260000000004524 |
