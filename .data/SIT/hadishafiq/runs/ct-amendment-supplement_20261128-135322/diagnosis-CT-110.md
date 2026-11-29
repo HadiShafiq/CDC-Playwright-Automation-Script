@@ -1,6 +1,6 @@
 # Diagnosis CT-110 — Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA)
 
-Run ct-amendment-supplement_20261128-135322 · 2026-11-29T14:32:16+08:00
+Run ct-amendment-supplement_20261128-135322 · 2026-11-29T15:16:08+08:00
 
 ## Error
 ```
@@ -20,7 +20,7 @@ SA submit: still 57750 (Approver is mandatory for document submission. Please se
 - banner:
   - heading "ePerolehan" [level=1]:
     - link "ePerolehan":
-      - /url: http://ngepsit.eperolehan.com.my/home?p_p_auth=1hc0lUHb&p_p_id=49&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_49_struts_action=%2Fmy_sites%2Fview&_49_groupId=10184&_49_privateLayout=false
+      - /url: http://ngepsit.eperolehan.com.my/home?p_p_auth=iDP6wlAc&p_p_id=49&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_49_struts_action=%2Fmy_sites%2Fview&_49_groupId=10184&_49_privateLayout=false
       - img "ePerolehan"
   - emphasis: Portal last updated on 6 November 2026 04:54:51 PM
   - navigation:
@@ -276,17 +276,17 @@ SA submit: still 57750 (Approver is mandatory for document submission. Please se
 
 ## Form values (what the page would submit)
 ```
-input/hidden _82_formDate = 1795933936572
+input/hidden _82_formDate = 1795936567829
 select/select-one _82_languageId = en_US [English]
-input/hidden _59_INSTANCE_ElITwXGPEXon_formDate = 1795933936612
+input/hidden _59_INSTANCE_ElITwXGPEXon_formDate = 1795936567858
 input/hidden _59_INSTANCE_ElITwXGPEXon_cmd = vote
 input/hidden _59_INSTANCE_ElITwXGPEXon_redirect = http://ngepsit.eperolehan.com.my/home?p_p_id=59_INSTANCE_ElITwXGPEXon&p_p_lifecy
 input/hidden _59_INSTANCE_ElITwXGPEXon_questionId = 40302
 input/hidden _59_INSTANCE_ElITwXGPEXon_successMessage = Thank you for your vote.
-input/radio _59_INSTANCE_ElITwXGPEXon_hwfc = false
-input/radio _59_INSTANCE_ElITwXGPEXon_zqdc = false
-input/radio _59_INSTANCE_ElITwXGPEXon_icpc = false
-input/radio _59_INSTANCE_ElITwXGPEXon_vfgy = false
+input/radio _59_INSTANCE_ElITwXGPEXon_uqep = false
+input/radio _59_INSTANCE_ElITwXGPEXon_hdmd = false
+input/radio _59_INSTANCE_ElITwXGPEXon_qiqw = false
+input/radio _59_INSTANCE_ElITwXGPEXon_ftvc = false
 ```
 
 ## SIT database

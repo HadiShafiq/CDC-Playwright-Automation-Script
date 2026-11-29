@@ -2,8 +2,8 @@
 //
 // DATA PREP: Contract amendment with supplement (FA) to supplemental contract letter completed (51700)
 // Module:    ct / amendment · flow ct-amendment-supplement
-// Stops at:  SA_APPROVED — SA approved (supplemental agreement completed) (after CT-111, Contract Approver)
-// DB status: not mapped yet (the run records what it sees)
+// Stops at:  SA_APPROVED — SA 57800 → 57600 Supplemental Agreement Completed (after CT-111, Contract Approver)
+// DB status: CT:SA 57600 Supplemental Agreement Completed
 // Path:      CT-101 → CT-102 → CT-103 → CT-104 → CT-105 → CT-106 → CT-107 → CT-108 → CT-109 → CT-110 → CT-111
 //
 // Run:  npx cross-env TEST_ENV=SIT playwright test "tests/data-prep/en/ct/amendment/ct-amendment-supplement/11-SA_APPROVED.spec.ts" --project=flows --headed

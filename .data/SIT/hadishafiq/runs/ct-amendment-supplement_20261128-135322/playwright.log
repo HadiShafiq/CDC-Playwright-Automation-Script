@@ -1043,3 +1043,150 @@ Running 11 tests using 1 worker
     [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/10_CT-110 @CT-110 
   9 skipped
   1 did not run
+
+Running 11 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 01 CT-101 Contract Amendment With Supplement: create and submit (FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/01_CT-101 @CT-101
+  -   2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 02 CT-102 Contract Approver approves the amendment with supplement (Review FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/02_CT-102 @CT-102
+  -   3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 03 CT-103 Committee secretary confirms the FA meeting and the approving authority (Confirm FA Meeting) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/03_CT-103 @CT-103
+  -   4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 04 CT-104 Committee secretary records the approving authority decision (Update FA Result) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/04_CT-104 @CT-104
+  -   5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 05 CT-105 Committee members sign off the amendment decision (Sign Off → Acknowledge) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/05_CT-105 @CT-105
+  -   6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 06 CT-106 Committee chairperson signs off the amendment decision (Chairperson SignOff → Acknowledge) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/06_CT-106 @CT-106
+  -   7 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 07 CT-107 Contract Administrator prepares and submits the supplemental contract letter (Prepare LOA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/07_CT-107 @CT-107
+  -   8 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 08 CT-108 Supplier acknowledges the supplemental contract letter (Ack FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/08_CT-108 @CT-108
+  -   9 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 09 CT-109 Contract Administrator verifies the supplier acknowledgement (Verify FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/09_CT-109 @CT-109
+[15:13:23] ct-amendment-supplement/10_CT-110: CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) — role Contract Administrator, login: account of KAT-040
+[15:13:23] ct-amendment-supplement/10_CT-110: CT-110: login 000011113333 (account of KAT-040)
+[15:13:27] ct-amendment-supplement/10_CT-110: CT-110: Logged in as 000011113333
+[15:13:32] ct-amendment-supplement/10_CT-110: CT-110: agency witness filled
+[15:13:32] ct-amendment-supplement/10_CT-110: CT-110: supplier witness filled
+[15:13:35] ct-amendment-supplement/10_CT-110: CT-110: upload File_pdf_for_testing.pdf via upContractDocumentDlg: no message
+[15:13:35] ct-amendment-supplement/10_CT-110: CT-110: Signing Page: already uploaded (no upload button)
+[15:13:35] ct-amendment-supplement/10_CT-110: CT-110: Stamping Page: already uploaded (no upload button)
+[15:13:35] ct-amendment-supplement/10_CT-110: CT-110: selected approver: Shamsul Azri Bin Abu Bakar
+[15:13:35] ct-amendment-supplement/10_CT-110: CT-110: POST javax.faces.source=_ctAgreement_WAR_NGePportlet_:form:j_idt27:1:j_idt28 ; javax.faces.partial.execute=_ctAgreement_WAR_NGePportlet_:form ; approverpickList_source=437378 ; approverpickList_source=436781 ; approverpickList_source=8183 ; approverpickList_source=53213 ; approverpickList_source=441607 ; approverpickList_source=448220 ; approverpickList_source=23924 ; approverpickList_source=47451
+[15:13:37] ct-amendment-supplement/10_CT-110: CT-110: SA submit: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)
+[15:16:12] ct-amendment-supplement/10_CT-110: Signed out (SSO logout)
+  ✘  10 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/10_CT-110 @CT-110 (2.8m)
+  -  11 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 11 CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/11_CT-111 @CT-111
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/10_CT-110 @CT-110 
+
+    Error: SA submit: still 57750 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010))
+
+       at ..\support\modules\ct\amendment.ts:600
+
+      598 |   log(`SA submit: ${msgs.join(' | ') || 'no message'}`);
+      599 |   for (let i = 0; i < 24 && saStatus(ct) === 57750; i++) await page.waitForTimeout(5000);
+    > 600 |   if (saStatus(ct) === 57750) throw new Error(`SA submit: still 57750 (${msgs.join(' | ') || 'no message'})`);
+          |                                     ^
+      601 |   return { messages: [saved, ...msgs, `${ct} SA ${saStatus(ct)}`].filter(Boolean).map(clean) };
+      602 | }
+      603 |
+        at createSa (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\amendment.ts:600:37)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_151308\flows-en-ct.flow-ct-amendm-205a3-reement-Create-Draft-AC-SA--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_151308\flows-en-ct.flow-ct-amendm-205a3-reement-Create-Draft-AC-SA--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/10_CT-110 @CT-110 
+  9 skipped
+  1 did not run
+
+Running 11 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 01 CT-101 Contract Amendment With Supplement: create and submit (FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/01_CT-101 @CT-101
+  -   2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 02 CT-102 Contract Approver approves the amendment with supplement (Review FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/02_CT-102 @CT-102
+  -   3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 03 CT-103 Committee secretary confirms the FA meeting and the approving authority (Confirm FA Meeting) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/03_CT-103 @CT-103
+  -   4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 04 CT-104 Committee secretary records the approving authority decision (Update FA Result) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/04_CT-104 @CT-104
+  -   5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 05 CT-105 Committee members sign off the amendment decision (Sign Off → Acknowledge) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/05_CT-105 @CT-105
+  -   6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 06 CT-106 Committee chairperson signs off the amendment decision (Chairperson SignOff → Acknowledge) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/06_CT-106 @CT-106
+  -   7 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 07 CT-107 Contract Administrator prepares and submits the supplemental contract letter (Prepare LOA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/07_CT-107 @CT-107
+  -   8 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 08 CT-108 Supplier acknowledges the supplemental contract letter (Ack FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/08_CT-108 @CT-108
+  -   9 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 09 CT-109 Contract Administrator verifies the supplier acknowledgement (Verify FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/09_CT-109 @CT-109
+[15:18:19] ct-amendment-supplement/10_CT-110: CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) — role Contract Administrator, login: account of KAT-040
+[15:18:19] ct-amendment-supplement/10_CT-110: CT-110: login 000011113333 (account of KAT-040)
+[15:18:23] ct-amendment-supplement/10_CT-110: CT-110: Logged in as 000011113333
+[15:18:28] ct-amendment-supplement/10_CT-110: CT-110: agency witness filled
+[15:18:28] ct-amendment-supplement/10_CT-110: CT-110: supplier witness filled
+[15:18:30] ct-amendment-supplement/10_CT-110: CT-110: upload File_pdf_for_testing.pdf via upContractDocumentDlg: no message
+[15:18:30] ct-amendment-supplement/10_CT-110: CT-110: Signing Page: already uploaded (no upload button)
+[15:18:30] ct-amendment-supplement/10_CT-110: CT-110: Stamping Page: already uploaded (no upload button)
+[15:18:31] ct-amendment-supplement/10_CT-110: CT-110: selected approver: Shamsul Azri Bin Abu Bakar
+[15:18:31] ct-amendment-supplement/10_CT-110: CT-110: picklist hidden state: target [Shamsul Azri Bin Abu Bakar=23924]
+[15:18:31] ct-amendment-supplement/10_CT-110: CT-110: POST javax.faces.source=_ctAgreement_WAR_NGePportlet_:form:j_idt27:1:j_idt28 ; javax.faces.partial.execute=_ctAgreement_WAR_NGePportlet_:form ; approverpickList_source=437378 ; approverpickList_source=436781 ; approverpickList_source=8183 ; approverpickList_source=53213 ; approverpickList_source=441607 ; approverpickList_source=448220 ; approverpickList_source=47451 ; approverpickList_target=23924
+[15:18:33] ct-amendment-supplement/10_CT-110: CT-110: SA submit: Supplemental Agreement CT260000000002328 is successfully submitted to Contract Approver.
+[15:18:39] ct-amendment-supplement/10_CT-110: Closed the TERKINI announcement
+[15:18:41] ct-amendment-supplement/10_CT-110: Signed out (SSO logout)
+  ✓  10 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/10_CT-110 @CT-110 (22.4s)
+[15:18:43] ct-amendment-supplement/11_CT-111: BPM task "Review AC/SA" of CT260000000002328 is open (assigned to 690127065209)
+[15:18:44] ct-amendment-supplement/11_CT-111: CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) — role Contract Approver, login: officer 690127065209: BPM task "Review AC/SA" of CT260000000002328 is ASSIGNED to 690127065209 (SIT WFTASK)
+[15:18:44] ct-amendment-supplement/11_CT-111: CT-111: login 690127065209 (BPM assignee)
+[15:18:47] ct-amendment-supplement/11_CT-111: CT-111: Logged in as 690127065209
+[15:19:12] ct-amendment-supplement/11_CT-111: CT-111: CT260000000002328 not on this user's task list yet: waiting up to 8 min
+[15:20:23] ct-amendment-supplement/11_CT-111: CT-111: SA approve: Check box of disclaimer is mandatory to tick. (ERR-750042)
+[15:22:56] ct-amendment-supplement/11_CT-111: Signed out (SSO logout)
+  ✘  11 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 11 CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/11_CT-111 @CT-111 (4.3m)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 11 CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/11_CT-111 @CT-111 
+
+    Error: SA approve: still 57800 (Check box of disclaimer is mandatory to tick. (ERR-750042))
+
+       at ..\support\modules\ct\amendment.ts:629
+
+      627 |   log(`SA approve: ${msgs.join(' | ') || 'no message'}`);
+      628 |   for (let i = 0; i < 24 && saStatus(ct) === from; i++) await page.waitForTimeout(5000);
+    > 629 |   if (saStatus(ct) === from) throw new Error(`SA approve: still ${from} (${msgs.join(' | ') || 'no message'})`);
+          |                                    ^
+      630 |   return { messages: [...msgs, `${ct} SA ${saStatus(ct)}`].map(clean) };
+      631 | }
+      632 |
+        at approveSa (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\amendment.ts:629:36)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-29_151805\flows-en-ct.flow-ct-amendm-dd493-tal-agreement-Review-AC-SA--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-29_151805\flows-en-ct.flow-ct-amendm-dd493-tal-agreement-Review-AC-SA--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 11 CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/11_CT-111 @CT-111 
+  9 skipped
+  1 passed (4.9m)
+
+Running 11 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 01 CT-101 Contract Amendment With Supplement: create and submit (FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/01_CT-101 @CT-101
+  -   2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 02 CT-102 Contract Approver approves the amendment with supplement (Review FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/02_CT-102 @CT-102
+  -   3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 03 CT-103 Committee secretary confirms the FA meeting and the approving authority (Confirm FA Meeting) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/03_CT-103 @CT-103
+  -   4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 04 CT-104 Committee secretary records the approving authority decision (Update FA Result) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/04_CT-104 @CT-104
+  -   5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 05 CT-105 Committee members sign off the amendment decision (Sign Off → Acknowledge) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/05_CT-105 @CT-105
+  -   6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 06 CT-106 Committee chairperson signs off the amendment decision (Chairperson SignOff → Acknowledge) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/06_CT-106 @CT-106
+  -   7 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 07 CT-107 Contract Administrator prepares and submits the supplemental contract letter (Prepare LOA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/07_CT-107 @CT-107
+  -   8 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 08 CT-108 Supplier acknowledges the supplemental contract letter (Ack FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/08_CT-108 @CT-108
+  -   9 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 09 CT-109 Contract Administrator verifies the supplier acknowledgement (Verify FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/09_CT-109 @CT-109
+  -  10 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/10_CT-110 @CT-110
+[15:23:58] ct-amendment-supplement/11_CT-111: BPM task "Review AC/SA" of CT260000000002328 is open (assigned to 690127065209)
+[15:24:00] ct-amendment-supplement/11_CT-111: CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) — role Contract Approver, login: officer 690127065209: BPM task "Review AC/SA" of CT260000000002328 is ASSIGNED to 690127065209 (SIT WFTASK)
+[15:24:00] ct-amendment-supplement/11_CT-111: CT-111: login 690127065209 (BPM assignee)
+[15:24:04] ct-amendment-supplement/11_CT-111: CT-111: Logged in as 690127065209
+[15:24:10] ct-amendment-supplement/11_CT-111: CT-111: disclaimer ticked
+[15:24:11] ct-amendment-supplement/11_CT-111: CT-111: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[15:24:13] ct-amendment-supplement/11_CT-111: CT-111: SA approve: Supplemental Agreement CT260000000002328 is approved.
+[15:24:19] ct-amendment-supplement/11_CT-111: Closed the TERKINI announcement
+[15:24:20] ct-amendment-supplement/11_CT-111: Signed out (SSO logout)
+  ✓  11 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 11 CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/11_CT-111 @CT-111 (22.9s)
+
+  10 skipped
+  1 passed (39.0s)

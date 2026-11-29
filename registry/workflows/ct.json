@@ -519,14 +519,21 @@
       "outputs": [],
       "checkpoint": {
         "id": "SA_SUBMITTED",
-        "description": "SA leaves 57750 Pending Supplemental Agreement Creation (submitted to the Contract Approver)",
+        "description": "SA 57750 → 57800 Pending Supplemental Agreement Approval",
         "displayedStatus": {
           "en": null,
           "bm": null
         },
-        "verification": "source",
-        "evidence": "CT260000000001864 (another team, read only): Create Draft AC/SA 10:51 → Review AC/SA 10:52",
-        "proofSql": "select count(*) from ngep_sit.ct_workflow_status w join ngep_sit.ct_agreement a on a.agreement_id = w.doc_id join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{CT}' and w.doc_type = 'SA' and w.status_id <> 57750"
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002328 SA 57750 → 57800 (\"successfully submitted to Contract Approver\"). The SA approver picklist moves the item on screen but not its hidden selects (the POST carried approverpickList_source=23924, no _target → ERR-750010 eight times); the step now brings the hidden selects in line before Submit",
+        "proofSql": "select count(*) from ngep_sit.ct_workflow_status w join ngep_sit.ct_agreement a on a.agreement_id = w.doc_id join ngep_sit.ct_contract c on c.contract_id = a.contract_id where c.contract_no = '{CT}' and w.doc_type = 'SA' and w.status_id <> 57750",
+        "db": {
+          "kind": "CT:SA",
+          "statusId": 57800,
+          "en": "Pending Supplemental  Agreement Approval",
+          "bm": "Menunggu Kelulusan Perjanjian Tambahan",
+          "evidence": "CT260000000002328 2026-11-29 15:18:32"
+        }
       }
     },
     "CT-111": {
@@ -547,13 +554,20 @@
       "outputs": [],
       "checkpoint": {
         "id": "SA_APPROVED",
-        "description": "SA approved (supplemental agreement completed)",
+        "description": "SA 57800 → 57600 Supplemental Agreement Completed",
         "displayedStatus": {
           "en": null,
           "bm": null
         },
-        "verification": "source",
-        "evidence": "CT260000000001864 (another team, read only): Review AC/SA done 10:52"
+        "verification": "execution",
+        "evidence": "SIT 2026-11-29: CT260000000002328 SA 57800 → 57600 (\"is approved\", 690127065209; disclaimer box ticked, ERR-750042 otherwise)",
+        "db": {
+          "kind": "CT:SA",
+          "statusId": 57600,
+          "en": "Supplemental Agreement Completed",
+          "bm": "Perjanjian Tambahan Selesai",
+          "evidence": "CT260000000002328 2026-11-29 15:24:11"
+        }
       }
     },
     "CT-201": {
@@ -2079,8 +2093,8 @@
       "id": "ct-amendment-supplement",
       "submodule": "amendment",
       "title": "Contract amendment with supplement (FA) to supplemental contract letter completed (51700)",
-      "verification": "unverified",
-      "notes": "SIT 2026-11-28 on CT260000000002328 (from LA260000000004254): CT-101..CT-109 VERIFIED, FA 51000 → 51050 → 51200 → 51250 → 51300 → 51320 → 51400 → 51450 → 51500 → 51700 (run ct-amendment-supplement_20261128-135322). CT-110 Create SA blocked by ERR-750010 (approver picklist not received on Submit); CT-111 not run yet.",
+      "verification": "execution",
+      "notes": "VERIFIED end to end on SIT: CT260000000002328 FA 51000 → … → 51700 (2026-11-28) and SA 57750 → 57800 → 57600 (2026-11-29), run ct-amendment-supplement_20261128-135322.",
       "steps": [
         "CT-101",
         "CT-102",

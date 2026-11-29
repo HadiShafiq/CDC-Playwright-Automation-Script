@@ -173,10 +173,11 @@ factoring clause ticked (ERR-750001). The last run was stopped by Claude Code fo
 Then ct-factoring-ack-reject (RF 55060) and ct-factoring-reject (RF 55110) VERIFIED with a new RF after the removal;
 remaining RF/UF/XF statuses simulated (QA_SANDBOX=RF/UF/XF=CT260000000002315: stale BLOCKED fl-contract runs of
 2026-11-25 keep that contract in the busy list). **All 21 factoring statuses proven. Coverage 540/804 = 67.2%**
-(170 real + 370 simulated). **CT-110 (SA) still refused ERR-750010 with the double-click too** (7th attempt): after the
-draft save the approver comes back from the server as selected, yet Submit says none → not the RF picklist problem;
-stopped trying (rabbit hole). Next: a person submits SA once while we watch, or read how KAT-042 (AC, same portlet)
-differs. Remaining CT: FU (54000..), CB (supplier "Request Change Bank Account"), COM, CQ/PQ circulars.
+(170 real + 370 simulated). **CT-110 (SA) SOLVED (user's idea: compare with BPM / data):** CT_APPROVER had no SA row
+(the reference has one) and the submit POST showed approverpickList_source=23924 with no _target: the SA picklist moves
+the item on screen only. createSa syncs the hidden selects before Submit → SA 57800; CT-111 ticks the disclaimer →
+**SA 57600 Supplemental Agreement Completed. ct-amendment-supplement VERIFIED end to end.** Remaining CT: FU (54000..),
+CB (supplier "Request Change Bank Account"), COM, CQ/PQ circulars.
 
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);

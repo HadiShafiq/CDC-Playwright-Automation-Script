@@ -1,6 +1,6 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-11-29T14:48:17+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 94 of our documents, 425 simulations. Do not edit by hand.
+Generated 2026-11-29T15:29:14+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 94 of our documents, 425 simulations. Do not edit by hand.
 
 **Proven: 540/804 (67.2%)** = 170 real runs + 370 simulated.
 

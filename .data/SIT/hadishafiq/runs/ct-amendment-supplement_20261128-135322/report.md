@@ -8,8 +8,8 @@
 | Tester | hadishafiq |
 | Language | EN |
 | CR | - |
-| Status | **FAILED** |
-| Started / updated | 2026-11-28T13:53:22+08:00 / 2026-11-29T14:32:16+08:00 |
+| Status | **COMPLETED** |
+| Started / updated | 2026-11-28T13:53:22+08:00 / 2026-11-29T15:24:19+08:00 |
 | Documents | CT CT260000000002328 |
 
 ## Items
@@ -25,8 +25,8 @@
 | 7 | CT-107 Contract Administrator prepares and submits the supplemental contract letter (Prepare LOA) | VERIFIED (2 attempts) | FA_LETTER_SUBMITTED |  | account of KAT-040 |   |
 | 8 | CT-108 Supplier acknowledges the supplemental contract letter (Ack FA) | VERIFIED (3 attempts) | FA_LETTER_ACKNOWLEDGED |  | Katalon default account of the step |   |
 | 9 | CT-109 Contract Administrator verifies the supplier acknowledgement (Verify FA) | VERIFIED | FA_COMPLETED |  | account of KAT-040 |   |
-| 10 | CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) | FAILED (9 attempts) |  |  | account of KAT-040 | APPLICATION_VALIDATION (medium): the application showed ERR-750010: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010) <br>SA submit: still 57750 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)) |
-| 11 | CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) | not run |  |  |  |   |
+| 10 | CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) | VERIFIED (11 attempts) | SA_SUBMITTED |  | account of KAT-040 |   |
+| 11 | CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) | COMPLETED-UNVERIFIED (2 attempts) | SA_APPROVED |  | officer 690127065209: BPM task "Review AC/SA" of CT260000000002328 is ASSIGNED to 690127065209 (SIT WFTASK) |   |
 
 ## Application messages per step
 
@@ -105,4 +105,16 @@
 
 **CT-110** attempt 2026-11-29T14:29:33+08:00 → failed · evidence `evidence\SIT\FLOW\ct-amendment-supplement\10_CT-110\2026-11-29_142916`
 - error: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)
+
+**CT-110** attempt 2026-11-29T15:13:23+08:00 → failed · evidence `evidence\SIT\FLOW\ct-amendment-supplement\10_CT-110\2026-11-29_151308`
+- error: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)
+
+**CT-110** attempt 2026-11-29T15:18:19+08:00 → verified · evidence `evidence\SIT\FLOW\ct-amendment-supplement\10_CT-110\2026-11-29_151805`
+- info: Supplemental Agreement CT260000000002328 is successfully submitted to Contract Approver.
+
+**CT-111** attempt 2026-11-29T15:18:44+08:00 → failed · evidence `evidence\SIT\FLOW\ct-amendment-supplement\11_CT-111\2026-11-29_151805`
+- error: Check box of disclaimer is mandatory to tick. (ERR-750042)
+
+**CT-111** attempt 2026-11-29T15:24:00+08:00 → completed-unverified · evidence `evidence\SIT\FLOW\ct-amendment-supplement\11_CT-111\2026-11-29_152341`
+- info: Supplemental Agreement CT260000000002328 is approved.
 

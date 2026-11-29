@@ -7,7 +7,7 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-11-28T13:53:22+08:00",
-  "updatedAt": "2026-11-29T14:32:16+08:00",
+  "updatedAt": "2026-11-29T15:24:19+08:00",
   "from": null,
   "to": null,
   "docs": {
@@ -500,7 +500,7 @@
       }
     },
     "CT-110": {
-      "state": "failed",
+      "state": "verified",
       "attempts": [
         {
           "runId": "2026-11-28_154049",
@@ -637,13 +637,78 @@
           ],
           "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750010: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)",
           "error": "SA submit: still 57750 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010))"
+        },
+        {
+          "runId": "2026-11-29_151308",
+          "startedAt": "2026-11-29T15:13:23+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-supplement\\10_CT-110\\2026-11-29_151308",
+          "endedAt": "2026-11-29T15:16:08+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750010: Approver is mandatory for document submission. Please select at least one approver. (ERR-750010)",
+          "error": "SA submit: still 57750 (Approver is mandatory for document submission. Please select at least one approver. (ERR-750010))"
+        },
+        {
+          "runId": "2026-11-29_151805",
+          "startedAt": "2026-11-29T15:18:19+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-supplement\\10_CT-110\\2026-11-29_151805",
+          "endedAt": "2026-11-29T15:18:40+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplemental Agreement CT260000000002328 is successfully submitted to Contract Approver."
+            }
+          ]
         }
       ],
       "outputs": {},
-      "login": "account of KAT-040"
+      "login": "account of KAT-040",
+      "checkpoint": "SA_SUBMITTED"
+    },
+    "CT-111": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-11-29_151805",
+          "startedAt": "2026-11-29T15:18:44+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-supplement\\11_CT-111\\2026-11-29_151805",
+          "endedAt": "2026-11-29T15:22:52+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Check box of disclaimer is mandatory to tick. (ERR-750042)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750042: Check box of disclaimer is mandatory to tick. (ERR-750042)",
+          "error": "SA approve: still 57800 (Check box of disclaimer is mandatory to tick. (ERR-750042))"
+        },
+        {
+          "runId": "2026-11-29_152341",
+          "startedAt": "2026-11-29T15:24:00+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-supplement\\11_CT-111\\2026-11-29_152341",
+          "endedAt": "2026-11-29T15:24:19+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplemental Agreement CT260000000002328 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review AC/SA\" of CT260000000002328 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "SA_APPROVED"
     }
   },
   "allowRerun": [],
   "vars": {},
-  "status": "failed"
+  "status": "completed"
 }

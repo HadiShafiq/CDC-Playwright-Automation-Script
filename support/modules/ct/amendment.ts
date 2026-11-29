@@ -581,6 +581,22 @@ export async function createSa(ctx: StageCtx, ct: string, approver = 'Shamsul Az
   const chosen = await selected.allInnerTexts();
   log(`selected approver: ${chosen.join(', ')}`);
   if (!chosen.some((t) => t.includes(approver))) throw new Error(`approver ${approver} not in Selected Approver (nothing submitted)`);
+  // The SA picklist (loaded with its menu by AJAX) moves the item on screen but does not update its hidden selects: the
+  // submit POST carried approverpickList_source=23924 (Shamsul) and no _target (SIT 2026-11-29). Bring the hidden
+  // selects in line with what the screen shows, as PrimeFaces' own saveState does, so the server gets the shown choice.
+  const synced = await page.evaluate(() => {
+    const p = [...document.querySelectorAll('.ui-picklist')].find((x) => (x as HTMLElement).offsetParent);
+    if (!p) return 'no visible picklist';
+    const src = p.querySelector('select[name$="_source"]') as HTMLSelectElement | null;
+    const tgt = p.querySelector('select[name$="_target"]') as HTMLSelectElement | null;
+    if (!src || !tgt) return 'no hidden selects';
+    const shown = [...p.querySelectorAll('ul.ui-picklist-target li')].map((l) => (l as HTMLElement).innerText.trim());
+    for (const o of [...src.options]) if (shown.includes(o.text.trim())) tgt.appendChild(o);
+    for (const o of [...tgt.options]) if (!shown.includes(o.text.trim())) src.appendChild(o);
+    for (const s of [src, tgt]) for (const o of s.options) o.selected = true;
+    return `target [${[...tgt.options].map((o) => `${o.text.trim()}=${o.value}`).join(', ')}]`;
+  });
+  log(`picklist hidden state: ${synced}`);
   const msgs = await pressAndConfirm(page, 'Submit', log);
   log(`SA submit: ${msgs.join(' | ') || 'no message'}`);
   for (let i = 0; i < 24 && saStatus(ct) === 57750; i++) await page.waitForTimeout(5000);
@@ -594,6 +610,24 @@ export async function approveSa(ctx: StageCtx, ct: string): Promise<{ messages: 
   const from = saStatus(ct);
   await openTask(page, ctx.baseURL, ct, log);
   await page.locator('li.ui-tabmenuitem:visible').first().waitFor({ timeout: 60_000 });
+  // ERR-750042 "Check box of disclaimer is mandatory to tick" (SIT 2026-11-29): the disclaimer box (KAT-043's
+  // disclaimerCheckBox) may sit on another menu → look on each menu until it is found
+  const disclaimer = () => page.locator('[id$="disclaimerCheckBox"]').filter({ visible: true }).first();
+  if (!(await disclaimer().count())) {
+    const menus = await page.locator('li.ui-tabmenuitem:visible a').allInnerTexts();
+    for (const m of menus) {
+      await page.locator('li.ui-tabmenuitem:visible a', { hasText: m.trim() }).first().click();
+      await pfIdle(page);
+      if (await disclaimer().count()) break;
+    }
+  }
+  if (await disclaimer().count()) {
+    if (!(await disclaimer().locator('input').isChecked())) {
+      await disclaimer().locator('.ui-chkbox-box').click();
+      await pfIdle(page);
+    }
+    log('disclaimer ticked');
+  } else log('no disclaimer box found on any menu');
   const msgs = await pressAndConfirm(page, 'Approve', log);
   log(`SA approve: ${msgs.join(' | ') || 'no message'}`);
   for (let i = 0; i < 24 && saStatus(ct) === from; i++) await page.waitForTimeout(5000);

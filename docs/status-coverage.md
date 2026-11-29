@@ -19,7 +19,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 0 | 0 | 13 | 1 | 14 |
-| CT | 210 | 54 | 0 | 122 | 11 | 23 |
+| CT | 210 | 56 | 0 | 120 | 11 | 23 |
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
@@ -247,10 +247,10 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | SA | 57300 | Pending Final Supplemental Agreement Approval | Menunggu Kelulusan Perjanjian Tambahan | 90 (2021-02-15) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/SA/57300-Pending-Final-Supplemental-Agreement-Approval.spec.ts) |
 | SA | 57350 | Pending Final Supplemental Agreement Revision | Menunggu Kaji Semula Perjanjian Tambahan | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/ct/SA/57350-Pending-Final-Supplemental-Agreement-Revision.spec.ts) |
 | SA | 57400 | Pending Final Supplemental Agreement Revision Approval | Menunggu Kelulusan Kaji Semula Perjanjian Tambahan | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/ct/SA/57400-Pending-Final-Supplemental-Agreement-Revision-Approval.spec.ts) |
-| SA | 57600 | Supplemental Agreement Completed | Perjanjian Tambahan Selesai | 1052 (2026-11-20) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/SA/57600-Supplemental-Agreement-Completed.spec.ts) |
+| SA | 57600 | Supplemental Agreement Completed | Perjanjian Tambahan Selesai | 1052 (2026-11-20) | FLOW | [flow](../tests/data-prep/en/by-status/ct/SA/57600-Supplemental-Agreement-Completed.spec.ts) |
 | SA | 57700 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 1 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/SA/57700-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
 | SA | 57750 | Pending Supplemental Agreement Creation | Menunggu Penciptaan Perjanjian Tambahan | 1357 (2026-11-20) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/SA/57750-Pending-Supplemental-Agreement-Creation.spec.ts) |
-| SA | 57800 | Pending Supplemental  Agreement Approval | Menunggu Kelulusan Perjanjian Tambahan | 1011 (2026-11-20) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/SA/57800-Pending-Supplemental-Agreement-Approval.spec.ts) |
+| SA | 57800 | Pending Supplemental  Agreement Approval | Menunggu Kelulusan Perjanjian Tambahan | 1011 (2026-11-20) | FLOW | [flow](../tests/data-prep/en/by-status/ct/SA/57800-Pending-Supplemental-Agreement-Approval.spec.ts) |
 | SA | 57850 | Pending Supplemental Agreement Revision | Menunggu Kaji Semula Perjanjian Tambahan | 242 (2026-10-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/SA/57850-Pending-Supplemental-Agreement-Revision.spec.ts) |
 | SA | 57900 | Pending Supplemental Agreement Revision Approval | Menunggu Kelulusan Kaji Semula Perjanjian Tambahan | 239 (2026-10-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/SA/57900-Pending-Supplemental-Agreement-Revision-Approval.spec.ts) |
 | SA | 57950 | Pending Draft Supplemental Agreement Creation Cancelled | Menunggu Penciptaan Draf Perjanjian Tambahan Dibatalkan | 20 (2025-02-20) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/SA/57950-Pending-Draft-Supplemental-Agreement-Creation-Cancelled.spec.ts) |
