@@ -1,0 +1,278 @@
+{
+  "flowRunId": "ct-fd-agreement_20261130-130947",
+  "flowId": "ct-fd-agreement",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-30T13:09:47+08:00",
+  "updatedAt": "2026-11-30T13:31:28+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004263",
+    "CT": "CT260000000002332"
+  },
+  "officers": {},
+  "gates": {
+    "LA_LOOKUP": {
+      "done": true,
+      "by": "hadishafiq (--input)",
+      "at": "2026-11-30T13:09:55+08:00",
+      "values": {
+        "LA": "LA260000000004263"
+      }
+    }
+  },
+  "steps": {
+    "KAT-040": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_130948",
+          "startedAt": "2026-11-30T13:09:55+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\02_KAT-040\\2026-11-30_130948",
+          "dbBefore": {
+            "kind": "CT:FD",
+            "docNo": "CT260000000002332",
+            "statusId": 50050
+          },
+          "endedAt": "2026-11-30T13:12:34+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-11-30_131433",
+          "startedAt": "2026-11-30T13:14:42+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\02_KAT-040\\2026-11-30_131433",
+          "dbBefore": {
+            "kind": "CT:FD",
+            "docNo": "CT260000000002332",
+            "statusId": 50050
+          },
+          "endedAt": "2026-11-30T13:17:15+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Creation CT260000000002332 is successfully submitted to Central Contract Approver."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "❌ CT number not found. Message was: ",
+          "reconciled": {
+            "by": "hadishafiq",
+            "at": "2026-11-30T13:18:58+08:00",
+            "decision": "went through",
+            "values": {
+              "CT": "CT260000000002332"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "CT": "CT260000000002332"
+      },
+      "login": "Katalon default account of the step",
+      "db": {
+        "kind": "CT:FD",
+        "docNo": "CT260000000002332",
+        "expected": 50150,
+        "statusId": 50150,
+        "en": "Pending Fulfilment Details Approval",
+        "bm": "Menunggu Kelulusan Maklumat Pemenuhan",
+        "at": "2026-11-30 13:15:39",
+        "ok": true,
+        "checkedAt": "2026-11-30T13:19:08+08:00"
+      }
+    },
+    "KAT-041": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_131902",
+          "startedAt": "2026-11-30T13:19:09+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\03_KAT-041\\2026-11-30_131902",
+          "dbBefore": {
+            "kind": "CT:FD",
+            "docNo": "CT260000000002332",
+            "statusId": 50150
+          },
+          "endedAt": "2026-11-30T13:20:57+08:00",
+          "messages": [],
+          "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
+          "error": "CT260000000002332 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-11-30_132137",
+          "startedAt": "2026-11-30T13:21:48+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\03_KAT-041\\2026-11-30_132137",
+          "dbBefore": {
+            "kind": "CT:FD",
+            "docNo": "CT260000000002332",
+            "statusId": 50150
+          },
+          "endedAt": "2026-11-30T13:23:25+08:00",
+          "messages": [],
+          "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
+          "error": "CT260000000002332 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-11-30_132459",
+          "startedAt": "2026-11-30T13:25:06+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\03_KAT-041\\2026-11-30_132459",
+          "dbBefore": {
+            "kind": "CT:FD",
+            "docNo": "CT260000000002332",
+            "statusId": 50150
+          },
+          "endedAt": "2026-11-30T13:26:03+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Creation CT260000000002332 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CT": "CT260000000002332"
+      },
+      "login": "officer 000011112222: BPM task \"Review FD\" of CT260000000002332 is ASSIGNED to 000011112222 (SIT WFTASK)",
+      "checkpoint": "FD_APPROVED",
+      "db": {
+        "kind": "CT:FD",
+        "docNo": "CT260000000002332",
+        "expected": 50300,
+        "statusId": 50300,
+        "en": "Fulfilment Details Approved",
+        "bm": "Maklumat Pemenuhan Diluluskan",
+        "at": "2026-11-30 13:25:57",
+        "ok": true,
+        "checkedAt": "2026-11-30T13:26:03+08:00"
+      }
+    },
+    "KAT-042": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_132459",
+          "startedAt": "2026-11-30T13:26:04+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\04_KAT-042\\2026-11-30_132459",
+          "dbBefore": {
+            "kind": "CT:AC",
+            "docNo": "CT260000000002332",
+            "statusId": 56750
+          },
+          "endedAt": "2026-11-30T13:28:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Agreement CT260000000002332 is successfully submitted to Central Contract Approver."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "❌ CT number not found. Message was: ",
+          "reconciled": {
+            "by": "hadishafiq",
+            "at": "2026-11-30T13:29:29+08:00",
+            "decision": "went through",
+            "values": {
+              "CT": "CT260000000002332"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "CT": "CT260000000002332"
+      },
+      "login": "Katalon default account of the step",
+      "db": {
+        "kind": "CT:AC",
+        "docNo": "CT260000000002332",
+        "expected": 56800,
+        "statusId": 56800,
+        "en": "Pending Agreement Approval",
+        "bm": "Menunggu Kelulusan Perjanjian",
+        "at": "2026-11-30 13:27:04",
+        "ok": true,
+        "checkedAt": "2026-11-30T13:29:41+08:00"
+      }
+    },
+    "KAT-043": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_132934",
+          "startedAt": "2026-11-30T13:29:43+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\05_KAT-043\\2026-11-30_132934",
+          "dbBefore": {
+            "kind": "CT:AC",
+            "docNo": "CT260000000002332",
+            "statusId": 56800
+          },
+          "endedAt": "2026-11-30T13:30:45+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Agreement CT260000000002332 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CT": "CT260000000002332"
+      },
+      "login": "officer 000011112222: BPM task \"Review AC/SA\" of CT260000000002332 is ASSIGNED to 000011112222 (SIT WFTASK)",
+      "checkpoint": "AGREEMENT_APPROVED",
+      "db": {
+        "kind": "CT:AC",
+        "docNo": "CT260000000002332",
+        "expected": 56600,
+        "statusId": 56600,
+        "en": "Agreement Completed",
+        "bm": "Perjanjian Selesai",
+        "at": "2026-11-30 13:30:38",
+        "ok": true,
+        "checkedAt": "2026-11-30T13:30:45+08:00"
+      }
+    },
+    "KAT-045": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_132934",
+          "startedAt": "2026-11-30T13:30:46+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\06_KAT-045\\2026-11-30_132934",
+          "endedAt": "2026-11-30T13:31:28+08:00",
+          "messages": []
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "AMENDMENT_FORM_FILLED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-040": {
+      "ApproverName": "Dahlia Omar"
+    },
+    "KAT-042": {
+      "ApproverName": "Dahlia Omar"
+    },
+    "KAT-041": {
+      "DocumentType": 7
+    }
+  },
+  "status": "completed"
+}

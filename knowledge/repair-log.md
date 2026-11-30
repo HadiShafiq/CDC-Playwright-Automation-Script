@@ -63,3 +63,17 @@ One entry per failure investigated. Never change an expected result just to make
 | 2026-11-29 | SIT | ct-factoring-removal | ct-factoring-removal_20261129-134922 | Environment (memory) | The background shell was stopped by Claude Code for low PC memory after the run had completed (state completed, XF 55350): nothing lost, not restarted |
 | 2026-11-29 | SIT | ct-amendment-supplement/CT-110 | ct-amendment-supplement_20261128-135322 | Automation (picklist hidden state) | SOLVED: CT_APPROVER had no SA row (the reference CT260000000001864 has one, written at Submit) and the submit POST carried approverpickList_source=23924 (Shamsul) with no _target: the SA picklist (loaded with its menu by AJAX) moves the item on screen only. createSa now brings the hidden selects in line with the shown lists before Submit → SA 57800; CT-111 needs the disclaimer box (ERR-750042) → 57600 |
 | 2026-11-29 | SIT | ct-bank-change/CT-281 | ct-bank-change_20261129-161402 | Application (optimistic lock) | A new Request Change Bank Account straight after a completed one was refused ERR-100048 "Record has already been updated by other user" (nothing saved, CB stayed 55600); the retry a minute later passed |
+
+## 2026-11-30 — central-contract chain: MOF Finalization → LOA → contract → Treasury Circular CQ
+- QT-016M MOF Finalization (new, `support/modules/qt/mof.ts`): "Meeting Date Hour/Minute is mandatory" — the hour and
+  minute menus are plain `<select>`s (first option "Hour"/"Minute"), not PrimeFaces → `selectOption`. Verified
+  QT260000000004618 SF 62228 → 62213, QT 60012.
+- QT-021 LOA on a central QT: "Accumulated Procurement Amount can exceed Contract Value is mandatory" → answer No (div
+  layout: first "No" label after the question). LA260000000004263.
+- KAT-040/042 central contract: approver Shamsul Azri not offered (central list: Dahlia Omar, Rozita Bt Ali, …) → Dahlia
+  Omar; KAT-041 My Task document-type index is per user (Dahlia: 7 = Fulfilment Details Creation, 10 = LOI). KAT-040/042
+  submitted but read no message → reconciled from the DB (FD 50150, AC 56800). Flow `ct-fd-agreement-central` carries
+  these variables. CT260000000002332.
+- CT-301 CQ: approver double-click moved nothing (ERR-750010) → click + Add arrow, and force the hidden `_target`
+  select. Contract List: search Contract No. → tick → OK. CQ260000000000687 58005 → 58025 (CT-302 Sign W/O GPKI).
+- Tooling: a node `String.replace` with `$`` in the replacement text duplicated the file → restored from git; use Edit.

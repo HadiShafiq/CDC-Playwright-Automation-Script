@@ -457,7 +457,7 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
  * PEROLEHAN); the FC Meeting Decision adds ULASAN DAN PERAKUAN URUSETIA PIHAK BERKUASA MELULUS (SIT 2026-11-25).
  * Paragraphs that already have text are filled again harmlessly.
  */
-async function fillBriefing(page: Page, log: (m: string) => void) {
+export async function fillBriefing(page: Page, log: (m: string) => void) {
   await openTab(page, 'Briefing Paper Preparation');
   await pfIdle(page);
   const sections = page.locator('tr:visible').filter({ has: page.locator('img[src*="edit.png"]') }).filter({ hasText: '*' });

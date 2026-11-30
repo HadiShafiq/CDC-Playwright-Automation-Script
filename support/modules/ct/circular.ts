@@ -59,21 +59,30 @@ async function chooseApproverSynced(page: Page, name: string, log: (m: string) =
   const pick = page.locator('.ui-picklist').filter({ visible: true }).first();
   if (!(await pick.count())) return log('no approver picklist on this menu');
   const tgt = pick.locator('ul.ui-picklist-target li');
+  const item = pick.locator(`xpath=.//ul[contains(@class,"ui-picklist-source")]/li[normalize-space()="${name}"]`).first();
   if (!(await tgt.filter({ hasText: name }).count())) {
-    await pick.locator(`xpath=.//ul[contains(@class,"ui-picklist-source")]/li[normalize-space()="${name}"]`).first().dblclick();
+    await item.dblclick();
     await pfIdle(page);
   }
-  const synced = await pick.evaluate((p) => {
+  // CQ 2026-11-30: the double-click moved nothing (ERR-750010) → select the item and press the Add arrow
+  if (!(await tgt.filter({ hasText: name }).count()) && (await item.count())) {
+    await item.click();
+    await pick.locator('.ui-picklist-button-add').first().click();
+    await pfIdle(page);
+  }
+  // the server reads the hidden selects: make the target hold exactly the chosen approver(s)
+  const synced = await pick.evaluate((p, nm) => {
     const src = p.querySelector('select[name$="_source"]') as HTMLSelectElement | null;
     const t = p.querySelector('select[name$="_target"]') as HTMLSelectElement | null;
     if (!src || !t) return 'no hidden selects';
     const shown = [...p.querySelectorAll('ul.ui-picklist-target li')].map((l) => (l as HTMLElement).innerText.trim());
+    if (!shown.includes(nm)) shown.push(nm);
     for (const o of [...src.options]) if (shown.includes(o.text.trim())) t.appendChild(o);
     for (const o of [...t.options]) if (!shown.includes(o.text.trim())) src.appendChild(o);
     for (const s of [src, t]) for (const o of s.options) o.selected = true;
     return [...t.options].map((o) => `${o.text.trim()}=${o.value}`).join(', ');
-  });
-  log(`approver: ${synced}`);
+  }, name);
+  log(`approver: ${synced || '(none)'}; shown: ${(await tgt.allInnerTexts()).join(', ') || '-'}`);
 }
 
 async function openMenu(page: Page, label: string) {
@@ -135,7 +144,8 @@ export async function createCircular(ctx: StageCtx, wf: 'CQ' | 'PQ', approver = 
   log(`Contract List rows (empty search): ${(await cdlg.locator('tr[data-ri]').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ')).slice(0, 8).join(' | ') || 'none'}; messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
   // our own contracts only (never another team's document): search each by Contract No.
   const by = await cdlg.evaluate((d) => (d.querySelector('select[id$="contractSearchId_input"]') as HTMLSelectElement | null)?.id.replace(/_input$/, '') ?? '');
-  for (const own of ['CT260000000002301', 'CT260000000002315', 'CT260000000002328', 'CT260000000002308']) {
+  // our central contract (QT260000000004618 → LA260000000004263 → CT260000000002332, 2026-11-30)
+  for (const own of [process.env.QA_CENTRAL_CT ?? 'CT260000000002332']) {
     if (by) await pfSelect(page, by, 'Contract No.');
     const box = cdlg.locator('input[type=text]:visible:not([id$="_focus"])').last();
     await box.fill(own);
@@ -143,7 +153,20 @@ export async function createCircular(ctx: StageCtx, wf: 'CQ' | 'PQ', approver = 
     await pfIdle(page);
     log(`Contract List search ${own}: ${(await cdlg.locator('tr[data-ri]').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ')).join(' | ') || 'none'}`);
   }
-  if (process.env.QA_CIRCULAR_PROBE !== '0') throw new Error('Contract List mapping (diagnosis stop: nothing saved)');
+  if (process.env.QA_CIRCULAR_PROBE === '1') throw new Error('Contract List mapping (diagnosis stop: nothing saved)');
+  // the searched row (our central contract) → tick it → OK; the Contract List then shows it (SIT 2026-11-30)
+  const own = process.env.QA_CENTRAL_CT ?? 'CT260000000002332';
+  const pick = cdlg.locator('tr[data-ri]').filter({ hasText: own }).first();
+  if (!(await pick.count())) throw new Error(`Contract List: ${own} is not offered`);
+  const box = pick.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+  if (await box.count()) await box.click();
+  else await pick.locator('td').first().click();
+  await pfIdle(page);
+  await cdlg.getByRole('button', { name: 'OK', exact: true }).click();
+  await pfIdle(page);
+  const listed = await page.locator('tr[data-ri]').filter({ visible: true }).filter({ hasText: own }).count();
+  log(`Contract List: ${own} ${listed ? 'added' : 'NOT listed'}; messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
+  if (!listed) throw new Error(`Contract List: ${own} was not added`);
   await openMenu(page, 'Approver Settings and Notice Period');
   log(`Approver menu: ${await describe(page)}`);
   // remarks first (a blur can re-render), approver last

@@ -2063,18 +2063,91 @@
     "env": "SIT",
     "tester": "hadishafiq",
     "module": "qt",
-    "checkpoint": "PENDING_RECOMMENDATION",
+    "checkpoint": "QT_LOA_VERIFIED",
     "verification": "verified",
     "createdBy": {
       "flowRunId": "qt-central-to-recommendation_20261130-113113",
       "stepId": "QT-001C"
     },
     "lastStep": {
-      "flowRunId": "qt-central-to-recommendation_20261130-113113",
-      "stepId": "QT-015"
+      "flowRunId": "qt-loa-no-loi_20261130-121320",
+      "stepId": "QT-023"
     },
     "createdAt": "2026-11-30T11:32:02+08:00",
-    "lastVerifiedAt": "2026-11-30T12:09:48+08:00",
+    "lastVerifiedAt": "2026-11-30T13:09:27+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "LA260000000004263",
+    "docType": "LA",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "qt",
+    "checkpoint": "AGREEMENT_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-loa-no-loi_20261130-121320",
+      "stepId": "QT-021"
+    },
+    "lastStep": {
+      "flowRunId": "ct-fd-agreement_20261130-130947",
+      "stepId": "KAT-042"
+    },
+    "createdAt": "2026-11-30T13:06:08+08:00",
+    "lastVerifiedAt": "2026-11-30T13:29:41+08:00",
+    "parents": [
+      "QT260000000004618"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CT260000000002332",
+    "docType": "CT",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "AMENDMENT_FORM_FILLED",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "ct-fd-agreement_20261130-130947",
+      "stepId": "KAT-040"
+    },
+    "lastStep": {
+      "flowRunId": "ct-fd-agreement_20261130-130947",
+      "stepId": "KAT-045"
+    },
+    "createdAt": "2026-11-30T13:19:08+08:00",
+    "lastVerifiedAt": "2026-11-30T13:31:28+08:00",
+    "parents": [
+      "LA260000000004263"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CQ260000000000687",
+    "docType": "TC",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "CQ_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-circular-cq_20261130-133209",
+      "stepId": "CT-301"
+    },
+    "lastStep": {
+      "flowRunId": "ct-circular-cq_20261130-133209",
+      "stepId": "CT-302"
+    },
+    "createdAt": "2026-11-30T13:36:17+08:00",
+    "lastVerifiedAt": "2026-11-30T13:36:32+08:00",
     "parents": [],
     "reuse": "available",
     "cr": null,

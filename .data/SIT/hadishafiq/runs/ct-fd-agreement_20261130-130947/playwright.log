@@ -1,0 +1,347 @@
+
+Running 6 tests using 1 worker
+
+[13:09:55] ct-fd-agreement/01_LA_LOOKUP: Gate LA_LOOKUP done by hadishafiq (--input) at 2026-11-30T13:09:55+08:00 (LA=LA260000000004263)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 01 GATE LA_LOOKUP Letter of Acceptance to build on @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/01_LA_LOOKUP @gate-LA_LOOKUP (400ms)
+[13:09:57] ct-fd-agreement/02_KAT-040: KAT-040 Submit Fulfilment Details (FD) for a verified LOA — role Contract Administrator, login: Katalon default account of the step
+[13:09:57] ct-fd-agreement/02_KAT-040: Test data corrected (support/katalon/data-overrides.json): dateValue, tickPerformanceBond: Performance Bond dates 2026-06-15 are in the past (datepicker does not offer them); use 180 days from the run date; tickPerformanceBond 2: with 1 the script ticks Performance Bond Deferment but adds no deferment history, so Approve FD fails (ERR-750071)
+[13:09:57] ct-fd-agreement/02_KAT-040: Data file "2. DLOA.xlsx" (Data Files/Akta_882_RU/2- DLOA) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[13:09:57] ct-fd-agreement/02_KAT-040: Live dates: dateValue=2027-05-29
+[13:09:57] ct-fd-agreement/02_KAT-040: Flow inputs: Document_Number=LA260000000004263
+[13:09:59] ct-fd-agreement/02_KAT-040: Closed the TERKINI announcement
+[13:10:02] ct-fd-agreement/02_KAT-040: Closed the TERKINI announcement
+[13:10:22] ct-fd-agreement/02_KAT-040: Claimed group task LA260000000004263 (moved to My Task)
+[13:10:30] ct-fd-agreement/02_KAT-040: Contract No = CT260000000002332
+[13:10:33] ct-fd-agreement/02_KAT-040: Physical Contract No field = input
+[13:10:37] ct-fd-agreement/02_KAT-040: Using centralDelPeriod field
+[13:10:42] ct-fd-agreement/02_KAT-040: Skip: menu not available -> Object Repository/FD and Agreement/Side Menu/FD Application/Agency Side Menu
+[13:10:42] ct-fd-agreement/02_KAT-040: Agency Side Menu not found or hidden → skip Agency process
+[13:10:42] ct-fd-agreement/02_KAT-040: Total Agency checkbox found = 0
+[13:10:42] ct-fd-agreement/02_KAT-040: Agency checkbox ticked = false
+[13:10:42] ct-fd-agreement/02_KAT-040: No agency checkbox ticked → skip File Ref and upload
+[13:10:47] ct-fd-agreement/02_KAT-040: Skip: menu not available -> Object Repository/FD and Agreement/Side Menu/FD Application/Performance Bond Side Menu
+[13:10:52] ct-fd-agreement/02_KAT-040: Skip: menu not available -> Object Repository/FD and Agreement/Side Menu/FD Application/Schedule Side Menu
+[13:12:35] ct-fd-agreement/02_KAT-040: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040 (2.7m)
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 04 KAT-042 Submit Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/04_KAT-042 @KAT-042
+  -  5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 05 KAT-043 Approve Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/05_KAT-043 @KAT-043
+  -  6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 06 KAT-045 Contract Amendment with Supplement: fill the form (the Katalon script never submits) @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/06_KAT-045 @KAT-045
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('//li[contains(@class,\'ui-picklist-item\') and normalize-space()=\'Shamsul Azri Bin Abu Bakar\']').first()
+
+
+       at ..\support\katalon\runtime.ts:413
+
+      411 |     return step(`click ${name(obj)}`, fh, undefined, async () => {
+      412 |       await guardTaskRow(obj);
+    > 413 |       await likeSelenium(() => loc(obj).click({ timeout: DEFAULT_TIMEOUT * 1000 }));
+          |                                         ^
+      414 |     });
+      415 |   },
+      416 |   async enhancedClick(obj: TestObject, fh?: FH) {
+        at action (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:41)
+        at likeSelenium (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:286:11)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:13
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at c (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\helpers.ts:46:2)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-040.ts:827:4)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_130948\flows-en-ct.flow-ct-fd-agr-8a8e3-tails-FD-for-a-verified-LOA-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_130948\flows-en-ct.flow-ct-fd-agr-8a8e3-tails-FD-for-a-verified-LOA-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040 
+  4 did not run
+  1 passed (2.8m)
+
+Running 6 tests using 1 worker
+
+[13:14:42] ct-fd-agreement/01_LA_LOOKUP: Gate LA_LOOKUP done by hadishafiq (--input) at 2026-11-30T13:09:55+08:00 (LA=LA260000000004263)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 01 GATE LA_LOOKUP Letter of Acceptance to build on @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/01_LA_LOOKUP @gate-LA_LOOKUP (434ms)
+[13:14:44] ct-fd-agreement/02_KAT-040: KAT-040 Submit Fulfilment Details (FD) for a verified LOA — role Contract Administrator, login: Katalon default account of the step
+[13:14:44] ct-fd-agreement/02_KAT-040: Test data corrected (support/katalon/data-overrides.json): dateValue, tickPerformanceBond: Performance Bond dates 2026-06-15 are in the past (datepicker does not offer them); use 180 days from the run date; tickPerformanceBond 2: with 1 the script ticks Performance Bond Deferment but adds no deferment history, so Approve FD fails (ERR-750071)
+[13:14:44] ct-fd-agreement/02_KAT-040: Data file "2. DLOA.xlsx" (Data Files/Akta_882_RU/2- DLOA) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[13:14:44] ct-fd-agreement/02_KAT-040: Live dates: dateValue=2027-05-29
+[13:14:44] ct-fd-agreement/02_KAT-040: Flow inputs: ApproverName=Dahlia Omar, Document_Number=LA260000000004263
+[13:14:47] ct-fd-agreement/02_KAT-040: Closed the TERKINI announcement
+[13:14:50] ct-fd-agreement/02_KAT-040: Closed the TERKINI announcement
+[13:15:05] ct-fd-agreement/02_KAT-040: LA260000000004263 is already in My Task (no claim needed)
+[13:15:12] ct-fd-agreement/02_KAT-040: Contract No = CT260000000002332
+[13:15:15] ct-fd-agreement/02_KAT-040: Physical Contract No field = input
+[13:15:19] ct-fd-agreement/02_KAT-040: Using centralDelPeriod field
+[13:15:25] ct-fd-agreement/02_KAT-040: Skip: menu not available -> Object Repository/FD and Agreement/Side Menu/FD Application/Agency Side Menu
+[13:15:25] ct-fd-agreement/02_KAT-040: Agency Side Menu not found or hidden → skip Agency process
+[13:15:25] ct-fd-agreement/02_KAT-040: Total Agency checkbox found = 0
+[13:15:25] ct-fd-agreement/02_KAT-040: Agency checkbox ticked = false
+[13:15:25] ct-fd-agreement/02_KAT-040: No agency checkbox ticked → skip File Ref and upload
+[13:15:30] ct-fd-agreement/02_KAT-040: Skip: menu not available -> Object Repository/FD and Agreement/Side Menu/FD Application/Performance Bond Side Menu
+[13:15:35] ct-fd-agreement/02_KAT-040: Skip: menu not available -> Object Repository/FD and Agreement/Side Menu/FD Application/Schedule Side Menu
+[13:15:37] ct-fd-agreement/02_KAT-040: Approver successfully selected: Dahlia Omar
+[13:17:15] ct-fd-agreement/02_KAT-040: Message: 
+[13:17:16] ct-fd-agreement/02_KAT-040: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040 (2.6m)
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 04 KAT-042 Submit Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/04_KAT-042 @KAT-042
+  -  5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 05 KAT-043 Approve Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/05_KAT-043 @KAT-043
+  -  6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 06 KAT-045 Contract Amendment with Supplement: fill the form (the Katalon script never submits) @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/06_KAT-045 @KAT-045
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040 
+
+    Error: ❌ CT number not found. Message was: 
+
+       at ..\support\katalon\runtime.ts:707
+
+      705 | /** Groovy `assert cond : message`. */
+      706 | export function gAssert(cond: any, message?: any): asserts cond {
+    > 707 |   if (!cond) throw new Error(message == null ? 'Assertion failed' : String(message));
+          |                    ^
+      708 | }
+      709 |
+      710 | /** Groovy `text =~ /re/`: a java.util.regex.Matcher with find()/group(). */
+        at gAssert (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:707:20)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-040.ts:908:12)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_131433\flows-en-ct.flow-ct-fd-agr-8a8e3-tails-FD-for-a-verified-LOA-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_131433\flows-en-ct.flow-ct-fd-agr-8a8e3-tails-FD-for-a-verified-LOA-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040 
+  4 did not run
+  1 passed (2.7m)
+
+Running 6 tests using 1 worker
+
+[13:19:07] ct-fd-agreement/01_LA_LOOKUP: Gate LA_LOOKUP done by hadishafiq (--input) at 2026-11-30T13:09:55+08:00 (LA=LA260000000004263)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 01 GATE LA_LOOKUP Letter of Acceptance to build on @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/01_LA_LOOKUP @gate-LA_LOOKUP (394ms)
+[13:19:08] ct-fd-agreement/02_KAT-040: DB status CT:FD CT260000000002332: 50150 Pending Fulfilment Details Approval / Menunggu Kelulusan Maklumat Pemenuhan (expected 50150, OK)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040 (902ms)
+[13:19:09] ct-fd-agreement/03_KAT-041: BPM task "Review FD" of CT260000000002332 is open (assigned to 000011112222)
+[13:19:10] ct-fd-agreement/03_KAT-041: KAT-041 Approve Fulfilment Details — role Contract Approver, login: officer 000011112222: BPM task "Review FD" of CT260000000002332 is ASSIGNED to 000011112222 (SIT WFTASK)
+[13:19:10] ct-fd-agreement/03_KAT-041: Data file "Approve_FD.xlsx" (Data Files/Fulfillment - FD/Approval_FD) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[13:19:10] ct-fd-agreement/03_KAT-041: Flow inputs: Document_Number=CT260000000002332
+[13:19:10] ct-fd-agreement/03_KAT-041: Flow login: officer 000011112222 (shared officer password)
+[13:19:12] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[13:19:16] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[13:19:41] ct-fd-agreement/03_KAT-041: CT260000000002332 is already in My Task (no claim needed)
+[13:21:00] ct-fd-agreement/03_KAT-041: Signed out (SSO logout)
+  ✘  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041 (1.9m)
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 04 KAT-042 Submit Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/04_KAT-042 @KAT-042
+  -  5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 05 KAT-043 Approve Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/05_KAT-043 @KAT-043
+  -  6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 06 KAT-045 Contract Amendment with Supplement: fill the form (the Katalon script never submits) @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/06_KAT-045 @KAT-045
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041 
+
+    Error: CT260000000002332 is not in this account's My Task (no result)
+
+       at ..\support\katalon\runtime.ts:323
+
+      321 |   const doc = taskSearchDoc.get(cur().page);
+      322 |   if (!doc) return;
+    > 323 |   if (!(await waitState(obj, 'attached', 10))) throw new Error(`${doc} is not in this account's My Task (no result)`);
+          |                                                      ^
+      324 |   const row = await loc(obj).locator('xpath=ancestor::tr[1]').innerText({ timeout: DEFAULT_TIMEOUT * 1000 });
+      325 |   if (!row.includes(doc))
+      326 |     throw new Error(`${doc} is not in this account's My Task (the first row is "${row.replace(/\s+/g, ' ').trim()}"); stopped instead of opening another task`);
+        at guardTaskRow (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:323:54)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:412:7
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at c (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\web-helper.ts:52:2)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-041.ts:127:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_131902\flows-en-ct.flow-ct-fd-agr-bb73a--Approve-Fulfilment-Details-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_131902\flows-en-ct.flow-ct-fd-agr-bb73a--Approve-Fulfilment-Details-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041 
+  3 did not run
+  2 passed (2.0m)
+
+Running 6 tests using 1 worker
+
+[13:21:46] ct-fd-agreement/01_LA_LOOKUP: Gate LA_LOOKUP done by hadishafiq (--input) at 2026-11-30T13:09:55+08:00 (LA=LA260000000004263)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 01 GATE LA_LOOKUP Letter of Acceptance to build on @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/01_LA_LOOKUP @gate-LA_LOOKUP (398ms)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040
+[13:21:47] ct-fd-agreement/03_KAT-041: BPM task "Review FD" of CT260000000002332 is open (assigned to 000011112222)
+[13:21:48] ct-fd-agreement/03_KAT-041: KAT-041 Approve Fulfilment Details — role Contract Approver, login: officer 000011112222: BPM task "Review FD" of CT260000000002332 is ASSIGNED to 000011112222 (SIT WFTASK)
+[13:21:48] ct-fd-agreement/03_KAT-041: Data file "Approve_FD.xlsx" (Data Files/Fulfillment - FD/Approval_FD) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[13:21:48] ct-fd-agreement/03_KAT-041: Flow inputs: Document_Number=CT260000000002332
+[13:21:48] ct-fd-agreement/03_KAT-041: Flow login: officer 000011112222 (shared officer password)
+[13:21:51] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[13:21:54] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[13:22:09] ct-fd-agreement/03_KAT-041: CT260000000002332 is already in My Task (no claim needed)
+[13:23:29] ct-fd-agreement/03_KAT-041: Signed out (SSO logout)
+  ✘  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041 (1.7m)
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 04 KAT-042 Submit Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/04_KAT-042 @KAT-042
+  -  5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 05 KAT-043 Approve Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/05_KAT-043 @KAT-043
+  -  6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 06 KAT-045 Contract Amendment with Supplement: fill the form (the Katalon script never submits) @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/06_KAT-045 @KAT-045
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041 
+
+    Error: CT260000000002332 is not in this account's My Task (no result)
+
+       at ..\support\katalon\runtime.ts:323
+
+      321 |   const doc = taskSearchDoc.get(cur().page);
+      322 |   if (!doc) return;
+    > 323 |   if (!(await waitState(obj, 'attached', 10))) throw new Error(`${doc} is not in this account's My Task (no result)`);
+          |                                                      ^
+      324 |   const row = await loc(obj).locator('xpath=ancestor::tr[1]').innerText({ timeout: DEFAULT_TIMEOUT * 1000 });
+      325 |   if (!row.includes(doc))
+      326 |     throw new Error(`${doc} is not in this account's My Task (the first row is "${row.replace(/\s+/g, ' ').trim()}"); stopped instead of opening another task`);
+        at guardTaskRow (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:323:54)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:412:7
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at c (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\web-helper.ts:52:2)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-041.ts:127:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_132137\flows-en-ct.flow-ct-fd-agr-bb73a--Approve-Fulfilment-Details-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_132137\flows-en-ct.flow-ct-fd-agr-bb73a--Approve-Fulfilment-Details-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041 
+  1 skipped
+  3 did not run
+  1 passed (1.9m)
+
+Running 6 tests using 1 worker
+
+[13:25:04] ct-fd-agreement/01_LA_LOOKUP: Gate LA_LOOKUP done by hadishafiq (--input) at 2026-11-30T13:09:55+08:00 (LA=LA260000000004263)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 01 GATE LA_LOOKUP Letter of Acceptance to build on @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/01_LA_LOOKUP @gate-LA_LOOKUP (429ms)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040
+[13:25:05] ct-fd-agreement/03_KAT-041: BPM task "Review FD" of CT260000000002332 is open (assigned to 000011112222)
+[13:25:07] ct-fd-agreement/03_KAT-041: KAT-041 Approve Fulfilment Details — role Contract Approver, login: officer 000011112222: BPM task "Review FD" of CT260000000002332 is ASSIGNED to 000011112222 (SIT WFTASK)
+[13:25:07] ct-fd-agreement/03_KAT-041: Data file "Approve_FD.xlsx" (Data Files/Fulfillment - FD/Approval_FD) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[13:25:07] ct-fd-agreement/03_KAT-041: Flow inputs: DocumentType=7, Document_Number=CT260000000002332
+[13:25:07] ct-fd-agreement/03_KAT-041: Flow login: officer 000011112222 (shared officer password)
+[13:25:10] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[13:25:13] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[13:25:28] ct-fd-agreement/03_KAT-041: CT260000000002332 is already in My Task (no claim needed)
+[13:26:01] ct-fd-agreement/03_KAT-041: Message: Fulfilment Details Creation CT260000000002332 is approved.
+[13:26:01] ct-fd-agreement/03_KAT-041: ✅ Captured CT No: CT260000000002332
+[13:26:02] ct-fd-agreement/03_KAT-041: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FD_Approver_201_2026.xlsx
+[13:26:02] ct-fd-agreement/03_KAT-041: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FD_Approver_201_2026.xlsx
+[13:26:03] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[13:26:03] ct-fd-agreement/03_KAT-041: closeBrowser (the fixture closes the browser at the end of the test)
+[13:26:03] ct-fd-agreement/03_KAT-041: DB status CT:FD CT260000000002332: 50300 Fulfilment Details Approved / Maklumat Pemenuhan Diluluskan (expected 50300, OK)
+[13:26:04] ct-fd-agreement/03_KAT-041: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041 (59.7s)
+[13:26:05] ct-fd-agreement/04_KAT-042: KAT-042 Submit Agreement — role Contract Administrator, login: Katalon default account of the step
+[13:26:05] ct-fd-agreement/04_KAT-042: Test data corrected (support/katalon/data-overrides.json): dateValue: Agreement date 2026-10-14 is not selectable (before the LOA date); use the run date
+[13:26:05] ct-fd-agreement/04_KAT-042: Data file "2. DLOA.xlsx" (Data Files/Akta_882_RU/2- DLOA) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[13:26:05] ct-fd-agreement/04_KAT-042: Live dates: dateValue=2026-11-30
+[13:26:05] ct-fd-agreement/04_KAT-042: Flow inputs: ApproverName=Dahlia Omar, Document_Number=LA260000000004263
+[13:26:08] ct-fd-agreement/04_KAT-042: Closed the TERKINI announcement
+[13:26:12] ct-fd-agreement/04_KAT-042: Closed the TERKINI announcement
+[13:26:28] ct-fd-agreement/04_KAT-042: LA260000000004263 is already in My Task (no claim needed)
+[13:26:35] ct-fd-agreement/04_KAT-042: Contract No = CT260000000002332
+[13:26:35] ct-fd-agreement/04_KAT-042: Physical Contract No field = textarea
+[13:28:41] ct-fd-agreement/04_KAT-042: Message: 
+[13:28:44] ct-fd-agreement/04_KAT-042: Signed out (SSO logout)
+  ✘  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 04 KAT-042 Submit Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/04_KAT-042 @KAT-042 (2.7m)
+  -  5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 05 KAT-043 Approve Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/05_KAT-043 @KAT-043
+  -  6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 06 KAT-045 Contract Amendment with Supplement: fill the form (the Katalon script never submits) @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/06_KAT-045 @KAT-045
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 04 KAT-042 Submit Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/04_KAT-042 @KAT-042 
+
+    Error: ❌ CT number not found. Message was: 
+
+       at ..\support\katalon\runtime.ts:707
+
+      705 | /** Groovy `assert cond : message`. */
+      706 | export function gAssert(cond: any, message?: any): asserts cond {
+    > 707 |   if (!cond) throw new Error(message == null ? 'Assertion failed' : String(message));
+          |                    ^
+      708 | }
+      709 |
+      710 | /** Groovy `text =~ /re/`: a java.util.regex.Matcher with find()/group(). */
+        at gAssert (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:707:20)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-042.ts:516:12)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_132459\flows-en-ct.flow-ct-fd-agr-a19a3-04-KAT-042-Submit-Agreement-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_132459\flows-en-ct.flow-ct-fd-agr-a19a3-04-KAT-042-Submit-Agreement-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 04 KAT-042 Submit Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/04_KAT-042 @KAT-042 
+  1 skipped
+  2 did not run
+  2 passed (3.8m)
+
+Running 6 tests using 1 worker
+
+[13:29:40] ct-fd-agreement/01_LA_LOOKUP: Gate LA_LOOKUP done by hadishafiq (--input) at 2026-11-30T13:09:55+08:00 (LA=LA260000000004263)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 01 GATE LA_LOOKUP Letter of Acceptance to build on @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/01_LA_LOOKUP @gate-LA_LOOKUP (378ms)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041
+[13:29:41] ct-fd-agreement/04_KAT-042: DB status CT:AC CT260000000002332: 56800 Pending Agreement Approval / Menunggu Kelulusan Perjanjian (expected 56800, OK)
+  ✓  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 04 KAT-042 Submit Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/04_KAT-042 @KAT-042 (1.1s)
+[13:29:42] ct-fd-agreement/05_KAT-043: BPM task "Review AC/SA" of CT260000000002332 is open (assigned to 000011112222)
+[13:29:44] ct-fd-agreement/05_KAT-043: KAT-043 Approve Agreement — role Contract Approver, login: officer 000011112222: BPM task "Review AC/SA" of CT260000000002332 is ASSIGNED to 000011112222 (SIT WFTASK)
+[13:29:44] ct-fd-agreement/05_KAT-043: Data file "Agreement_Approval.xlsx" (Data Files/Agreement/Approval_Agreement) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[13:29:44] ct-fd-agreement/05_KAT-043: Flow inputs: Document_Number=CT260000000002332
+[13:29:44] ct-fd-agreement/05_KAT-043: Flow login: officer 000011112222 (shared officer password)
+[13:29:47] ct-fd-agreement/05_KAT-043: Closed the TERKINI announcement
+[13:29:53] ct-fd-agreement/05_KAT-043: Closed the TERKINI announcement
+[13:30:07] ct-fd-agreement/05_KAT-043: CT260000000002332 is already in My Task (no claim needed)
+[13:30:43] ct-fd-agreement/05_KAT-043: Message: Agreement CT260000000002332 is approved.
+[13:30:43] ct-fd-agreement/05_KAT-043: ✅ Captured CT No: CT260000000002332
+[13:30:43] ct-fd-agreement/05_KAT-043: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FD_Agreement_Approver_201_2026.xlsx
+[13:30:43] ct-fd-agreement/05_KAT-043: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FD_Agreement_Approver_201_2026.xlsx
+[13:30:44] ct-fd-agreement/05_KAT-043: Closed the TERKINI announcement
+[13:30:44] ct-fd-agreement/05_KAT-043: closeBrowser (the fixture closes the browser at the end of the test)
+[13:30:45] ct-fd-agreement/05_KAT-043: DB status CT:AC CT260000000002332: 56600 Agreement Completed / Perjanjian Selesai (expected 56600, OK)
+[13:30:45] ct-fd-agreement/05_KAT-043: Signed out (SSO logout)
+  ✓  5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 05 KAT-043 Approve Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/05_KAT-043 @KAT-043 (1.1m)
+[13:30:46] ct-fd-agreement/06_KAT-045: KAT-045 Contract Amendment with Supplement: fill the form (the Katalon script never submits) — role Contract Administrator, login: account of KAT-040
+[13:30:46] ct-fd-agreement/06_KAT-045: Test data corrected (support/katalon/data-overrides.json): ContractNo, dateValue, tickAmendmentnAuthority: Amend our contract CT260000000002209 (FD and agreement approved by KAT-040..043); date 2026-06-20 is in the past, use +30 days; the default account is a Kementerian Kesihatan contract admin and cannot see a Kementerian Kewangan contract, so use the contract officer of KAT-040/042; authority 9 (Desk Officer Committee) left out: the desk officer list is empty for this PTJ in SIT
+[13:30:46] ct-fd-agreement/06_KAT-045: Using the login of KAT-040 (support/katalon/data-overrides.json)
+[13:30:46] ct-fd-agreement/06_KAT-045: Live dates: dateValue=2026-12-30
+[13:30:46] ct-fd-agreement/06_KAT-045: Flow inputs: ContractNo=CT260000000002332
+[13:30:46] ct-fd-agreement/06_KAT-045: Flow login: the account of KAT-040
+[13:30:48] ct-fd-agreement/06_KAT-045: Closed the TERKINI announcement
+[13:30:52] ct-fd-agreement/06_KAT-045: Closed the TERKINI announcement
+[13:31:17] ct-fd-agreement/06_KAT-045: LOA No = LA260000000004263
+[13:31:29] ct-fd-agreement/06_KAT-045: Signed out (SSO logout)
+  ✓  6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 06 KAT-045 Contract Amendment with Supplement: fill the form (the Katalon script never submits) @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/06_KAT-045 @KAT-045 (43.8s)
+
+  2 skipped
+  4 passed (1.9m)

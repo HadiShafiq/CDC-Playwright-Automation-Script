@@ -675,6 +675,33 @@
         }
       }
     },
+    "QT-016M": {
+      "title": "MOF Finalization of a central-contract QT (Jawatankuasa Perolehan Kerajaan decision)",
+      "role": "MOF officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/mof.ts mofFinalization (verified SIT 2026-11-30, run qt-central-mof_20261130-124501)",
+      "instructions": "MOF officer (730205016543): My Task \"MOF Finalization\" → Ministry of Finance: approval authority + committee → Meeting Decision … → Submit.",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "SF_MOF_DECIDED",
+        "description": "SF leaves 62228 (Pending Jawatankuasa Perolehan Kerajaan decision) towards LOI/LOA preparation",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "QT260000000004535 (another team, read only): Consolidate Report → QT 60048 / SF 62228 → MOF Finalization (730205016543, 2026-11-25 14:27–14:29) → Prepare LOI; OUR QT260000000004618: SF 62228 → 62213 / QT 60012 Pending LOI Preparation (run qt-central-mof_20261130-124501)",
+        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_qt q on q.qt_id = w.doc_id where w.doc_type = 'SF' and w.is_current = 1 and w.status_id <> 62228 and q.qt_no = '{QT}'"
+      }
+    },
     "QT-017": {
       "title": "Prepare the Letter of Intent and submit it for approval",
       "role": "Desk Officer",
@@ -964,7 +991,7 @@
       "id": "qt-central-to-recommendation",
       "submodule": "quotation-tender",
       "title": "Central-contract QT from draft to recommendation (60023)",
-      "verification": "unverified",
+      "verification": "execution",
       "notes": "Built 2026-11-30: as qt-to-recommendation with QT-001C (contract type Central), to get a central contract for Treasury Circular (PP) CQ/PQ.",
       "steps": [
         "QT-001C",
@@ -1088,6 +1115,16 @@
         "QT-025",
         "QT-022",
         "QT-023"
+      ]
+    },
+    {
+      "id": "qt-central-mof",
+      "submodule": "award",
+      "title": "Central-contract QT: MOF Finalization (SF 62228 → LOI/LOA preparation)",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-11-30: QT260000000004618 SF 62228 → 62213 (JPBPK, meeting row with hour/minute, briefing, endorsement report). Then qt-loa-no-loi → LA260000000004263 (central LOA asks \"Accumulated Procurement Amount can exceed Contract Value\": No).",
+      "steps": [
+        "QT-016M"
       ]
     }
   ]

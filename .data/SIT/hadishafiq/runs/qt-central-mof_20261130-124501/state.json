@@ -1,0 +1,88 @@
+{
+  "flowRunId": "qt-central-mof_20261130-124501",
+  "flowId": "qt-central-mof",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-30T12:45:01+08:00",
+  "updatedAt": "2026-11-30T12:59:21+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004618"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-016M": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_124503",
+          "startedAt": "2026-11-30T12:45:27+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-mof\\01_QT-016M\\2026-11-30_124503",
+          "endedAt": "2026-11-30T12:45:51+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "MOF Finalization exploration stop (nothing saved)"
+        },
+        {
+          "runId": "2026-11-30_125040",
+          "startedAt": "2026-11-30T12:51:06+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-mof\\01_QT-016M\\2026-11-30_125040",
+          "endedAt": "2026-11-30T12:52:13+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Meeting Date Hour is mandatory. Meeting Date Minute is mandatory."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Tab \"Briefing Paper Preparation\" did not open: Meeting Date Hour is mandatory. Meeting Date Minute is mandatory."
+        },
+        {
+          "runId": "2026-11-30_125343",
+          "startedAt": "2026-11-30T12:54:05+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-mof\\01_QT-016M\\2026-11-30_125343",
+          "endedAt": "2026-11-30T12:55:08+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Meeting Date Hour is mandatory. Meeting Date Minute is mandatory."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Tab \"Briefing Paper Preparation\" did not open: Meeting Date Hour is mandatory. Meeting Date Minute is mandatory."
+        },
+        {
+          "runId": "2026-11-30_125657",
+          "startedAt": "2026-11-30T12:57:19+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-mof\\01_QT-016M\\2026-11-30_125657",
+          "endedAt": "2026-11-30T12:59:21+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004618 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004618 is successfully finalized and submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "SF_MOF_DECIDED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

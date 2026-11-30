@@ -2572,12 +2572,39 @@
       "id": "ct-circular-cq",
       "submodule": "circular",
       "title": "Treasury Circular (PP) central contract created and approved (CQ 58025)",
-      "verification": "unverified",
-      "notes": "Built 2026-11-30.",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-11-30: CQ260000000000687 58005 → 58025 with our central contract CT260000000002332 in the Contract List (run ct-circular-cq_20261130-133209).",
       "steps": [
         "CT-301",
         "CT-302"
       ]
+    },
+    {
+      "id": "ct-fd-agreement-central",
+      "title": "Central contract from a verified central LOA: FD submit/approve, Agreement submit/approve",
+      "verification": "execution",
+      "notes": "2026-11-30 LA260000000004263 → CT260000000002332 (run ct-fd-agreement_20261130-130947). Central approver list has no Shamsul Azri → Dahlia Omar; Dahlia's My Task type list puts Fulfilment Details Creation at index 7. KAT-040/042 submitted but could not read the message (reconciled from the DB: FD 50150, AC 56800).",
+      "steps": [
+        {
+          "gate": "LA_LOOKUP"
+        },
+        "KAT-040",
+        "KAT-041",
+        "KAT-042",
+        "KAT-043"
+      ],
+      "submodule": "fd-agreement",
+      "variables": {
+        "KAT-040": {
+          "ApproverName": "Dahlia Omar"
+        },
+        "KAT-041": {
+          "DocumentType": 7
+        },
+        "KAT-042": {
+          "ApproverName": "Dahlia Omar"
+        }
+      }
     }
   ]
 }

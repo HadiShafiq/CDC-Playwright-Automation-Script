@@ -197,6 +197,12 @@ expects 62213 → run qt-supplier-finalization_20261130-121124 BLOCKED; qt-loa-n
 then CQ with the central contract. Not committed on purpose: `.vscode/settings.json` (Cursor) and `playwright.config.ts`
 (tests/katalon back in project flows: `npm run katalon:sit` listed 0 tests).
 
+**2026-11-30 afternoon (central chain DONE):** QT-016M MOF Finalization VERIFIED (QT260000000004618 SF 62228 → 62213,
+JPBPK) → qt-loa-no-loi → LA260000000004263 → ct-fd-agreement (Dahlia Omar approver; now flow ct-fd-agreement-central) →
+**central contract CT260000000002332** (FD 50300, AC approved) → **ct-circular-cq VERIFIED: CQ260000000000687 58005 →
+58025**. Next: the other CQ statuses (revise/reject, update 58035–58055, cancel), then PQ (needs a central PANEL
+contract), then simulate the rest of TC. Stale run qt-supplier-finalization_20261130-121124 stays BLOCKED (superseded).
+
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);
 Oracle client sqlplus at `C:\oracle\product\10.2.0\client_1\bin\sqlplus.exe` (or env `SQLPLUS_PATH`); network/VPN to SIT;

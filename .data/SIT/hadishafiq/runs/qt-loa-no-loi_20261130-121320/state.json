@@ -7,17 +7,18 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-11-30T12:13:20+08:00",
-  "updatedAt": "2026-11-30T12:38:23+08:00",
+  "updatedAt": "2026-11-30T13:09:27+08:00",
   "from": null,
   "to": null,
   "docs": {
-    "QT": "QT260000000004618"
+    "QT": "QT260000000004618",
+    "LA": "LA260000000004263"
   },
   "officers": {},
   "gates": {},
   "steps": {
     "QT-024": {
-      "state": "running",
+      "state": "verified",
       "attempts": [
         {
           "runId": "2026-11-30_121320",
@@ -32,16 +33,146 @@
         {
           "runId": "2026-11-30_123811",
           "startedAt": "2026-11-30T12:38:23+08:00",
-          "result": "running",
+          "result": "failed",
           "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\01_QT-024\\2026-11-30_123811",
-          "selfHeal": "the attempt failed before opening the document (QT260000000004618 is not in this account's My Task (no result)), so nothing was submitted"
+          "selfHeal": "the attempt failed before opening the document (QT260000000004618 is not in this account's My Task (no result)), so nothing was submitted",
+          "reconciled": {
+            "by": "hadishafiq",
+            "at": "2026-11-30T12:44:34+08:00",
+            "decision": "did not go through"
+          },
+          "endedAt": "2026-11-30T12:57:37+08:00",
+          "messages": [],
+          "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
+          "error": "QT260000000004618 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-11-30_130046",
+          "startedAt": "2026-11-30T13:00:55+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\01_QT-024\\2026-11-30_130046",
+          "endedAt": "2026-11-30T13:01:19+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004618 is saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004618 is submitted successfully."
+            }
+          ]
         }
       ],
       "outputs": {},
-      "login": "Katalon default account of the step"
+      "login": "Katalon default account of the step",
+      "checkpoint": "LOI_NOT_REQUIRED"
+    },
+    "QT-021": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_130046",
+          "startedAt": "2026-11-30T13:01:21+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\02_QT-021\\2026-11-30_130046",
+          "endedAt": "2026-11-30T13:01:46+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Accumulated Procurement Amount can exceed Contract Value is mandatory."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "LOA save refused: Accumulated Procurement Amount can exceed Contract Value is mandatory."
+        },
+        {
+          "runId": "2026-11-30_130319",
+          "startedAt": "2026-11-30T13:03:38+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\02_QT-021\\2026-11-30_130319",
+          "endedAt": "2026-11-30T13:03:56+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Accumulated Procurement Amount can exceed Contract Value is mandatory."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "LOA save refused: Accumulated Procurement Amount can exceed Contract Value is mandatory."
+        },
+        {
+          "runId": "2026-11-30_130519",
+          "startedAt": "2026-11-30T13:05:31+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\02_QT-021\\2026-11-30_130519",
+          "endedAt": "2026-11-30T13:06:08+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004263 has been successfully saved. Further action needs to be taken through Task List."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004263 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004263 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004263"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_SUBMITTED"
+    },
+    "QT-022": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_130519",
+          "startedAt": "2026-11-30T13:06:10+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\04_QT-022\\2026-11-30_130519",
+          "endedAt": "2026-11-30T13:06:52+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter Of Acceptance LA260000000004263 is accepted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_ACCEPTED"
+    },
+    "QT-023": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_130519",
+          "startedAt": "2026-11-30T13:06:53+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\05_QT-023\\2026-11-30_130519",
+          "endedAt": "2026-11-30T13:09:27+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004263 is completed."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_VERIFIED"
     }
   },
   "allowRerun": [],
   "vars": {},
-  "status": "in-progress"
+  "status": "completed"
 }

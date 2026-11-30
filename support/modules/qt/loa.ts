@@ -99,6 +99,18 @@ export async function prepareLoa(ctx: StageCtx, qt: string): Promise<{ messages:
   const ref = page.locator('input[id$="fileExtNo"]').first();
   if (!(await ref.inputValue()).trim()) await ref.fill(`QA/AUTO/${qt.slice(-6)}`);
   await pickDate(page, 'input[id$="effdate_input"]');
+  // central contracts only: "Accumulated Procurement Amount can exceed Contract Value is mandatory" (SIT 2026-11-30,
+  // QT260000000004618) → No (orders may not exceed the contract value), when the question is on the form and unanswered
+  // the form is laid out with divs: take the first "No" radio label after the question text
+  const accNo = page.locator('xpath=//*[contains(normalize-space(text()),"Accumulated Procurement Amount")]/following::label[normalize-space()="No"][1]').first();
+  if (await accNo.isVisible().catch(() => false)) {
+    const radio = page.locator(`[id="${await accNo.getAttribute('for')}"]`);
+    if (!(await radio.isChecked().catch(() => false))) {
+      await accNo.click();
+      await pfIdle(page);
+    }
+    log('accumulated procurement amount can exceed contract value: No');
+  }
   await clickButton(page, 'Save');
   const saved = (await pageMessages(page)).join(' | ');
   log(`LOA save: ${saved || 'no message'}`);
