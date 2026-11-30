@@ -1,0 +1,295 @@
+
+Running 22 tests using 1 worker
+
+[18:24:02] qt-central-full/01_QT-001C: QT-001C Create the Quotation / Tender draft for a CENTRAL contract (contract type Central, Save) — role Desk Officer, login: Katalon default account of the step
+[18:24:02] qt-central-full/01_QT-001C: QT-001C: login 881204115188 (role user)
+[18:24:06] qt-central-full/01_QT-001C: QT-001C: Logged in as 881204115188
+[18:24:20] qt-central-full/01_QT-001C: QT-001C: QT draft saved: QT260000000004629
+[18:24:23] qt-central-full/01_QT-001C: Closed the TERKINI announcement
+[18:24:24] qt-central-full/01_QT-001C: DB status QT QT260000000004629: 60002 Pending Quotation / Tender Submission / Menunggu Penyerahan Sebut Harga / Tender (expected 60002, OK)
+[18:24:24] qt-central-full/01_QT-001C: Signed out (SSO logout)
+  ✓   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 01 QT-001C Create the Quotation / Tender draft for a CENTRAL contract (contract type Central, Save) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/01_QT-001C @QT-001C (22.5s)
+[18:24:26] qt-central-full/02_QT-002: QT-002 Complete the QT tabs and Submit — role Desk Officer, login: officer 881204115188: BPM task "Submit Quotation Tender" of QT260000000004629 is ASSIGNED to 881204115188 (SIT WFTASK)
+[18:24:26] qt-central-full/02_QT-002: QT-002: login 881204115188 (BPM assignee)
+[18:24:28] qt-central-full/02_QT-002: QT-002: Logged in as 881204115188
+[18:24:37] qt-central-full/02_QT-002: QT-002: category: added
+[18:24:43] qt-central-full/02_QT-002: QT-002: committee: 711105085487 added as Chairperson
+[18:24:46] qt-central-full/02_QT-002: QT-002: committee: 810626015517 added as Secretary
+[18:24:50] qt-central-full/02_QT-002: QT-002: committee: 770614135921 added as Member
+[18:24:55] qt-central-full/02_QT-002: QT-002: committee: 770614135925 added as Member
+[18:25:02] qt-central-full/02_QT-002: QT-002: approver: Hashmuddin selected
+[18:25:08] qt-central-full/02_QT-002: QT-002: save: Quotation/Tender QT260000000004629 has been successfully saved.
+[18:25:09] qt-central-full/02_QT-002: QT-002: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[18:25:16] qt-central-full/02_QT-002: Closed the TERKINI announcement
+[18:25:16] qt-central-full/02_QT-002: DB status QT QT260000000004629: 60024 Pending Quotation / Tender Approval / Menunggu Kelulusan Sebut Harga / Tender (expected 60024, OK)
+[18:25:17] qt-central-full/02_QT-002: Signed out (SSO logout)
+  ✓   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 02 QT-002 Complete the QT tabs and Submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/02_QT-002 @QT-002 (52.8s)
+[18:25:19] qt-central-full/03_QT-003: QT-003 Approve the QT and its committee formation — role Committee Approver, login: officer 580401035583: BPM task "Approve Committee" of QT260000000004629 is ASSIGNED to 580401035583 (SIT WFTASK)
+[18:25:19] qt-central-full/03_QT-003: QT-003: login 580401035583 (BPM assignee)
+[18:25:21] qt-central-full/03_QT-003: QT-003: Logged in as 580401035583
+[18:25:30] qt-central-full/03_QT-003: QT-003: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[18:25:36] qt-central-full/03_QT-003: DB status QT QT260000000004629: 60003 Pending Specification Preparation / Menunggu Penyediaan Spesifikasi (expected 60003, OK)
+[18:25:36] qt-central-full/03_QT-003: Signed out (SSO logout)
+  ✓   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 03 QT-003 Approve the QT and its committee formation @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/03_QT-003 @QT-003 (19.3s)
+[18:25:37] qt-central-full/04_QT-004: BPM task "Finalize Scoring" of QT260000000004629 is open (assigned to 810626015517)
+[18:25:39] qt-central-full/04_QT-004: QT-004 Prepare the specification — role SC Secretary, login: officer 810626015517: BPM task "Finalize Scoring" of QT260000000004629 is ASSIGNED to 810626015517 (SIT WFTASK)
+[18:25:39] qt-central-full/04_QT-004: QT-004: login 810626015517 (BPM assignee)
+[18:25:41] qt-central-full/04_QT-004: QT-004: Logged in as 810626015517
+[18:25:51] qt-central-full/04_QT-004: QT-004: qtContractDuration = 12
+[18:25:51] qt-central-full/04_QT-004: QT-004: justificationProcValueId_2 = QA automation test data.
+[18:25:58] qt-central-full/04_QT-004: QT-004: save: Specification Details for QT260000000004629 is successfully saved.
+[18:26:17] qt-central-full/04_QT-004: QT-004: template save: Template Specification is successfully saved.
+[18:26:41] qt-central-full/04_QT-004: QT-004: template: template completed
+[18:27:13] qt-central-full/04_QT-004: QT-004: price: price completed
+[18:27:17] qt-central-full/04_QT-004: QT-004: Technical Checklist: Bilangan Kakitangan: unticked
+[18:27:21] qt-central-full/04_QT-004: QT-004: Financial Checklist: Penyata bank untuk tiga bulan: unticked; Aset dan Liabiliti (Dari Kunci Kira-kira): unticked; Kemudahan Kredit (Overdraf, Pinjaman Bank): unticked; Pengalaman Syarikat Dengan Kerajaan Persekutuan: unticked; Pengalaman Syarikat Dengan Bukan Kerajaan Persekutuan: unticked
+[18:27:28] qt-central-full/04_QT-004: QT-004: delivery: first PTJ address added
+[18:27:30] qt-central-full/04_QT-004: QT-004: Technical Checklist uploads: none pending
+[18:27:36] qt-central-full/04_QT-004: QT-004: Financial Checklist uploads: DOCUMENT NAME PNA BI
+[18:27:55] qt-central-full/04_QT-004: QT-004: forms: Bilangan Kakitangan: Scores is successfully saved.; bank statement: Scores is successfully saved.; Pengalaman Syarikat Dengan Kerajaan: Scores is successfully saved.; Pengalaman Syarikat Dengan Bukan: Scores is successfully saved.
+[18:27:59] qt-central-full/04_QT-004: QT-004: Technical Scoring schema: schema uploaded
+[18:28:02] qt-central-full/04_QT-004: QT-004: Financial Scoring schema: schema uploaded
+[18:28:07] qt-central-full/04_QT-004: QT-004: save: Specification Details for QT260000000004629 is successfully saved.
+[18:28:10] qt-central-full/04_QT-004: QT-004: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[18:28:22] qt-central-full/04_QT-004: Closed the TERKINI announcement
+[18:28:23] qt-central-full/04_QT-004: DB status QT QT260000000004629: 60025 Pending Specification Endorsement / Menunggu Pengesahan Spesifikasi (expected 60025, OK)
+[18:28:24] qt-central-full/04_QT-004: Signed out (SSO logout)
+  ✓   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 04 QT-004 Prepare the specification @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/04_QT-004 @QT-004 (2.8m)
+[18:28:25] qt-central-full/05_QT-005: Assigned officer not found in BPM: several or group BPM tasks are open for QT260000000004629: "Endorse Scoring" → ?; "Endorse Scoring" → 770614135921; "Endorse Scoring" → 770614135925
+[18:28:25] qt-central-full/05_QT-005: QT-005 Every Specification Committee member endorses — role SC Member, login: officer 770614135921 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)
+[18:28:25] qt-central-full/05_QT-005: QT-005: login 770614135921 (BPM assignee)
+[18:28:27] qt-central-full/05_QT-005: QT-005: Logged in as 770614135921
+[18:28:48] qt-central-full/05_QT-005: Closed the TERKINI announcement
+[18:28:48] qt-central-full/05_QT-005: QT-005: login 770614135925 (switch)
+[18:28:49] qt-central-full/05_QT-005: QT-005: Logged in as 770614135925
+[18:29:08] qt-central-full/05_QT-005: DB status QT QT260000000004629: 60026 Pending Specification Sign Off / Menunggu Perakuan Spesifikasi (expected 60026, OK)
+[18:29:09] qt-central-full/05_QT-005: Signed out (SSO logout)
+  ✓   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 05 QT-005 Every Specification Committee member endorses @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/05_QT-005 @QT-005 (45.0s)
+[18:29:10] qt-central-full/06_QT-006: QT-006 Specification Committee chair signs off — role SC Chair, login: officer 711105085487: BPM task "SignOff Scoring" of QT260000000004629 is ASSIGNED to 711105085487 (SIT WFTASK)
+[18:29:10] qt-central-full/06_QT-006: QT-006: login 711105085487 (BPM assignee)
+[18:29:12] qt-central-full/06_QT-006: QT-006: Logged in as 711105085487
+[18:29:23] qt-central-full/06_QT-006: QT-006: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[18:29:33] qt-central-full/06_QT-006: Closed the TERKINI announcement
+[18:29:34] qt-central-full/06_QT-006: DB status QT QT260000000004629: 60004 Pending Document Preparation / Menunggu Penyediaan Dokumen (expected 60004, OK)
+[18:29:35] qt-central-full/06_QT-006: Signed out (SSO logout)
+  ✓   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 06 QT-006 Specification Committee chair signs off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/06_QT-006 @QT-006 (25.8s)
+[18:29:36] qt-central-full/07_QT-007: QT-007 Prepare the QT documents and submit — role Desk Officer, login: officer 881204115188: BPM task "Prepare QT Schedule" of QT260000000004629 is ASSIGNED to 881204115188 (SIT WFTASK)
+[18:29:36] qt-central-full/07_QT-007: QT-007: login 881204115188 (BPM assignee)
+[18:29:40] qt-central-full/07_QT-007: QT-007: Logged in as 881204115188
+[18:29:53] qt-central-full/07_QT-007: QT-007: Opening Committee: 780513015364 added as Chairperson
+[18:29:56] qt-central-full/07_QT-007: QT-007: Opening Committee: 840404085154 added as Secretary
+[18:30:00] qt-central-full/07_QT-007: QT-007: Opening Committee: 770614135921 added as Member
+[18:30:05] qt-central-full/07_QT-007: QT-007: Opening Committee: 840506145824 added as Member
+[18:30:09] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 661027035165 added as Chairperson
+[18:30:12] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 840202015713 added as Secretary
+[18:30:15] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 760901017398 added as Member
+[18:30:18] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 770614135921 added as Member
+[18:30:22] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 740217035890 added as Chairperson
+[18:30:25] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 780517025690 added as Secretary
+[18:30:28] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 770714025664 added as Member
+[18:30:31] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 770714025666 added as Member
+[18:30:34] qt-central-full/07_QT-007: QT-007: publication approver: Hashmuddin selected
+[18:30:37] qt-central-full/07_QT-007: QT-007: validity: validity 90 days
+[18:30:43] qt-central-full/07_QT-007: QT-007: scope: open for All, locality State, all locations, save: Quotation/Tender QT260000000004629 has been successfully saved.
+[18:31:33] qt-central-full/07_QT-007: Signed out (SSO logout)
+  ✘   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/07_QT-007 @QT-007 (2.0m)
+  -   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 08 QT-008 BPK approves @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/08_QT-008 @QT-008
+  -   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 09 QT-009 Approve the documents for publication @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/09_QT-009 @QT-009
+  -  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 10 QT-010 Publish the notice @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/10_QT-010 @QT-010
+  -  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 11 QT-011 Suppliers submit proposals; the QT closes @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/11_QT-011 @QT-011
+  -  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 12 QT-012 Opening committee formed and approved @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/12_QT-012 @QT-012
+  -  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 13 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/13_QT-013 @QT-013
+  -  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 14 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/14_QT-014 @QT-014
+  -  15 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 15 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/15_QT-015 @QT-015
+  -  16 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 16 QT-016C Central-contract QT: evaluation committees to the Consolidate Report (SF → 62228, MOF decision pending) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/16_QT-016C @QT-016C
+  -  17 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 17 QT-016M MOF Finalization of a central-contract QT (Jawatankuasa Perolehan Kerajaan decision) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/17_QT-016M @QT-016M
+  -  18 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 18 QT-024 Award without a Letter of Intent: LOI Required = No @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/18_QT-024 @QT-024
+  -  19 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 19 QT-021 Prepare the Letter of Acceptance and submit it @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/19_QT-021 @QT-021
+  -  20 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 20 QT-025 Approve the QT Letter of Acceptance (only when SIT asks for approval) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/20_QT-025 @QT-025
+  -  21 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 21 QT-022 Supplier accepts the Letter of Acceptance @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/21_QT-022 @QT-022
+  -  22 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 22 QT-023 Desk Officer verifies the accepted Letter of Acceptance @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/22_QT-023 @QT-023
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/07_QT-007 @QT-007 
+
+    Error: Tab "Publishing Detail" did not open: Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)
+
+       at ..\support\modules\qt\pf.ts:201
+
+      199 |         return openTab(page, label, false);
+      200 |       }
+    > 201 |       throw new Error(`Tab "${label}" did not open${(await pageMessages(page)).length ? `: ${(await pageMessages(page)).join(' | ')}` : ''}`);
+          |             ^
+      202 |     }
+      203 |   }
+      204 | }
+        at openTab (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:201:13)
+        at setPublishDate (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\docprep.ts:15:3)
+        at prepareDocuments (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\docprep.ts:173:20)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_182352\flows-en-qt.flow-qt-centra-54808-the-QT-documents-and-submit-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_182352\flows-en-qt.flow-qt-centra-54808-the-QT-documents-and-submit-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/07_QT-007 @QT-007 
+  15 did not run
+  6 passed (7.7m)
+
+Running 22 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 01 QT-001C Create the Quotation / Tender draft for a CENTRAL contract (contract type Central, Save) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/01_QT-001C @QT-001C
+  -   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 02 QT-002 Complete the QT tabs and Submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/02_QT-002 @QT-002
+  -   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 03 QT-003 Approve the QT and its committee formation @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/03_QT-003 @QT-003
+  -   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 04 QT-004 Prepare the specification @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/04_QT-004 @QT-004
+  -   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 05 QT-005 Every Specification Committee member endorses @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/05_QT-005 @QT-005
+  -   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 06 QT-006 Specification Committee chair signs off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/06_QT-006 @QT-006
+[18:32:47] qt-central-full/07_QT-007: SELF-HEAL QT-007: retry once — the SIT DB still shows QT260000000004629 at 60004 Pending Document Preparation, as before the attempt
+[18:32:49] qt-central-full/07_QT-007: QT-007 Prepare the QT documents and submit — role Desk Officer, login: officer 881204115188: BPM task "Prepare QT Schedule" of QT260000000004629 is ASSIGNED to 881204115188 (SIT WFTASK)
+[18:32:49] qt-central-full/07_QT-007: QT-007: login 881204115188 (BPM assignee)
+[18:32:50] qt-central-full/07_QT-007: QT-007: Logged in as 881204115188
+[18:33:00] qt-central-full/07_QT-007: QT-007: Opening Committee: 780513015364 already in committee
+[18:33:00] qt-central-full/07_QT-007: QT-007: Opening Committee: 840404085154 already in committee
+[18:33:00] qt-central-full/07_QT-007: QT-007: Opening Committee: 770614135921 already in committee
+[18:33:00] qt-central-full/07_QT-007: QT-007: Opening Committee: 840506145824 already in committee
+[18:33:01] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 661027035165 already in committee
+[18:33:01] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 840202015713 already in committee
+[18:33:01] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 760901017398 already in committee
+[18:33:01] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 770614135921 already in committee
+[18:33:01] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 740217035890 already in committee
+[18:33:01] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 780517025690 already in committee
+[18:33:01] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 770714025664 already in committee
+[18:33:01] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 770714025666 already in committee
+[18:33:02] qt-central-full/07_QT-007: QT-007: publication approver: Hashmuddin already selected
+[18:33:04] qt-central-full/07_QT-007: QT-007: validity: validity already 90
+[18:33:07] qt-central-full/07_QT-007: QT-007: scope: open for All, save: Quotation/Tender QT260000000004629 has been successfully saved.
+[18:33:57] qt-central-full/07_QT-007: Signed out (SSO logout)
+  ✘   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/07_QT-007 @QT-007 (1.2m)
+  -   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 08 QT-008 BPK approves @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/08_QT-008 @QT-008
+  -   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 09 QT-009 Approve the documents for publication @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/09_QT-009 @QT-009
+  -  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 10 QT-010 Publish the notice @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/10_QT-010 @QT-010
+  -  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 11 QT-011 Suppliers submit proposals; the QT closes @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/11_QT-011 @QT-011
+  -  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 12 QT-012 Opening committee formed and approved @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/12_QT-012 @QT-012
+  -  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 13 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/13_QT-013 @QT-013
+  -  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 14 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/14_QT-014 @QT-014
+  -  15 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 15 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/15_QT-015 @QT-015
+  -  16 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 16 QT-016C Central-contract QT: evaluation committees to the Consolidate Report (SF → 62228, MOF decision pending) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/16_QT-016C @QT-016C
+  -  17 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 17 QT-016M MOF Finalization of a central-contract QT (Jawatankuasa Perolehan Kerajaan decision) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/17_QT-016M @QT-016M
+  -  18 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 18 QT-024 Award without a Letter of Intent: LOI Required = No @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/18_QT-024 @QT-024
+  -  19 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 19 QT-021 Prepare the Letter of Acceptance and submit it @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/19_QT-021 @QT-021
+  -  20 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 20 QT-025 Approve the QT Letter of Acceptance (only when SIT asks for approval) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/20_QT-025 @QT-025
+  -  21 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 21 QT-022 Supplier accepts the Letter of Acceptance @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/21_QT-022 @QT-022
+  -  22 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 22 QT-023 Desk Officer verifies the accepted Letter of Acceptance @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/22_QT-023 @QT-023
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/07_QT-007 @QT-007 
+
+    Error: Tab "Publishing Detail" did not open: Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)
+
+       at ..\support\modules\qt\pf.ts:201
+
+      199 |         return openTab(page, label, false);
+      200 |       }
+    > 201 |       throw new Error(`Tab "${label}" did not open${(await pageMessages(page)).length ? `: ${(await pageMessages(page)).join(' | ')}` : ''}`);
+          |             ^
+      202 |     }
+      203 |   }
+      204 | }
+        at openTab (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:201:13)
+        at setPublishDate (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\docprep.ts:15:3)
+        at prepareDocuments (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\docprep.ts:173:20)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_183236\flows-en-qt.flow-qt-centra-54808-the-QT-documents-and-submit-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_183236\flows-en-qt.flow-qt-centra-54808-the-QT-documents-and-submit-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/07_QT-007 @QT-007 
+  6 skipped
+  15 did not run
+
+Running 22 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 01 QT-001C Create the Quotation / Tender draft for a CENTRAL contract (contract type Central, Save) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/01_QT-001C @QT-001C
+  -   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 02 QT-002 Complete the QT tabs and Submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/02_QT-002 @QT-002
+  -   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 03 QT-003 Approve the QT and its committee formation @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/03_QT-003 @QT-003
+  -   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 04 QT-004 Prepare the specification @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/04_QT-004 @QT-004
+  -   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 05 QT-005 Every Specification Committee member endorses @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/05_QT-005 @QT-005
+  -   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 06 QT-006 Specification Committee chair signs off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/06_QT-006 @QT-006
+[18:39:14] qt-central-full/07_QT-007: QT-007 Prepare the QT documents and submit — role Desk Officer, login: officer 881204115188: BPM task "Prepare QT Schedule" of QT260000000004629 is ASSIGNED to 881204115188 (SIT WFTASK)
+[18:39:14] qt-central-full/07_QT-007: QT-007: login 881204115188 (BPM assignee)
+[18:39:18] qt-central-full/07_QT-007: QT-007: Logged in as 881204115188
+[18:39:29] qt-central-full/07_QT-007: QT-007: Opening Committee: 780513015364 already in committee
+[18:39:29] qt-central-full/07_QT-007: QT-007: Opening Committee: 840404085154 already in committee
+[18:39:29] qt-central-full/07_QT-007: QT-007: Opening Committee: 770614135921 already in committee
+[18:39:29] qt-central-full/07_QT-007: QT-007: Opening Committee: 840506145824 already in committee
+[18:39:30] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 661027035165 already in committee
+[18:39:30] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 840202015713 already in committee
+[18:39:30] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 760901017398 already in committee
+[18:39:30] qt-central-full/07_QT-007: QT-007: Technical Evaluation Committee: 770614135921 already in committee
+[18:39:30] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 740217035890 already in committee
+[18:39:30] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 780517025690 already in committee
+[18:39:30] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 770714025664 already in committee
+[18:39:30] qt-central-full/07_QT-007: QT-007: Financial Evaluation Committee: 770714025666 already in committee
+[18:39:31] qt-central-full/07_QT-007: QT-007: publication approver: Hashmuddin already selected
+[18:39:34] qt-central-full/07_QT-007: QT-007: validity: validity already 90
+[18:39:37] qt-central-full/07_QT-007: QT-007: scope: open for All, save: Quotation/Tender QT260000000004629 has been successfully saved.
+[18:40:27] qt-central-full/07_QT-007: Signed out (SSO logout)
+  ✘   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/07_QT-007 @QT-007 (1.2m)
+  -   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 08 QT-008 BPK approves @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/08_QT-008 @QT-008
+  -   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 09 QT-009 Approve the documents for publication @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/09_QT-009 @QT-009
+  -  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 10 QT-010 Publish the notice @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/10_QT-010 @QT-010
+  -  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 11 QT-011 Suppliers submit proposals; the QT closes @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/11_QT-011 @QT-011
+  -  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 12 QT-012 Opening committee formed and approved @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/12_QT-012 @QT-012
+  -  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 13 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/13_QT-013 @QT-013
+  -  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 14 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/14_QT-014 @QT-014
+  -  15 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 15 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/15_QT-015 @QT-015
+  -  16 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 16 QT-016C Central-contract QT: evaluation committees to the Consolidate Report (SF → 62228, MOF decision pending) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/16_QT-016C @QT-016C
+  -  17 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 17 QT-016M MOF Finalization of a central-contract QT (Jawatankuasa Perolehan Kerajaan decision) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/17_QT-016M @QT-016M
+  -  18 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 18 QT-024 Award without a Letter of Intent: LOI Required = No @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/18_QT-024 @QT-024
+  -  19 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 19 QT-021 Prepare the Letter of Acceptance and submit it @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/19_QT-021 @QT-021
+  -  20 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 20 QT-025 Approve the QT Letter of Acceptance (only when SIT asks for approval) @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/20_QT-025 @QT-025
+  -  21 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 21 QT-022 Supplier accepts the Letter of Acceptance @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/21_QT-022 @QT-022
+  -  22 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 22 QT-023 Desk Officer verifies the accepted Letter of Acceptance @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/22_QT-023 @QT-023
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/07_QT-007 @QT-007 
+
+    Error: Tab "Publishing Detail" did not open: Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)
+
+       at ..\support\modules\qt\pf.ts:201
+
+      199 |         return openTab(page, label, false);
+      200 |       }
+    > 201 |       throw new Error(`Tab "${label}" did not open${(await pageMessages(page)).length ? `: ${(await pageMessages(page)).join(' | ')}` : ''}`);
+          |             ^
+      202 |     }
+      203 |   }
+      204 | }
+        at openTab (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:201:13)
+        at setPublishDate (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\docprep.ts:15:3)
+        at prepareDocuments (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\docprep.ts:173:20)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_183859\flows-en-qt.flow-qt-centra-54808-the-QT-documents-and-submit-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_183859\flows-en-qt.flow-qt-centra-54808-the-QT-documents-and-submit-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-central-full [EN] Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-full @module-qt @lang-en @FLOW @qt-central-full/07_QT-007 @QT-007 
+  6 skipped
+  15 did not run

@@ -1,0 +1,41 @@
+
+Running 2 tests using 1 worker
+
+[18:14:18] ct-circular-cq-update/01_CT-306: CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) — role Contract Administrator, login: Katalon default account of the step
+[18:14:18] ct-circular-cq-update/01_CT-306: CT-306: login 000011113333 (role user)
+[18:14:22] ct-circular-cq-update/01_CT-306: CT-306: Logged in as 000011113333
+[18:14:58] ct-circular-cq-update/01_CT-306: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update → approve › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 (41.3s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update → approve › 02 CT-310 Reviewer approves the circular update @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/02_CT-310 @CT-310
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update → approve › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('tr[data-ri]').filter({ hasText: 'CQ260000000000687' }).first() to be visible
+
+
+       at ..\support\modules\ct\circular.ts:233
+
+      231 |   await pfIdle(page);
+      232 |   const row = page.locator('tr[data-ri]').filter({ hasText: no }).first();
+    > 233 |   await row.waitFor({ timeout: 30_000 });
+          |             ^
+      234 |   log(`maintenance row: ${clean(await row.innerText())}`);
+      235 |   const acts = await row.evaluate((r) => [...r.querySelectorAll('a, button, select')].map((e) => (e.tagName === 'SELECT' ? `select{${[...(e as HTMLSelectElement).options].map((o) => o.text.trim()).join('/')}}` : ((e as HTMLElement).innerText.trim() || e.getAttribute('title') || (e as HTMLElement).id.split(':').pop() || '?'))).join(' | '));
+      236 |   log(`row actions: ${acts}`);
+        at circularMaintenance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:233:13)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_181413\flows-en-ct.flow-ct-circul-4661e-ntenance-→-Update-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_181413\flows-en-ct.flow-ct-circul-4661e-ntenance-→-Update-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update → approve › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 
+  1 did not run

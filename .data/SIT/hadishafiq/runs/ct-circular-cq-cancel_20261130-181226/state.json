@@ -1,0 +1,50 @@
+{
+  "flowRunId": "ct-circular-cq-cancel_20261130-181226",
+  "flowId": "ct-circular-cq-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-30T18:12:26+08:00",
+  "updatedAt": "2026-11-30T18:12:55+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000687"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-314": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-11-30_181227",
+          "startedAt": "2026-11-30T18:12:37+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel\\01_CT-314\\2026-11-30_181227",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58090
+          },
+          "endedAt": "2026-11-30T18:12:55+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Circular save failed."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Cancel request: CQ260000000000687 (QA-PP-CQ-202611301335) is not offered"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

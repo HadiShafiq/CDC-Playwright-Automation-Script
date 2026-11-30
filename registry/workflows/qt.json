@@ -675,6 +675,40 @@
         }
       }
     },
+    "QT-016C": {
+      "title": "Central-contract QT: evaluation committees to the Consolidate Report (SF → 62228, MOF decision pending)",
+      "role": "Desk Officer / FC Chair / Members",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/ecphase.ts ecPhase (target SF 62228) — central path seen 2026-11-30 on QT260000000004618",
+      "instructions": "After 60023: Consolidate Report, Coordinate FC Meeting, Finalize FC Selection, Endorse FC Selection (each member), SignOff FC Selection.",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "SF_PENDING_MOF",
+        "description": "Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT run qt-supplier-finalization_20261125-052512: QT260000000004539 60023 → Consolidate Report (60011) → Assign FC Secretary → FC meeting → Meeting Decision + endorsement report upload → endorse ×2 → sign off → SF 62213",
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62228,
+          "en": "Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision",
+          "bm": "Menunggu Keputusan Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia",
+          "evidence": "QT260000000004618 (ours): Consolidate Report → SF 62228, run qt-supplier-finalization_20261130-121124",
+          "waitSec": 300
+        }
+      }
+    },
     "QT-016M": {
       "title": "MOF Finalization of a central-contract QT (Jawatankuasa Perolehan Kerajaan decision)",
       "role": "MOF officer",
@@ -1125,6 +1159,37 @@
       "notes": "VERIFIED 2026-11-30: QT260000000004618 SF 62228 → 62213 (JPBPK, meeting row with hour/minute, briefing, endorsement report). Then qt-loa-no-loi → LA260000000004263 (central LOA asks \"Accumulated Procurement Amount can exceed Contract Value\": No).",
       "steps": [
         "QT-016M"
+      ]
+    },
+    {
+      "id": "qt-central-full",
+      "submodule": "quotation-tender",
+      "title": "Central-contract QT end to end: create → evaluation → MOF Finalization → LOA (no LOI)",
+      "verification": "unverified",
+      "notes": "Chain of qt-central-to-recommendation + QT-016C + qt-central-mof + qt-loa-no-loi (each verified separately 2026-11-30 on QT260000000004618). Then ct-fd-agreement-central.",
+      "steps": [
+        "QT-001C",
+        "QT-002",
+        "QT-003",
+        "QT-004",
+        "QT-005",
+        "QT-006",
+        "QT-007",
+        "QT-008",
+        "QT-009",
+        "QT-010",
+        "QT-011",
+        "QT-012",
+        "QT-013",
+        "QT-014",
+        "QT-015",
+        "QT-016C",
+        "QT-016M",
+        "QT-024",
+        "QT-021",
+        "QT-025",
+        "QT-022",
+        "QT-023"
       ]
     }
   ]

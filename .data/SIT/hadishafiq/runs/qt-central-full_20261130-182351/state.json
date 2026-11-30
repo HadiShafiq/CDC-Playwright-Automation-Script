@@ -1,0 +1,343 @@
+{
+  "flowRunId": "qt-central-full_20261130-182351",
+  "flowId": "qt-central-full",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-30T18:23:51+08:00",
+  "updatedAt": "2026-11-30T18:40:25+08:00",
+  "from": null,
+  "to": "QT-007",
+  "docs": {
+    "QT": "QT260000000004629"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-001C": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_182352",
+          "startedAt": "2026-11-30T18:24:02+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\01_QT-001C\\2026-11-30_182352",
+          "endedAt": "2026-11-30T18:24:24+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004629 has been successfully saved. Further action needs to be taken through Task List."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "QT": "QT260000000004629"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_DRAFT",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004629",
+        "expected": 60002,
+        "statusId": 60002,
+        "en": "Pending Quotation / Tender Submission",
+        "bm": "Menunggu Penyerahan Sebut Harga / Tender",
+        "at": "2026-11-30 18:24:18",
+        "ok": true,
+        "checkedAt": "2026-11-30T18:24:24+08:00",
+        "observeOnly": true
+      }
+    },
+    "QT-002": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_182352",
+          "startedAt": "2026-11-30T18:24:25+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\02_QT-002\\2026-11-30_182352",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004629",
+            "statusId": 60002
+          },
+          "endedAt": "2026-11-30T18:25:16+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004629 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004629 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 881204115188: BPM task \"Submit Quotation Tender\" of QT260000000004629 is ASSIGNED to 881204115188 (SIT WFTASK)",
+      "checkpoint": "QT_SUBMITTED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004629",
+        "expected": 60024,
+        "statusId": 60024,
+        "en": "Pending Quotation / Tender Approval",
+        "bm": "Menunggu Kelulusan Sebut Harga / Tender",
+        "at": "2026-11-30 18:25:12",
+        "ok": true,
+        "checkedAt": "2026-11-30T18:25:16+08:00"
+      }
+    },
+    "QT-003": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_182352",
+          "startedAt": "2026-11-30T18:25:18+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\03_QT-003\\2026-11-30_182352",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004629",
+            "statusId": 60024
+          },
+          "endedAt": "2026-11-30T18:25:36+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004629 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 580401035583: BPM task \"Approve Committee\" of QT260000000004629 is ASSIGNED to 580401035583 (SIT WFTASK)",
+      "checkpoint": "QT_APPROVED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004629",
+        "expected": 60003,
+        "statusId": 60003,
+        "en": "Pending Specification Preparation",
+        "bm": "Menunggu Penyediaan Spesifikasi",
+        "at": "2026-11-30 18:25:32",
+        "ok": true,
+        "checkedAt": "2026-11-30T18:25:36+08:00"
+      }
+    },
+    "QT-004": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_182352",
+          "startedAt": "2026-11-30T18:25:38+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\04_QT-004\\2026-11-30_182352",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004629",
+            "statusId": 60003
+          },
+          "endedAt": "2026-11-30T18:28:23+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification Details for QT260000000004629 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Template Specification is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Scores is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Specification Details for QT260000000004629 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Specification, Checklist and Scoring For QT260000000004629 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 810626015517: BPM task \"Finalize Scoring\" of QT260000000004629 is ASSIGNED to 810626015517 (SIT WFTASK)",
+      "checkpoint": "SPEC_PREPARED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004629",
+        "expected": 60025,
+        "statusId": 60025,
+        "en": "Pending Specification Endorsement",
+        "bm": "Menunggu Pengesahan Spesifikasi",
+        "at": "2026-11-30 18:28:19",
+        "ok": true,
+        "checkedAt": "2026-11-30T18:28:23+08:00"
+      }
+    },
+    "QT-005": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_182352",
+          "startedAt": "2026-11-30T18:28:25+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\05_QT-005\\2026-11-30_182352",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004629",
+            "statusId": 60025
+          },
+          "endedAt": "2026-11-30T18:29:08+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification, Checklist and Scoring For QT260000000004629 is successfully endorsed."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 770614135921 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)",
+      "checkpoint": "SPEC_ENDORSED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004629",
+        "expected": 60026,
+        "statusId": 60026,
+        "en": "Pending Specification Sign Off",
+        "bm": "Menunggu Perakuan Spesifikasi",
+        "at": "2026-11-30 18:29:05",
+        "ok": true,
+        "checkedAt": "2026-11-30T18:29:08+08:00"
+      }
+    },
+    "QT-006": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_182352",
+          "startedAt": "2026-11-30T18:29:10+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\06_QT-006\\2026-11-30_182352",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004629",
+            "statusId": 60026
+          },
+          "endedAt": "2026-11-30T18:29:34+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification, Checklist and Scoring For QT260000000004629 is successfully signed off."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 711105085487: BPM task \"SignOff Scoring\" of QT260000000004629 is ASSIGNED to 711105085487 (SIT WFTASK)",
+      "checkpoint": "SPEC_SIGNED_OFF",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004629",
+        "expected": 60004,
+        "statusId": 60004,
+        "en": "Pending Document Preparation",
+        "bm": "Menunggu Penyediaan Dokumen",
+        "at": "2026-11-30 18:29:29",
+        "ok": true,
+        "checkedAt": "2026-11-30T18:29:34+08:00"
+      }
+    },
+    "QT-007": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-11-30_182352",
+          "startedAt": "2026-11-30T18:29:35+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\07_QT-007\\2026-11-30_182352",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004629",
+            "statusId": 60004
+          },
+          "endedAt": "2026-11-30T18:31:31+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004629 has been successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)"
+            }
+          ],
+          "classification": "ENVIRONMENT (medium): SIT server error ERR-000001 (\"Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)\"): retry later; a defect candidate if it repeats on the same document",
+          "error": "Tab \"Publishing Detail\" did not open: Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)"
+        },
+        {
+          "runId": "2026-11-30_183236",
+          "startedAt": "2026-11-30T18:32:48+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\07_QT-007\\2026-11-30_183236",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004629",
+            "statusId": 60004
+          },
+          "selfHeal": "the SIT DB still shows QT260000000004629 at 60004 Pending Document Preparation, as before the attempt",
+          "endedAt": "2026-11-30T18:33:55+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004629 has been successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)"
+            }
+          ],
+          "classification": "ENVIRONMENT (medium): SIT server error ERR-000001 (\"Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)\"): retry later; a defect candidate if it repeats on the same document",
+          "error": "Tab \"Publishing Detail\" did not open: Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)"
+        },
+        {
+          "runId": "2026-11-30_183859",
+          "startedAt": "2026-11-30T18:39:13+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\07_QT-007\\2026-11-30_183859",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004629",
+            "statusId": 60004
+          },
+          "endedAt": "2026-11-30T18:40:25+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004629 has been successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)"
+            }
+          ],
+          "classification": "ENVIRONMENT (medium): SIT server error ERR-000001 (\"Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)\"): retry later; a defect candidate if it repeats on the same document",
+          "error": "Tab \"Publishing Detail\" did not open: Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)"
+        }
+      ],
+      "outputs": {},
+      "login": "officer 881204115188: BPM task \"Prepare QT Schedule\" of QT260000000004629 is ASSIGNED to 881204115188 (SIT WFTASK)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

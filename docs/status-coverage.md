@@ -23,7 +23,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
-| SC | 308 | 25 | 0 | 166 | 53 | 64 |
+| SC | 308 | 26 | 0 | 165 | 53 | 64 |
 | SM | 74 | 7 | 10 | 11 | 11 | 35 |
 
 ## CD
@@ -754,7 +754,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | SF | 62225 | Letter of Intent Cancelled (Reverse LOI) | Surat Niat Dibatalkan (Tarik Balik Surat Niat) | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/sc/SF/62225-Letter-of-Intent-Cancelled-Reverse-LOI.spec.ts) |
 | SF | 62226 | Letter of Acceptance Cancelled (Reverse LOA) | Surat Setuju Terima Dibatalkan (Tarik Balik SST) | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/sc/SF/62226-Letter-of-Acceptance-Cancelled-Reverse-LOA.spec.ts) |
 | SF | 62227 | Pending Letter of Acceptance Acknowledgement (Supplier Action) | Menunggu Pengakuan Penerimaan Surat Setuju Terima | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/sc/SF/62227-Pending-Letter-of-Acceptance-Acknowledgement-Supplier-Action.spec.ts) |
-| SF | 62228 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | Menunggu Keputusan Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia | 530 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62228-Pending-Jawatankuasa-Perolehan-Kerajaan-di-Peringkat-Perbend.spec.ts) |
+| SF | 62228 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | Menunggu Keputusan Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia | 530 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62228-Pending-Jawatankuasa-Perolehan-Kerajaan-di-Peringkat-Perbend.spec.ts) |
 | SF | 62229 | Pending Supplier Finalization Decision (Revision) | Menunggu Keputusan Pemilihan Akhir Pembekal (Kaji Semula) | 643 (2026-11-20) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62229-Pending-Supplier-Finalization-Decision-Revision.spec.ts) |
 | SF | 62230 | Pending Supplier Finalization After Bidding (Revision) | Menunggu Pemilihan Akhir Pembekal Selepas Bidaan (Kaji Semula) | 156 (2026-11-17) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62230-Pending-Supplier-Finalization-After-Bidding-Revision.spec.ts) |
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | Menunggu Pengesyoran Lebih Dari Satu Surat Niat (Kaji Semula) | 190 (2026-11-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62231-Pending-Multiple-LOI-Recommendation-Revision.spec.ts) |

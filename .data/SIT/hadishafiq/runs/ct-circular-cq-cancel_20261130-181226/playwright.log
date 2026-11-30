@@ -1,0 +1,42 @@
+
+Running 2 tests using 1 worker
+
+[18:12:38] ct-circular-cq-cancel/01_CT-314: CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) — role Contract Administrator, login: Katalon default account of the step
+[18:12:38] ct-circular-cq-cancel/01_CT-314: CT-314: login 000011113333 (role user)
+[18:12:47] ct-circular-cq-cancel/01_CT-314: CT-314: Logged in as 000011113333
+[18:12:51] ct-circular-cq-cancel/01_CT-314: CT-314: Add dialog: Cancelled Circulars PP / PKP No. Central Contract / Central Panel Contract Name No records found Select Cancel
+[18:12:51] ct-circular-cq-cancel/01_CT-314: CT-314: Add dialog menus: 
+[18:12:52] ct-circular-cq-cancel/01_CT-314: CT-314: Add dialog: QA-PP-CQ-202611301335 not offered
+[18:12:55] ct-circular-cq-cancel/01_CT-314: Closed the TERKINI announcement
+[18:12:58] ct-circular-cq-cancel/01_CT-314: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel [EN] Treasury Circular (PP) CQ cancellation → approve › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel @module-ct @lang-en @FLOW @ct-circular-cq-cancel/01_CT-314 @CT-314 (20.9s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel [EN] Treasury Circular (PP) CQ cancellation → approve › 02 CT-318 Reviewer approves the cancellation @flow-ct-circular-cq-cancel @module-ct @lang-en @FLOW @ct-circular-cq-cancel/02_CT-318 @CT-318
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel [EN] Treasury Circular (PP) CQ cancellation → approve › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel @module-ct @lang-en @FLOW @ct-circular-cq-cancel/01_CT-314 @CT-314 
+
+    Error: Cancel request: CQ260000000000687 (QA-PP-CQ-202611301335) is not offered
+
+       at ..\support\modules\ct\circular.ts:314
+
+      312 |   log(`Add dialog: ${pp} ${(await row.count()) ? `found: ${clean(await row.innerText())}` : 'not offered'}`);
+      313 |   if (process.env.QA_CIRCULAR_PROBE === '1') throw new Error('Cancel circular mapping (diagnosis stop: nothing saved)');
+    > 314 |   if (!(await row.count())) throw new Error(`Cancel request: ${no} (${pp}) is not offered`);
+          |                                   ^
+      315 |   const tick = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+      316 |   if (await tick.count()) await tick.click();
+      317 |   else await row.locator('td').first().click();
+        at cancelCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:314:35)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_181227\flows-en-ct.flow-ct-circul-06642-rcular-PP-Request-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_181227\flows-en-ct.flow-ct-circul-06642-rcular-PP-Request-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel [EN] Treasury Circular (PP) CQ cancellation → approve › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel @module-ct @lang-en @FLOW @ct-circular-cq-cancel/01_CT-314 @CT-314 
+  1 did not run

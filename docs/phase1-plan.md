@@ -203,6 +203,14 @@ JPBPK) → qt-loa-no-loi → LA260000000004263 → ct-fd-agreement (Dahlia Omar 
 58025**. Next: the other CQ statuses (revise/reject, update 58035–58055, cancel), then PQ (needs a central PANEL
 contract), then simulate the rest of TC. Stale run qt-supplier-finalization_20261130-121124 stays BLOCKED (superseded).
 
+**2026-11-30 evening (CQ):** CQ260000000000687 proved 58005/58025, 58035–58065, 58070/58075/58080/58090 (15/19 CQ). It is
+now blocked (suspected defect: after a cancelled update draft + rejected cancellation it is gone from Maintenance and the
+cancel dialog) → left: 58000, 58010, 58015, 58020, 58030, 58085 on a NEW central contract. New flow **qt-central-full**
+(QT-001C…QT-015 + QT-016C [SF 62228] + QT-016M + LOA) started: **qt-central-full_20261130-182351, QT260000000004629 at
+60004**, QT-007 blocked by ERR-000001 on "Publishing Detail" (SIT side, even read-only). Next: retry QT-007, resume, then
+ct-fd-agreement-central (reconcile KAT-040/042 from the DB if they read no message), then the CQ order: draft → cancel;
+create → revise → resubmit → reject; create → approve → cancel → approve.
+
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);
 Oracle client sqlplus at `C:\oracle\product\10.2.0\client_1\bin\sqlplus.exe` (or env `SQLPLUS_PATH`); network/VPN to SIT;

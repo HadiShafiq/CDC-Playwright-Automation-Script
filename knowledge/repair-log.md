@@ -90,3 +90,6 @@ One entry per failure investigated. Never change an expected result just to make
 - CQ687 after the rejected cancellation (58090): not in Maintenance search, not offered for cancellation → 58085 and the
   creation revise/reject statuses need a NEW central contract + circular (CT2332 stays linked to CQ687). Suspected defect
   logged. Lesson: cancel an update draft only on a throw-away circular, after the cancellation flows.
+- 2026-11-30 18:30–18:45: qt-central-full_20261130-182351 (QT260000000004629, QT 60004) — QT-007 stops 3× on ERR-000001
+  opening "Publishing Detail" (also in a read-only probe, without any Save) → SIT server-side, not the script; same step
+  passed on QT260000000004618 at ~11:40. Resume the run later (morning): `qa retry --step QT-007` then `qa resume`.
