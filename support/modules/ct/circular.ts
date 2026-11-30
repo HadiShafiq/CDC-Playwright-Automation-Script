@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { currentStatus } from '../../core/doc-status';
-import { pageMessages, pfIdle, pfSelect, pressAndConfirm } from '../qt/pf';
+import { sitQuery } from '../../core/sit-db';
+import { clickButton, pageMessages, pfIdle, pfSelect, pressAndConfirm } from '../qt/pf';
 import type { StageCtx } from '../qt/stages';
 import { openTask } from '../qt/tasklist';
 import { DECISION_PDF, dialogUpload, pickToday } from './amendment';
@@ -186,12 +187,19 @@ export async function createCircular(ctx: StageCtx, wf: 'CQ' | 'PQ', approver = 
 }
 
 /** A reviewer / creator task on a circular (Review / Revise Circular Contract): open, remarks, press `button`. */
-export async function circularTask(ctx: StageCtx, no: string, wf: 'CQ' | 'PQ', button: string, from: number): Promise<{ messages: string[] }> {
+export async function circularTask(ctx: StageCtx, no: string, wf: 'CQ' | 'PQ', button: string, from: number, taskDoc?: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   const before = circularStatus(no, wf);
   if (before !== from) throw new Error(`${no} ${wf} is at ${before ?? 'none'}, not ${from}: nothing to ${button}`);
-  await openTask(page, ctx.baseURL, no, log);
+  await openTask(page, ctx.baseURL, taskDoc ?? no, log);
   await page.getByRole('button', { name: button, exact: true }).first().waitFor({ timeout: 60_000 });
+  // the creator's resubmission (Revise Circular Contract → Submit): the approver menu may need the approver again
+  if (button === 'Submit') {
+    const apMenu = page.locator('li.ui-tabmenuitem:visible a', { hasText: /Approver Settings/ }).first();
+    if (await apMenu.count()) await openMenu(page, (await apMenu.innerText()).trim());
+    if (!(await page.locator('.ui-picklist:visible ul.ui-picklist-target li').count())) await chooseApproverSynced(page, 'Dahlia Omar', log);
+    log(`resubmit screen: ${await describe(page)}`);
+  }
   const remarkBox = page.locator('textarea[id$="textAreaId"]:visible').first();
   if ((await remarkBox.count()) && !(await remarkBox.inputValue()).trim()) await remarkBox.fill(`${button} (QA automation)`);
   const msgs = await pressAndConfirm(page, button, log);
@@ -203,4 +211,137 @@ export async function circularTask(ctx: StageCtx, no: string, wf: 'CQ' | 'PQ', b
   }
   if (st === from) throw new Error(`${wf} ${button}: still ${from} (${msgs.join(' | ') || 'no message'})`);
   return { messages: [...msgs, `${no} ${wf} ${st}`].map(clean) };
+}
+
+/**
+ * Treasury Circular (PP) Maintenance (/web/epapp/circular-maintenance, contract administrator): type, circular number →
+ * Search → the row's action. Exploration first (QA_CIRCULAR_PROBE=1): logs the result row and the screen the action
+ * opens, then stops before anything is saved.
+ */
+export async function circularMaintenance(ctx: StageCtx, no: string, wf: 'CQ' | 'PQ', action: string, saveOnly = false): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  await page.goto(`${ctx.baseURL}/web/epapp/circular-maintenance`);
+  await pfIdle(page);
+  const typeSel = await page.evaluate(() => [...document.querySelectorAll('select')].find((s) => [...(s as HTMLSelectElement).options].some((o) => o.text.includes('Treasury Circular (PP) - Central Contract')))?.id.replace(/_input$/, '') ?? '');
+  if (typeSel) await pfSelect(page, typeSel, wf === 'CQ' ? 'Treasury Circular (PP) - Central Contract' : 'Treasury Circular (PP) - Central Panel Contract');
+  await pfIdle(page);
+  const noBox = page.locator('xpath=//*[contains(normalize-space(text()),"System Generated Treasury Circular (PP) No.")]/following::input[@type="text"][1]').first();
+  await noBox.fill(no);
+  await page.getByRole('button', { name: 'Search', exact: true }).first().click();
+  await pfIdle(page);
+  const row = page.locator('tr[data-ri]').filter({ hasText: no }).first();
+  await row.waitFor({ timeout: 30_000 });
+  log(`maintenance row: ${clean(await row.innerText())}`);
+  const acts = await row.evaluate((r) => [...r.querySelectorAll('a, button, select')].map((e) => (e.tagName === 'SELECT' ? `select{${[...(e as HTMLSelectElement).options].map((o) => o.text.trim()).join('/')}}` : ((e as HTMLElement).innerText.trim() || e.getAttribute('title') || (e as HTMLElement).id.split(':').pop() || '?'))).join(' | '));
+  log(`row actions: ${acts}`);
+  // the action: the row's Option menu (as Contract Maintenance)
+  await row.getByRole('button', { name: 'Option' }).click();
+  await pfIdle(page);
+  const offered = (await page.locator('.ui-menu:visible a, .ui-menuitem:visible a').allInnerTexts()).map((t) => t.trim()).filter(Boolean);
+  log(`Option menu: ${offered.join(' | ') || '(nothing)'}`);
+  const item = page.locator(`xpath=//a[.//span[normalize-space()="${action}"]]`).filter({ visible: true }).first();
+  if (!(await item.count())) throw new Error(`${no}: Option "${action}" is not offered; the menu has: ${offered.join(' | ') || '(nothing)'}`);
+  await item.click();
+  await pfIdle(page);
+  await page.waitForTimeout(1500);
+  log(`after "${action}": ${page.url().replace(ctx.baseURL, '')} · ${await describe(page)} · dialogs: ${await page.evaluate(() => [...document.querySelectorAll('.ui-dialog')].filter((d) => (d as HTMLElement).offsetWidth && getComputedStyle(d).display !== 'none').map((d) => (d as HTMLElement).innerText.replace(/\s+/g, ' ').slice(0, 400)).join(' ## '))}`);
+  const menus = await page.locator('li.ui-tabmenuitem:visible').allInnerTexts();
+  log(`menus: ${menus.map((m) => m.trim()).join(' | ') || '-'}`);
+  if (process.env.QA_CIRCULAR_PROBE === '1') {
+    if (menus.some((m) => m.trim() === 'Contract')) {
+      await openMenu(page, 'Contract');
+      log(`Contract menu: ${await describe(page)} · rows: ${(await page.locator('tr[data-ri]').filter({ visible: true }).allInnerTexts()).map(clean).join(' | ') || 'none'}`);
+    }
+    throw new Error(`Circular maintenance ${action} mapping (diagnosis stop: nothing saved)`);
+  }
+  if (action !== 'Update') throw new Error(`circularMaintenance: ${action} is not built yet`);
+  // Update (SIT 2026-11-30): the creation form, filled → change the name, approver, remarks → Submit → 58040
+  const from = circularStatus(no, wf);
+  const name = page.locator('[id$="circularNameUpTxt"]').first();
+  const cur = (await name.inputValue()).replace(/ (update QA)$/, '');
+  await name.fill(`${cur} (update QA)`.slice(0, 200));
+  await openMenu(page, 'Approver Settings and Notice Period');
+  const remarkBox = page.locator('textarea[id$="textAreaId"]:visible').first();
+  if ((await remarkBox.count()) && !(await remarkBox.inputValue()).trim()) await remarkBox.fill(`Treasury circular ${wf} update (QA automation)`);
+  await chooseApproverSynced(page, 'Dahlia Omar', log);
+  // saveOnly: Save keeps the update as a draft (58035 Pending Update Submission)
+  const msgs = saveOnly ? (await clickButton(page, 'Save'), await pageMessages(page)) : await pressAndConfirm(page, 'Submit', log);
+  log(`${wf} update ${saveOnly ? 'save' : 'submit'}: ${msgs.join(' | ') || 'no message'}`);
+  const want = saveOnly ? (wf === 'CQ' ? 58035 : 58135) : wf === 'CQ' ? 58040 : 58140;
+  let st = circularStatus(no, wf);
+  for (let i = 0; i < 24 && st !== want; i++) {
+    await page.waitForTimeout(5000);
+    st = circularStatus(no, wf);
+  }
+  if (st !== want) throw new Error(`${wf} update: ${no} is at ${st} (was ${from}), not ${want} (${msgs.join(' | ') || 'no message'})`);
+  return { messages: [...msgs, `${no} ${wf} ${st}`].map(clean) };
+}
+
+/**
+ * Cancel Treasury Circular (PP) Request (/web/epapp/cancel-circular-request, contract administrator): type → Add (the
+ * circular) → remarks → approver → Submit → 58070 (CQ) / 58170 (PQ). Probed 2026-11-30; QA_CIRCULAR_PROBE=1 logs the Add
+ * dialog and stops before anything is saved.
+ */
+export async function cancelCircular(ctx: StageCtx, no: string, wf: 'CQ' | 'PQ', approver = 'Dahlia Omar'): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const from = circularStatus(no, wf);
+  await page.goto(`${ctx.baseURL}/web/epapp/cancel-circular-request`);
+  await pfIdle(page);
+  const typeSel = await page.evaluate(() => [...document.querySelectorAll('select')].find((s) => [...(s as HTMLSelectElement).options].some((o) => o.text.includes('Treasury Circular (PP) - Central Contract')))?.id.replace(/_input$/, '') ?? '');
+  if (typeSel) await pfSelect(page, typeSel, wf === 'CQ' ? 'Treasury Circular (PP) - Central Contract' : 'Treasury Circular (PP) - Central Panel Contract');
+  await pfIdle(page);
+  await page.getByRole('button', { name: 'Add', exact: true }).filter({ visible: true }).first().click();
+  await pfIdle(page);
+  await page.waitForTimeout(1500);
+  const dlg = page.locator('.ui-dialog').filter({ visible: true }).filter({ has: page.locator('table') }).last();
+  log(`Add dialog: ${clean((await dlg.innerText().catch(() => '')) || '(no dialog)').slice(0, 800)}`);
+  const menusInDlg = await dlg.evaluate((d) => [...d.querySelectorAll('select')].map((s) => `${s.id.split(':').pop()}: ${[...(s as HTMLSelectElement).options].map((o) => o.text.trim()).join(' / ')}`).join(' ; ')).catch(() => '-');
+  log(`Add dialog menus: ${menusInDlg}`);
+  // "Cancelled Circulars" dialog (SIT 2026-11-30): rows show only the PP / PKP No. and name, 21 pages, no search → page
+  // through for our circular's PP / PKP No. (CT_CIRCULAR_VER.CIRCULAR_NO of the newest version)
+  const pp = sitQuery(`select v.circular_no from ngep_sit.ct_circular_ver v join ngep_sit.ct_circular c on c.circular_id = v.circular_id where c.circular_no = '${no.replace(/'/g, '')}' order by v.circular_ver_id desc`)[0]?.[0]?.trim() ?? '';
+  if (!pp) throw new Error(`Cancel request: no PP / PKP No. for ${no} in CT_CIRCULAR_VER`);
+  let row = dlg.locator('tr[data-ri]').filter({ hasText: pp }).first();
+  for (let i = 0; i < 40 && !(await row.count()); i++) {
+    const next = dlg.locator('.ui-paginator-next:not(.ui-state-disabled)').first();
+    if (!(await next.count())) break;
+    await next.click();
+    await pfIdle(page);
+    row = dlg.locator('tr[data-ri]').filter({ hasText: pp }).first();
+  }
+  log(`Add dialog: ${pp} ${(await row.count()) ? `found: ${clean(await row.innerText())}` : 'not offered'}`);
+  if (process.env.QA_CIRCULAR_PROBE === '1') throw new Error('Cancel circular mapping (diagnosis stop: nothing saved)');
+  if (!(await row.count())) throw new Error(`Cancel request: ${no} (${pp}) is not offered`);
+  const tick = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+  if (await tick.count()) await tick.click();
+  else await row.locator('td').first().click();
+  await pfIdle(page);
+  await dlg.getByRole('button', { name: 'Select', exact: true }).click();
+  await pfIdle(page);
+  if (!(await page.locator('tr[data-ri]').filter({ visible: true }).filter({ hasText: pp }).count())) throw new Error(`Cancel request: ${no} (${pp}) was not added`);
+  const remarkBox = page.locator('textarea[id$="textAreaId"]:visible').first();
+  if ((await remarkBox.count()) && !(await remarkBox.inputValue()).trim()) await remarkBox.fill(`Cancel treasury circular ${wf} (QA automation)`);
+  await chooseApproverSynced(page, approver, log);
+  const msgs = await pressAndConfirm(page, 'Submit', log);
+  log(`${wf} cancel request: ${msgs.join(' | ') || 'no message'}`);
+  const want = wf === 'CQ' ? 58070 : 58170;
+  let st = circularStatus(no, wf);
+  for (let i = 0; i < 24 && st !== want; i++) {
+    await page.waitForTimeout(5000);
+    st = circularStatus(no, wf);
+  }
+  if (st !== want) throw new Error(`${wf} cancel request: ${no} is at ${st} (was ${from}), not ${want} (${msgs.join(' | ') || 'no message'})`);
+  return { messages: [...msgs, `${no} ${wf} ${st}`].map(clean) };
+}
+
+/**
+ * The cancellation request number (CX…) of a circular: its BPM tasks ("Review CQ Circular Cancellation Request") carry the
+ * CX number, not the CQ number (SIT 2026-11-30: CQ260000000000687 → CX260000000000261). Newest request first.
+ */
+export function cancelRequestNo(no: string): string {
+  const cx = sitQuery(
+    `select r.cancel_circular_req_no from ngep_sit.ct_cancel_circular cc join ngep_sit.ct_cancel_circular_req r on r.cancel_circular_req_id = cc.cancel_circular_req_id join ngep_sit.ct_circular_ver v on v.circular_ver_id in (cc.circular_ver_id, cc.parent_circular_ver_id) join ngep_sit.ct_circular c on c.circular_id = v.circular_id where c.circular_no = '${no.replace(/'/g, '')}' order by r.created_date desc`,
+  )[0]?.[0]?.trim();
+  if (!cx) throw new Error(`no cancellation request (CX) for ${no}`);
+  return cx;
 }

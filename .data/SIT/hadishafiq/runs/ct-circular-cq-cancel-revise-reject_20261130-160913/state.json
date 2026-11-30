@@ -1,0 +1,235 @@
+{
+  "flowRunId": "ct-circular-cq-cancel-revise-reject_20261130-160913",
+  "flowId": "ct-circular-cq-cancel-revise-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-30T16:09:13+08:00",
+  "updatedAt": "2026-11-30T16:25:51+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000687"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-314": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_160914",
+          "startedAt": "2026-11-30T16:09:25+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel-revise-reject\\01_CT-314\\2026-11-30_160914",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58055
+          },
+          "endedAt": "2026-11-30T16:09:39+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Cancel circular mapping (diagnosis stop: nothing saved)"
+        },
+        {
+          "runId": "2026-11-30_161107",
+          "startedAt": "2026-11-30T16:11:16+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel-revise-reject\\01_CT-314\\2026-11-30_161107",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58055
+          },
+          "endedAt": "2026-11-30T16:11:37+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Cancel circular mapping (diagnosis stop: nothing saved)"
+        },
+        {
+          "runId": "2026-11-30_161201",
+          "startedAt": "2026-11-30T16:12:05+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel-revise-reject\\01_CT-314\\2026-11-30_161201",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58055
+          },
+          "endedAt": "2026-11-30T16:12:36+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000261 is successfully submitted to Dahlia Omar."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_CANCEL_REQUESTED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000687",
+        "expected": 58070,
+        "statusId": 58070,
+        "en": "Pending Cancellation Treasury Circular (PP) Central Contract Approval",
+        "bm": "Menunggu Kelulusan Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+        "at": "2026-11-30 16:12:27",
+        "ok": true,
+        "checkedAt": "2026-11-30T16:12:36+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-315": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_161201",
+          "startedAt": "2026-11-30T16:12:37+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel-revise-reject\\02_CT-315\\2026-11-30_161201",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58070
+          },
+          "endedAt": "2026-11-30T16:23:00+08:00",
+          "messages": [],
+          "classification": "INTERRUPTED (medium): the run was stopped or the browser closed",
+          "error": "page.evaluate: Target page, context or browser has been closed",
+          "reconciled": {
+            "by": "hadishafiq",
+            "at": "2026-11-30T16:24:23+08:00",
+            "decision": "did not go through"
+          }
+        },
+        {
+          "runId": "2026-11-30_162439",
+          "startedAt": "2026-11-30T16:24:48+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel-revise-reject\\02_CT-315\\2026-11-30_162439",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58070
+          },
+          "endedAt": "2026-11-30T16:24:59+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000261 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_CANCEL_REVISE",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000687",
+        "expected": 58075,
+        "statusId": 58075,
+        "en": "Pending Cancellation Treasury Circular (PP) Central Contract Revision",
+        "bm": "Menunggu Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+        "at": "2026-11-30 16:24:56",
+        "ok": true,
+        "checkedAt": "2026-11-30T16:24:59+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-316": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_162439",
+          "startedAt": "2026-11-30T16:25:01+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel-revise-reject\\03_CT-316\\2026-11-30_162439",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58075
+          },
+          "endedAt": "2026-11-30T16:25:17+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000261 is successfully submitted to Dahlia Omar."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_CANCEL_RESUBMITTED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000687",
+        "expected": 58080,
+        "statusId": 58080,
+        "en": "Pending Cancellation Treasury Circular (PP) Central Contract Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+        "at": "2026-11-30 16:25:11",
+        "ok": true,
+        "checkedAt": "2026-11-30T16:25:17+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-317": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_162439",
+          "startedAt": "2026-11-30T16:25:18+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel-revise-reject\\04_CT-317\\2026-11-30_162439",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58080
+          },
+          "endedAt": "2026-11-30T16:25:33+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000261 is rejected."
+            }
+          ],
+          "reconciled": {
+            "by": "hadishafiq",
+            "at": "2026-11-30T16:25:51+08:00",
+            "decision": "went through",
+            "values": {
+              "TC": "CQ260000000000687"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "TC": "CQ260000000000687"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_CANCEL_REJECTED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000687",
+        "expected": 58090,
+        "statusId": 58090,
+        "en": "Cancellation Treasury Circular (PP) Central Contract Rejected",
+        "bm": "Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat Ditolak",
+        "at": "2026-11-30 16:25:26",
+        "ok": true,
+        "checkedAt": "2026-11-30T16:25:33+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "in-progress"
+}

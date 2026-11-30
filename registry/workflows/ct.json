@@ -2229,6 +2229,550 @@
           "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025"
         }
       }
+    },
+    "CT-303": {
+      "title": "Reviewer sends the central contract circular back for revision (Review Circular Contract → Revise)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask (2026-11-30)",
+      "instructions": "Reviewer sends the central contract circular back for revision (Review Circular Contract → Revise)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_REVISE",
+        "description": "Pending Treasury Circular (PP) Central Contract Creation Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58010,
+          "en": "Pending Treasury Circular (PP) Central Contract Creation Revision",
+          "bm": "Menunggu Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58005→58010 (29), 58010→58015 (29), 58015→58030 (2), 58005→58030 (10)"
+        }
+      }
+    },
+    "CT-304": {
+      "title": "Contract administrator resubmits the revised circular (Revise Circular Contract → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask (2026-11-30)",
+      "instructions": "Contract administrator resubmits the revised circular (Revise Circular Contract → Submit)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_RESUBMITTED",
+        "description": "Pending Treasury Circular (PP) Central Contract Creation Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58015,
+          "en": "Pending Treasury Circular (PP) Central Contract Creation Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58005→58010 (29), 58010→58015 (29), 58015→58030 (2), 58005→58030 (10)"
+        }
+      }
+    },
+    "CT-305": {
+      "title": "Reviewer rejects the resubmitted circular (Review Circular Contract → Reject)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask (2026-11-30)",
+      "instructions": "Reviewer rejects the resubmitted circular (Review Circular Contract → Reject)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_REJECTED",
+        "description": "Treasury Circular (PP) Central Contract Creation Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58030,
+          "en": "Treasury Circular (PP) Central Contract Creation Rejected",
+          "bm": "Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Ditolak",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58005→58010 (29), 58010→58015 (29), 58015→58030 (2), 58005→58030 (10)"
+        }
+      }
+    },
+    "CT-306": {
+      "title": "Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularMaintenance (exploration 2026-11-30)",
+      "instructions": "Treasury Circular (PP) Maintenance → type Central Contract, circular no. → Search → Update → … → Submit",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_UPDATE_SUBMITTED",
+        "description": "Pending Treasury Circular (PP) Central Contract Update Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58040,
+          "en": "Pending Treasury Circular (PP) Central Contract Update Approval",
+          "bm": "Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58025→58040 (10), 58035→58040 (42)"
+        }
+      }
+    },
+    "CT-307": {
+      "title": "Reviewer sends the circular update back for revision (Review Circular Contract → Revise)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask (2026-11-30)",
+      "instructions": "Reviewer sends the circular update back for revision (Review Circular Contract → Revise)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_UPDATE_REVISE",
+        "description": "Pending Treasury Circular (PP) Central Contract Update Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58045,
+          "en": "Pending Treasury Circular (PP) Central Contract Update Revision",
+          "bm": "Menunggu Kaji Semula Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58040→58045 (25), 58045→58050 (26), 58050→58065 (2), 58040→58060 (136)"
+        }
+      }
+    },
+    "CT-308": {
+      "title": "Contract administrator resubmits the revised circular update",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask (2026-11-30)",
+      "instructions": "Contract administrator resubmits the revised circular update",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_UPDATE_RESUBMITTED",
+        "description": "Pending Treasury Circular (PP) Central Contract Update Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58050,
+          "en": "Pending Treasury Circular (PP) Central Contract Update Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58040→58045 (25), 58045→58050 (26), 58050→58065 (2), 58040→58060 (136)"
+        }
+      }
+    },
+    "CT-309": {
+      "title": "Reviewer rejects the resubmitted circular update",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask (2026-11-30)",
+      "instructions": "Reviewer rejects the resubmitted circular update",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_UPDATE_REJECTED",
+        "description": "Treasury Circular (PP) Central Contract Update Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58065,
+          "en": "Treasury Circular (PP) Central Contract Update Rejected",
+          "bm": "Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat Ditolak",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58040→58045 (25), 58045→58050 (26), 58050→58065 (2), 58040→58060 (136)"
+        }
+      }
+    },
+    "CT-310": {
+      "title": "Reviewer approves the circular update",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask (2026-11-30)",
+      "instructions": "Reviewer approves the circular update",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_UPDATE_APPROVED",
+        "description": "Treasury Circular (PP) Central Contract Update Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58060,
+          "en": "Treasury Circular (PP) Central Contract Update Approved",
+          "bm": "Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat Diluluskan",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58040→58045 (25), 58045→58050 (26), 58050→58065 (2), 58040→58060 (136)"
+        }
+      }
+    },
+    "CT-311": {
+      "title": "Contract administrator saves a circular update as a draft (Maintenance → Update → Save)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularMaintenance (exploration 2026-11-30)",
+      "instructions": "Treasury Circular (PP) Maintenance → type Central Contract, circular no. → Search → Update → … → Submit",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_UPDATE_DRAFT",
+        "description": "Pending Treasury Circular (PP) Central Contract Update Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58035,
+          "en": "Pending Treasury Circular (PP) Central Contract Update Submission",
+          "bm": "Menunggu Penyerahan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58025→58035 (14), 58060→58035 (3), 58035→58055 (12)"
+        }
+      }
+    },
+    "CT-312": {
+      "title": "Contract administrator submits the draft circular update (Submit Circular Contract → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask (2026-11-30)",
+      "instructions": "Contract administrator submits the draft circular update (Submit Circular Contract → Submit)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_DRAFT_UPDATE_SUBMITTED",
+        "description": "Pending Treasury Circular (PP) Central Contract Update Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58040,
+          "en": "Pending Treasury Circular (PP) Central Contract Update Approval",
+          "bm": "Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58035→58040 (42)"
+        }
+      }
+    },
+    "CT-313": {
+      "title": "Contract administrator cancels the draft circular update (Submit Circular Contract → Cancel)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask (2026-11-30)",
+      "instructions": "Contract administrator cancels the draft circular update (Submit Circular Contract → Cancel)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_UPDATE_CANCELLED",
+        "description": "Treasury Circular (PP) Central Contract Update Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58055,
+          "en": "Treasury Circular (PP) Central Contract Update Cancelled",
+          "bm": "Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat Dibatalkan",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58035→58055 (12)"
+        }
+      }
+    },
+    "CT-314": {
+      "title": "Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts (2026-11-30)",
+      "instructions": "Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_CANCEL_REQUESTED",
+        "description": "Pending Cancellation Treasury Circular (PP) Central Contract Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58070,
+          "en": "Pending Cancellation Treasury Circular (PP) Central Contract Approval",
+          "bm": "Menunggu Kelulusan Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58025/58060/58065→58070, 58070→58075 (16), 58075→58080 (9), 58080→58090 (4), 58090→58070 (10), 58070→58085 (44)"
+        }
+      }
+    },
+    "CT-315": {
+      "title": "Reviewer sends the cancellation back for revision",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts (2026-11-30)",
+      "instructions": "Reviewer sends the cancellation back for revision",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_CANCEL_REVISE",
+        "description": "Pending Cancellation Treasury Circular (PP) Central Contract Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58075,
+          "en": "Pending Cancellation Treasury Circular (PP) Central Contract Revision",
+          "bm": "Menunggu Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58025/58060/58065→58070, 58070→58075 (16), 58075→58080 (9), 58080→58090 (4), 58090→58070 (10), 58070→58085 (44)"
+        }
+      }
+    },
+    "CT-316": {
+      "title": "Contract administrator resubmits the cancellation request",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts (2026-11-30)",
+      "instructions": "Contract administrator resubmits the cancellation request",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_CANCEL_RESUBMITTED",
+        "description": "Pending Cancellation Treasury Circular (PP) Central Contract Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58080,
+          "en": "Pending Cancellation Treasury Circular (PP) Central Contract Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58025/58060/58065→58070, 58070→58075 (16), 58075→58080 (9), 58080→58090 (4), 58090→58070 (10), 58070→58085 (44)"
+        }
+      }
+    },
+    "CT-317": {
+      "title": "Reviewer rejects the cancellation",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts (2026-11-30)",
+      "instructions": "Reviewer rejects the cancellation",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_CANCEL_REJECTED",
+        "description": "Cancellation Treasury Circular (PP) Central Contract Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58090,
+          "en": "Cancellation Treasury Circular (PP) Central Contract Rejected",
+          "bm": "Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat Ditolak",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58025/58060/58065→58070, 58070→58075 (16), 58075→58080 (9), 58080→58090 (4), 58090→58070 (10), 58070→58085 (44)"
+        }
+      }
+    },
+    "CT-318": {
+      "title": "Reviewer approves the cancellation",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts (2026-11-30)",
+      "instructions": "Reviewer approves the cancellation",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_CANCEL_APPROVED",
+        "description": "Cancellation Treasury Circular (PP) Central Contract Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58085,
+          "en": "Cancellation Treasury Circular (PP) Central Contract Approved",
+          "bm": "Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat Diluluskan",
+          "observeOnly": true,
+          "evidence": "SIT CQ transitions (read 2026-11-30): 58025/58060/58065→58070, 58070→58075 (16), 58075→58080 (9), 58080→58090 (4), 58090→58070 (10), 58070→58085 (44)"
+        }
+      }
     }
   },
   "flows": [
@@ -2605,6 +3149,92 @@
           "ApproverName": "Dahlia Omar"
         }
       }
+    },
+    {
+      "id": "ct-circular-cq-revise-reject",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) CQ: create → revise → resubmit → reject",
+      "verification": "unverified",
+      "notes": "58010, 58015, 58030 (2026-11-30).",
+      "steps": [
+        "CT-301",
+        "CT-303",
+        "CT-304",
+        "CT-305"
+      ]
+    },
+    {
+      "id": "ct-circular-cq-update",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) CQ update → approve",
+      "verification": "unverified",
+      "notes": "Exploration 2026-11-30 on CQ260000000000687.",
+      "steps": [
+        "CT-306",
+        "CT-310"
+      ]
+    },
+    {
+      "id": "ct-circular-cq-update-revise-reject",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) CQ update → revise → resubmit → reject",
+      "verification": "unverified",
+      "notes": "58045, 58050, 58065 (2026-11-30).",
+      "steps": [
+        "CT-306",
+        "CT-307",
+        "CT-308",
+        "CT-309"
+      ]
+    },
+    {
+      "id": "ct-circular-cq-update-draft",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) CQ update draft → submit → revise → resubmit → reject",
+      "verification": "unverified",
+      "notes": "58035 (2026-11-30); cancelling the draft (58055) to be mapped.",
+      "steps": [
+        "CT-311",
+        "CT-312",
+        "CT-307",
+        "CT-308",
+        "CT-309"
+      ]
+    },
+    {
+      "id": "ct-circular-cq-update-cancel",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) CQ update draft → cancel",
+      "verification": "unverified",
+      "notes": "58035 → 58055 (2026-11-30).",
+      "steps": [
+        "CT-311",
+        "CT-313"
+      ]
+    },
+    {
+      "id": "ct-circular-cq-cancel-revise-reject",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) CQ cancellation → revise → resubmit → reject",
+      "verification": "unverified",
+      "notes": "2026-11-30 on CQ260000000000687.",
+      "steps": [
+        "CT-314",
+        "CT-315",
+        "CT-316",
+        "CT-317"
+      ]
+    },
+    {
+      "id": "ct-circular-cq-cancel",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) CQ cancellation → approve",
+      "verification": "unverified",
+      "notes": "2026-11-30 on CQ260000000000687.",
+      "steps": [
+        "CT-314",
+        "CT-318"
+      ]
     }
   ]
 }

@@ -1,0 +1,59 @@
+
+Running 1 test using 1 worker
+
+[16:02:22] ct-circular-cq-update-draft/01_CT-311: CT-311 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) — role Contract Administrator, login: Katalon default account of the step
+[16:02:22] ct-circular-cq-update-draft/01_CT-311: CT-311: login 000011113333 (role user)
+[16:02:34] ct-circular-cq-update-draft/01_CT-311: CT-311: Logged in as 000011113333
+[16:02:36] ct-circular-cq-update-draft/01_CT-311: CT-311: maintenance row: CQ260000000000687 QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 (update QA) 30/11/2026 01/11/2027 Treasury Circular (PP) Central Contract Update Approved Option
+[16:02:36] ct-circular-cq-update-draft/01_CT-311: CT-311: row actions: Option
+[16:02:37] ct-circular-cq-update-draft/01_CT-311: CT-311: Option menu: View | Update
+[16:02:39] ct-circular-cq-update-draft/01_CT-311: CT-311: after "Update": /web/epapp/circular-maintenance?p_auth=DBTCyXhB&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fcentralcontract%2FcircularBase.xhtml#! · fields: circularNoUpTxt=QA-PP-CQ-20261130133| ; circularNameUpTxt=QA AUTOMATION CENTRA| ; j_idt109=QA/PP/202611301335|File Reference No. Start Date ; popupButtonCal3=30/11/2026|File Reference No. Start Date ; popupButtonCal4=01/11/2027|Purchase in Default End Date ; cperson=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt156=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; validateEmail=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; validPhone=0388882000|Contact Person Name Address Email Telephone No. ; textAreaId=|Harun Din, 30/11/2026 16:02:37 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[16:02:39] ct-circular-cq-update-draft/01_CT-311: CT-311: menus: Treasury Circular (PP) Details - Central Contract | Contract | Approver Settings and Notice Period
+[16:02:41] ct-circular-cq-update-draft/01_CT-311: CT-311: approver: Dahlia Omar=436781; shown: Dahlia Omar
+[16:02:47] ct-circular-cq-update-draft/01_CT-311: CT-311: CQ update save: Treasury Circular (PP) - Central Contract CQ260000000000687 is saved.
+[16:02:50] ct-circular-cq-update-draft/01_CT-311: DB status TC:CQ CQ260000000000687: 58035 Pending Treasury Circular (PP) Central Contract Update Submission / Menunggu Penyerahan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58035, OK)
+[16:02:52] ct-circular-cq-update-draft/01_CT-311: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-draft [EN] Treasury Circular (PP) CQ update saved as a draft › 01 CT-311 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) @flow-ct-circular-cq-update-draft @module-ct @lang-en @FLOW @ct-circular-cq-update-draft/01_CT-311 @CT-311 (31.6s)
+
+  1 passed (40.8s)
+
+Running 5 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-draft [EN] Treasury Circular (PP) CQ update draft → submit → revise → resubmit → reject › 01 CT-311 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) @flow-ct-circular-cq-update-draft @module-ct @lang-en @FLOW @ct-circular-cq-update-draft/01_CT-311 @CT-311
+[16:04:32] ct-circular-cq-update-draft/02_CT-312: CT-312 Contract administrator submits the draft circular update (Submit Circular Contract → Submit) — role Contract Administrator, login: Katalon default account of the step
+[16:04:32] ct-circular-cq-update-draft/02_CT-312: CT-312: login 000011113333 (role user)
+[16:04:37] ct-circular-cq-update-draft/02_CT-312: CT-312: Logged in as 000011113333
+[16:04:42] ct-circular-cq-update-draft/02_CT-312: CT-312: resubmit screen: fields:  || buttons: Save,Submit,Cancel || picklist src[CENTRAL CONTRACT CIRCULAR APPROVER GPKI,PANEL CIRCULAR APPROVER GPKI,Putron,Rozita Bt Ali,Wan Hasmanirah Bt Wan Mohammad] tgt[Dahlia Omar]
+[16:04:44] ct-circular-cq-update-draft/02_CT-312: CT-312: CQ Submit: Treasury Circular (PP) - Central Contract CQ260000000000687 is successfully submitted to Central Contract Circular Approver.
+[16:04:48] ct-circular-cq-update-draft/02_CT-312: DB status TC:CQ CQ260000000000687: 58040 Pending Treasury Circular (PP) Central Contract Update Approval / Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58040, OK)
+[16:04:50] ct-circular-cq-update-draft/02_CT-312: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-draft [EN] Treasury Circular (PP) CQ update draft → submit → revise → resubmit → reject › 02 CT-312 Contract administrator submits the draft circular update (Submit Circular Contract → Submit) @flow-ct-circular-cq-update-draft @module-ct @lang-en @FLOW @ct-circular-cq-update-draft/02_CT-312 @CT-312 (19.7s)
+[16:04:51] ct-circular-cq-update-draft/03_CT-307: CT-307 Reviewer sends the circular update back for revision (Review Circular Contract → Revise) — role Contract Approver, login: Katalon default account of the step
+[16:04:51] ct-circular-cq-update-draft/03_CT-307: CT-307: login 000011112222 (role user)
+[16:04:56] ct-circular-cq-update-draft/03_CT-307: CT-307: Logged in as 000011112222
+[16:05:04] ct-circular-cq-update-draft/03_CT-307: CT-307: CQ Revise: Treasury Circular (PP) - Central Contract CQ260000000000687 is sent for revision.
+[16:05:08] ct-circular-cq-update-draft/03_CT-307: Closed the TERKINI announcement
+[16:05:09] ct-circular-cq-update-draft/03_CT-307: DB status TC:CQ CQ260000000000687: 58045 Pending Treasury Circular (PP) Central Contract Update Revision / Menunggu Kaji Semula Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58045, OK)
+[16:05:10] ct-circular-cq-update-draft/03_CT-307: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-draft [EN] Treasury Circular (PP) CQ update draft → submit → revise → resubmit → reject › 03 CT-307 Reviewer sends the circular update back for revision (Review Circular Contract → Revise) @flow-ct-circular-cq-update-draft @module-ct @lang-en @FLOW @ct-circular-cq-update-draft/03_CT-307 @CT-307 (19.8s)
+[16:05:12] ct-circular-cq-update-draft/04_CT-308: CT-308 Contract administrator resubmits the revised circular update — role Contract Administrator, login: Katalon default account of the step
+[16:05:12] ct-circular-cq-update-draft/04_CT-308: CT-308: login 000011113333 (role user)
+[16:05:15] ct-circular-cq-update-draft/04_CT-308: CT-308: Logged in as 000011113333
+[16:05:20] ct-circular-cq-update-draft/04_CT-308: CT-308: resubmit screen: fields:  || buttons: Save,Submit || picklist src[CENTRAL CONTRACT CIRCULAR APPROVER GPKI,PANEL CIRCULAR APPROVER GPKI,Putron,Rozita Bt Ali,Wan Hasmanirah Bt Wan Mohammad] tgt[Dahlia Omar]
+[16:05:22] ct-circular-cq-update-draft/04_CT-308: CT-308: CQ Submit: Treasury Circular (PP) - Central Contract CQ260000000000687 is successfully submitted to Central Contract Circular Approver.
+[16:05:26] ct-circular-cq-update-draft/04_CT-308: Closed the TERKINI announcement
+[16:05:27] ct-circular-cq-update-draft/04_CT-308: DB status TC:CQ CQ260000000000687: 58050 Pending Treasury Circular (PP) Central Contract Update Revision Approval / Menunggu Kelulusan Kaji Semula Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58050, OK)
+[16:05:27] ct-circular-cq-update-draft/04_CT-308: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-draft [EN] Treasury Circular (PP) CQ update draft → submit → revise → resubmit → reject › 04 CT-308 Contract administrator resubmits the revised circular update @flow-ct-circular-cq-update-draft @module-ct @lang-en @FLOW @ct-circular-cq-update-draft/04_CT-308 @CT-308 (17.3s)
+[16:05:28] ct-circular-cq-update-draft/05_CT-309: CT-309 Reviewer rejects the resubmitted circular update — role Contract Approver, login: Katalon default account of the step
+[16:05:28] ct-circular-cq-update-draft/05_CT-309: CT-309: login 000011112222 (role user)
+[16:05:34] ct-circular-cq-update-draft/05_CT-309: CT-309: Logged in as 000011112222
+[16:05:40] ct-circular-cq-update-draft/05_CT-309: CT-309: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[16:05:42] ct-circular-cq-update-draft/05_CT-309: CT-309: CQ Reject: Treasury Circular (PP) - Central Contract CQ260000000000687 is rejected.
+[16:05:46] ct-circular-cq-update-draft/05_CT-309: Closed the TERKINI announcement
+[16:05:46] ct-circular-cq-update-draft/05_CT-309: DB status TC:CQ CQ260000000000687: 58065 Treasury Circular (PP) Central Contract Update Rejected / Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat Ditolak (expected 58065, OK)
+[16:05:47] ct-circular-cq-update-draft/05_CT-309: Signed out (SSO logout)
+  ✓  5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-draft [EN] Treasury Circular (PP) CQ update draft → submit → revise → resubmit → reject › 05 CT-309 Reviewer rejects the resubmitted circular update @flow-ct-circular-cq-update-draft @module-ct @lang-en @FLOW @ct-circular-cq-update-draft/05_CT-309 @CT-309 (19.8s)
+
+  1 skipped
+  4 passed (1.4m)

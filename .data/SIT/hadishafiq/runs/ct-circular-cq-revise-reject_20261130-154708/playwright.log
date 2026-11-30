@@ -1,0 +1,47 @@
+
+Running 4 tests using 1 worker
+
+[15:47:20] ct-circular-cq-revise-reject/01_CT-301: CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it — role Contract Administrator, login: account of KAT-040
+[15:47:20] ct-circular-cq-revise-reject/01_CT-301: CT-301: login 000011113333 (account of KAT-040)
+[15:47:27] ct-circular-cq-revise-reject/01_CT-301: CT-301: Logged in as 000011113333
+[15:47:33] ct-circular-cq-revise-reject/01_CT-301: CT-301: upload File_pdf_for_testing.pdf via dialog: no message
+[15:47:35] ct-circular-cq-revise-reject/01_CT-301: CT-301: details filled; messages: -
+[15:47:35] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract menu: fields: j_idt430=|Harun Din, 30/11/2026 15:47:27 || buttons: Save,Submit,Add,Delete,Attach File(s) ||  || messages: -
+[15:47:37] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract List Add dialog:  ##  ## Contract List - Select One - Search File Reference No. Physical Contract No. Contract No. Business / Company Name No records found OK Close ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[15:47:37] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract List menus: contractSearchId_input: - Select One - / Contract No. / Contract Title / Physical Contract No. / Business / Company Name
+[15:47:38] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract List rows (empty search):  wertyu-33 tttttttt CT190000000000857 NORA DESIGN & PARTNER |  999887-776 CC/MOF/25516 CT190000000000670 M MAXIMA ENTERPRISE |  asddsew-232 CT250000000001201 CT250000000001201 Disciplinary Action Bersatu 93 |  5245345634-1 598191859 CT250000000002196 NONDACTNEW4 |  784512589-1 101561 CT250000000002199 NONDACTNEW5; messages: -
+[15:47:39] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract List search CT260000000002332: none
+[15:47:43] ct-circular-cq-revise-reject/01_CT-301: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/01_CT-301 @CT-301 (23.8s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 02 CT-303 Reviewer sends the central contract circular back for revision (Review Circular Contract → Revise) @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/02_CT-303 @CT-303
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 03 CT-304 Contract administrator resubmits the revised circular (Revise Circular Contract → Submit) @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/03_CT-304 @CT-304
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 04 CT-305 Reviewer rejects the resubmitted circular (Review Circular Contract → Reject) @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/04_CT-305 @CT-305
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/01_CT-301 @CT-301 
+
+    Error: Contract List: CT260000000002332 is not offered
+
+       at ..\support\modules\ct\circular.ts:160
+
+      158 |   const own = process.env.QA_CENTRAL_CT ?? 'CT260000000002332';
+      159 |   const pick = cdlg.locator('tr[data-ri]').filter({ hasText: own }).first();
+    > 160 |   if (!(await pick.count())) throw new Error(`Contract List: ${own} is not offered`);
+          |                                    ^
+      161 |   const box = pick.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+      162 |   if (await box.count()) await box.click();
+      163 |   else await pick.locator('td').first().click();
+        at createCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:160:36)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_154709\flows-en-ct.flow-ct-circul-8f509-ral-contract-and-submits-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_154709\flows-en-ct.flow-ct-circul-8f509-ral-contract-and-submits-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/01_CT-301 @CT-301 
+  3 did not run

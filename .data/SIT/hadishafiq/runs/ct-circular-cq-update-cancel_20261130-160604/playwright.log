@@ -1,0 +1,28 @@
+
+Running 2 tests using 1 worker
+
+[16:06:16] ct-circular-cq-update-cancel/01_CT-311: CT-311 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) — role Contract Administrator, login: Katalon default account of the step
+[16:06:16] ct-circular-cq-update-cancel/01_CT-311: CT-311: login 000011113333 (role user)
+[16:06:23] ct-circular-cq-update-cancel/01_CT-311: CT-311: Logged in as 000011113333
+[16:06:25] ct-circular-cq-update-cancel/01_CT-311: CT-311: maintenance row: CQ260000000000687 QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 (update QA) (update QA) 30/11/2026 01/11/2027 Treasury Circular (PP) Central Contract Update Rejected Option
+[16:06:25] ct-circular-cq-update-cancel/01_CT-311: CT-311: row actions: Option
+[16:06:26] ct-circular-cq-update-cancel/01_CT-311: CT-311: Option menu: View | Update
+[16:06:28] ct-circular-cq-update-cancel/01_CT-311: CT-311: after "Update": /web/epapp/circular-maintenance?p_auth=BrXowsTV&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fcentralcontract%2FcircularBase.xhtml#! · fields: circularNoUpTxt=QA-PP-CQ-20261130133| ; circularNameUpTxt=QA AUTOMATION CENTRA| ; j_idt109=QA/PP/202611301335|File Reference No. Start Date ; popupButtonCal3=30/11/2026|File Reference No. Start Date ; popupButtonCal4=01/11/2027|Purchase in Default End Date ; cperson=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt156=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; validateEmail=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; validPhone=0388882000|Contact Person Name Address Email Telephone No. ; textAreaId=|Harun Din, 30/11/2026 16:06:26 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[16:06:28] ct-circular-cq-update-cancel/01_CT-311: CT-311: menus: Treasury Circular (PP) Details - Central Contract | Contract | Approver Settings and Notice Period
+[16:06:29] ct-circular-cq-update-cancel/01_CT-311: CT-311: approver: Dahlia Omar=436781; shown: Dahlia Omar
+[16:06:37] ct-circular-cq-update-cancel/01_CT-311: CT-311: CQ update save: Treasury Circular (PP) - Central Contract CQ260000000000687 is saved.
+[16:06:42] ct-circular-cq-update-cancel/01_CT-311: Closed the TERKINI announcement
+[16:06:43] ct-circular-cq-update-cancel/01_CT-311: DB status TC:CQ CQ260000000000687: 58035 Pending Treasury Circular (PP) Central Contract Update Submission / Menunggu Penyerahan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58035, OK)
+[16:06:43] ct-circular-cq-update-cancel/01_CT-311: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-cancel [EN] Treasury Circular (PP) CQ update draft → cancel › 01 CT-311 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) @flow-ct-circular-cq-update-cancel @module-ct @lang-en @FLOW @ct-circular-cq-update-cancel/01_CT-311 @CT-311 (29.5s)
+[16:06:46] ct-circular-cq-update-cancel/02_CT-313: CT-313 Contract administrator cancels the draft circular update (Submit Circular Contract → Cancel) — role Contract Administrator, login: Katalon default account of the step
+[16:06:46] ct-circular-cq-update-cancel/02_CT-313: CT-313: login 000011113333 (role user)
+[16:06:48] ct-circular-cq-update-cancel/02_CT-313: CT-313: Logged in as 000011113333
+[16:06:53] ct-circular-cq-update-cancel/02_CT-313: CT-313: dialog: "Are you sure you want to delete this record? Yes No" -> Yes
+[16:07:05] ct-circular-cq-update-cancel/02_CT-313: CT-313: CQ Cancel: Treasury Circular (PP) - Central Contract CQ260000000000687 is cancelled.
+[16:07:11] ct-circular-cq-update-cancel/02_CT-313: Closed the TERKINI announcement
+[16:07:12] ct-circular-cq-update-cancel/02_CT-313: DB status TC:CQ CQ260000000000687: 58055 Treasury Circular (PP) Central Contract Update Cancelled / Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat Dibatalkan (expected 58055, OK)
+[16:07:12] ct-circular-cq-update-cancel/02_CT-313: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-cancel [EN] Treasury Circular (PP) CQ update draft → cancel › 02 CT-313 Contract administrator cancels the draft circular update (Submit Circular Contract → Cancel) @flow-ct-circular-cq-update-cancel @module-ct @lang-en @FLOW @ct-circular-cq-update-cancel/02_CT-313 @CT-313 (29.0s)
+
+  2 passed (1.1m)

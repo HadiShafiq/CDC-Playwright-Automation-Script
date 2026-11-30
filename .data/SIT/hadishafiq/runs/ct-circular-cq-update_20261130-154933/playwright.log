@@ -1,0 +1,162 @@
+
+Running 1 test using 1 worker
+
+[15:49:44] ct-circular-cq-update/01_CT-306: Waiting for memory before CT-306: 0.6 GB free, need 0.7 GB
+[15:50:15] ct-circular-cq-update/01_CT-306: CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) — role Contract Administrator, login: Katalon default account of the step
+[15:50:15] ct-circular-cq-update/01_CT-306: CT-306: login 000011113333 (role user)
+[15:50:21] ct-circular-cq-update/01_CT-306: CT-306: Logged in as 000011113333
+[15:50:23] ct-circular-cq-update/01_CT-306: CT-306: maintenance row: CQ260000000000687 QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 30/11/2026 01/11/2027 Treasury Circular (PP) Central Contract Creation Approved Option
+[15:50:23] ct-circular-cq-update/01_CT-306: CT-306: row actions: Option
+[15:50:59] ct-circular-cq-update/01_CT-306: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 (1.3m)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('tr[data-ri]').filter({ hasText: 'CQ260000000000687' }).first().locator('a').first()
+
+
+       at ..\support\modules\ct\circular.ts:242
+
+      240 |     const sel = await row.evaluate((r, a) => [...r.querySelectorAll('select')].find((s) => [...(s as HTMLSelectElement).options].some((o) => o.text.trim() === a))?.id.replace(/_input$/, '') ?? '', action);
+      241 |     if (sel) await pfSelect(page, sel, action);
+    > 242 |     else await row.locator('a').first().click();
+          |                                         ^
+      243 |   }
+      244 |   await pfIdle(page);
+      245 |   await page.waitForTimeout(1500);
+        at circularMaintenance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:242:41)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_154934\flows-en-ct.flow-ct-circul-1071f-ntenance-→-Update-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_154934\flows-en-ct.flow-ct-circul-1071f-ntenance-→-Update-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 
+
+Running 1 test using 1 worker
+
+[15:51:58] ct-circular-cq-update/01_CT-306: CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) — role Contract Administrator, login: Katalon default account of the step
+[15:51:58] ct-circular-cq-update/01_CT-306: CT-306: login 000011113333 (role user)
+[15:52:02] ct-circular-cq-update/01_CT-306: CT-306: Logged in as 000011113333
+[15:52:04] ct-circular-cq-update/01_CT-306: CT-306: maintenance row: CQ260000000000687 QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 30/11/2026 01/11/2027 Treasury Circular (PP) Central Contract Creation Approved Option
+[15:52:04] ct-circular-cq-update/01_CT-306: CT-306: row actions: Option
+[15:52:05] ct-circular-cq-update/01_CT-306: CT-306: Option menu: View | Update
+[15:52:06] ct-circular-cq-update/01_CT-306: CT-306: after "Update": /web/epapp/circular-maintenance?p_auth=WQyjRgOI&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fcentralcontract%2FcircularBase.xhtml#! · fields: circularNoUpTxt=QA-PP-CQ-20261130133| ; circularNameUpTxt=QA AUTOMATION CENTRA| ; j_idt109=QA/PP/202611301335|File Reference No. Start Date ; popupButtonCal3=30/11/2026|File Reference No. Start Date ; popupButtonCal4=01/11/2027|Purchase in Default End Date ; cperson=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt156=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; validateEmail=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; validPhone=0388882000|Contact Person Name Address Email Telephone No. ; textAreaId=|Harun Din, 30/11/2026 15:52:05 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[15:52:06] ct-circular-cq-update/01_CT-306: CT-306: menus: Treasury Circular (PP) Details - Central Contract | Contract | Approver Settings and Notice Period
+[15:52:13] ct-circular-cq-update/01_CT-306: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 (16.9s)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 
+
+    Error: Circular maintenance Update mapping (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\circular.ts:249
+
+      247 |   const menus = await page.locator('li.ui-tabmenuitem:visible').allInnerTexts();
+      248 |   log(`menus: ${menus.map((m) => m.trim()).join(' | ') || '-'}`);
+    > 249 |   if (process.env.QA_CIRCULAR_PROBE === '1') throw new Error(`Circular maintenance ${action} mapping (diagnosis stop: nothing saved)`);
+          |                                                    ^
+      250 |   throw new Error('circularMaintenance: the save/submit part is not built yet');
+      251 | }
+      252 |
+        at circularMaintenance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:249:52)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_155148\flows-en-ct.flow-ct-circul-1071f-ntenance-→-Update-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_155148\flows-en-ct.flow-ct-circul-1071f-ntenance-→-Update-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 
+
+Running 1 test using 1 worker
+
+[15:53:10] ct-circular-cq-update/01_CT-306: CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) — role Contract Administrator, login: Katalon default account of the step
+[15:53:10] ct-circular-cq-update/01_CT-306: CT-306: login 000011113333 (role user)
+[15:53:14] ct-circular-cq-update/01_CT-306: CT-306: Logged in as 000011113333
+[15:53:16] ct-circular-cq-update/01_CT-306: CT-306: maintenance row: CQ260000000000687 QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 30/11/2026 01/11/2027 Treasury Circular (PP) Central Contract Creation Approved Option
+[15:53:16] ct-circular-cq-update/01_CT-306: CT-306: row actions: Option
+[15:53:17] ct-circular-cq-update/01_CT-306: CT-306: Option menu: View | Update
+[15:53:19] ct-circular-cq-update/01_CT-306: CT-306: after "Update": /web/epapp/circular-maintenance?p_auth=bCQfv7pr&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fcentralcontract%2FcircularBase.xhtml#! · fields: circularNoUpTxt=QA-PP-CQ-20261130133| ; circularNameUpTxt=QA AUTOMATION CENTRA| ; j_idt109=QA/PP/202611301335|File Reference No. Start Date ; popupButtonCal3=30/11/2026|File Reference No. Start Date ; popupButtonCal4=01/11/2027|Purchase in Default End Date ; cperson=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt156=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; validateEmail=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; validPhone=0388882000|Contact Person Name Address Email Telephone No. ; textAreaId=|Harun Din, 30/11/2026 15:53:17 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[15:53:19] ct-circular-cq-update/01_CT-306: CT-306: menus: Treasury Circular (PP) Details - Central Contract | Contract | Approver Settings and Notice Period
+[15:54:00] ct-circular-cq-update/01_CT-306: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 (50.9s)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 
+
+    TimeoutError: locator.inputValue: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('input[id$="circularNameUpTxt"]').first()
+
+
+       at ..\support\modules\ct\circular.ts:254
+
+      252 |   const from = circularStatus(no, wf);
+      253 |   const name = page.locator('input[id$="circularNameUpTxt"]').first();
+    > 254 |   const cur = (await name.inputValue()).replace(/ (update QA)$/, '');
+          |                           ^
+      255 |   await name.fill(`${cur} (update QA)`.slice(0, 200));
+      256 |   await openMenu(page, 'Approver Settings and Notice Period');
+      257 |   const remarkBox = page.locator('textarea[id$="textAreaId"]:visible').first();
+        at circularMaintenance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:254:27)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_155301\flows-en-ct.flow-ct-circul-1071f-ntenance-→-Update-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_155301\flows-en-ct.flow-ct-circul-1071f-ntenance-→-Update-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 
+
+Running 1 test using 1 worker
+
+[15:54:42] ct-circular-cq-update/01_CT-306: CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) — role Contract Administrator, login: Katalon default account of the step
+[15:54:42] ct-circular-cq-update/01_CT-306: CT-306: login 000011113333 (role user)
+[15:54:47] ct-circular-cq-update/01_CT-306: CT-306: Logged in as 000011113333
+[15:54:49] ct-circular-cq-update/01_CT-306: CT-306: maintenance row: CQ260000000000687 QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 30/11/2026 01/11/2027 Treasury Circular (PP) Central Contract Creation Approved Option
+[15:54:49] ct-circular-cq-update/01_CT-306: CT-306: row actions: Option
+[15:54:50] ct-circular-cq-update/01_CT-306: CT-306: Option menu: View | Update
+[15:54:52] ct-circular-cq-update/01_CT-306: CT-306: after "Update": /web/epapp/circular-maintenance?p_auth=CqPOY3KT&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fcentralcontract%2FcircularBase.xhtml#! · fields: circularNoUpTxt=QA-PP-CQ-20261130133| ; circularNameUpTxt=QA AUTOMATION CENTRA| ; j_idt109=QA/PP/202611301335|File Reference No. Start Date ; popupButtonCal3=30/11/2026|File Reference No. Start Date ; popupButtonCal4=01/11/2027|Purchase in Default End Date ; cperson=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt156=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; validateEmail=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; validPhone=0388882000|Contact Person Name Address Email Telephone No. ; textAreaId=|Harun Din, 30/11/2026 15:54:50 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[15:54:52] ct-circular-cq-update/01_CT-306: CT-306: menus: Treasury Circular (PP) Details - Central Contract | Contract | Approver Settings and Notice Period
+[15:54:53] ct-circular-cq-update/01_CT-306: CT-306: approver: Dahlia Omar=436781; shown: Dahlia Omar
+[15:55:02] ct-circular-cq-update/01_CT-306: CT-306: CQ update submit: Treasury Circular (PP) - Central Contract CQ260000000000687 is successfully submitted to Central Contract Circular Approver.
+[15:55:07] ct-circular-cq-update/01_CT-306: Closed the TERKINI announcement
+[15:55:08] ct-circular-cq-update/01_CT-306: DB status TC:CQ CQ260000000000687: 58040 Pending Treasury Circular (PP) Central Contract Update Approval / Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58040, OK)
+[15:55:08] ct-circular-cq-update/01_CT-306: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update (on an approved CQ) › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306 (27.7s)
+
+  1 passed (32.4s)
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update → approve › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/01_CT-306 @CT-306
+[15:56:33] ct-circular-cq-update/02_CT-310: CT-310 Reviewer approves the circular update — role Contract Approver, login: Katalon default account of the step
+[15:56:34] ct-circular-cq-update/02_CT-310: CT-310: login 000011112222 (role user)
+[15:56:39] ct-circular-cq-update/02_CT-310: CT-310: Logged in as 000011112222
+[15:56:48] ct-circular-cq-update/02_CT-310: CT-310: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[15:56:51] ct-circular-cq-update/02_CT-310: CT-310: CQ Approve: Treasury Circular (PP) - Central Contract CQ260000000000687 is approved.
+[15:56:54] ct-circular-cq-update/02_CT-310: Closed the TERKINI announcement
+[15:56:55] ct-circular-cq-update/02_CT-310: DB status TC:CQ CQ260000000000687: 58060 Treasury Circular (PP) Central Contract Update Approved / Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat Diluluskan (expected 58060, OK)
+[15:56:56] ct-circular-cq-update/02_CT-310: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update [EN] Treasury Circular (PP) CQ update → approve › 02 CT-310 Reviewer approves the circular update @flow-ct-circular-cq-update @module-ct @lang-en @FLOW @ct-circular-cq-update/02_CT-310 @CT-310 (23.6s)
+
+  1 skipped
+  1 passed (32.4s)

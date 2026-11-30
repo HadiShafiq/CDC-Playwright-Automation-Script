@@ -1,0 +1,94 @@
+
+Running 4 tests using 1 worker
+
+[15:57:19] ct-circular-cq-update-revise-reject/01_CT-306: CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) — role Contract Administrator, login: Katalon default account of the step
+[15:57:19] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: login 000011113333 (role user)
+[15:57:22] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: Logged in as 000011113333
+[15:57:24] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: maintenance row: CQ260000000000687 QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 (update QA) 30/11/2026 01/11/2027 Treasury Circular (PP) Central Contract Update Approved Option
+[15:57:24] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: row actions: Option
+[15:57:25] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: Option menu: View | Update
+[15:57:27] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: after "Update": /web/epapp/circular-maintenance?p_auth=wc1RA9Wy&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fcentralcontract%2FcircularBase.xhtml#! · fields: circularNoUpTxt=QA-PP-CQ-20261130133| ; circularNameUpTxt=QA AUTOMATION CENTRA| ; j_idt109=QA/PP/202611301335|File Reference No. Start Date ; popupButtonCal3=30/11/2026|File Reference No. Start Date ; popupButtonCal4=01/11/2027|Purchase in Default End Date ; cperson=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt156=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; validateEmail=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; validPhone=0388882000|Contact Person Name Address Email Telephone No. ; textAreaId=|Harun Din, 30/11/2026 15:57:25 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[15:57:27] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: menus: Treasury Circular (PP) Details - Central Contract | Contract | Approver Settings and Notice Period
+[15:57:28] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: approver: Dahlia Omar=436781; shown: Dahlia Omar
+[15:57:30] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: CQ update submit: The added contract QA AUTO QT CENTRAL 2026-11-30 11:31 is already existed in Treasury Circular (PP) No. CQ260000000000687. (ERR-750047)
+[16:00:07] ct-circular-cq-update-revise-reject/01_CT-306: Closed the TERKINI announcement
+[16:00:10] ct-circular-cq-update-revise-reject/01_CT-306: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/01_CT-306 @CT-306 (2.9m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 02 CT-307 Reviewer sends the circular update back for revision (Review Circular Contract → Revise) @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/02_CT-307 @CT-307
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 03 CT-308 Contract administrator resubmits the revised circular update @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/03_CT-308 @CT-308
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 04 CT-309 Reviewer rejects the resubmitted circular update @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/04_CT-309 @CT-309
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/01_CT-306 @CT-306 
+
+    Error: CQ update: CQ260000000000687 is at 58060 (was 58060), not 58040 (The added contract QA AUTO QT CENTRAL 2026-11-30 11:31 is already existed in Treasury Circular (PP) No. CQ260000000000687. (ERR-750047))
+
+       at ..\support\modules\ct\circular.ts:268
+
+      266 |     st = circularStatus(no, wf);
+      267 |   }
+    > 268 |   if (st !== want) throw new Error(`${wf} update: ${no} is at ${st} (was ${from}), not ${want} (${msgs.join(' | ') || 'no message'})`);
+          |                          ^
+      269 |   return { messages: [...msgs, `${no} ${wf} ${st}`].map(clean) };
+      270 | }
+      271 |
+        at circularMaintenance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:268:26)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_155713\flows-en-ct.flow-ct-circul-325b1-ntenance-→-Update-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_155713\flows-en-ct.flow-ct-circul-325b1-ntenance-→-Update-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/01_CT-306 @CT-306 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[16:00:57] ct-circular-cq-update-revise-reject/01_CT-306: CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) — role Contract Administrator, login: Katalon default account of the step
+[16:00:57] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: login 000011113333 (role user)
+[16:00:59] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: Logged in as 000011113333
+[16:01:01] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: maintenance row: CQ260000000000687 QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 (update QA) 30/11/2026 01/11/2027 Treasury Circular (PP) Central Contract Update Approved Option
+[16:01:01] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: row actions: Option
+[16:01:02] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: Option menu: View | Update
+[16:01:04] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: after "Update": /web/epapp/circular-maintenance?p_auth=AYDQpu9C&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fcentralcontract%2FcircularBase.xhtml#! · fields: circularNoUpTxt=QA-PP-CQ-20261130133| ; circularNameUpTxt=QA AUTOMATION CENTRA| ; j_idt109=QA/PP/202611301335|File Reference No. Start Date ; popupButtonCal3=30/11/2026|File Reference No. Start Date ; popupButtonCal4=01/11/2027|Purchase in Default End Date ; cperson=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt156=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; validateEmail=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; validPhone=0388882000|Contact Person Name Address Email Telephone No. ; textAreaId=|Harun Din, 30/11/2026 16:01:02 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[16:01:04] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: menus: Treasury Circular (PP) Details - Central Contract | Contract | Approver Settings and Notice Period
+[16:01:05] ct-circular-cq-update-revise-reject/01_CT-306: CT-306: Contract menu: fields: j_idt430=|Harun Din, 30/11/2026 16:01:02 || buttons: << Back,Save,Submit,Add,Delete,Attach File(s) ||  · rows: QA AUTO QT CENTRAL 2026-11-30 11:31 TEST/QA/1796009489852-QA/ PHY-CT260000000002332 30/11/2026 29/11/2027 FIRST ALLIED SECURITY SERVICES SDN. BHD. Active
+[16:01:13] ct-circular-cq-update-revise-reject/01_CT-306: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/01_CT-306 @CT-306 (17.3s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 02 CT-307 Reviewer sends the circular update back for revision (Review Circular Contract → Revise) @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/02_CT-307 @CT-307
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 03 CT-308 Contract administrator resubmits the revised circular update @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/03_CT-308 @CT-308
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 04 CT-309 Reviewer rejects the resubmitted circular update @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/04_CT-309 @CT-309
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/01_CT-306 @CT-306 
+
+    Error: Circular maintenance Update mapping (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\circular.ts:254
+
+      252 |       log(`Contract menu: ${await describe(page)} · rows: ${(await page.locator('tr[data-ri]').filter({ visible: true }).allInnerTexts()).map(clean).join(' | ') || 'none'}`);
+      253 |     }
+    > 254 |     throw new Error(`Circular maintenance ${action} mapping (diagnosis stop: nothing saved)`);
+          |           ^
+      255 |   }
+      256 |   if (action !== 'Update') throw new Error(`circularMaintenance: ${action} is not built yet`);
+      257 |   // Update (SIT 2026-11-30): the creation form, filled → change the name, approver, remarks → Submit → 58040
+        at circularMaintenance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:254:11)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_160048\flows-en-ct.flow-ct-circul-325b1-ntenance-→-Update-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_160048\flows-en-ct.flow-ct-circul-325b1-ntenance-→-Update-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-update-revise-reject [EN] Treasury Circular (PP) CQ update → revise → resubmit → reject › 01 CT-306 Contract administrator updates an approved central contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-cq-update-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-update-revise-reject/01_CT-306 @CT-306 
+  3 did not run

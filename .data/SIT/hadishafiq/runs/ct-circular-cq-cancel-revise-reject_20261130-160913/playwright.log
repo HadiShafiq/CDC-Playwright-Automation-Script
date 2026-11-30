@@ -1,0 +1,169 @@
+
+Running 4 tests using 1 worker
+
+[16:09:26] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) — role Contract Administrator, login: Katalon default account of the step
+[16:09:26] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: login 000011113333 (role user)
+[16:09:30] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Logged in as 000011113333
+[16:09:34] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Add dialog: Cancelled Circulars PP / PKP No. Central Contract / Central Panel Contract Name CT_FL_central contract CT240000000000279_CT_FL_central contract CT240000000000269_namn_fl CT240000000000269_NAMN_FL _02 303 CT240000000000303 1PP/PKP/AYAM/02 TENDER BAHAN MENTAH AYAM – FARA 1PP / PKP CENTRAL CONTRACT TS13 SNAS CENTRAL CONTRACT TS13 SNAS 1PP / PKP CT30866 SNAS 17072024 CT30866 SNAS 17072024 1PP/PKP CT30866 SNAS CENTRAL CONTRACT CT30866 SNAS CENTRAL CONTRACT TEST1PP/PKP TEST_CONTRACT_CIRCULAR_NAMN 1PP / PKP CT0340 SNAS CENTRAL CONTRACT CR30866 CT0340 SNAS CENTRAL CONTRACT CR30866 1PP/PKP TS17 SNAS DP25790 PID TS17 SNAS DP25790 PID Page 1 / 21 p p 12345678910 p p Select Cancel
+[16:09:34] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Add dialog menus: 
+[16:09:34] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Add dialog rows (search CQ260000000000687): CT_FL_central contract CT240000000000279_CT_FL_central contract | CT240000000000269_namn_fl CT240000000000269_NAMN_FL _02 | 303 CT240000000000303 | 1PP/PKP/AYAM/02 TENDER BAHAN MENTAH AYAM – FARA | 1PP / PKP CENTRAL CONTRACT TS13 SNAS CENTRAL CONTRACT TS13 SNAS | 1PP / PKP CT30866 SNAS 17072024 CT30866 SNAS 17072024
+[16:09:44] ct-circular-cq-cancel-revise-reject/01_CT-314: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/01_CT-314 @CT-314 (20.1s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 02 CT-315 Reviewer sends the cancellation back for revision @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/02_CT-315 @CT-315
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 03 CT-316 Contract administrator resubmits the cancellation request @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/03_CT-316 @CT-316
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 04 CT-317 Reviewer rejects the cancellation @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/04_CT-317 @CT-317
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/01_CT-314 @CT-314 
+
+    Error: Cancel circular mapping (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\circular.ts:314
+
+      312 |   const rows = (await dlg.locator('tr[data-ri]').allInnerTexts()).map(clean);
+      313 |   log(`Add dialog rows (search ${no}): ${rows.slice(0, 6).join(' | ') || 'none'}`);
+    > 314 |   if (process.env.QA_CIRCULAR_PROBE === '1') throw new Error('Cancel circular mapping (diagnosis stop: nothing saved)');
+          |                                                    ^
+      315 |   const row = dlg.locator('tr[data-ri]').filter({ hasText: no }).first();
+      316 |   if (!(await row.count())) throw new Error(`Cancel request: ${no} is not offered`);
+      317 |   const tick = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+        at cancelCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:314:52)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_160914\flows-en-ct.flow-ct-circul-94467-rcular-PP-Request-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_160914\flows-en-ct.flow-ct-circul-94467-rcular-PP-Request-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/01_CT-314 @CT-314 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[16:11:18] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) — role Contract Administrator, login: Katalon default account of the step
+[16:11:18] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: login 000011113333 (role user)
+[16:11:21] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Logged in as 000011113333
+[16:11:25] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Add dialog: Cancelled Circulars PP / PKP No. Central Contract / Central Panel Contract Name CT_FL_central contract CT240000000000279_CT_FL_central contract CT240000000000269_namn_fl CT240000000000269_NAMN_FL _02 303 CT240000000000303 1PP/PKP/AYAM/02 TENDER BAHAN MENTAH AYAM – FARA 1PP / PKP CENTRAL CONTRACT TS13 SNAS CENTRAL CONTRACT TS13 SNAS 1PP / PKP CT30866 SNAS 17072024 CT30866 SNAS 17072024 1PP/PKP CT30866 SNAS CENTRAL CONTRACT CT30866 SNAS CENTRAL CONTRACT TEST1PP/PKP TEST_CONTRACT_CIRCULAR_NAMN 1PP / PKP CT0340 SNAS CENTRAL CONTRACT CR30866 CT0340 SNAS CENTRAL CONTRACT CR30866 1PP/PKP TS17 SNAS DP25790 PID TS17 SNAS DP25790 PID Page 1 / 21 p p 12345678910 p p Select Cancel
+[16:11:25] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Add dialog menus: 
+[16:11:32] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Add dialog: QA-PP-CQ-202611301335 found: QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 (update QA) (update QA)
+[16:11:37] ct-circular-cq-cancel-revise-reject/01_CT-314: Closed the TERKINI announcement
+[16:11:40] ct-circular-cq-cancel-revise-reject/01_CT-314: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/01_CT-314 @CT-314 (24.7s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 02 CT-315 Reviewer sends the cancellation back for revision @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/02_CT-315 @CT-315
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 03 CT-316 Contract administrator resubmits the cancellation request @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/03_CT-316 @CT-316
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 04 CT-317 Reviewer rejects the cancellation @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/04_CT-317 @CT-317
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/01_CT-314 @CT-314 
+
+    Error: Cancel circular mapping (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\circular.ts:313
+
+      311 |   }
+      312 |   log(`Add dialog: ${pp} ${(await row.count()) ? `found: ${clean(await row.innerText())}` : 'not offered'}`);
+    > 313 |   if (process.env.QA_CIRCULAR_PROBE === '1') throw new Error('Cancel circular mapping (diagnosis stop: nothing saved)');
+          |                                                    ^
+      314 |   if (!(await row.count())) throw new Error(`Cancel request: ${no} (${pp}) is not offered`);
+      315 |   const tick = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+      316 |   if (await tick.count()) await tick.click();
+        at cancelCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:313:52)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_161107\flows-en-ct.flow-ct-circul-94467-rcular-PP-Request-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_161107\flows-en-ct.flow-ct-circul-94467-rcular-PP-Request-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/01_CT-314 @CT-314 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[16:12:07] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) — role Contract Administrator, login: Katalon default account of the step
+[16:12:07] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: login 000011113333 (role user)
+[16:12:09] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Logged in as 000011113333
+[16:12:13] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Add dialog: Cancelled Circulars PP / PKP No. Central Contract / Central Panel Contract Name CT_FL_central contract CT240000000000279_CT_FL_central contract CT240000000000269_namn_fl CT240000000000269_NAMN_FL _02 303 CT240000000000303 1PP/PKP/AYAM/02 TENDER BAHAN MENTAH AYAM – FARA 1PP / PKP CENTRAL CONTRACT TS13 SNAS CENTRAL CONTRACT TS13 SNAS 1PP / PKP CT30866 SNAS 17072024 CT30866 SNAS 17072024 1PP/PKP CT30866 SNAS CENTRAL CONTRACT CT30866 SNAS CENTRAL CONTRACT TEST1PP/PKP TEST_CONTRACT_CIRCULAR_NAMN 1PP / PKP CT0340 SNAS CENTRAL CONTRACT CR30866 CT0340 SNAS CENTRAL CONTRACT CR30866 1PP/PKP TS17 SNAS DP25790 PID TS17 SNAS DP25790 PID Page 1 / 21 p p 12345678910 p p Select Cancel
+[16:12:13] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Add dialog menus: 
+[16:12:20] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: Add dialog: QA-PP-CQ-202611301335 found: QA-PP-CQ-202611301335 QA AUTOMATION CENTRAL CONTRACT 202611301335 (update QA) (update QA)
+[16:12:21] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: approver: Dahlia Omar=436781; shown: -
+[16:12:31] ct-circular-cq-cancel-revise-reject/01_CT-314: CT-314: CQ cancel request: Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000261 is successfully submitted to Dahlia Omar.
+[16:12:35] ct-circular-cq-cancel-revise-reject/01_CT-314: Closed the TERKINI announcement
+[16:12:36] ct-circular-cq-cancel-revise-reject/01_CT-314: DB status TC:CQ CQ260000000000687: 58070 Pending Cancellation Treasury Circular (PP) Central Contract Approval / Menunggu Kelulusan Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58070, OK)
+[16:12:36] ct-circular-cq-cancel-revise-reject/01_CT-314: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/01_CT-314 @CT-314 (31.5s)
+[16:12:37] ct-circular-cq-cancel-revise-reject/02_CT-315: CT-315 Reviewer sends the cancellation back for revision — role Contract Approver, login: Katalon default account of the step
+[16:12:37] ct-circular-cq-cancel-revise-reject/02_CT-315: CT-315: login 000011112222 (role user)
+[16:12:39] ct-circular-cq-cancel-revise-reject/02_CT-315: CT-315: Logged in as 000011112222
+[16:13:02] ct-circular-cq-cancel-revise-reject/02_CT-315: CT-315: CQ260000000000687 not on this user's task list yet: waiting up to 8 min
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 02 CT-315 Reviewer sends the cancellation back for revision @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/02_CT-315 @CT-315 (10.4m)
+  -  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 03 CT-316 Contract administrator resubmits the cancellation request @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/03_CT-316 @CT-316
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 04 CT-317 Reviewer rejects the cancellation @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/04_CT-317 @CT-317
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 02 CT-315 Reviewer sends the cancellation back for revision @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/02_CT-315 @CT-315 
+
+    Error: page.evaluate: Target page, context or browser has been closed
+
+       at ..\support\modules\qt\pf.ts:41
+
+      39 |     try {
+      40 |       await page.waitForLoadState('networkidle').catch(() => {});
+    > 41 |       return (await page.evaluate(fn as any, arg)) as R;
+         |                          ^
+      42 |     } catch (e) {
+      43 |       if (i >= tries || !/context was destroyed|navigation/i.test(String((e as Error).message))) throw e;
+      44 |     }
+        at settledEval (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:41:26)
+        at findTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\tasklist.ts:49:18)
+        at openTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\tasklist.ts:66:11)
+        at circularTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:194:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    Error Context: test-results\SIT\2026-11-30_161201\flows-en-ct.flow-ct-circul-452d6-cellation-back-for-revision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 02 CT-315 Reviewer sends the cancellation back for revision @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/02_CT-315 @CT-315 
+  2 did not run
+  1 passed (11.0m)
+
+Running 4 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 01 CT-314 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/01_CT-314 @CT-314
+[16:24:48] ct-circular-cq-cancel-revise-reject/02_CT-315: CT-315 Reviewer sends the cancellation back for revision — role Contract Approver, login: Katalon default account of the step
+[16:24:48] ct-circular-cq-cancel-revise-reject/02_CT-315: CT-315: login 000011112222 (role user)
+[16:24:50] ct-circular-cq-cancel-revise-reject/02_CT-315: CT-315: Logged in as 000011112222
+[16:24:57] ct-circular-cq-cancel-revise-reject/02_CT-315: CT-315: CQ Revise: Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000261 is sent for revision.
+[16:24:59] ct-circular-cq-cancel-revise-reject/02_CT-315: DB status TC:CQ CQ260000000000687: 58075 Pending Cancellation Treasury Circular (PP) Central Contract Revision / Menunggu Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58075, OK)
+[16:25:01] ct-circular-cq-cancel-revise-reject/02_CT-315: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 02 CT-315 Reviewer sends the cancellation back for revision @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/02_CT-315 @CT-315 (13.7s)
+[16:25:02] ct-circular-cq-cancel-revise-reject/03_CT-316: CT-316 Contract administrator resubmits the cancellation request — role Contract Administrator, login: Katalon default account of the step
+[16:25:02] ct-circular-cq-cancel-revise-reject/03_CT-316: CT-316: login 000011113333 (role user)
+[16:25:05] ct-circular-cq-cancel-revise-reject/03_CT-316: CT-316: Logged in as 000011113333
+[16:25:10] ct-circular-cq-cancel-revise-reject/03_CT-316: CT-316: resubmit screen: fields: textAreaId=|Harun Din, 30/11/2026 16:25:09 || buttons: Save,Submit,Add,Delete,Attach File(s) || picklist src[CENTRAL CONTRACT CIRCULAR APPROVER GPKI,PANEL CIRCULAR APPROVER GPKI,Putron,Rozita Bt Ali,Wan Hasmanirah Bt Wan Mohammad] tgt[Dahlia Omar]
+[16:25:13] ct-circular-cq-cancel-revise-reject/03_CT-316: CT-316: CQ Submit: Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000261 is successfully submitted to Dahlia Omar.
+[16:25:16] ct-circular-cq-cancel-revise-reject/03_CT-316: Closed the TERKINI announcement
+[16:25:17] ct-circular-cq-cancel-revise-reject/03_CT-316: DB status TC:CQ CQ260000000000687: 58080 Pending Cancellation Treasury Circular (PP) Central Contract Revision Approval / Menunggu Kelulusan Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58080, OK)
+[16:25:17] ct-circular-cq-cancel-revise-reject/03_CT-316: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 03 CT-316 Contract administrator resubmits the cancellation request @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/03_CT-316 @CT-316 (16.7s)
+[16:25:18] ct-circular-cq-cancel-revise-reject/04_CT-317: CT-317 Reviewer rejects the cancellation — role Contract Approver, login: Katalon default account of the step
+[16:25:19] ct-circular-cq-cancel-revise-reject/04_CT-317: CT-317: login 000011112222 (role user)
+[16:25:20] ct-circular-cq-cancel-revise-reject/04_CT-317: CT-317: Logged in as 000011112222
+[16:25:29] ct-circular-cq-cancel-revise-reject/04_CT-317: CT-317: CQ Reject: Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000261 is rejected.
+[16:25:32] ct-circular-cq-cancel-revise-reject/04_CT-317: Closed the TERKINI announcement
+[16:25:33] ct-circular-cq-cancel-revise-reject/04_CT-317: DB status TC:CQ CQ260000000000687: 58090 Cancellation Treasury Circular (PP) Central Contract Rejected / Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat Ditolak (expected 58090, OK)
+[16:25:34] ct-circular-cq-cancel-revise-reject/04_CT-317: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-cancel-revise-reject [EN] Treasury Circular (PP) CQ cancellation → revise → resubmit → reject › 04 CT-317 Reviewer rejects the cancellation @flow-ct-circular-cq-cancel-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-cancel-revise-reject/04_CT-317 @CT-317 (16.5s)
+
+  1 skipped
+  3 passed (55.1s)

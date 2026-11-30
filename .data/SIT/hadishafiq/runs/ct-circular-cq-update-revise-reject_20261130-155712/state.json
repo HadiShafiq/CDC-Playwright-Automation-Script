@@ -1,0 +1,65 @@
+{
+  "flowRunId": "ct-circular-cq-update-revise-reject_20261130-155712",
+  "flowId": "ct-circular-cq-update-revise-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-30T15:57:12+08:00",
+  "updatedAt": "2026-11-30T16:01:08+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000687"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-306": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-11-30_155713",
+          "startedAt": "2026-11-30T15:57:17+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-update-revise-reject\\01_CT-306\\2026-11-30_155713",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58060
+          },
+          "endedAt": "2026-11-30T16:00:07+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "The added contract QA AUTO QT CENTRAL 2026-11-30 11:31 is already existed in Treasury Circular (PP) No. CQ260000000000687. (ERR-750047)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750047: The added contract QA AUTO QT CENTRAL 2026-11-30 11:31 is already existed in Treasury Circular (PP) No. CQ260000000000687. (ERR-750047)",
+          "error": "CQ update: CQ260000000000687 is at 58060 (was 58060), not 58040 (The added contract QA AUTO QT CENTRAL 2026-11-30 11:31 is already existed in Treasury Circular (PP) No. CQ260000000000687. (ERR-750047))"
+        },
+        {
+          "runId": "2026-11-30_160048",
+          "startedAt": "2026-11-30T16:00:56+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-update-revise-reject\\01_CT-306\\2026-11-30_160048",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58060
+          },
+          "endedAt": "2026-11-30T16:01:08+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Circular maintenance Update mapping (diagnosis stop: nothing saved)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

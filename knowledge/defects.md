@@ -62,3 +62,10 @@ Mark each defect **Confirmed** (reproduced, evidence attached) or **Suspected** 
 - Expected: an expired cert does not block cancellation, or it can be revoked
 - Actual: Cancel MOF → Proceed answers ERR-722707 "has a valid digital certificate … revoke first"; the revoke PIN dialog's Sign closes with no message, no request and no status change (twice, run sm-cancel-mof_20261125-0328xx + probe)
 - Needs: SIT team to confirm whether an expired cert must be renewed before revocation, or ERR-722707 should ignore expired certs
+
+## (suspected) CQ update Submit after an approved update: ERR-750047 on its own contract — 2026-11-30
+- Where: Treasury Circular (PP) Maintenance → Option → Update → Submit (contract administrator 000011113333, SIT)
+- Data: CQ260000000000687 (contract CT260000000002332 only), after update approved (58060), run ct-circular-cq-update-revise-reject_20261130-155712
+- Expected: the update is submitted (58060 → 58040 exists 3× in SIT history)
+- Actual: ERR-750047 "The added contract QA AUTO QT CENTRAL 2026-11-30 11:31 is already existed in Treasury Circular (PP) No. CQ260000000000687"; the circular's own contract counts as a duplicate. Save first (58035) and then Submit from the task works.
+- Needs: SIT team to confirm whether the direct Submit should exclude the circular's own contracts

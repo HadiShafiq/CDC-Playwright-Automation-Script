@@ -77,3 +77,13 @@ One entry per failure investigated. Never change an expected result just to make
 - CT-301 CQ: approver double-click moved nothing (ERR-750010) → click + Add arrow, and force the hidden `_target`
   select. Contract List: search Contract No. → tick → OK. CQ260000000000687 58005 → 58025 (CT-302 Sign W/O GPKI).
 - Tooling: a node `String.replace` with `$`` in the replacement text duplicated the file → restored from git; use Edit.
+- CQ update (Treasury Circular (PP) Maintenance → Option → Update): name field is a textarea (`circularNameUpTxt`).
+  Update → Submit straight after an approved update (58060) gave ERR-750047 "contract … already existed in Treasury
+  Circular (PP) No. CQ260000000000687" (nothing saved); Update → **Save** (58035) → task "Submit Circular Contract" →
+  Submit works (58040). Draft → Cancel ("delete this record?" Yes) → 58055. All CQ update statuses 58035–58065 verified.
+- CQ cancellation (/web/epapp/cancel-circular-request): Add opens "Cancelled Circulars" (PP / PKP No. + name only, 21
+  pages, no search) → page through for CT_CIRCULAR_VER.CIRCULAR_NO → tick → Select. The request gets its own number
+  **CX…** (CT_CANCEL_CIRCULAR_REQ via CT_CANCEL_CIRCULAR); reviewer tasks ("Review CQ Circular Cancellation Request")
+  carry the CX, so circularTask searches My Task by CX (`cancelRequestNo`). CQ260000000000687 → CX260000000000261.
+- A contract already linked to a circular is no longer offered in a new circular's Contract List (CT260000000002332
+  after CQ687) → the creation revise/reject CQ flow needs the contract freed (cancellation) or another central contract.

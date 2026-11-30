@@ -16,7 +16,7 @@ import { acceptLoi, approveLoi, loiNotRequired, negotiateLoi, prepareLoi } from 
 import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
-import { circularTask, createCircular } from './ct/circular';
+import { cancelCircular, cancelRequestNo, circularMaintenance, circularTask, createCircular } from './ct/circular';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
 import { ackFactoring, changeFactoring, contractOwner, ctTaskAction, endorseFactoring, recordTerminationNotice, removeContractAdmin, requestBankChange, requestContractAdmin, requestFactoring, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
 
@@ -263,6 +263,22 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   // Treasury Circular (PP): created by the contract administrator (KAT-040 account), reviewed by 000011112222 (Dahlia Omar)
   'CT-301': { run: async (ctx) => createCircular(ctx, 'CQ') },
   'CT-302': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Approve', 58005) },
+  'CT-303': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Revise', 58005) },
+  'CT-304': { loginAs: '000011113333', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Submit', 58010) },
+  'CT-305': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Reject', 58015) },
+  'CT-306': { loginAs: '000011113333', run: async (ctx) => circularMaintenance(ctx, need(ctx, 'TC'), 'CQ', 'Update') },
+  'CT-311': { loginAs: '000011113333', run: async (ctx) => circularMaintenance(ctx, need(ctx, 'TC'), 'CQ', 'Update', true) },
+  'CT-312': { loginAs: '000011113333', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Submit', 58035) },
+  'CT-313': { loginAs: '000011113333', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Cancel', 58035) },
+  'CT-314': { loginAs: '000011113333', run: async (ctx) => cancelCircular(ctx, need(ctx, 'TC'), 'CQ') },
+  'CT-315': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Revise', 58070, cancelRequestNo(need(ctx, 'TC'))) },
+  'CT-316': { loginAs: '000011113333', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Submit', 58075, cancelRequestNo(need(ctx, 'TC'))) },
+  'CT-317': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Reject', 58080, cancelRequestNo(need(ctx, 'TC'))) },
+  'CT-318': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Approve', 58070, cancelRequestNo(need(ctx, 'TC'))) },
+  'CT-307': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Revise', 58040) },
+  'CT-308': { loginAs: '000011113333', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Submit', 58045) },
+  'CT-309': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Reject', 58050) },
+  'CT-310': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Approve', 58040) },
   // factoring UF
   'CT-261': { loginAs: 'firstallied1234', run: async (ctx) => changeFactoring(ctx, need(ctx, 'CT'), 'UF') },
   'CT-262': { run: async (ctx) => ackFactoring(ctx, need(ctx, 'CT'), 'Acknowledge', 'UF') },

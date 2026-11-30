@@ -1,0 +1,144 @@
+{
+  "flowRunId": "ct-circular-cq-update_20261130-154933",
+  "flowId": "ct-circular-cq-update",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-30T15:49:33+08:00",
+  "updatedAt": "2026-11-30T15:56:55+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000687"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-306": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_154934",
+          "startedAt": "2026-11-30T15:50:14+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-update\\01_CT-306\\2026-11-30_154934",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58025
+          },
+          "endedAt": "2026-11-30T15:50:55+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-11-30_155148",
+          "startedAt": "2026-11-30T15:51:57+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-update\\01_CT-306\\2026-11-30_155148",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58025
+          },
+          "endedAt": "2026-11-30T15:52:09+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Circular maintenance Update mapping (diagnosis stop: nothing saved)"
+        },
+        {
+          "runId": "2026-11-30_155301",
+          "startedAt": "2026-11-30T15:53:10+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-update\\01_CT-306\\2026-11-30_155301",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58025
+          },
+          "endedAt": "2026-11-30T15:53:53+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.inputValue: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-11-30_155436",
+          "startedAt": "2026-11-30T15:54:41+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-update\\01_CT-306\\2026-11-30_155436",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58025
+          },
+          "endedAt": "2026-11-30T15:55:08+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Contract CQ260000000000687 is successfully submitted to Central Contract Circular Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_UPDATE_SUBMITTED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000687",
+        "expected": 58040,
+        "statusId": 58040,
+        "en": "Pending Treasury Circular (PP) Central Contract Update Approval",
+        "bm": "Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+        "at": "2026-11-30 15:55:01",
+        "ok": true,
+        "checkedAt": "2026-11-30T15:55:08+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-310": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_155624",
+          "startedAt": "2026-11-30T15:56:33+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-update\\02_CT-310\\2026-11-30_155624",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000687",
+            "statusId": 58040
+          },
+          "endedAt": "2026-11-30T15:56:55+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Contract CQ260000000000687 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_UPDATE_APPROVED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000687",
+        "expected": 58060,
+        "statusId": 58060,
+        "en": "Treasury Circular (PP) Central Contract Update Approved",
+        "bm": "Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat Diluluskan",
+        "at": "2026-11-30 15:56:49",
+        "ok": true,
+        "checkedAt": "2026-11-30T15:56:55+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}
