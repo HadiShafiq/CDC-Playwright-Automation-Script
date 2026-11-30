@@ -1,0 +1,266 @@
+
+Running 2 tests using 1 worker
+
+[11:06:55] ct-circular-cq/01_CT-301: Waiting for memory before CT-301: 0.8 GB free, need 1.2 GB
+[11:07:25] ct-circular-cq/01_CT-301: CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it — role Contract Administrator, login: account of KAT-040
+[11:07:25] ct-circular-cq/01_CT-301: CT-301: login 000011113333 (account of KAT-040)
+[11:07:33] ct-circular-cq/01_CT-301: CT-301: Logged in as 000011113333
+[11:08:03] ct-circular-cq/01_CT-301: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 (1.2m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 02 CT-302 Reviewer approves the central contract circular (Review Circular Contract → Approve) @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/02_CT-302 @CT-302
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+
+    TimeoutError: locator.waitFor: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for locator('.ui-dialog').filter({ has: locator('input[type=file]') }).visible().first() to be visible
+
+
+       at ..\support\modules\ct\amendment.ts:302
+
+      300 |     await pfIdle(page);
+      301 |   }
+    > 302 |   await dlg.waitFor({ state: 'visible', timeout: 20_000 });
+          |             ^
+      303 |   await dlg.locator('input[type=file]').first().setInputFiles(file);
+      304 |   await pfIdle(page);
+      305 |   await dlg.locator('button.start:visible, td.start button:visible').first().click();
+        at dialogUpload (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\amendment.ts:302:13)
+        at createCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:101:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_110629\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_110629\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[11:09:44] ct-circular-cq/01_CT-301: CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it — role Contract Administrator, login: account of KAT-040
+[11:09:44] ct-circular-cq/01_CT-301: CT-301: login 000011113333 (account of KAT-040)
+[11:09:50] ct-circular-cq/01_CT-301: CT-301: Logged in as 000011113333
+[11:10:20] ct-circular-cq/01_CT-301: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 (37.0s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 02 CT-302 Reviewer approves the central contract circular (Review Circular Contract → Approve) @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/02_CT-302 @CT-302
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+
+    TimeoutError: locator.waitFor: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for locator('.ui-dialog').filter({ has: locator('input[type=file]') }).visible().first() to be visible
+
+
+       at ..\support\modules\ct\amendment.ts:302
+
+      300 |     await pfIdle(page);
+      301 |   }
+    > 302 |   await dlg.waitFor({ state: 'visible', timeout: 20_000 });
+          |             ^
+      303 |   await dlg.locator('input[type=file]').first().setInputFiles(file);
+      304 |   await pfIdle(page);
+      305 |   await dlg.locator('button.start:visible, td.start button:visible').first().click();
+        at dialogUpload (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\amendment.ts:302:13)
+        at createCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:102:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_110924\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_110924\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[11:13:45] ct-circular-cq/01_CT-301: CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it — role Contract Administrator, login: account of KAT-040
+[11:13:45] ct-circular-cq/01_CT-301: CT-301: login 000011113333 (account of KAT-040)
+[11:13:50] ct-circular-cq/01_CT-301: CT-301: Logged in as 000011113333
+[11:13:59] ct-circular-cq/01_CT-301: CT-301: upload File_pdf_for_testing.pdf via dialog: no message
+[11:14:01] ct-circular-cq/01_CT-301: CT-301: details filled; messages: -
+[11:14:01] ct-circular-cq/01_CT-301: CT-301: Contract menu: fields: circularNoTxt=QA-PP-CQ-20261130111| ; circularNameTxt=QA AUTOMATION CENTRA| ; j_idt60=QA/PP/202611301113|File Reference No. Warranty Period Months ; j_idt63=0|Months ; popupButtonCal_input=30/11/2026|ui-button ; popupButtonCal1_input=01/11/2027|ui-button ; cperson=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt156=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; validateEmail=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; validPhone=0388882000|Contact Person Name Address Email Telephone No. ; textAreaId=|Harun Din, 30/11/2026 11:13:51 || buttons: Save,Submit,Add,Delete,Add,Delete,Add,Delete,Attach File(s) ||  || messages: -
+[11:14:09] ct-circular-cq/01_CT-301: CT-301: Approver menu: fields:  || buttons: Save,Submit || picklist src[CENTRAL CONTRACT CIRCULAR APPROVER GPKI,Dahlia Omar,PANEL CIRCULAR APPROVER GPKI,Putron,Rozita Bt Ali,Wan Hasmanirah Bt Wan Mohammad] tgt[]
+[11:14:09] ct-circular-cq/01_CT-301: CT-301: approver: 
+[11:14:11] ct-circular-cq/01_CT-301: CT-301: CQ submit: At least one row should be in Contract List section. (ERR-100023)
+[11:14:16] ct-circular-cq/01_CT-301: Closed the TERKINI announcement
+[11:14:18] ct-circular-cq/01_CT-301: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 (34.3s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 02 CT-302 Reviewer approves the central contract circular (Review Circular Contract → Approve) @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/02_CT-302 @CT-302
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+
+    Error: CQ submit: no circular number in the messages (At least one row should be in Contract List section. (ERR-100023))
+
+       at ..\support\modules\ct\circular.ts:129
+
+      127 |   log(`${wf} submit: ${msgs.join(' | ') || 'no message'}`);
+      128 |   const no = msgs.join(' ').match(/\bCQ\d{12,15}\b/)?.[0] ?? '';
+    > 129 |   if (!no) throw new Error(`${wf} submit: no circular number in the messages (${msgs.join(' | ') || 'no message'})`);
+          |                  ^
+      130 |   let st = circularStatus(no, wf);
+      131 |   for (let i = 0; i < 12 && st !== (wf === 'CQ' ? 58005 : 58105); i++) {
+      132 |     await page.waitForTimeout(5000);
+        at createCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:129:18)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_111325\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_111325\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[11:17:52] ct-circular-cq/01_CT-301: CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it — role Contract Administrator, login: account of KAT-040
+[11:17:52] ct-circular-cq/01_CT-301: CT-301: login 000011113333 (account of KAT-040)
+[11:17:55] ct-circular-cq/01_CT-301: CT-301: Logged in as 000011113333
+[11:18:03] ct-circular-cq/01_CT-301: CT-301: upload File_pdf_for_testing.pdf via dialog: no message
+[11:18:04] ct-circular-cq/01_CT-301: CT-301: details filled; messages: -
+[11:18:05] ct-circular-cq/01_CT-301: CT-301: Contract menu: fields: j_idt430=|Harun Din, 30/11/2026 11:17:55 || buttons: Save,Submit,Add,Delete,Attach File(s) ||  || messages: -
+[11:18:07] ct-circular-cq/01_CT-301: CT-301: Contract List Add dialog:  ##  ## Contract List - Select One - Search File Reference No. Physical Contract No. Contract No. Business / Company Name No records found OK Close ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[11:18:12] ct-circular-cq/01_CT-301: Closed the TERKINI announcement
+[11:18:14] ct-circular-cq/01_CT-301: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 (22.9s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 02 CT-302 Reviewer approves the central contract circular (Review Circular Contract → Approve) @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/02_CT-302 @CT-302
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+
+    Error: Contract List mapping (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\circular.ts:130
+
+      128 |   );
+      129 |   log(`Contract List Add dialog: ${dlgText || '(no dialog)'}`);
+    > 130 |   if (process.env.QA_CIRCULAR_PROBE !== '0') throw new Error('Contract List mapping (diagnosis stop: nothing saved)');
+          |                                                    ^
+      131 |   await openMenu(page, 'Approver Settings and Notice Period');
+      132 |   log(`Approver menu: ${await describe(page)}`);
+      133 |   // remarks first (a blur can re-render), approver last
+        at createCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:130:52)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_111723\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_111723\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[11:19:47] ct-circular-cq/01_CT-301: CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it — role Contract Administrator, login: account of KAT-040
+[11:19:47] ct-circular-cq/01_CT-301: CT-301: login 000011113333 (account of KAT-040)
+[11:19:52] ct-circular-cq/01_CT-301: CT-301: Logged in as 000011113333
+[11:19:59] ct-circular-cq/01_CT-301: CT-301: upload File_pdf_for_testing.pdf via dialog: no message
+[11:20:01] ct-circular-cq/01_CT-301: CT-301: details filled; messages: -
+[11:20:01] ct-circular-cq/01_CT-301: CT-301: Contract menu: fields: j_idt430=|Harun Din, 30/11/2026 11:19:52 || buttons: Save,Submit,Add,Delete,Attach File(s) ||  || messages: -
+[11:20:03] ct-circular-cq/01_CT-301: CT-301: Contract List Add dialog:  ##  ## Contract List - Select One - Search File Reference No. Physical Contract No. Contract No. Business / Company Name No records found OK Close ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[11:20:03] ct-circular-cq/01_CT-301: CT-301: Contract List menus: contractSearchId_input: - Select One - / Contract No. / Contract Title / Physical Contract No. / Business / Company Name
+[11:20:04] ct-circular-cq/01_CT-301: CT-301: Contract List rows (empty search):  wertyu-33 tttttttt CT190000000000857 NORA DESIGN & PARTNER |  999887-776 CC/MOF/25516 CT190000000000670 M MAXIMA ENTERPRISE |  asddsew-232 CT250000000001201 CT250000000001201 Disciplinary Action Bersatu 93 |  5245345634-1 598191859 CT250000000002196 NONDACTNEW4 |  784512589-1 101561 CT250000000002199 NONDACTNEW5; messages: -
+[11:20:08] ct-circular-cq/01_CT-301: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 (22.3s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 02 CT-302 Reviewer approves the central contract circular (Review Circular Contract → Approve) @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/02_CT-302 @CT-302
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+
+    Error: Contract List mapping (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\circular.ts:136
+
+      134 |   await pfIdle(page);
+      135 |   log(`Contract List rows (empty search): ${(await cdlg.locator('tr[data-ri]').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ')).slice(0, 8).join(' | ') || 'none'}; messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
+    > 136 |   if (process.env.QA_CIRCULAR_PROBE !== '0') throw new Error('Contract List mapping (diagnosis stop: nothing saved)');
+          |                                                    ^
+      137 |   await openMenu(page, 'Approver Settings and Notice Period');
+      138 |   log(`Approver menu: ${await describe(page)}`);
+      139 |   // remarks first (a blur can re-render), approver last
+        at createCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:136:52)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_111921\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_111921\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[11:21:49] ct-circular-cq/01_CT-301: CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it — role Contract Administrator, login: account of KAT-040
+[11:21:49] ct-circular-cq/01_CT-301: CT-301: login 000011113333 (account of KAT-040)
+[11:21:53] ct-circular-cq/01_CT-301: CT-301: Logged in as 000011113333
+[11:22:00] ct-circular-cq/01_CT-301: CT-301: upload File_pdf_for_testing.pdf via dialog: no message
+[11:22:02] ct-circular-cq/01_CT-301: CT-301: details filled; messages: -
+[11:22:02] ct-circular-cq/01_CT-301: CT-301: Contract menu: fields: j_idt430=|Harun Din, 30/11/2026 11:21:53 || buttons: Save,Submit,Add,Delete,Attach File(s) ||  || messages: -
+[11:22:04] ct-circular-cq/01_CT-301: CT-301: Contract List Add dialog:  ##  ## Contract List - Select One - Search File Reference No. Physical Contract No. Contract No. Business / Company Name No records found OK Close ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[11:22:04] ct-circular-cq/01_CT-301: CT-301: Contract List menus: contractSearchId_input: - Select One - / Contract No. / Contract Title / Physical Contract No. / Business / Company Name
+[11:22:05] ct-circular-cq/01_CT-301: CT-301: Contract List rows (empty search):  wertyu-33 tttttttt CT190000000000857 NORA DESIGN & PARTNER |  999887-776 CC/MOF/25516 CT190000000000670 M MAXIMA ENTERPRISE |  asddsew-232 CT250000000001201 CT250000000001201 Disciplinary Action Bersatu 93 |  5245345634-1 598191859 CT250000000002196 NONDACTNEW4 |  784512589-1 101561 CT250000000002199 NONDACTNEW5; messages: -
+[11:22:05] ct-circular-cq/01_CT-301: CT-301: Contract List search CT260000000002301: none
+[11:22:06] ct-circular-cq/01_CT-301: CT-301: Contract List search CT260000000002315: none
+[11:22:06] ct-circular-cq/01_CT-301: CT-301: Contract List search CT260000000002328: none
+[11:22:06] ct-circular-cq/01_CT-301: CT-301: Contract List search CT260000000002308: none
+[11:22:09] ct-circular-cq/01_CT-301: Closed the TERKINI announcement
+[11:22:11] ct-circular-cq/01_CT-301: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 (22.8s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 02 CT-302 Reviewer approves the central contract circular (Review Circular Contract → Approve) @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/02_CT-302 @CT-302
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+
+    Error: Contract List mapping (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\circular.ts:146
+
+      144 |     log(`Contract List search ${own}: ${(await cdlg.locator('tr[data-ri]').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ')).join(' | ') || 'none'}`);
+      145 |   }
+    > 146 |   if (process.env.QA_CIRCULAR_PROBE !== '0') throw new Error('Contract List mapping (diagnosis stop: nothing saved)');
+          |                                                    ^
+      147 |   await openMenu(page, 'Approver Settings and Notice Period');
+      148 |   log(`Approver menu: ${await describe(page)}`);
+      149 |   // remarks first (a blur can re-render), approver last
+        at createCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:146:52)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_112122\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_112122\flows-en-ct.flow-ct-circul-a296a-ral-contract-and-submits-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq [EN] Treasury Circular (PP) central contract created and approved (CQ 58025) › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq @module-ct @lang-en @FLOW @ct-circular-cq/01_CT-301 @CT-301 
+  1 did not run

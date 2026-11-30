@@ -15,6 +15,7 @@ import { acceptLoi, approveLoi, loiNotRequired, negotiateLoi, prepareLoi } from 
 import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
+import { circularTask, createCircular } from './ct/circular';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
 import { ackFactoring, changeFactoring, contractOwner, ctTaskAction, endorseFactoring, recordTerminationNotice, removeContractAdmin, requestBankChange, requestContractAdmin, requestFactoring, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
 
@@ -133,6 +134,16 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
       return { outputs: { QT: r.QT }, messages: r.messages };
     },
   },
+  // QT for a CENTRAL contract (contract type Central): needed for Treasury Circular (PP) CQ/PQ, whose Contract List
+  // offers central contracts only (2026-11-30)
+  'QT-001C': {
+    loginAs: QT_SIT.users.DESK_OFFICER,
+    run: async (ctx) => {
+      const title = `QA AUTO QT CENTRAL ${new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 16).replace('T', ' ')}`;
+      const r = await createDraft(ctx, title, { contractType: 'Central' });
+      return { outputs: { QT: r.QT }, messages: r.messages };
+    },
+  },
   'QT-002': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => completeAndSubmit(ctx, need(ctx, 'QT')) },
   'QT-003': { loginAs: QT_SIT.users.COMMITTEE_APPROVER, run: async (ctx) => approveTask(ctx, need(ctx, 'QT')) },
   'QT-004': { loginAs: QT_SIT.users.SC_SECRETARY, run: async (ctx) => prepareSpec(ctx, need(ctx, 'QT')) },
@@ -246,6 +257,9 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   // contract owner management (COM) by the contract owner officer of the PTJ (580401035583 offered the option). The
   // current PTJ is not offered, so COM moves the contract: run on a TERMINATED sandbox only (user 2026-11-29)
   'CT-291': { loginAs: '580401035583', run: async (ctx) => contractOwner(ctx, need(ctx, 'CT'), '24010103') },
+  // Treasury Circular (PP): created by the contract administrator (KAT-040 account), reviewed by 000011112222 (Dahlia Omar)
+  'CT-301': { run: async (ctx) => createCircular(ctx, 'CQ') },
+  'CT-302': { loginAs: '000011112222', run: async (ctx) => circularTask(ctx, need(ctx, 'TC'), 'CQ', 'Approve', 58005) },
   // factoring UF
   'CT-261': { loginAs: 'firstallied1234', run: async (ctx) => changeFactoring(ctx, need(ctx, 'CT'), 'UF') },
   'CT-262': { run: async (ctx) => ackFactoring(ctx, need(ctx, 'CT'), 'Acknowledge', 'UF') },

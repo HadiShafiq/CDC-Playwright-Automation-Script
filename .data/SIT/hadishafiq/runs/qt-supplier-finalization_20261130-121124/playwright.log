@@ -1,0 +1,55 @@
+
+Running 1 test using 1 worker
+
+[12:11:32] qt-supplier-finalization/01_QT-016: QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[12:11:32] qt-supplier-finalization/01_QT-016: QT-016: login 740217035890 (role user)
+[12:11:34] qt-supplier-finalization/01_QT-016: QT-016: Logged in as 740217035890
+[12:11:35] qt-supplier-finalization/01_QT-016: QT-016: Consolidate Report -> 881204115188
+[12:11:36] qt-supplier-finalization/01_QT-016: QT-016: login 881204115188 (switch)
+[12:11:39] qt-supplier-finalization/01_QT-016: QT-016: Logged in as 881204115188
+[12:11:48] qt-supplier-finalization/01_QT-016: QT-016: item "PENSEL KAYU 2B BERPEMADAM": 2 supplier(s) ranked; save: Quotation/Tender QT260000000004618 is successfully saved.
+[12:11:51] qt-supplier-finalization/01_QT-016: QT-016: item "PEN BOLA (BALL POINT) DAKWAT BIRU": 2 supplier(s) ranked; save: Quotation/Tender QT260000000004618 is successfully saved.
+[12:11:52] qt-supplier-finalization/01_QT-016: QT-016: consolidation: 2 supplier(s) ranked; save: Quotation/Tender QT260000000004618 is successfully saved.
+[12:11:53] qt-supplier-finalization/01_QT-016: QT-016: briefing "": filled
+[12:11:54] qt-supplier-finalization/01_QT-016: QT-016: briefing "": filled
+[12:11:55] qt-supplier-finalization/01_QT-016: QT-016: briefing "": filled
+[12:11:56] qt-supplier-finalization/01_QT-016: QT-016: briefing "": filled
+[12:11:57] qt-supplier-finalization/01_QT-016: QT-016: dialog: "Submit Confirmation Are you sure with your recommendation(s)? Yes No" -> Yes
+[12:12:05] qt-supplier-finalization/01_QT-016: Closed the TERKINI announcement
+[12:12:07] qt-supplier-finalization/01_QT-016: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-supplier-finalization [EN] QT at Pending Recommendation (60023) to Supplier Finalization signed off (SF 62213) › 01 QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off @flow-qt-supplier-finalization @module-qt @lang-en @FLOW @qt-supplier-finalization/01_QT-016 @QT-016 (37.3s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-supplier-finalization [EN] QT at Pending Recommendation (60023) to Supplier Finalization signed off (SF 62213) › 01 QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off @flow-qt-supplier-finalization @module-qt @lang-en @FLOW @qt-supplier-finalization/01_QT-016 @QT-016 
+
+    Error: Evaluation task "MOF Finalization" is not mapped yet
+
+       at ..\support\modules\qt\ecphase.ts:514
+
+      512 |     for (const t of openTasks(qt).filter((x) => !SKIP.test(x.activity))) {
+      513 |       const h = HANDLERS.find(([re]) => re.test(t.activity));
+    > 514 |       if (!h) throw new Error(`Evaluation task "${t.activity}" is not mapped yet`);
+          |                     ^
+      515 |       if (done.has(t.taskId)) continue;
+      516 |       const user = t.claimedBy || t.assignees[0];
+      517 |       // BPM sometimes creates the task before naming its assignees: look again next round (ngep-runner skips these too)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:514:21)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_121125\flows-en-qt.flow-qt-suppli-0c4be-g-finalize-endorse-sign-off-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_121125\flows-en-qt.flow-qt-suppli-0c4be-g-finalize-endorse-sign-off-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-supplier-finalization [EN] QT at Pending Recommendation (60023) to Supplier Finalization signed off (SF 62213) › 01 QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off @flow-qt-supplier-finalization @module-qt @lang-en @FLOW @qt-supplier-finalization/01_QT-016 @QT-016 
+
+Running 1 test using 1 worker
+
+[12:13:14] qt-supplier-finalization/01_QT-016: BLOCKED: QT-016 failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-supplier-finalization_20261130-121124 --step QT-016
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-supplier-finalization [EN] QT at Pending Recommendation (60023) to Supplier Finalization signed off (SF 62213) › 01 QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off @flow-qt-supplier-finalization @module-qt @lang-en @FLOW @qt-supplier-finalization/01_QT-016 @QT-016
+
+  1 skipped

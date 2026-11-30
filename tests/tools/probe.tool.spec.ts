@@ -110,7 +110,10 @@ test('probe @tool', async ({ page }) => {
   await ssoLogin(page, env, user, pw, (m) => console.log(m));
   try {
     await closeAnnouncement(page).catch(() => {});
-    if (process.env.QA_OPTION) {
+    if (doc === 'HOME') {
+      // --doc HOME: stay on the home page after login (read the menus); QA_URL=<path> opens that page instead
+      await page.goto(`${env.baseURL}${process.env.QA_URL ?? '/home'}`);
+    } else if (process.env.QA_OPTION) {
       // --option "Suspend Contract": Contract Maintenance → contract → Option → that item (opening the form saves nothing;
       // checked 2026-11-28 with Amendment With Supplement: no FA row until Save)
       const { openContractOption } = await import('../../support/modules/ct/amendment');

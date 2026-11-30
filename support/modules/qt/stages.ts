@@ -62,8 +62,10 @@ const nsOf = (page: Page) =>
 const clickId = (page: Page, id: string) => page.evaluate((x) => (document.getElementById(x) as HTMLElement).click(), id);
 
 /** QT-001 (60002): desk officer fills the Quotation/Tender Details tab and saves the draft; returns the QT number. */
-export async function createDraft({ page, baseURL, log }: StageCtx, title: string): Promise<{ QT: string; messages: string[] }> {
-  const o = QT_SIT;
+export async function createDraft({ page, baseURL, log }: StageCtx, title: string, over: Partial<typeof QT_SIT> = {}): Promise<{ QT: string; messages: string[] }> {
+  // `over`: e.g. { contractType: 'Central' } for a central-contract QT (its contract can be linked to a Treasury
+  // Circular (PP) CQ; ministry contracts are not offered there, SIT 2026-11-30)
+  const o = { ...QT_SIT, ...over };
   await page.goto(`${baseURL}/web/epapp/create-quotation-tender`);
   await pfIdle(page);
   const NS = await nsOf(page);

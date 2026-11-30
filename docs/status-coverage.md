@@ -19,7 +19,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 0 | 0 | 13 | 1 | 14 |
-| CT | 210 | 59 | 0 | 117 | 11 | 23 |
+| CT | 210 | 59 | 2 | 115 | 11 | 23 |
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
@@ -102,11 +102,11 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | COM | 59200 | Contract Owner Management Completed | Pengurusan Pemilik Kontrak Selesai | 87 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/COM/59200-Contract-Owner-Management-Completed.spec.ts) |
 | COM | 59250 | Contract Owner Management Cancelled | Pengurusan Pemilik Kontrak Batal | 13 (2023-03-09) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/COM/59250-Contract-Owner-Management-Cancelled.spec.ts) |
 | CQ | 58000 | Pending Treasury Circular (PP) Central Contract Creation Submission | Menunggu Penyerahan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat | 569 (2026-10-15) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CQ/58000-Pending-Treasury-Circular-PP-Central-Contract-Creation-Submi.spec.ts) |
-| CQ | 58005 | Pending Treasury Circular (PP) Central Contract Creation Approval | Menunggu Kelulusan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat | 378 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CQ/58005-Pending-Treasury-Circular-PP-Central-Contract-Creation-Appro.spec.ts) |
+| CQ | 58005 | Pending Treasury Circular (PP) Central Contract Creation Approval | Menunggu Kelulusan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat | 378 (2026-11-23) | FLOW_MANUAL | [flow](../tests/data-prep/en/by-status/ct/CQ/58005-Pending-Treasury-Circular-PP-Central-Contract-Creation-Appro.spec.ts) |
 | CQ | 58010 | Pending Treasury Circular (PP) Central Contract Creation Revision | Menunggu Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat | 31 (2026-10-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CQ/58010-Pending-Treasury-Circular-PP-Central-Contract-Creation-Revis.spec.ts) |
 | CQ | 58015 | Pending Treasury Circular (PP) Central Contract Creation Revision Approval | Menunggu Kelulusan Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat | 29 (2026-10-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CQ/58015-Pending-Treasury-Circular-PP-Central-Contract-Creation-Revis.spec.ts) |
 | CQ | 58020 | Treasury Circular (PP)  Central Contract Creation Cancelled | Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Dibatalkan | 42 (2026-01-07) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CQ/58020-Treasury-Circular-PP-Central-Contract-Creation-Cancelled.spec.ts) |
-| CQ | 58025 | Treasury Circular (PP)  Central Contract Creation Approved | Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Diluluskan | 365 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CQ/58025-Treasury-Circular-PP-Central-Contract-Creation-Approved.spec.ts) |
+| CQ | 58025 | Treasury Circular (PP)  Central Contract Creation Approved | Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Diluluskan | 365 (2026-11-23) | FLOW_MANUAL | [flow](../tests/data-prep/en/by-status/ct/CQ/58025-Treasury-Circular-PP-Central-Contract-Creation-Approved.spec.ts) |
 | CQ | 58030 | Treasury Circular (PP) Central Contract Creation Rejected | Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Ditolak | 12 (2025-11-21) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CQ/58030-Treasury-Circular-PP-Central-Contract-Creation-Rejected.spec.ts) |
 | CQ | 58035 | Pending Treasury Circular (PP) Central Contract Update Submission | Menunggu Penyerahan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat | 61 (2026-05-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CQ/58035-Pending-Treasury-Circular-PP-Central-Contract-Update-Submiss.spec.ts) |
 | CQ | 58040 | Pending Treasury Circular (PP) Central Contract Update Approval | Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Pusat | 181 (2026-10-24) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/CQ/58040-Pending-Treasury-Circular-PP-Central-Contract-Update-Approva.spec.ts) |

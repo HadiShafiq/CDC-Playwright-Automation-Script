@@ -36,6 +36,40 @@
         }
       }
     },
+    "QT-001C": {
+      "title": "Create the Quotation / Tender draft for a CENTRAL contract (contract type Central, Save)",
+      "role": "Desk Officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts QT-001C → qt/stages.ts createDraft(…, { contractType: 'Central' }) — 2026-11-30",
+      "instructions": "As QT-001 with Contract Type = Central (a central contract can be linked to a Treasury Circular (PP) CQ).",
+      "inputs": [],
+      "outputs": [
+        {
+          "doc": "QT",
+          "message": null
+        }
+      ],
+      "checkpoint": {
+        "id": "QT_DRAFT",
+        "description": "QT draft saved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "Central contract reference: QT260000000004535 (CONTRACT_TYPE_ID 147 Central) → LA260000000004244 → CT260000000002319 (another team, read only)",
+        "db": {
+          "kind": "QT",
+          "statusId": 60002,
+          "en": "Pending Quotation / Tender Submission",
+          "bm": "Menunggu Penyerahan Sebut Harga / Tender",
+          "evidence": "SIT DB QT260000000004342 path (2026-11-04), read 2026-11-23",
+          "observeOnly": true
+        }
+      }
+    },
     "QT-002": {
       "title": "Complete the QT tabs and Submit",
       "role": "Desk Officer",
@@ -925,6 +959,30 @@
         "QT-015"
       ],
       "submodule": "quotation-tender"
+    },
+    {
+      "id": "qt-central-to-recommendation",
+      "submodule": "quotation-tender",
+      "title": "Central-contract QT from draft to recommendation (60023)",
+      "verification": "unverified",
+      "notes": "Built 2026-11-30: as qt-to-recommendation with QT-001C (contract type Central), to get a central contract for Treasury Circular (PP) CQ/PQ.",
+      "steps": [
+        "QT-001C",
+        "QT-002",
+        "QT-003",
+        "QT-004",
+        "QT-005",
+        "QT-006",
+        "QT-007",
+        "QT-008",
+        "QT-009",
+        "QT-010",
+        "QT-011",
+        "QT-012",
+        "QT-013",
+        "QT-014",
+        "QT-015"
+      ]
     },
     {
       "id": "qt-to-recommendation-no-bpk",

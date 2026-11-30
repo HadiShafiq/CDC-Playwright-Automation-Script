@@ -1,0 +1,83 @@
+{
+  "flowRunId": "dloa-oneoff-product_2026-11-30_101213",
+  "flowId": "dloa-oneoff-product",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-11-30T10:21:34+08:00",
+  "updatedAt": "2026-11-30T10:28:21+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004259"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "KAT-001": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-11-30_101213",
+          "startedAt": "2026-11-30T10:22:06+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-oneoff-product\\01_KAT-001\\2026-11-30_101213",
+          "endedAt": "2026-11-30T10:25:44+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Agency are fully responsibility in procurement for items which is only subject to PK 7/WP Item (exceptional from government procurement procedures)."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004259 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004259"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "LA_SUBMITTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004259",
+        "expected": 62504,
+        "statusId": 62504,
+        "en": "Pending Acknowledgement Receipt's Letter Of Acceptance",
+        "bm": "Menunggu Pengakuan Penerimaan Surat Setuju Terima",
+        "at": "2026-11-30 10:25:41",
+        "ok": true,
+        "checkedAt": "2026-11-30T10:25:44+08:00"
+      }
+    },
+    "KAT-007": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-11-30_101213",
+          "startedAt": "2026-11-30T10:26:07+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-oneoff-product\\03_KAT-007\\2026-11-30_101213",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004259",
+            "statusId": 62504
+          },
+          "endedAt": "2026-11-30T10:28:21+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

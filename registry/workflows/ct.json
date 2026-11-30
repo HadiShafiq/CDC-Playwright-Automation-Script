@@ -2160,6 +2160,75 @@
           "evidence": "CT260000000002190 (another team, read only) 2026-10-26: Create COM (000011112222) → 59200"
         }
       }
+    },
+    "CT-301": {
+      "title": "Contract administrator creates a Treasury Circular (PP) for a central contract and submits it",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts createCircular — screen probed 2026-11-30",
+      "instructions": "My Application → Contract Management → Treasury Circular (PP) Central Contract Creation → details, PP PDF, contact person → Approver Settings (Dahlia Omar) → Submit.",
+      "inputs": [],
+      "outputs": [
+        {
+          "doc": "TC"
+        }
+      ],
+      "checkpoint": {
+        "id": "CQ_SUBMITTED",
+        "description": "CQ at 58005 Pending Central Contract Creation Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58005,
+          "en": "Pending Treasury Circular (PP) Central Contract Creation Approval",
+          "bm": "Menunggu Kelulusan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+          "observeOnly": true,
+          "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025"
+        }
+      }
+    },
+    "CT-302": {
+      "title": "Reviewer approves the central contract circular (Review Circular Contract → Approve)",
+      "role": "Circular reviewer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask — 2026-11-30",
+      "instructions": "000011112222: My Task \"Review Circular Contract\" → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_APPROVED",
+        "description": "CQ at 58025 Central Contract Creation Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "source",
+        "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58025,
+          "en": "Treasury Circular (PP)  Central Contract Creation Approved",
+          "bm": "Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Diluluskan",
+          "observeOnly": true,
+          "evidence": "SIT (read only): CQ260000000000671 2026-11-25 created by 000011113333 → 58005 → Review Circular Contract (000011112222) → 58025"
+        }
+      }
     }
   },
   "flows": [
@@ -2497,6 +2566,17 @@
       "notes": "The current PTJ (24010101) is not offered, so COM moves ownership (to 24010103). User decision 2026-11-29: run only on a terminated sandbox (CT260000000002293). VERIFIED on SIT 2026-11-29: CT260000000002293 COM 59200.",
       "steps": [
         "CT-291"
+      ]
+    },
+    {
+      "id": "ct-circular-cq",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) central contract created and approved (CQ 58025)",
+      "verification": "unverified",
+      "notes": "Built 2026-11-30.",
+      "steps": [
+        "CT-301",
+        "CT-302"
       ]
     }
   ]

@@ -184,6 +184,19 @@ CB (supplier "Request Change Bank Account"), COM, CQ/PQ circulars.
 by PTJ code), so Contract Owner Management moves the contract; user decision: terminated sandbox only →
 ct-contract-owner VERIFIED on CT260000000002293 (COM 59200, now owned by PTJ 24010103).
 
+**2026-11-30 (Treasury Circular CQ/PQ → central contract):** COM 59000/59250 simulated (547/804). Circular screens found
+in Harun Din's menu (create-central-contract-circular, create-panel-circular, circular-maintenance,
+cancel-circular-request); approver Dahlia Omar (000011112222). `support/modules/ct/circular.ts` CT-301/302 (WIP:
+CT-301 still stops after logging the Contract List dialog unless QA_CIRCULAR_PROBE=0). **Blocker:** the Contract List
+offers central contracts only (none of ours) → user: build our own. New **QT-001C** (createDraft with contract type
+Central) + flow **qt-central-to-recommendation VERIFIED: QT260000000004618 → 60023** (CONTRACT_TYPE_ID 147, fulfilment
+150 As And When set by SIT). Central QT path differs after Consolidate Report: **QT 60048 / SF 62228 → "MOF Finalization"
+by 730205016543** (reference QT260000000004535) → Prepare LOI → LOA. QT-016 did the Consolidate Report (status moved) but
+expects 62213 → run qt-supplier-finalization_20261130-121124 BLOCKED; qt-loa-no-loi_20261130-121320 left IN-PROGRESS
+(killed for low memory, nothing submitted) → reconcile both. **Next:** QT-016M MOF Finalization, then LOA, ct-fd-agreement,
+then CQ with the central contract. Not committed on purpose: `.vscode/settings.json` (Cursor) and `playwright.config.ts`
+(tests/katalon back in project flows: `npm run katalon:sit` listed 0 tests).
+
 New-PC setup: `npm ci`, `npx playwright install chromium`; copy `.auth/` and `.data/` from the old PC (never via git);
 DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeaverData\workspace6\EP\.dbeaver`);
 Oracle client sqlplus at `C:\oracle\product\10.2.0\client_1\bin\sqlplus.exe` (or env `SQLPLUS_PATH`); network/VPN to SIT;

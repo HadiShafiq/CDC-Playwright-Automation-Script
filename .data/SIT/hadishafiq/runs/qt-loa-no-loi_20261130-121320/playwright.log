@@ -1,0 +1,51 @@
+
+Running 5 tests using 1 worker
+
+[12:13:25] qt-loa-no-loi/01_QT-024: QT-024 Award without a Letter of Intent: LOI Required = No — role Desk Officer, login: Katalon default account of the step
+[12:13:25] qt-loa-no-loi/01_QT-024: QT-024: login 881204115188 (role user)
+[12:13:28] qt-loa-no-loi/01_QT-024: QT-024: Logged in as 881204115188
+[12:13:51] qt-loa-no-loi/01_QT-024: QT-024: QT260000000004618 not on this user's task list yet: waiting up to 8 min
+[12:37:08] qt-loa-no-loi/01_QT-024: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 01 QT-024 Award without a Letter of Intent: LOI Required = No @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/01_QT-024 @QT-024 (23.7m)
+  -  2 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 02 QT-021 Prepare the Letter of Acceptance and submit it @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/02_QT-021 @QT-021
+  -  3 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 03 QT-025 Approve the QT Letter of Acceptance (only when SIT asks for approval) @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/03_QT-025 @QT-025
+  -  4 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 04 QT-022 Supplier accepts the Letter of Acceptance @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/04_QT-022 @QT-022
+  -  5 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 05 QT-023 Desk Officer verifies the accepted Letter of Acceptance @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/05_QT-023 @QT-023
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 01 QT-024 Award without a Letter of Intent: LOI Required = No @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/01_QT-024 @QT-024 
+
+    Error: QT260000000004618 is not in this account's My Task (no result)
+
+       at ..\support\modules\qt\tasklist.ts:68
+
+      66 |     hit = await findTask(page, baseURL, docNo);
+      67 |   }
+    > 68 |   if (!hit?.linkId) throw new Error(`${docNo} is not in this account's My Task (no result)`);
+         |                           ^
+      69 |   for (let i = 0; hit?.claimId && i < 3; i++) {
+      70 |     await settledEval(page, (id: string) => (document.getElementById(id) as HTMLElement).click(), hit.claimId);
+      71 |     await pfIdle(page);
+        at openTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\tasklist.ts:68:27)
+        at loiNotRequired (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\loi.ts:162:5)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-11-30_121320\flows-en-qt.flow-qt-loa-no-a2b4c-r-of-Intent-LOI-Required-No-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-11-30_121320\flows-en-qt.flow-qt-loa-no-a2b4c-r-of-Intent-LOI-Required-No-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 01 QT-024 Award without a Letter of Intent: LOI Required = No @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/01_QT-024 @QT-024 
+  4 did not run
+
+Running 5 tests using 1 worker
+
+[12:38:22] qt-loa-no-loi/01_QT-024: SELF-HEAL QT-024: retry once — the attempt failed before opening the document (QT260000000004618 is not in this account's My Task (no result)), so nothing was submitted
+[12:38:23] qt-loa-no-loi/01_QT-024: QT-024 Award without a Letter of Intent: LOI Required = No — role Desk Officer, login: Katalon default account of the step
+[12:38:24] qt-loa-no-loi/01_QT-024: QT-024: login 881204115188 (role user)
+[12:38:28] qt-loa-no-loi/01_QT-024: QT-024: Logged in as 881204115188
+[12:38:54] qt-loa-no-loi/01_QT-024: QT-024: QT260000000004618 not on this user's task list yet: waiting up to 8 min
