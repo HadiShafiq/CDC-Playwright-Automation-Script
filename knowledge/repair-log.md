@@ -87,3 +87,6 @@ One entry per failure investigated. Never change an expected result just to make
   carry the CX, so circularTask searches My Task by CX (`cancelRequestNo`). CQ260000000000687 → CX260000000000261.
 - A contract already linked to a circular is no longer offered in a new circular's Contract List (CT260000000002332
   after CQ687) → the creation revise/reject CQ flow needs the contract freed (cancellation) or another central contract.
+- CQ687 after the rejected cancellation (58090): not in Maintenance search, not offered for cancellation → 58085 and the
+  creation revise/reject statuses need a NEW central contract + circular (CT2332 stays linked to CQ687). Suspected defect
+  logged. Lesson: cancel an update draft only on a throw-away circular, after the cancellation flows.

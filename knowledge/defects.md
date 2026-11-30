@@ -69,3 +69,10 @@ Mark each defect **Confirmed** (reproduced, evidence attached) or **Suspected** 
 - Expected: the update is submitted (58060 → 58040 exists 3× in SIT history)
 - Actual: ERR-750047 "The added contract QA AUTO QT CENTRAL 2026-11-30 11:31 is already existed in Treasury Circular (PP) No. CQ260000000000687"; the circular's own contract counts as a duplicate. Save first (58035) and then Submit from the task works.
 - Needs: SIT team to confirm whether the direct Submit should exclude the circular's own contracts
+
+## (suspected) CQ disappears from Maintenance and Cancel Request after a rejected cancellation following a cancelled update draft — 2026-11-30
+- Where: Treasury Circular (PP) Maintenance search and Cancel Treasury Circular (PP) Request → Add ("Cancelled Circulars"), contract administrator 000011113333, SIT
+- Data: CQ260000000000687 versions 8005 (58025), 8025 (58060 approved update), 8026 (58065 rejected update), 8006 (update draft 58035 → cancelled 58055 → cancellation 58070/75/80 → rejected 58090); CT_CIRCULAR.CURRENT_CIRCULAR_VER_ID = 8006 (the cancelled draft)
+- Expected: after a rejected cancellation the circular stays effective and can be maintained / cancelled again (CQ260000000000487: 58090 → 58070 on the same approved version 7705)
+- Actual: CQ687 is no longer found in Maintenance (search by number) nor offered in the cancellation dialog (runs ct-circular-cq-cancel_20261130-181216, ct-circular-cq-update_20261130-181412; nothing saved)
+- Needs: SIT team to confirm whether cancelling an update draft should move the current version back to the approved one (8025)
