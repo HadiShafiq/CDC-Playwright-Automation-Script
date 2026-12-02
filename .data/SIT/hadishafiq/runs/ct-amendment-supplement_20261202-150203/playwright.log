@@ -1,0 +1,51 @@
+
+Running 11 tests using 1 worker
+
+[15:02:10] ct-amendment-supplement/01_CT-101: CT-101 Contract Amendment With Supplement: create and submit (FA) — role Contract Administrator, login: account of KAT-040
+[15:02:10] ct-amendment-supplement/01_CT-101: CT-101: login 000011113333 (account of KAT-040)
+[15:02:20] ct-amendment-supplement/01_CT-101: CT-101: Logged in as 000011113333
+[15:02:24] ct-amendment-supplement/01_CT-101: CT-101: CT260000000002328: Contract Maintenance → Amendment With Supplement
+[15:02:26] ct-amendment-supplement/01_CT-101: CT-101: Amendment Detail before: ["_ctContractMaintenance_WAR_NGePportlet_:form:j_idt11:password=","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt24:password=","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt756=Change contract extension","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt756_input=Change contract extension","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt765=Change item price","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt765_input=Change item price","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt774=Change quantity","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt774_input=Change quantity","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt783=Change contract value","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt783_input=Change contract value","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt792=Change of clause","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt792_input=Change of clause","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt801=Change of contract value caused by GST/SST","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt801_input=Change of contract value caused by GST/SST","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt814=Others (In addition to the above changes)","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt814_input=Others (In addition to the above changes)","_ctContractMaintenance_WAR_NGePportlet_:form:txtfrno=","_ctContractMaintenance_WAR_NGePportlet_:form:txtname=","_ctContractMaintenance_WAR_NGePportlet_:form:txtdesc=","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt987=Ministry Of Finance","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt987_input=Ministry Of Finance","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt992=Committee Type","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt992_input=Committee Type","_ctContractMaintenance_WAR_NGePportlet_:form:committeeType:0=Quotation Committee","_ctContractMaintenance_WAR_NGePportlet_:form:committeeType:1=Procurement Board","_ctContractMaintenance_WAR_NGePportlet_:form:secretaryId_focus=Desk Officer Committee 11oct-desk Officer Federal Procurement Board Sa","_ctContractMaintenance_WAR_NGePportlet_:form:approverAuthorityReq=Contract Approval","_ctContractMaintenance_WAR_NGePportlet_:form:approverAuthorityReq_input=Contract Approval","_ctContractMaintenance_WAR_NGePportlet_:form:approvalLetterId_input=Fulfilment Details Amendment Detail Approver Settings and Checklist AM","_ctContractMaintenance_WAR_NGePportlet_:form:j_idt1031:0:textAreaId=","_ctContractMaintenance_WAR_NGePportlet_:form:upload_input=Remarks Harun Din, 02/12/2026 15:02:24 Guideline to upload document: 1"]
+[15:02:31] ct-amendment-supplement/01_CT-101: Closed the TERKINI announcement
+[15:02:34] ct-amendment-supplement/01_CT-101: Signed out (SSO logout)
+  ✘   1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 01 CT-101 Contract Amendment With Supplement: create and submit (FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/01_CT-101 @CT-101 (25.5s)
+  -   2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 02 CT-102 Contract Approver approves the amendment with supplement (Review FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/02_CT-102 @CT-102
+  -   3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 03 CT-103 Committee secretary confirms the FA meeting and the approving authority (Confirm FA Meeting) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/03_CT-103 @CT-103
+  -   4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 04 CT-104 Committee secretary records the approving authority decision (Update FA Result) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/04_CT-104 @CT-104
+  -   5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 05 CT-105 Committee members sign off the amendment decision (Sign Off → Acknowledge) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/05_CT-105 @CT-105
+  -   6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 06 CT-106 Committee chairperson signs off the amendment decision (Chairperson SignOff → Acknowledge) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/06_CT-106 @CT-106
+  -   7 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 07 CT-107 Contract Administrator prepares and submits the supplemental contract letter (Prepare LOA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/07_CT-107 @CT-107
+  -   8 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 08 CT-108 Supplier acknowledges the supplemental contract letter (Ack FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/08_CT-108 @CT-108
+  -   9 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 09 CT-109 Contract Administrator verifies the supplier acknowledgement (Verify FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/09_CT-109 @CT-109
+  -  10 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/10_CT-110 @CT-110
+  -  11 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 11 CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/11_CT-111 @CT-111
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 01 CT-101 Contract Amendment With Supplement: create and submit (FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/01_CT-101 @CT-101 
+
+    Error: FA probe (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\amendment.ts:140
+
+      138 |     if (ext) { await tick(page, ext); await dump(`after ticking ${ext}`); }
+      139 |     await page.screenshot({ path: 'test-results/fa-probe.png', fullPage: true });
+    > 140 |     throw new Error('FA probe (diagnosis stop: nothing saved)');
+          |           ^
+      141 |   }
+      142 |   for (const t of o.types ?? ['Change of clause']) await tick(page, t);
+      143 |   const ref = page.locator('input[id$="txtfrno"]').first();
+        at fillAndSave (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\amendment.ts:140:11)
+        at createFa (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\amendment.ts:98:24)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_150203\flows-en-ct.flow-ct-amendm-751bb-ement-create-and-submit-FA--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_150203\flows-en-ct.flow-ct-amendm-751bb-ement-create-and-submit-FA--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-supplement [EN] Contract amendment with supplement (FA) to supplemental contract letter completed (51700) › 01 CT-101 Contract Amendment With Supplement: create and submit (FA) @flow-ct-amendment-supplement @module-ct @lang-en @FLOW @ct-amendment-supplement/01_CT-101 @CT-101 
+  10 did not run

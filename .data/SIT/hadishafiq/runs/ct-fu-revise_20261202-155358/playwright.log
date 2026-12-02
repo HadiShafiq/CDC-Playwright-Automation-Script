@@ -1,0 +1,43 @@
+
+Running 4 tests using 1 worker
+
+[15:54:08] ct-fu-revise/01_CT-131: CT-131 Contract Administrator submits the fulfilment details update: supplemental performance bond after an extension (Fulfilment Details Update → Submit) — role Contract Administrator, login: account of KAT-040
+[15:54:08] ct-fu-revise/01_CT-131: CT-131: login 000011113333 (account of KAT-040)
+[15:54:15] ct-fu-revise/01_CT-131: CT-131: Logged in as 000011113333
+[15:54:21] ct-fu-revise/01_CT-131: CT-131: CT260000000002301: Contract Maintenance → Fulfilment Details Update
+[15:54:24] ct-fu-revise/01_CT-131: CT-131: supplemental bond row: ACE SYNERGY INSURANCE BERHAD ui-button ui-button
+[15:54:26] ct-fu-revise/01_CT-131: CT-131: upload File_pdf_for_testing.pdf via dialog: no message
+[15:54:37] ct-fu-revise/01_CT-131: CT-131: FU submit: Fulfilment Details Update CT260000000002301 is successfully submitted to Contract Approver.
+[15:54:42] ct-fu-revise/01_CT-131: Closed the TERKINI announcement
+[15:54:44] ct-fu-revise/01_CT-131: DB status CT:FU CT260000000002301: 54050 Pending Fulfilment Details Approval / Menunggu Kelulusan Maklumat Pemenuhan (expected 54050, OK)
+[15:54:45] ct-fu-revise/01_CT-131: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-revise [EN] Fulfilment details update: submit → revise → resubmit → approve (54050 → 54100 → 54150 → 54200) › 01 CT-131 Contract Administrator submits the fulfilment details update: supplemental performance bond after an extension (Fulfilment Details Update → Submit) @flow-ct-fu-revise @module-ct @lang-en @FLOW @ct-fu-revise/01_CT-131 @CT-131 (41.0s)
+[15:54:47] ct-fu-revise/02_CT-133: BPM task "Review FA" of CT260000000002301 is open (assigned to 690127065209)
+[15:54:51] ct-fu-revise/02_CT-133: CT-133 Contract Approver sends the fulfilment details update back for revision (Revise) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[15:54:51] ct-fu-revise/02_CT-133: CT-133: login 690127065209 (BPM assignee)
+[15:54:57] ct-fu-revise/02_CT-133: CT-133: Logged in as 690127065209
+[15:55:11] ct-fu-revise/02_CT-133: CT-133: FU Revise: Fulfilment Details Update CT260000000002301 is sent for revision.
+[15:55:16] ct-fu-revise/02_CT-133: Closed the TERKINI announcement
+[15:55:17] ct-fu-revise/02_CT-133: DB status CT:FU CT260000000002301: 54100 Pending Fulfilment Details Revision / Menunggu Kaji Semula Maklumat Pemenuhan (expected 54100, OK)
+[15:55:19] ct-fu-revise/02_CT-133: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-revise [EN] Fulfilment details update: submit → revise → resubmit → approve (54050 → 54100 → 54150 → 54200) › 02 CT-133 Contract Approver sends the fulfilment details update back for revision (Revise) @flow-ct-fu-revise @module-ct @lang-en @FLOW @ct-fu-revise/02_CT-133 @CT-133 (33.7s)
+[15:55:23] ct-fu-revise/03_CT-134: CT-134 Contract Administrator resubmits the revised fulfilment details update (Submit) — role Contract Administrator, login: account of KAT-040
+[15:55:23] ct-fu-revise/03_CT-134: CT-134: login 000011113333 (account of KAT-040)
+[15:55:28] ct-fu-revise/03_CT-134: CT-134: Logged in as 000011113333
+[15:55:40] ct-fu-revise/03_CT-134: CT-134: FU Submit: Fulfilment Details Update CT260000000002301 is successfully submitted to Contract Approver.
+[15:55:47] ct-fu-revise/03_CT-134: Closed the TERKINI announcement
+[15:55:48] ct-fu-revise/03_CT-134: DB status CT:FU CT260000000002301: 54150 Pending Fulfilment Details Revision Approval / Menunggu Kelulusan Kaji Semula Maklumat Pemenuhan (expected 54150, OK)
+[15:55:54] ct-fu-revise/03_CT-134: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-revise [EN] Fulfilment details update: submit → revise → resubmit → approve (54050 → 54100 → 54150 → 54200) › 03 CT-134 Contract Administrator resubmits the revised fulfilment details update (Submit) @flow-ct-fu-revise @module-ct @lang-en @FLOW @ct-fu-revise/03_CT-134 @CT-134 (35.5s)
+[15:55:57] ct-fu-revise/04_CT-135: BPM task "Review FA" of CT260000000002301 is open (assigned to 690127065209)
+[15:56:01] ct-fu-revise/04_CT-135: CT-135 Contract Approver approves the revised fulfilment details update (Approve) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[15:56:01] ct-fu-revise/04_CT-135: CT-135: login 690127065209 (BPM assignee)
+[15:56:07] ct-fu-revise/04_CT-135: CT-135: Logged in as 690127065209
+[15:56:16] ct-fu-revise/04_CT-135: CT-135: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[15:56:18] ct-fu-revise/04_CT-135: CT-135: FU Approve: Fulfilment Details Update CT260000000002301 is approved.
+[15:56:24] ct-fu-revise/04_CT-135: Closed the TERKINI announcement
+[15:56:26] ct-fu-revise/04_CT-135: DB status CT:FU CT260000000002301: 54200 Fulfilment Details Approved / Maklumat Pemenuhan Diluluskan (expected 54200, OK)
+[15:56:27] ct-fu-revise/04_CT-135: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-revise [EN] Fulfilment details update: submit → revise → resubmit → approve (54050 → 54100 → 54150 → 54200) › 04 CT-135 Contract Approver approves the revised fulfilment details update (Approve) @flow-ct-fu-revise @module-ct @lang-en @FLOW @ct-fu-revise/04_CT-135 @CT-135 (32.8s)
+
+  4 passed (2.5m)

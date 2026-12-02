@@ -1,0 +1,69 @@
+
+Running 2 tests using 1 worker
+
+[15:36:45] ct-fu-draft-cancel/01_CT-137: CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) — role Contract Administrator, login: account of KAT-040
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 (4.0s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 02 CT-138 Contract Administrator cancels the fulfilment details update draft (Cancel) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/02_CT-138 @CT-138
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 
+
+    Error: CT-137 is "automation": "module" but has no function in support/modules/index.ts
+
+       at ..\support\core\flow-runner.ts:735
+
+      733 |       // typed step (support/modules): the runner logs in, runs it, signs out
+      734 |       const def = MODULE_STEPS[step.id];
+    > 735 |       if (!def) throw new Error(`${step.id} is "automation": "module" but has no function in support/modules/index.ts`);
+          |                       ^
+      736 |       const env = getEnv();
+      737 |       if (def.selfLogin) {
+      738 |         const log = (m: string) => ctx.evidence.log(`${step.id}: ${m}`);
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:735:23)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_153634\flows-en-ct.flow-ct-fu-dra-d9915-ment-Details-Update-→-Save--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_153634\flows-en-ct.flow-ct-fu-dra-d9915-ment-Details-Update-→-Save--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[15:37:57] ct-fu-draft-cancel/01_CT-137: SELF-HEAL CT-137: retry once — the SIT DB still shows CT260000000002301 at null , as before the attempt
+[15:38:00] ct-fu-draft-cancel/01_CT-137: CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) — role Contract Administrator, login: account of KAT-040
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 (6.7s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 02 CT-138 Contract Administrator cancels the fulfilment details update draft (Cancel) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/02_CT-138 @CT-138
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 
+
+    Error: CT-137 is "automation": "module" but has no function in support/modules/index.ts
+
+       at ..\support\core\flow-runner.ts:735
+
+      733 |       // typed step (support/modules): the runner logs in, runs it, signs out
+      734 |       const def = MODULE_STEPS[step.id];
+    > 735 |       if (!def) throw new Error(`${step.id} is "automation": "module" but has no function in support/modules/index.ts`);
+          |                       ^
+      736 |       const env = getEnv();
+      737 |       if (def.selfLogin) {
+      738 |         const log = (m: string) => ctx.evidence.log(`${step.id}: ${m}`);
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:735:23)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_153749\flows-en-ct.flow-ct-fu-dra-d9915-ment-Details-Update-→-Save--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_153749\flows-en-ct.flow-ct-fu-dra-d9915-ment-Details-Update-→-Save--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 
+  1 did not run

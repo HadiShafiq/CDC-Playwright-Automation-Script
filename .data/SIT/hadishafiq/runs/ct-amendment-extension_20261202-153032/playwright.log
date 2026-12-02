@@ -1,0 +1,51 @@
+
+Running 11 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 01 CT-112 Contract Amendment With Supplement with a contract extension (1 month): create and submit (FA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/01_CT-112 @CT-112
+  -   2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 02 CT-102 Contract Approver approves the amendment with supplement (Review FA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/02_CT-102 @CT-102
+  -   3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 03 CT-103 Committee secretary confirms the FA meeting and the approving authority (Confirm FA Meeting) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/03_CT-103 @CT-103
+  -   4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 04 CT-104 Committee secretary records the approving authority decision (Update FA Result) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/04_CT-104 @CT-104
+  -   5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 05 CT-105 Committee members sign off the amendment decision (Sign Off → Acknowledge) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/05_CT-105 @CT-105
+  -   6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 06 CT-106 Committee chairperson signs off the amendment decision (Chairperson SignOff → Acknowledge) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/06_CT-106 @CT-106
+  -   7 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 07 CT-107 Contract Administrator prepares and submits the supplemental contract letter (Prepare LOA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/07_CT-107 @CT-107
+  -   8 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 08 CT-108 Supplier acknowledges the supplemental contract letter (Ack FA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/08_CT-108 @CT-108
+  -   9 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 09 CT-109 Contract Administrator verifies the supplier acknowledgement (Verify FA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/09_CT-109 @CT-109
+[15:30:48] ct-amendment-extension/10_CT-110: CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) — role Contract Administrator, login: account of KAT-040
+[15:30:48] ct-amendment-extension/10_CT-110: CT-110: login 000011113333 (account of KAT-040)
+[15:30:50] ct-amendment-extension/10_CT-110: CT-110: Logged in as 000011113333
+[15:30:54] ct-amendment-extension/10_CT-110: CT-110: SA side menu: Create Supplemental Agreement | Supplemental Agreement Signer Information | Supplemental Agreement Contract Document | Approver Settings
+[15:30:54] ct-amendment-extension/10_CT-110: CT-110: SA buttons: Save | Submit | Attach File(s)
+[15:30:57] ct-amendment-extension/10_CT-110: CT-110: Error: CT260000000002301: Option "(probe: list the Option menu)" is not offered; the menu has: View | Suspend Contract | Termination | Fulfilment Details Update | Notification Setting
+[15:31:02] ct-amendment-extension/10_CT-110: Signed out (SSO logout)
+  ✘  10 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/10_CT-110 @CT-110 (15.3s)
+  -  11 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 11 CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/11_CT-111 @CT-111
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/10_CT-110 @CT-110 
+
+    Error: SA probe (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\amendment.ts:545
+
+      543 |     await pfIdle(page);
+      544 |     await openContractOption(page, ct, '(probe: list the Option menu)', log).catch((e) => log(String(e).slice(0, 600)));
+    > 545 |     throw new Error('SA probe (diagnosis stop: nothing saved)');
+          |           ^
+      546 |   }
+      547 |   // agency witness (KAT-042: Witness Add → name / IC / designation in AgWitnessTable row 1)
+      548 |   await sideMenu(page, 'Supplemental Agreement Signer Information', /^agency signing details$/i);
+        at createSa (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\amendment.ts:545:11)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_153033\flows-en-ct.flow-ct-amendm-a3951-reement-Create-Draft-AC-SA--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_153033\flows-en-ct.flow-ct-amendm-a3951-reement-Create-Draft-AC-SA--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 10 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/10_CT-110 @CT-110 
+  9 skipped
+  1 did not run

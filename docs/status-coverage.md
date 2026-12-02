@@ -19,7 +19,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 0 | 0 | 13 | 1 | 14 |
-| CT | 210 | 80 | 17 | 79 | 11 | 23 |
+| CT | 210 | 87 | 17 | 72 | 11 | 23 |
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
@@ -178,13 +178,13 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FT | 52250 | Contract Termination Completed | Penamatan Kontrak Diluluskan | 701 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FT/52250-Contract-Termination-Completed.spec.ts) |
 | FT | 52350 | Contract Termination Cancelled | Penamatan Kontrak Dibatalkan | 14 (2026-07-22) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FT/52350-Contract-Termination-Cancelled.spec.ts) |
 | FT | 52400 | Cancelled Due to Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 1 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/ct/FT/52400-Cancelled-Due-to-Ministry-Restructuring.spec.ts) |
-| FU | 54000 | Pending Fulfilment Details Submission | Menunggu Penyerahan Maklumat Pemenuhan | 1765 (2026-11-13) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54000-Pending-Fulfilment-Details-Submission.spec.ts) |
-| FU | 54050 | Pending Fulfilment Details Approval | Menunggu Kelulusan Maklumat Pemenuhan | 3241 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54050-Pending-Fulfilment-Details-Approval.spec.ts) |
-| FU | 54100 | Pending Fulfilment Details Revision | Menunggu Kaji Semula Maklumat Pemenuhan | 542 (2026-10-22) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54100-Pending-Fulfilment-Details-Revision.spec.ts) |
-| FU | 54150 | Pending Fulfilment Details Revision Approval | Menunggu Kelulusan Kaji Semula Maklumat Pemenuhan | 498 (2026-10-22) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54150-Pending-Fulfilment-Details-Revision-Approval.spec.ts) |
-| FU | 54200 | Fulfilment Details Approved | Maklumat Pemenuhan Diluluskan | 2722 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54200-Fulfilment-Details-Approved.spec.ts) |
-| FU | 54250 | Fulfilment Details Rejected | Maklumat Pemenuhan Ditolak | 97 (2026-10-30) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54250-Fulfilment-Details-Rejected.spec.ts) |
-| FU | 54300 | Fulfilment Details Cancelled | Maklumat Pemenuhan Dibatalkan | 175 (2026-11-11) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FU/54300-Fulfilment-Details-Cancelled.spec.ts) |
+| FU | 54000 | Pending Fulfilment Details Submission | Menunggu Penyerahan Maklumat Pemenuhan | 1765 (2026-11-13) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FU/54000-Pending-Fulfilment-Details-Submission.spec.ts) |
+| FU | 54050 | Pending Fulfilment Details Approval | Menunggu Kelulusan Maklumat Pemenuhan | 3241 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FU/54050-Pending-Fulfilment-Details-Approval.spec.ts) |
+| FU | 54100 | Pending Fulfilment Details Revision | Menunggu Kaji Semula Maklumat Pemenuhan | 542 (2026-10-22) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FU/54100-Pending-Fulfilment-Details-Revision.spec.ts) |
+| FU | 54150 | Pending Fulfilment Details Revision Approval | Menunggu Kelulusan Kaji Semula Maklumat Pemenuhan | 498 (2026-10-22) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FU/54150-Pending-Fulfilment-Details-Revision-Approval.spec.ts) |
+| FU | 54200 | Fulfilment Details Approved | Maklumat Pemenuhan Diluluskan | 2722 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FU/54200-Fulfilment-Details-Approved.spec.ts) |
+| FU | 54250 | Fulfilment Details Rejected | Maklumat Pemenuhan Ditolak | 97 (2026-10-30) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FU/54250-Fulfilment-Details-Rejected.spec.ts) |
+| FU | 54300 | Fulfilment Details Cancelled | Maklumat Pemenuhan Dibatalkan | 175 (2026-11-11) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FU/54300-Fulfilment-Details-Cancelled.spec.ts) |
 | FW | 54500 | Pending Amendment Without Supplemental Submission | Menunggu Penyerahan Pindaan Tanpa Kontrak Tambahan | 459 (2026-10-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/FW/54500-Pending-Amendment-Without-Supplemental-Submission.spec.ts) |
 | FW | 54550 | Pending Amendment Without Supplemental Approval | Menunggu Kelulusan Pindaan Tanpa Kontrak Tambahan | 998 (2026-10-24) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FW/54550-Pending-Amendment-Without-Supplemental-Approval.spec.ts) |
 | FW | 54600 | Pending Amendment Without Supplemental Revision | Menunggu Kaji Semula Pindaan Tanpa Kontrak Tambahan | 311 (2026-10-24) | FLOW | [flow](../tests/data-prep/en/by-status/ct/FW/54600-Pending-Amendment-Without-Supplemental-Revision.spec.ts) |

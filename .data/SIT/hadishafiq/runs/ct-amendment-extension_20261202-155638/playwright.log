@@ -1,0 +1,42 @@
+
+Running 13 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 01 CT-112 Contract Amendment With Supplement with a contract extension (1 month): create and submit (FA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/01_CT-112 @CT-112
+  -   2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 02 CT-102 Contract Approver approves the amendment with supplement (Review FA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/02_CT-102 @CT-102
+  -   3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 03 CT-103 Committee secretary confirms the FA meeting and the approving authority (Confirm FA Meeting) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/03_CT-103 @CT-103
+  -   4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 04 CT-104 Committee secretary records the approving authority decision (Update FA Result) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/04_CT-104 @CT-104
+  -   5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 05 CT-105 Committee members sign off the amendment decision (Sign Off → Acknowledge) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/05_CT-105 @CT-105
+  -   6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 06 CT-106 Committee chairperson signs off the amendment decision (Chairperson SignOff → Acknowledge) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/06_CT-106 @CT-106
+  -   7 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 07 CT-107 Contract Administrator prepares and submits the supplemental contract letter (Prepare LOA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/07_CT-107 @CT-107
+  -   8 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 08 CT-108 Supplier acknowledges the supplemental contract letter (Ack FA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/08_CT-108 @CT-108
+  -   9 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 09 CT-109 Contract Administrator verifies the supplier acknowledgement (Verify FA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/09_CT-109 @CT-109
+  -  10 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 10 CT-131 Contract Administrator submits the fulfilment details update: supplemental performance bond after an extension (Fulfilment Details Update → Submit) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/10_CT-131 @CT-131
+  -  11 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 11 CT-132 Contract Approver approves the fulfilment details update (Approve) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/11_CT-132 @CT-132
+[15:56:53] ct-amendment-extension/12_CT-110: CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) — role Contract Administrator, login: account of KAT-040
+[15:56:53] ct-amendment-extension/12_CT-110: CT-110: login 000011113333 (account of KAT-040)
+[15:56:57] ct-amendment-extension/12_CT-110: CT-110: Logged in as 000011113333
+[15:57:09] ct-amendment-extension/12_CT-110: CT-110: agency witness filled
+[15:57:10] ct-amendment-extension/12_CT-110: CT-110: supplier witness filled
+[15:57:13] ct-amendment-extension/12_CT-110: CT-110: upload File_pdf_for_testing.pdf via upContractDocumentDlg: no message
+[15:57:15] ct-amendment-extension/12_CT-110: CT-110: upload File_pdf_for_testing.pdf via upAgrSignedPageDlg: no message
+[15:57:17] ct-amendment-extension/12_CT-110: CT-110: upload File_pdf_for_testing.pdf via upStampedPageDlg: no message
+[15:57:18] ct-amendment-extension/12_CT-110: CT-110: selected approver: Shamsul Azri Bin Abu Bakar
+[15:57:18] ct-amendment-extension/12_CT-110: CT-110: picklist hidden state: target [Shamsul Azri Bin Abu Bakar=23924]
+[15:57:20] ct-amendment-extension/12_CT-110: CT-110: SA submit: Supplemental Agreement CT260000000002301 is successfully submitted to Contract Approver.
+[15:57:28] ct-amendment-extension/12_CT-110: Closed the TERKINI announcement
+[15:57:30] ct-amendment-extension/12_CT-110: DB status CT:SA CT260000000002301: 57800 Pending Supplemental  Agreement Approval / Menunggu Kelulusan Perjanjian Tambahan (expected 57800, OK)
+[15:57:34] ct-amendment-extension/12_CT-110: Signed out (SSO logout)
+  ✓  12 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 12 CT-110 Contract Administrator creates and submits the supplemental agreement (Create Draft AC/SA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/12_CT-110 @CT-110 (44.4s)
+[15:57:36] ct-amendment-extension/13_CT-111: BPM task "Review AC/SA" of CT260000000002301 is open (assigned to 690127065209)
+[15:57:39] ct-amendment-extension/13_CT-111: CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) — role Contract Approver, login: officer 690127065209: BPM task "Review AC/SA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[15:57:39] ct-amendment-extension/13_CT-111: CT-111: login 690127065209 (BPM assignee)
+[15:57:42] ct-amendment-extension/13_CT-111: CT-111: Logged in as 690127065209
+[15:57:51] ct-amendment-extension/13_CT-111: CT-111: disclaimer ticked
+[15:57:51] ct-amendment-extension/13_CT-111: CT-111: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[15:57:53] ct-amendment-extension/13_CT-111: CT-111: SA approve: Supplemental Agreement CT260000000002301 is approved.
+[15:58:00] ct-amendment-extension/13_CT-111: DB status CT:SA CT260000000002301: 57600 Supplemental Agreement Completed / Perjanjian Tambahan Selesai (expected 57600, OK)
+[15:58:02] ct-amendment-extension/13_CT-111: Signed out (SSO logout)
+  ✓  13 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-amendment-extension [EN] Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU) › 13 CT-111 Contract Approver approves the supplemental agreement (Review AC/SA) @flow-ct-amendment-extension @module-ct @lang-en @FLOW @ct-amendment-extension/13_CT-111 @CT-111 (27.7s)
+
+  11 skipped
+  2 passed (1.4m)

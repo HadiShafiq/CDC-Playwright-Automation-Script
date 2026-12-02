@@ -1,10 +1,10 @@
 import type { Page } from '@playwright/test';
 import { currentStatus } from '../../core/doc-status';
 import { sitQuery } from '../../core/sit-db';
-import { pageMessages, pfIdle, pfSelect, pressAndConfirm } from '../qt/pf';
+import { clickButton, pageMessages, pfIdle, pfSelect, pressAndConfirm } from '../qt/pf';
 import type { StageCtx } from '../qt/stages';
 import { openTask } from '../qt/tasklist';
-import { DECISION_PDF, dialogUpload, openContractOption, pickToday } from './amendment';
+import { DECISION_PDF, dialogUpload, openContractOption, pickToday, sideMenu } from './amendment';
 
 /*
  * Contract maintenance workflows on a contract version (CT_CONTRACT_VER): FS suspension, FT termination.
@@ -79,16 +79,18 @@ export async function suspendContract(ctx: StageCtx, ct: string): Promise<{ mess
  * A reviewer task on a contract workflow (Review FS / Revise FS …): open the contract's task from My Task, remarks,
  * press `button` (Approve / Revise / Reject / Submit) and answer its dialogs; the status must leave `from`.
  */
-export async function ctTaskAction(ctx: StageCtx, ct: string, wf: string, button: string, from: number, menu?: string, taskDoc?: string): Promise<{ messages: string[] }> {
+export async function ctTaskAction(ctx: StageCtx, ct: string, wf: string, button: string, from: number, menu?: string, taskDoc?: string, taskStatus?: RegExp): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   const before = ctWfStatus(ct, wf);
   if (before !== from) throw new Error(`${ct} ${wf} is at ${before ?? 'none'}, not ${from}: nothing to ${button}`);
   // factoring tasks (Ack RF, Endorse RF) are keyed on the LA number, not the contract (SIT 2026-11-29)
-  await openTask(page, ctx.baseURL, taskDoc ?? ct, log);
+  await openTask(page, ctx.baseURL, taskDoc ?? ct, log, 8, taskStatus);
   await page.getByRole('button', { name: button, exact: true }).first().waitFor({ timeout: 60_000 });
   // the remarks box of some reviews lives on one menu only (Notification Setting: "Notification Settings", SIT 2026-11-29)
-  if (menu) {
-    await page.locator('li.ui-tabmenuitem:visible a', { hasText: menu }).first().click();
+  // (the FU review screen has no Approver Settings menu: remarks sit on Fulfilment Details, SIT 2026-12-02)
+  const tab = page.locator('li.ui-tabmenuitem:visible a', { hasText: menu ?? /^$/ }).first();
+  if (menu && (await tab.count())) {
+    await tab.click();
     await pfIdle(page);
   }
   await remark(page, `${button} (QA automation)`);
@@ -583,4 +585,71 @@ export async function contractOwner(ctx: StageCtx, ct: string, ptj = '24010101')
   const st = await waitLeave(page, ct, 'COM', before);
   if (st !== 59200) throw new Error(`COM submit: ${st ?? 'none'} (expected 59200): ${msgs.join(' | ') || 'no message'}`);
   return { messages: [...msgs, `${ct} COM ${st}`].map(clean) };
+}
+
+/**
+ * CT-241 / CT-247 (Fulfilment Details Update = FU, Contract Administrator): after an extension FA on a contract with a
+ * performance bond, Option → Fulfilment Details Update → Performance Bond: the "Supplemental Contract Performance Bond"
+ * row is prefilled (reference, institution, amount, dates to the new end date) → attach the bond document → Approver
+ * Settings (Shamsul Azri preselected) → remarks → Submit (54050) or Save (draft 54000). A draft (54000) is submitted from
+ * its task. Screen probed 2026-12-02 on CT260000000002301 (FA extension CT-112). SIT transitions: Save → 54000 → Submit
+ * 54050 | Cancel 54300; 54050 → Approve 54200 | Revise 54100 | Reject 54250; 54100 → Submit 54150.
+ */
+export async function updateFulfilmentBond(ctx: StageCtx, ct: string, saveOnly = false): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, 'FU');
+  if (before && [54050, 54100, 54150].includes(before)) throw new Error(`${ct} already has a fulfilment details update in progress (FU ${before})`);
+  const msgs: string[] = [];
+  if (before === 54000) {
+    if (saveOnly) return { messages: [`${ct} FU 54000 (draft already there)`] };
+    await openTask(page, ctx.baseURL, ct, log, 8, /Fulfilment Details/i);
+  } else {
+    await openContractOption(page, ct, 'Fulfilment Details Update', log);
+  }
+  await page.locator('li.ui-tabmenuitem:visible').first().waitFor({ timeout: 60_000 });
+  await sideMenu(page, 'Performance Bond', /performance bond details/i);
+  // the supplemental bond row: its attachment button (paperclip) opens the upload dialog; skip when a file is listed
+  const sup = page.locator('xpath=//*[translate(normalize-space(text()),"abcdefghijklmnopqrstuvwxyz","ABCDEFGHIJKLMNOPQRSTUVWXYZ")="SUPPLEMENTAL CONTRACT PERFORMANCE BOND"]/following::tbody[1]/tr[1]');
+  await sup.waitFor({ timeout: 30_000 });
+  log(`supplemental bond row: ${clean(await sup.innerText())}`);
+  if (!(await sup.locator('a:not(.ui-commandlink):not([class*="ui-selectonemenu"])', { hasText: /\.\w{2,4}|file/i }).count())) {
+    await dialogUpload(page, '', DECISION_PDF, log, sup.locator('button:visible').last());
+  }
+  await sideMenu(page, 'Approver Settings', /approver list/i);
+  await remark(page, 'Fulfilment details update: supplemental performance bond for the contract extension (QA automation)');
+  if (saveOnly) {
+    await clickButton(page, 'Save');
+    msgs.push(...(await pageMessages(page)));
+  } else {
+    msgs.push(...(await pressAndConfirm(page, 'Submit', log)));
+  }
+  log(`FU ${saveOnly ? 'save' : 'submit'}: ${msgs.join(' | ') || 'no message'}`);
+  const target = saveOnly ? 54000 : 54050;
+  let st = ctWfStatus(ct, 'FU');
+  for (let i = 0; i < 24 && st !== target; i++) {
+    await page.waitForTimeout(5000);
+    st = ctWfStatus(ct, 'FU');
+  }
+  if (st !== target) throw new Error(`FU ${saveOnly ? 'save' : 'submit'}: ${st ?? 'none'} (expected ${target}): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} FU ${st}`].map(clean) };
+}
+
+/** CT-248 (FU draft 54000 → Cancel 54300, Contract Administrator): open the draft's task and press Cancel. */
+export async function cancelFulfilmentDraft(ctx: StageCtx, ct: string): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const before = ctWfStatus(ct, 'FU');
+  if (before !== 54000) throw new Error(`${ct} FU is at ${before ?? 'none'}, not the draft 54000`);
+  await openTask(page, ctx.baseURL, ct, log, 8, /Fulfilment Details/i);
+  await page.locator('li.ui-tabmenuitem:visible').first().waitFor({ timeout: 60_000 });
+  const cancel = page.getByRole('button', { name: /^Cancel/ }).filter({ visible: true }).first();
+  if (!(await cancel.count())) {
+    const offered = (await page.locator('button:visible').allInnerTexts()).map((t) => t.trim()).filter(Boolean);
+    throw new Error(`FU draft: no Cancel button; buttons: ${offered.join(' | ')}`);
+  }
+  await sideMenu(page, 'Approver Settings', /approver list/i).catch(() => {});
+  await remark(page, 'Cancel the fulfilment details update draft (QA automation)');
+  const msgs = await pressAndConfirm(page, (await cancel.innerText()).trim(), log);
+  const st = await waitLeave(page, ct, 'FU', 54000);
+  if (st !== 54300) throw new Error(`FU cancel: ${st ?? 'none'} (expected 54300): ${msgs.join(' | ') || 'no message'}`);
+  return { messages: [...msgs, `${ct} FU ${st}`].map(clean) };
 }

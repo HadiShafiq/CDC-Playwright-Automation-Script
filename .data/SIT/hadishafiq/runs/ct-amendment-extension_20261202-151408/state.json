@@ -1,0 +1,388 @@
+{
+  "flowRunId": "ct-amendment-extension_20261202-151408",
+  "flowId": "ct-amendment-extension",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T15:14:08+08:00",
+  "updatedAt": "2026-12-02T15:20:01+08:00",
+  "from": null,
+  "to": "CT-109",
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-112": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_151409",
+          "startedAt": "2026-12-02T15:14:15+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\01_CT-112\\2026-12-02_151409",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-12-02T15:14:55+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment With Supplementary Contract CT260000000002301 is saved."
+            },
+            {
+              "severity": "info",
+              "text": "Amendment With Supplementary Contract CT260000000002301 is successfully submitted to Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FA_SUBMITTED",
+      "db": {
+        "kind": "CT:FA",
+        "docNo": "CT260000000002301",
+        "expected": 51050,
+        "statusId": 51050,
+        "en": "Pending Amendment With Supplemental Approval",
+        "bm": "Menunggu Kelulusan Pindaan Dengan Kontrak Tambahan",
+        "at": "2026-12-02 15:14:48",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:14:55+08:00"
+      }
+    },
+    "CT-102": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_151409",
+          "startedAt": "2026-12-02T15:14:59+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\02_CT-102\\2026-12-02_151409",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": 51050
+          },
+          "endedAt": "2026-12-02T15:15:24+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment With Supplementary Contract CT260000000002301 is approved and sent to the Desk Officer of the Quotation Committee / Procurement Board for the preparation of the meeting."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review FA\" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "FA_APPROVED",
+      "db": {
+        "kind": "CT:FA",
+        "docNo": "CT260000000002301",
+        "expected": 51200,
+        "statusId": 51200,
+        "en": "Pending Meeting Confirmation",
+        "bm": "Menunggu Pengesahan Mesyuarat",
+        "at": "2026-12-02 15:15:14",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:15:24+08:00"
+      }
+    },
+    "CT-103": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_151409",
+          "startedAt": "2026-12-02T15:15:27+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\03_CT-103\\2026-12-02_151409",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": 51200
+          },
+          "endedAt": "2026-12-02T15:15:36+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "SIT keeps ending the 881204115188 session right after login"
+        },
+        {
+          "runId": "2026-12-02_151642",
+          "startedAt": "2026-12-02T15:16:48+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\03_CT-103\\2026-12-02_151642",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": 51200
+          },
+          "selfHeal": "the SIT DB still shows CT260000000002301 at 51200 Pending Meeting Confirmation, as before the attempt",
+          "endedAt": "2026-12-02T15:17:17+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment With Supplementary Contract CT260000000002301 is saved."
+            },
+            {
+              "severity": "info",
+              "text": "Approving Authority Information for Supplementary Contract Amendment With CT260000000002301 has been updated."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 881204115188: BPM task \"Confirm FA Meeting\" of CT260000000002301 is ASSIGNED to 881204115188 (SIT WFTASK)",
+      "checkpoint": "FA_MEETING_CONFIRMED",
+      "db": {
+        "kind": "CT:FA",
+        "docNo": "CT260000000002301",
+        "expected": 51250,
+        "statusId": 51250,
+        "en": "Pending Decision by the Approving Authority at the Ministry / Jabatan Level",
+        "bm": "Menunggu Keputusan Pihak Berkuasa Melulus di Peringkat Kementerian / Jabatan",
+        "at": "2026-12-02 15:17:10",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:17:17+08:00"
+      }
+    },
+    "CT-104": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_151642",
+          "startedAt": "2026-12-02T15:17:22+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\04_CT-104\\2026-12-02_151642",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": 51250
+          },
+          "endedAt": "2026-12-02T15:17:42+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment With Supplementary Contract CT260000000002301 is saved."
+            },
+            {
+              "severity": "info",
+              "text": "The decision of Approving Authorities at the Ministry / Jabatan Level for Amendment With Supplemental Contract CT260000000002301 has been updated."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 881204115188: BPM task \"Update FA Result\" of CT260000000002301 is ASSIGNED to 881204115188 (SIT WFTASK)",
+      "checkpoint": "FA_RESULT_UPDATED",
+      "db": {
+        "kind": "CT:FA",
+        "docNo": "CT260000000002301",
+        "expected": 51300,
+        "statusId": 51300,
+        "en": "Pending Verification",
+        "bm": "Menunggu Pengesahan",
+        "at": "2026-12-02 15:17:35",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:17:42+08:00"
+      }
+    },
+    "CT-105": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_151642",
+          "startedAt": "2026-12-02T15:17:44+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\05_CT-105\\2026-12-02_151642",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": 51300
+          },
+          "endedAt": "2026-12-02T15:18:20+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment With Supplementary Contract CT260000000002301 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "FA_SIGNED_OFF",
+      "db": {
+        "kind": "CT:FA",
+        "docNo": "CT260000000002301",
+        "expected": 51320,
+        "statusId": 51320,
+        "en": "Pending Chairperson Sign Off",
+        "bm": "Menunggu Pengesahan Pengerusi",
+        "at": "2026-12-02 15:18:13",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:18:20+08:00"
+      }
+    },
+    "CT-106": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_151642",
+          "startedAt": "2026-12-02T15:18:23+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\06_CT-106\\2026-12-02_151642",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": 51320
+          },
+          "endedAt": "2026-12-02T15:18:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment With Supplementary Contract CT260000000002301 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 711105085487: BPM task \"Chairperson SignOff\" of CT260000000002301 is ASSIGNED to 711105085487 (SIT WFTASK)",
+      "checkpoint": "FA_CHAIR_SIGNED_OFF",
+      "db": {
+        "kind": "CT:FA",
+        "docNo": "CT260000000002301",
+        "expected": 51400,
+        "statusId": 51400,
+        "en": "Pending Supplemental Contract Letter Submission",
+        "bm": "Menunggu Penyerahan Surat Berkaitan Kontrak Tambahan",
+        "at": "2026-12-02 15:18:35",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:18:41+08:00"
+      }
+    },
+    "CT-107": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_151642",
+          "startedAt": "2026-12-02T15:18:43+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\07_CT-107\\2026-12-02_151642",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": 51400
+          },
+          "endedAt": "2026-12-02T15:19:14+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplemental Contract Letter CT260000000002301 is saved."
+            },
+            {
+              "severity": "info",
+              "text": "Supplemental Contract Letter CT260000000002301 is successfully submitted for acknowledgment."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FA_LETTER_SUBMITTED",
+      "db": {
+        "kind": "CT:FA",
+        "docNo": "CT260000000002301",
+        "expected": 51450,
+        "statusId": 51450,
+        "en": "Pending Supplemental Contract Letter Acknowledgement",
+        "bm": "Menunggu Pengesahan Surat Berkaitan Kontrak Tambahan",
+        "at": "2026-12-02 15:19:08",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:19:14+08:00"
+      }
+    },
+    "CT-108": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_151642",
+          "startedAt": "2026-12-02T15:19:16+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\08_CT-108\\2026-12-02_151642",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": 51450
+          },
+          "endedAt": "2026-12-02T15:19:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplemental Contract Letter CT260000000002301 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "FA_LETTER_ACKNOWLEDGED",
+      "db": {
+        "kind": "CT:FA",
+        "docNo": "CT260000000002301",
+        "expected": 51500,
+        "statusId": 51500,
+        "en": "Pending Verification Acknowledgement of Supplemental Contract Letter",
+        "bm": "Menunggu Pengesahan Penerimaan Surat Berkaitan Kontrak Tambahan",
+        "at": "2026-12-02 15:19:34",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:19:41+08:00"
+      }
+    },
+    "CT-109": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_151642",
+          "startedAt": "2026-12-02T15:19:42+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\09_CT-109\\2026-12-02_151642",
+          "dbBefore": {
+            "kind": "CT:FA",
+            "docNo": "CT260000000002301",
+            "statusId": 51500
+          },
+          "endedAt": "2026-12-02T15:20:01+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplemental Contract Letter CT260000000002301 is completed."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FA_COMPLETED",
+      "db": {
+        "kind": "CT:FA",
+        "docNo": "CT260000000002301",
+        "expected": 51700,
+        "statusId": 51700,
+        "en": "Supplemental Contract Letter Completed",
+        "bm": "Surat Berkaitan Kontrak Tambahan Telah Lengkap",
+        "at": "2026-12-02 15:19:53",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:20:01+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

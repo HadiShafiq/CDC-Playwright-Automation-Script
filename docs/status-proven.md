@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-02T13:52:00+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 114 of our documents, 429 simulations. Do not edit by hand.
+Generated 2026-12-02T16:07:58+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 114 of our documents, 429 simulations. Do not edit by hand.
 
-**Proven: 590/804 (73.4%)** = 218 real runs + 372 simulated.
+**Proven: 597/804 (74.3%)** = 228 real runs + 369 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
-| CT | 210 | 103 | 94 | 0 | 7 | 0 | 6 | 0 |
+| CT | 210 | 113 | 91 | 0 | 0 | 0 | 6 | 0 |
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | SC | 308 | 66 | 139 | 0 | 48 | 13 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 218 | 372 | 0 | 84 | 19 | 106 | 5 |
+| **All** | 804 | 228 | 369 | 0 | 77 | 19 | 106 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -122,25 +122,25 @@ Generated 2026-12-02T13:52:00+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CRA | 97050 | Pending Contract Admin Administrative Approval | CANNOT_NEVER_USED |  |
 | CRA | 97100 | Pending Contract Admin Administrative Revision | CANNOT_NEVER_USED |  |
 | CRA | 97150 | Pending Contract Admin Administrative Revision  Approval | CANNOT_NEVER_USED |  |
-| FA | 51000 | Pending Amendment With Supplemental Submission | SIMULATED | CT260000000002328 |
-| FA | 51050 | Pending Amendment With Supplemental Approval | RUN | CT260000000002328 |
+| FA | 51000 | Pending Amendment With Supplemental Submission | RUN | CT260000000002301 |
+| FA | 51050 | Pending Amendment With Supplemental Approval | RUN | CT260000000002301 |
 | FA | 51100 | Pending Amendment With Supplemental Revision | SIMULATED | CT260000000002328 |
 | FA | 51150 | Pending Amendment With Supplemental Revision Approval | SIMULATED | CT260000000002328 |
-| FA | 51200 | Pending Meeting Confirmation | RUN | CT260000000002328 |
+| FA | 51200 | Pending Meeting Confirmation | RUN | CT260000000002301 |
 | FA | 51210 | Pending Meeting Confirmation Revision | SIMULATED | CT260000000002328 |
-| FA | 51250 | Pending Decision by the Approving Authority at the Ministry / Jabatan Level | RUN | CT260000000002328 |
+| FA | 51250 | Pending Decision by the Approving Authority at the Ministry / Jabatan Level | RUN | CT260000000002301 |
 | FA | 51260 | Pending Decision by the Approving Authority at the Ministry / Jabatan Level Revision | SIMULATED | CT260000000002328 |
-| FA | 51300 | Pending Verification | RUN | CT260000000002328 |
-| FA | 51320 | Pending Chairperson Sign Off | RUN | CT260000000002328 |
-| FA | 51400 | Pending Supplemental Contract Letter Submission | RUN | CT260000000002328 |
+| FA | 51300 | Pending Verification | RUN | CT260000000002301 |
+| FA | 51320 | Pending Chairperson Sign Off | RUN | CT260000000002301 |
+| FA | 51400 | Pending Supplemental Contract Letter Submission | RUN | CT260000000002301 |
 | FA | 51405 | Pending Supplemental Contract Letter Approval | SIMULATED | CT260000000002328 |
 | FA | 51410 | Pending Supplemental Contract Letter Revision | SIMULATED | CT260000000002328 |
 | FA | 51420 | Pending Supplemental Contract Letter Revision Approval | SIMULATED | CT260000000002328 |
-| FA | 51450 | Pending Supplemental Contract Letter Acknowledgement | RUN | CT260000000002328 |
-| FA | 51500 | Pending Verification Acknowledgement of Supplemental Contract Letter | RUN | CT260000000002328 |
+| FA | 51450 | Pending Supplemental Contract Letter Acknowledgement | RUN | CT260000000002301 |
+| FA | 51500 | Pending Verification Acknowledgement of Supplemental Contract Letter | RUN | CT260000000002301 |
 | FA | 51600 | Amendment With Supplemental Contract Rejected | SIMULATED | CT260000000002328 |
 | FA | 51650 | Amendment With Supplemental Contract Cancelled | SIMULATED | CT260000000002328 |
-| FA | 51700 | Supplemental Contract Letter Completed | RUN | CT260000000002328 |
+| FA | 51700 | Supplemental Contract Letter Completed | RUN | CT260000000002301 |
 | FA | 51750 | Supplemental Contract Letter Rejected | SIMULATED | CT260000000002328 |
 | FA | 51800 | Pending Decision by the Approving Authority at the Ministry of Finance Level | SIMULATED | CT260000000002328 |
 | FA | 51850 | Pending Cancellation Acknowledgement Amendment With Supplemental Contract | SIMULATED | CT260000000002328 |
@@ -176,13 +176,13 @@ Generated 2026-12-02T13:52:00+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FT | 52250 | Contract Termination Completed | RUN | CT260000000002293 |
 | FT | 52350 | Contract Termination Cancelled | SIMULATED | CT260000000002293 |
 | FT | 52400 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002293 |
-| FU | 54000 | Pending Fulfilment Details Submission | OPEN_NO_FLOW |  |
-| FU | 54050 | Pending Fulfilment Details Approval | OPEN_NO_FLOW |  |
-| FU | 54100 | Pending Fulfilment Details Revision | OPEN_NO_FLOW |  |
-| FU | 54150 | Pending Fulfilment Details Revision Approval | OPEN_NO_FLOW |  |
-| FU | 54200 | Fulfilment Details Approved | OPEN_NO_FLOW |  |
-| FU | 54250 | Fulfilment Details Rejected | OPEN_NO_FLOW |  |
-| FU | 54300 | Fulfilment Details Cancelled | OPEN_NO_FLOW |  |
+| FU | 54000 | Pending Fulfilment Details Submission | RUN | CT260000000002301 |
+| FU | 54050 | Pending Fulfilment Details Approval | RUN | CT260000000002301 |
+| FU | 54100 | Pending Fulfilment Details Revision | RUN | CT260000000002301 |
+| FU | 54150 | Pending Fulfilment Details Revision Approval | RUN | CT260000000002301 |
+| FU | 54200 | Fulfilment Details Approved | RUN | CT260000000002301 |
+| FU | 54250 | Fulfilment Details Rejected | RUN | CT260000000002301 |
+| FU | 54300 | Fulfilment Details Cancelled | RUN | CT260000000002301 |
 | FW | 54500 | Pending Amendment Without Supplemental Submission | SIMULATED | CT260000000002301 |
 | FW | 54550 | Pending Amendment Without Supplemental Approval | RUN | CT260000000002301 |
 | FW | 54600 | Pending Amendment Without Supplemental Revision | RUN | CT260000000002301 |
@@ -245,10 +245,10 @@ Generated 2026-12-02T13:52:00+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SA | 57300 | Pending Final Supplemental Agreement Approval | SIMULATED | CT260000000002328 |
 | SA | 57350 | Pending Final Supplemental Agreement Revision | SIMULATED | CT260000000002328 |
 | SA | 57400 | Pending Final Supplemental Agreement Revision Approval | SIMULATED | CT260000000002328 |
-| SA | 57600 | Supplemental Agreement Completed | SIMULATED | CT260000000002328 |
+| SA | 57600 | Supplemental Agreement Completed | RUN | CT260000000002301 |
 | SA | 57700 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002328 |
-| SA | 57750 | Pending Supplemental Agreement Creation | RUN | CT260000000002328 |
-| SA | 57800 | Pending Supplemental  Agreement Approval | SIMULATED | CT260000000002328 |
+| SA | 57750 | Pending Supplemental Agreement Creation | RUN | CT260000000002301 |
+| SA | 57800 | Pending Supplemental  Agreement Approval | RUN | CT260000000002301 |
 | SA | 57850 | Pending Supplemental Agreement Revision | SIMULATED | CT260000000002328 |
 | SA | 57900 | Pending Supplemental Agreement Revision Approval | SIMULATED | CT260000000002328 |
 | SA | 57950 | Pending Draft Supplemental Agreement Creation Cancelled | SIMULATED | CT260000000002328 |
@@ -552,11 +552,11 @@ Generated 2026-12-02T13:52:00+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FEC | 62155 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | FEC | 62157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
 | FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | SIMULATED | QT260000000004524 |
-| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004240 |
+| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004275 |
 | LA | 62501 | Pending Letter Of Acceptance Approval | SIMULATED | LA260000000004238 |
 | LA | 62502 | Pending Letter of Acceptance Revision | SIMULATED | LA260000000004238 |
 | LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
-| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004227 |
+| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
 | LA | 62506 | Letter of Acceptance Completed | RUN | LA260000000004226 |
 | LA | 62507 | Letter of Acceptance Rejected | SIMULATED | LA260000000004238 |
 | LA | 62508 | Pending Letter of Acceptance Revision Approval | SIMULATED | LA260000000004238 |

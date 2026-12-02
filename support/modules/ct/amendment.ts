@@ -87,7 +87,10 @@ export interface FaOptions {
  */
 export async function createFa(ctx: StageCtx, ct: string, o: FaOptions = {}): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
-  const before = faStatus(ct);
+  // a finished amendment (completed / rejected / cancelled) allows the next one (2026-12-02: FU needs an extension FA)
+  const finished = [51600, 51650, 51700, 51750, 51900, 51960, 51961, 51970, 51971];
+  let before = faStatus(ct);
+  if (before && finished.includes(before)) before = undefined;
   if (before && before !== 51000) throw new Error(`${ct} already has an amendment at FA ${before}: not creating another`);
   // Save leaves the form for an acknowledgement page and creates the draft (51000) with the BPM task "Submit FA" for the
   // Contract Administrator (SIT 2026-11-28): Submit happens from the task. A draft from an earlier attempt is reused.
@@ -111,7 +114,7 @@ export async function createFa(ctx: StageCtx, ct: string, o: FaOptions = {}): Pr
  * Side menu of the contract form (Fulfilment Details / Amendment Detail / Approver Settings and Checklist): tab-menu
  * items whose active class does not change (openTab reported "did not open", SIT 2026-11-28) → click, wait for a text.
  */
-async function sideMenu(page: Page, label: string, expectText: RegExp) {
+export async function sideMenu(page: Page, label: string, expectText: RegExp) {
   await page.locator('li.ui-tabmenuitem:visible a', { hasText: new RegExp(`^\\s*${label}\\s*$`) }).first().click();
   await pfIdle(page);
   await page.getByText(expectText).first().waitFor({ timeout: 30_000 });
@@ -125,11 +128,31 @@ async function fillAndSave(ctx: StageCtx, ct: string, o: FaOptions): Promise<str
   await page.locator('xpath=//a[.//span[normalize-space()="Amendment Detail"]] | //li[contains(@class,"ui-tabmenuitem")][normalize-space()="Amendment Detail"]').first().waitFor({ timeout: 60_000 });
   await openTab(page, 'Amendment Detail');
   await page.locator('input[id$="txtfrno"]').first().waitFor({ timeout: 30_000 });
+  if (process.env.QA_FA_PROBE === '1') {
+    // exploration: the amendment types and the fields each one opens (2026-12-02, FU = after an extension FA)
+    const dump = async (what: string) => log(`${what}: ${JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('input:not([type=hidden]), select, textarea, .ui-chkbox')]
+      .filter((e) => (e as HTMLElement).offsetParent)
+      .map((e) => `${e.id || e.className.toString().slice(0, 20)}=${((e.closest('tr') as HTMLElement | null)?.innerText ?? '').replace(/\s+/g, ' ').trim().slice(0, 70)}`)))}`);
+    await dump('Amendment Detail before');
+    const ext = o.types?.[0];
+    if (ext) { await tick(page, ext); await dump(`after ticking ${ext}`); }
+    await page.screenshot({ path: 'test-results/fa-probe.png', fullPage: true });
+    throw new Error('FA probe (diagnosis stop: nothing saved)');
+  }
   for (const t of o.types ?? ['Change of clause']) await tick(page, t);
+  if (o.types?.includes('Change contract extension')) {
+    // Extension Period: Months/Days; start and end dates are calculated by the screen (SIT probe 2026-12-02)
+    const months = page.locator('input[id$="extendMonthsId"]').first();
+    await months.waitFor({ timeout: 30_000 });
+    await months.fill('1');
+    await months.blur();
+    await pfIdle(page);
+    log(`extension 1 month: ${await page.locator('input[id$="extStartDate"]').first().inputValue()} → ${await page.locator('input[id$="extEndDate"]').first().inputValue()}`);
+  }
   const ref = page.locator('input[id$="txtfrno"]').first();
   if (!(await ref.inputValue()).trim()) await ref.fill(`QA/FA/${ct.slice(-6)}`);
   const desc = page.locator('textarea[id$="txtdesc"]').first();
-  if (!/QA automation/.test(await desc.inputValue())) await desc.fill(`Amendment with supplement: change of clause (QA automation) ${ct}`);
+  if (!/QA automation/.test(await desc.inputValue())) await desc.fill(`Amendment with supplement: ${(o.types ?? ['change of clause']).join(', ').toLowerCase()} (QA automation) ${ct}`);
   // approving authority: Committee Type (ticked by default) → Quotation Committee (QQC) → secretary
   await tick(page, 'Committee Type');
   if (!(await page.locator('input[type=radio][id$="committeeType:0"]').isChecked())) {
@@ -504,6 +527,33 @@ export async function createSa(ctx: StageCtx, ct: string, approver = 'Shamsul Az
   if (before !== 57750) throw new Error(`${ct} SA is at ${before}, not 57750 Pending Supplemental Agreement Creation`);
   await openTask(page, ctx.baseURL, ct, log);
   await page.locator('li.ui-tabmenuitem:visible').first().waitFor({ timeout: 60_000 });
+  if (process.env.QA_SA_PROBE === '1') {
+    // exploration (2026-12-02): where the Fulfilment Details update (FU) starts after an extension FA on a bonded contract
+    log(`SA side menu: ${(await page.locator('li.ui-tabmenuitem:visible').allInnerTexts()).map((t) => t.trim()).join(' | ')}`);
+    log(`SA buttons: ${(await page.locator('button:visible').allInnerTexts()).map((t) => t.trim()).filter(Boolean).join(' | ')}`);
+    await page.screenshot({ path: 'test-results/sa-probe-1.png', fullPage: true });
+    const fd = page.locator('li.ui-tabmenuitem:visible a', { hasText: /Fulfilment Details/ }).first();
+    if (await fd.count()) {
+      await fd.click();
+      await pfIdle(page);
+      log(`FD tab buttons: ${(await page.locator('button:visible, a.ui-commandlink:visible').allInnerTexts()).map((t) => t.trim()).filter(Boolean).join(' | ')}`);
+      await page.screenshot({ path: 'test-results/sa-probe-2.png', fullPage: true });
+    }
+    await page.goto(`${ctx.baseURL}/web/epapp/my-application`).catch(() => {});
+    await pfIdle(page);
+    await openContractOption(page, ct, 'Fulfilment Details Update', log);
+    await page.locator('li.ui-tabmenuitem:visible').first().waitFor({ timeout: 60_000 }).catch(() => {});
+    await pfIdle(page);
+    log(`FU side menu: ${(await page.locator('li.ui-tabmenuitem:visible').allInnerTexts()).map((t) => t.trim()).join(' | ')}`);
+    log(`FU buttons: ${(await page.locator('button:visible').allInnerTexts()).map((t) => t.trim()).filter(Boolean).join(' | ')}`);
+    await page.screenshot({ path: 'test-results/fu-probe.png', fullPage: true });
+    await sideMenu(page, 'Performance Bond', /performance bond/i);
+    await pfIdle(page);
+    await page.screenshot({ path: 'test-results/fu-probe-pb.png', fullPage: true });
+    await sideMenu(page, 'Approver Settings', /approver/i);
+    await page.screenshot({ path: 'test-results/fu-probe-ap.png', fullPage: true });
+    throw new Error('SA/FU probe (diagnosis stop: nothing saved)');
+  }
   // agency witness (KAT-042: Witness Add → name / IC / designation in AgWitnessTable row 1)
   await sideMenu(page, 'Supplemental Agreement Signer Information', /^agency signing details$/i);
   const witnessRow = page.locator('tbody[id$="AgWitnessTable_data"] > tr').first();

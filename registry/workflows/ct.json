@@ -570,6 +570,317 @@
         }
       }
     },
+    "CT-112": {
+      "title": "Contract Amendment With Supplement with a contract extension (1 month): create and submit (FA)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/amendment.ts createFa types [Change contract extension] — Extension Period fields probed on SIT 2026-12-02 (CT260000000002328)",
+      "instructions": "As CT-101, amendment type Change contract extension, Extension Period 1 month (start/end dates calculated by the screen). SIT: every contract with an FU (Fulfilment Details update, 54000..54300) had an extension FA.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FA_SUBMITTED",
+        "description": "FA at 51050 Pending Amendment With Supplemental Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: CT260000000002328 FA 51000 → 51050 (run ct-amendment-extension_20261202-150513, extension 1 month 2027-11-28 → 2027-12-27) and CT260000000002301 (bond) → 51700",
+        "db": {
+          "kind": "CT:FA",
+          "statusId": 51050,
+          "en": "Pending Amendment With Supplemental Approval",
+          "bm": "Menunggu Kelulusan Pindaan Dengan Kontrak Tambahan",
+          "evidence": "CT260000000001864 2026-09-23 10:36:19"
+        }
+      }
+    },
+    "CT-131": {
+      "title": "Contract Administrator submits the fulfilment details update: supplemental performance bond after an extension (Fulfilment Details Update → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts updateFulfilmentBond — screen probed 2026-12-02 (CT260000000002301)",
+      "instructions": "Contract Maintenance → contract → Option → Fulfilment Details Update → Performance Bond: Supplemental Contract Performance Bond row (prefilled) → attach the bond document → Approver Settings → remarks → Submit. Needs a contract with a performance bond and a completed extension FA (CT-112 … CT-109).",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FU_SUBMITTED",
+        "description": "FU at 54050 Pending Fulfilment Details Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: CT260000000002301 FU → 54050 \"Fulfilment Details Update CT260000000002301 is successfully submitted to Contract Approver.\" (runs ct-fu-reject_20261202-154538, ct-fu-revise)",
+        "db": {
+          "kind": "CT:FU",
+          "statusId": 54050,
+          "en": "Pending Fulfilment Details Approval",
+          "bm": "Menunggu Kelulusan Maklumat Pemenuhan",
+          "evidence": "FU path on SIT (ct_workflow_status doc_type FU, 2026-12-02): Save 54000 → Submit 54050 | Cancel 54300; 54050 → Approve 54200 | Revise 54100 | Reject 54250; 54100 → Submit 54150 → Approve 54200. Reference CT260000000000850 (54000 → 54050 → 54200)"
+        }
+      }
+    },
+    "CT-132": {
+      "title": "Contract Approver approves the fulfilment details update (Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction FU — screen probed 2026-12-02 (CT260000000002301)",
+      "instructions": "My Task → the contract (Fulfilment Details Update) → Approver Settings remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FU_APPROVED",
+        "description": "FU at 54200 Fulfilment Details Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "not yet run on its own (54050 → 54200 direct); same screen and button as CT-135 (verified 2026-12-02)",
+        "db": {
+          "kind": "CT:FU",
+          "statusId": 54200,
+          "en": "Fulfilment Details Approved",
+          "bm": "Maklumat Pemenuhan Diluluskan",
+          "evidence": "FU path on SIT (ct_workflow_status doc_type FU, 2026-12-02): Save 54000 → Submit 54050 | Cancel 54300; 54050 → Approve 54200 | Revise 54100 | Reject 54250; 54100 → Submit 54150 → Approve 54200. Reference CT260000000000850 (54000 → 54050 → 54200)"
+        }
+      },
+      "bpmTask": "Review FA"
+    },
+    "CT-133": {
+      "title": "Contract Approver sends the fulfilment details update back for revision (Revise)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction FU — screen probed 2026-12-02 (CT260000000002301)",
+      "instructions": "My Task → the contract → remarks → Revise.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FU_REVISE",
+        "description": "FU at 54100 Pending Fulfilment Details Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: CT260000000002301 FU 54050 → 54100 15:55:09 (run ct-fu-revise)",
+        "db": {
+          "kind": "CT:FU",
+          "statusId": 54100,
+          "en": "Pending Fulfilment Details Revision",
+          "bm": "Menunggu Kaji Semula Maklumat Pemenuhan",
+          "evidence": "FU path on SIT (ct_workflow_status doc_type FU, 2026-12-02): Save 54000 → Submit 54050 | Cancel 54300; 54050 → Approve 54200 | Revise 54100 | Reject 54250; 54100 → Submit 54150 → Approve 54200. Reference CT260000000000850 (54000 → 54050 → 54200)"
+        }
+      },
+      "bpmTask": "Review FA"
+    },
+    "CT-134": {
+      "title": "Contract Administrator resubmits the revised fulfilment details update (Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction FU — screen probed 2026-12-02 (CT260000000002301)",
+      "instructions": "My Task → the contract (revision task) → remarks → Submit.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FU_RESUBMITTED",
+        "description": "FU at 54150 Pending Fulfilment Details Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: CT260000000002301 FU 54100 → 54150 15:55:39 (run ct-fu-revise)",
+        "db": {
+          "kind": "CT:FU",
+          "statusId": 54150,
+          "en": "Pending Fulfilment Details Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Maklumat Pemenuhan",
+          "evidence": "FU path on SIT (ct_workflow_status doc_type FU, 2026-12-02): Save 54000 → Submit 54050 | Cancel 54300; 54050 → Approve 54200 | Revise 54100 | Reject 54250; 54100 → Submit 54150 → Approve 54200. Reference CT260000000000850 (54000 → 54050 → 54200)"
+        }
+      }
+    },
+    "CT-135": {
+      "title": "Contract Approver approves the revised fulfilment details update (Approve)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction FU — screen probed 2026-12-02 (CT260000000002301)",
+      "instructions": "My Task → the contract → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FU_REVISED_APPROVED",
+        "description": "FU at 54200 Fulfilment Details Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: CT260000000002301 FU 54150 → 54200 15:56:17 (run ct-fu-revise)",
+        "db": {
+          "kind": "CT:FU",
+          "statusId": 54200,
+          "en": "Fulfilment Details Approved",
+          "bm": "Maklumat Pemenuhan Diluluskan",
+          "evidence": "FU path on SIT (ct_workflow_status doc_type FU, 2026-12-02): Save 54000 → Submit 54050 | Cancel 54300; 54050 → Approve 54200 | Revise 54100 | Reject 54250; 54100 → Submit 54150 → Approve 54200. Reference CT260000000000850 (54000 → 54050 → 54200)"
+        }
+      },
+      "bpmTask": "Review FA"
+    },
+    "CT-136": {
+      "title": "Contract Approver rejects the fulfilment details update (Reject)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts ctTaskAction FU — screen probed 2026-12-02 (CT260000000002301)",
+      "instructions": "My Task → the contract → remarks → Reject.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FU_REJECTED",
+        "description": "FU at 54250 Fulfilment Details Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: CT260000000002301 FU 54050 → 54250 15:53:39 (run ct-fu-reject_20261202-154538; review screen has no Approver Settings menu)",
+        "db": {
+          "kind": "CT:FU",
+          "statusId": 54250,
+          "en": "Fulfilment Details Rejected",
+          "bm": "Maklumat Pemenuhan Ditolak",
+          "evidence": "FU path on SIT (ct_workflow_status doc_type FU, 2026-12-02): Save 54000 → Submit 54050 | Cancel 54300; 54050 → Approve 54200 | Revise 54100 | Reject 54250; 54100 → Submit 54150 → Approve 54200. Reference CT260000000000850 (54000 → 54050 → 54200)"
+        }
+      },
+      "bpmTask": "Review FA"
+    },
+    "CT-137": {
+      "title": "Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts updateFulfilmentBond(saveOnly) — screen probed 2026-12-02 (CT260000000002301)",
+      "instructions": "As CT-131 but Save instead of Submit (draft 54000 with a task for the Contract Administrator).",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FU_DRAFT",
+        "description": "FU at 54000 Pending Fulfilment Details Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: CT260000000002301 FU 54000 15:44:23 (run ct-fu-draft-cancel_20261202-154313)",
+        "db": {
+          "kind": "CT:FU",
+          "statusId": 54000,
+          "en": "Pending Fulfilment Details Submission",
+          "bm": "Menunggu Penyerahan Maklumat Pemenuhan",
+          "evidence": "FU path on SIT (ct_workflow_status doc_type FU, 2026-12-02): Save 54000 → Submit 54050 | Cancel 54300; 54050 → Approve 54200 | Revise 54100 | Reject 54250; 54100 → Submit 54150 → Approve 54200. Reference CT260000000000850 (54000 → 54050 → 54200)"
+        }
+      }
+    },
+    "CT-138": {
+      "title": "Contract Administrator cancels the fulfilment details update draft (Cancel)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/maintenance.ts cancelFulfilmentDraft — screen probed 2026-12-02 (CT260000000002301)",
+      "instructions": "My Task → the FU draft → Cancel.",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "FU_CANCELLED",
+        "description": "FU at 54300 Fulfilment Details Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: CT260000000002301 FU 54000 → 54300 15:45:23 (run ct-fu-draft-cancel)",
+        "db": {
+          "kind": "CT:FU",
+          "statusId": 54300,
+          "en": "Fulfilment Details Cancelled",
+          "bm": "Maklumat Pemenuhan Dibatalkan",
+          "evidence": "FU path on SIT (ct_workflow_status doc_type FU, 2026-12-02): Save 54000 → Submit 54050 | Cancel 54300; 54050 → Approve 54200 | Revise 54100 | Reject 54250; 54100 → Submit 54150 → Approve 54200. Reference CT260000000000850 (54000 → 54050 → 54200)"
+        }
+      }
+    },
     "CT-201": {
       "title": "Contract Administrator suspends part of the contract (Suspend Contract → submit)",
       "role": "Contract Administrator",
@@ -3550,6 +3861,63 @@
         "CT-109",
         "CT-110",
         "CT-111"
+      ]
+    },
+    {
+      "id": "ct-amendment-extension",
+      "submodule": "amendment",
+      "title": "Contract amendment with supplement with a contract extension (FA) to supplemental agreement completed; then the Fulfilment Details update (FU)",
+      "verification": "unverified",
+      "notes": "2026-12-02: FU (Fulfilment Details Update) appears on SIT after an extension FA on a contract WITH a performance bond (CT260000000000850/895/856; our CT260000000002328 has no bond → no FU). Use CT260000000002301 (bond). FU before the supplemental agreement (SIT order: SA 57750 → FU → SA 57800). VERIFIED 2026-12-02 in parts on CT260000000002301: CT-112..CT-109 (run ct-amendment-extension_20261202-151353), FU via the ct-fu-* flows, CT-110/111 (SA 57600). CT-132 not yet run in this flow.",
+      "steps": [
+        "CT-112",
+        "CT-102",
+        "CT-103",
+        "CT-104",
+        "CT-105",
+        "CT-106",
+        "CT-107",
+        "CT-108",
+        "CT-109",
+        "CT-131",
+        "CT-132",
+        "CT-110",
+        "CT-111"
+      ]
+    },
+    {
+      "id": "ct-fu-revise",
+      "submodule": "amendment",
+      "title": "Fulfilment details update: submit → revise → resubmit → approve (54050 → 54100 → 54150 → 54200)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-12-02: CT260000000002301 (bonded contract, extension FA CT-112). Needs a bonded contract with a completed extension FA (run ct-amendment-extension --to CT-109 first, or after it).",
+      "steps": [
+        "CT-131",
+        "CT-133",
+        "CT-134",
+        "CT-135"
+      ]
+    },
+    {
+      "id": "ct-fu-reject",
+      "submodule": "amendment",
+      "title": "Fulfilment details update: submit → reject (54250)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-12-02: CT260000000002301 (bonded contract, extension FA CT-112). Needs a bonded contract with a completed extension FA (run ct-amendment-extension --to CT-109 first, or after it).",
+      "steps": [
+        "CT-131",
+        "CT-136"
+      ]
+    },
+    {
+      "id": "ct-fu-draft-cancel",
+      "submodule": "amendment",
+      "title": "Fulfilment details update: draft → cancel (54000 → 54300)",
+      "verification": "execution",
+      "notes": "VERIFIED on SIT 2026-12-02: CT260000000002301 (bonded contract, extension FA CT-112). Needs a bonded contract with a completed extension FA (run ct-amendment-extension --to CT-109 first, or after it).",
+      "steps": [
+        "CT-137",
+        "CT-138"
       ]
     },
     {

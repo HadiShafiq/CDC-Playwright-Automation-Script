@@ -1,0 +1,121 @@
+
+Running 2 tests using 1 worker
+
+[15:45:44] ct-fu-reject/01_CT-131: CT-131 Contract Administrator submits the fulfilment details update: supplemental performance bond after an extension (Fulfilment Details Update → Submit) — role Contract Administrator, login: account of KAT-040
+[15:45:44] ct-fu-reject/01_CT-131: CT-131: login 000011113333 (account of KAT-040)
+[15:45:48] ct-fu-reject/01_CT-131: CT-131: Logged in as 000011113333
+[15:45:51] ct-fu-reject/01_CT-131: CT-131: CT260000000002301: Contract Maintenance → Fulfilment Details Update
+[15:45:52] ct-fu-reject/01_CT-131: CT-131: supplemental bond row: ACE SYNERGY INSURANCE BERHAD ui-button ui-button
+[15:45:54] ct-fu-reject/01_CT-131: CT-131: upload File_pdf_for_testing.pdf via dialog: no message
+[15:46:03] ct-fu-reject/01_CT-131: CT-131: FU submit: Fulfilment Details Update CT260000000002301 is successfully submitted to Contract Approver.
+[15:46:06] ct-fu-reject/01_CT-131: Closed the TERKINI announcement
+[15:46:07] ct-fu-reject/01_CT-131: DB status CT:FU CT260000000002301: 54050 Pending Fulfilment Details Approval / Menunggu Kelulusan Maklumat Pemenuhan (expected 54050, OK)
+[15:46:08] ct-fu-reject/01_CT-131: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 01 CT-131 Contract Administrator submits the fulfilment details update: supplemental performance bond after an extension (Fulfilment Details Update → Submit) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/01_CT-131 @CT-131 (25.7s)
+[15:46:11] ct-fu-reject/02_CT-136: Assigned officer not found in BPM: several or group BPM tasks are open for CT260000000002301: "Create Draft AC/SA" → 000011113333; "Review FA" → 690127065209
+[15:46:11] ct-fu-reject/02_CT-136: BLOCKED: CT-136 must log in as the officer SIT assigned the task to. Find it in Task Status Search for CT260000000002301, then: npm run qa -- gate --run ct-fu-reject_20261202-154538 --officer CT-136=<login ID>
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 02 CT-136 Contract Approver rejects the fulfilment details update (Reject) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/02_CT-136 @CT-136
+
+  1 skipped
+  1 passed (32.7s)
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 01 CT-131 Contract Administrator submits the fulfilment details update: supplemental performance bond after an extension (Fulfilment Details Update → Submit) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/01_CT-131 @CT-131
+[15:48:11] ct-fu-reject/02_CT-136: BPM task "Review FA" of CT260000000002301 is open (assigned to 690127065209)
+[15:48:12] ct-fu-reject/02_CT-136: CT-136 Contract Approver rejects the fulfilment details update (Reject) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[15:48:13] ct-fu-reject/02_CT-136: CT-136: login 690127065209 (BPM assignee)
+[15:48:18] ct-fu-reject/02_CT-136: CT-136: Logged in as 690127065209
+[15:49:06] ct-fu-reject/02_CT-136: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 02 CT-136 Contract Approver rejects the fulfilment details update (Reject) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/02_CT-136 @CT-136 (56.6s)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 02 CT-136 Contract Approver rejects the fulfilment details update (Reject) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/02_CT-136 @CT-136 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('li.ui-tabmenuitem:visible a').filter({ hasText: 'Approver Settings' }).first()
+
+
+       at ..\support\modules\ct\maintenance.ts:91
+
+      89 |   // the remarks box of some reviews lives on one menu only (Notification Setting: "Notification Settings", SIT 2026-11-29)
+      90 |   if (menu) {
+    > 91 |     await page.locator('li.ui-tabmenuitem:visible a', { hasText: menu }).first().click();
+         |                                                                                  ^
+      92 |     await pfIdle(page);
+      93 |   }
+      94 |   await remark(page, `${button} (QA automation)`);
+        at ctTaskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:91:82)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_154802\flows-en-ct.flow-ct-fu-rej-15276-ment-details-update-Reject--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_154802\flows-en-ct.flow-ct-fu-rej-15276-ment-details-update-Reject--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 02 CT-136 Contract Approver rejects the fulfilment details update (Reject) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/02_CT-136 @CT-136 
+  1 skipped
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 01 CT-131 Contract Administrator submits the fulfilment details update: supplemental performance bond after an extension (Fulfilment Details Update → Submit) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/01_CT-131 @CT-131
+[15:50:13] ct-fu-reject/02_CT-136: SELF-HEAL CT-136: retry once — the SIT DB still shows CT260000000002301 at 54050 Pending Fulfilment Details Approval, as before the attempt
+[15:50:15] ct-fu-reject/02_CT-136: BPM task "Review FA" of CT260000000002301 is open (assigned to 690127065209)
+[15:50:17] ct-fu-reject/02_CT-136: CT-136 Contract Approver rejects the fulfilment details update (Reject) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[15:50:17] ct-fu-reject/02_CT-136: CT-136: login 690127065209 (BPM assignee)
+[15:50:21] ct-fu-reject/02_CT-136: CT-136: Logged in as 690127065209
+[15:51:14] ct-fu-reject/02_CT-136: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 02 CT-136 Contract Approver rejects the fulfilment details update (Reject) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/02_CT-136 @CT-136 (1.0m)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 02 CT-136 Contract Approver rejects the fulfilment details update (Reject) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/02_CT-136 @CT-136 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('li.ui-tabmenuitem:visible a').filter({ hasText: 'Approver Settings' }).first()
+
+
+       at ..\support\modules\ct\maintenance.ts:91
+
+      89 |   // the remarks box of some reviews lives on one menu only (Notification Setting: "Notification Settings", SIT 2026-11-29)
+      90 |   if (menu) {
+    > 91 |     await page.locator('li.ui-tabmenuitem:visible a', { hasText: menu }).first().click();
+         |                                                                                  ^
+      92 |     await pfIdle(page);
+      93 |   }
+      94 |   await remark(page, `${button} (QA automation)`);
+        at ctTaskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:91:82)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_155008\flows-en-ct.flow-ct-fu-rej-15276-ment-details-update-Reject--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_155008\flows-en-ct.flow-ct-fu-rej-15276-ment-details-update-Reject--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 02 CT-136 Contract Approver rejects the fulfilment details update (Reject) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/02_CT-136 @CT-136 
+  1 skipped
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 01 CT-131 Contract Administrator submits the fulfilment details update: supplemental performance bond after an extension (Fulfilment Details Update → Submit) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/01_CT-131 @CT-131
+[15:53:22] ct-fu-reject/02_CT-136: BPM task "Review FA" of CT260000000002301 is open (assigned to 690127065209)
+[15:53:25] ct-fu-reject/02_CT-136: CT-136 Contract Approver rejects the fulfilment details update (Reject) — role Contract Approver, login: officer 690127065209: BPM task "Review FA" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)
+[15:53:25] ct-fu-reject/02_CT-136: CT-136: login 690127065209 (BPM assignee)
+[15:53:31] ct-fu-reject/02_CT-136: CT-136: Logged in as 690127065209
+[15:53:38] ct-fu-reject/02_CT-136: CT-136: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[15:53:41] ct-fu-reject/02_CT-136: CT-136: FU Reject: Fulfilment Details Update CT260000000002301 is rejected.
+[15:53:46] ct-fu-reject/02_CT-136: DB status CT:FU CT260000000002301: 54250 Fulfilment Details Rejected / Maklumat Pemenuhan Ditolak (expected 54250, OK)
+[15:53:47] ct-fu-reject/02_CT-136: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-reject [EN] Fulfilment details update: submit → reject (54250) › 02 CT-136 Contract Approver rejects the fulfilment details update (Reject) @flow-ct-fu-reject @module-ct @lang-en @FLOW @ct-fu-reject/02_CT-136 @CT-136 (27.1s)
+
+  1 skipped
+  1 passed (37.1s)

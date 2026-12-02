@@ -1,0 +1,61 @@
+{
+  "flowRunId": "ct-fu-draft-cancel_20261202-153909",
+  "flowId": "ct-fu-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T15:39:09+08:00",
+  "updatedAt": "2026-12-02T15:42:07+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-137": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_153910",
+          "startedAt": "2026-12-02T15:39:21+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-draft-cancel\\01_CT-137\\2026-12-02_153910",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-12-02T15:40:09+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-02_154118",
+          "startedAt": "2026-12-02T15:41:30+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-draft-cancel\\01_CT-137\\2026-12-02_154118",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "selfHeal": "the SIT DB still shows CT260000000002301 at null , as before the attempt",
+          "endedAt": "2026-12-02T15:42:07+08:00",
+          "messages": [],
+          "classification": "ENVIRONMENT (medium): network/VPN or server problem",
+          "error": "page.goto: net::ERR_CONNECTION_RESET at http://ngepsit.eperolehan.com.my/web/epapp/dashboard"
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

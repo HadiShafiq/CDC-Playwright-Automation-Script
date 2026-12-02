@@ -1,0 +1,83 @@
+
+Running 2 tests using 1 worker
+
+[15:39:22] ct-fu-draft-cancel/01_CT-137: CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) — role Contract Administrator, login: account of KAT-040
+[15:39:22] ct-fu-draft-cancel/01_CT-137: CT-137: login 000011113333 (account of KAT-040)
+[15:39:27] ct-fu-draft-cancel/01_CT-137: CT-137: Logged in as 000011113333
+[15:39:32] ct-fu-draft-cancel/01_CT-137: CT-137: CT260000000002301: Contract Maintenance → Fulfilment Details Update
+[15:40:16] ct-fu-draft-cancel/01_CT-137: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 (56.2s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 02 CT-138 Contract Administrator cancels the fulfilment details update draft (Cancel) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/02_CT-138 @CT-138
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('//*[normalize-space()="SUPPLEMENTAL CONTRACT PERFORMANCE BOND"]/following::tbody[1]/tr[1]') to be visible
+
+
+       at ..\support\modules\ct\maintenance.ts:611
+
+      609 |   // the supplemental bond row: its attachment button (paperclip) opens the upload dialog; skip when a file is listed
+      610 |   const sup = page.locator('xpath=//*[normalize-space()="SUPPLEMENTAL CONTRACT PERFORMANCE BOND"]/following::tbody[1]/tr[1]');
+    > 611 |   await sup.waitFor({ timeout: 30_000 });
+          |             ^
+      612 |   log(`supplemental bond row: ${clean(await sup.innerText())}`);
+      613 |   if (!(await sup.locator('a:not(.ui-commandlink):not([class*="ui-selectonemenu"])', { hasText: /\.\w{2,4}|file/i }).count())) {
+      614 |     await dialogUpload(page, '', DECISION_PDF, log, sup.locator('button:visible').last());
+        at updateFulfilmentBond (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\maintenance.ts:611:13)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_153910\flows-en-ct.flow-ct-fu-dra-d9915-ment-Details-Update-→-Save--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_153910\flows-en-ct.flow-ct-fu-dra-d9915-ment-Details-Update-→-Save--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[15:41:29] ct-fu-draft-cancel/01_CT-137: SELF-HEAL CT-137: retry once — the SIT DB still shows CT260000000002301 at null , as before the attempt
+[15:41:32] ct-fu-draft-cancel/01_CT-137: CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) — role Contract Administrator, login: account of KAT-040
+[15:41:32] ct-fu-draft-cancel/01_CT-137: CT-137: login 000011113333 (account of KAT-040)
+[15:42:16] ct-fu-draft-cancel/01_CT-137: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 (48.5s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 02 CT-138 Contract Administrator cancels the fulfilment details update draft (Cancel) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/02_CT-138 @CT-138
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 
+
+    Error: page.goto: net::ERR_CONNECTION_RESET at http://ngepsit.eperolehan.com.my/web/epapp/dashboard
+    Call log:
+      - navigating to "http://ngepsit.eperolehan.com.my/web/epapp/dashboard", waiting until "load"
+
+
+       at ..\support\mof\sso.ts:13
+
+      11 | export async function ssoLogin(page: Page, env: EnvConfig, username: string, password: string, log: (m: string) => void) {
+      12 |   for (let attempt = 1; attempt <= 3; attempt++) {
+    > 13 |     await page.goto(`${env.baseURL}/web/epapp/dashboard`);
+         |                ^
+      14 |     await waitForAjaxIdle(page);
+      15 |     if (!onLogin(new URL(page.url()), env)) {
+      16 |       // Someone else's session is still open in this browser: end it first.
+        at ssoLogin (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\mof\sso.ts:13:16)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:766:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_154118\flows-en-ct.flow-ct-fu-dra-d9915-ment-Details-Update-→-Save--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_154118\flows-en-ct.flow-ct-fu-dra-d9915-ment-Details-Update-→-Save--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 
+  1 did not run

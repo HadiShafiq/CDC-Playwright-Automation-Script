@@ -1,0 +1,171 @@
+{
+  "flowRunId": "ct-fu-revise_20261202-155358",
+  "flowId": "ct-fu-revise",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T15:53:58+08:00",
+  "updatedAt": "2026-12-02T15:56:26+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-131": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_155359",
+          "startedAt": "2026-12-02T15:54:06+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-revise\\01_CT-131\\2026-12-02_155359",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": 54250
+          },
+          "endedAt": "2026-12-02T15:54:44+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Update CT260000000002301 is successfully submitted to Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FU_SUBMITTED",
+      "db": {
+        "kind": "CT:FU",
+        "docNo": "CT260000000002301",
+        "expected": 54050,
+        "statusId": 54050,
+        "en": "Pending Fulfilment Details Approval",
+        "bm": "Menunggu Kelulusan Maklumat Pemenuhan",
+        "at": "2026-12-02 15:54:35",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:54:44+08:00"
+      }
+    },
+    "CT-133": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_155359",
+          "startedAt": "2026-12-02T15:54:49+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-revise\\02_CT-133\\2026-12-02_155359",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": 54050
+          },
+          "endedAt": "2026-12-02T15:55:17+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Update CT260000000002301 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review FA\" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "FU_REVISE",
+      "db": {
+        "kind": "CT:FU",
+        "docNo": "CT260000000002301",
+        "expected": 54100,
+        "statusId": 54100,
+        "en": "Pending Fulfilment Details Revision",
+        "bm": "Menunggu Kaji Semula Maklumat Pemenuhan",
+        "at": "2026-12-02 15:55:09",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:55:17+08:00"
+      }
+    },
+    "CT-134": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_155359",
+          "startedAt": "2026-12-02T15:55:21+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-revise\\03_CT-134\\2026-12-02_155359",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": 54100
+          },
+          "endedAt": "2026-12-02T15:55:48+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Update CT260000000002301 is successfully submitted to Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FU_RESUBMITTED",
+      "db": {
+        "kind": "CT:FU",
+        "docNo": "CT260000000002301",
+        "expected": 54150,
+        "statusId": 54150,
+        "en": "Pending Fulfilment Details Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula Maklumat Pemenuhan",
+        "at": "2026-12-02 15:55:39",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:55:48+08:00"
+      }
+    },
+    "CT-135": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_155359",
+          "startedAt": "2026-12-02T15:55:59+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-revise\\04_CT-135\\2026-12-02_155359",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": 54150
+          },
+          "endedAt": "2026-12-02T15:56:26+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Update CT260000000002301 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review FA\" of CT260000000002301 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "FU_REVISED_APPROVED",
+      "db": {
+        "kind": "CT:FU",
+        "docNo": "CT260000000002301",
+        "expected": 54200,
+        "statusId": 54200,
+        "en": "Fulfilment Details Approved",
+        "bm": "Maklumat Pemenuhan Diluluskan",
+        "at": "2026-12-02 15:56:17",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:56:26+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

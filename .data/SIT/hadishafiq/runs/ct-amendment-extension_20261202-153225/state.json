@@ -1,0 +1,45 @@
+{
+  "flowRunId": "ct-amendment-extension_20261202-153225",
+  "flowId": "ct-amendment-extension",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T15:32:25+08:00",
+  "updatedAt": "2026-12-02T15:32:51+08:00",
+  "from": "CT-110",
+  "to": "CT-110",
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-110": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_153226",
+          "startedAt": "2026-12-02T15:32:37+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-amendment-extension\\10_CT-110\\2026-12-02_153226",
+          "dbBefore": {
+            "kind": "CT:SA",
+            "docNo": "CT260000000002301",
+            "statusId": 57750
+          },
+          "endedAt": "2026-12-02T15:32:51+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "SA/FU probe (diagnosis stop: nothing saved)"
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

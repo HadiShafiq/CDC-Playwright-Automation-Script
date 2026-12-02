@@ -18,7 +18,7 @@ import { loadPasswordFor } from '../credentials';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { cancelCircular, cancelRequestNo, circularMaintenance, circularTask, createCircular, createPanelCircular } from './ct/circular';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
-import { ackFactoring, changeFactoring, contractOwner, ctTaskAction, endorseFactoring, recordTerminationNotice, removeContractAdmin, requestBankChange, requestContractAdmin, requestFactoring, suspendContract, terminateContract, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
+import { ackFactoring, cancelFulfilmentDraft, changeFactoring, contractOwner, ctTaskAction, endorseFactoring, recordTerminationNotice, removeContractAdmin, requestBankChange, requestContractAdmin, requestFactoring, suspendContract, terminateContract, updateFulfilmentBond, updateFulfilmentDetails, updateNotificationSetting } from './ct/maintenance';
 
 /**
  * Typed step functions for steps that have no Katalon script ("automation": "module" in registry/workflows/*.json).
@@ -314,7 +314,17 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'CT-273': { loginAs: '580401035583', run: async (ctx) => endorseFactoring(ctx, need(ctx, 'CT'), 'XF', 'Approve', 55300) },
   'CT-276': { run: async (ctx) => ackFactoring(ctx, need(ctx, 'CT'), 'Reject', 'XF') },
   'CT-277': { loginAs: '580401035583', run: async (ctx) => endorseFactoring(ctx, need(ctx, 'CT'), 'XF', 'Reject', 55300) },
-  'CT-101': { run: async (ctx) => createFa(ctx, need(ctx, 'CT')) },
+  'CT-101': { run: async (ctx) => createFa(ctx, need(ctx, 'CT'), process.env.QA_FA_TYPES ? { types: process.env.QA_FA_TYPES.split(',') } : {}) },
+  'CT-112': { run: async (ctx) => createFa(ctx, need(ctx, 'CT'), { types: ['Change contract extension'] }) },
+  // CT: Fulfilment Details Update (FU) after an extension FA on a bonded contract (2026-12-02)
+  'CT-131': { run: async (ctx) => updateFulfilmentBond(ctx, need(ctx, 'CT')) },
+  'CT-132': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FU', 'Approve', 54050, 'Approver Settings', undefined, /Fulfilment Details/i) },
+  'CT-133': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FU', 'Revise', 54050, 'Approver Settings', undefined, /Fulfilment Details/i) },
+  'CT-134': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FU', 'Submit', 54100, 'Approver Settings', undefined, /Fulfilment Details/i) },
+  'CT-135': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FU', 'Approve', 54150, 'Approver Settings', undefined, /Fulfilment Details/i) },
+  'CT-136': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FU', 'Reject', 54050, 'Approver Settings', undefined, /Fulfilment Details/i) },
+  'CT-137': { run: async (ctx) => updateFulfilmentBond(ctx, need(ctx, 'CT'), true) },
+  'CT-138': { run: async (ctx) => cancelFulfilmentDraft(ctx, need(ctx, 'CT')) },
   'CT-102': { run: async (ctx) => faTaskAction(ctx, need(ctx, 'CT'), 'Approve', 51050) },
   'CT-103': { run: async (ctx) => confirmFaMeeting(ctx, need(ctx, 'CT')) },
   'CT-104': { run: async (ctx) => updateFaResult(ctx, need(ctx, 'CT')) },

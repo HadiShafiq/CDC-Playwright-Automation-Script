@@ -104,3 +104,13 @@ One entry per failure investigated. Never change an expected result just to make
   remarks() helper finds it by the "Remarks" label. CT-411 twice timed out waiting for the update name field (passed on
   the self-heal retry, DB unchanged) → wait for the VISIBLE field. All 19 PQ statuses VERIFIED (CQ…692–695).
 - 2026-12-02 13:27: PQ chain stopped by Claude Code (low PC memory, 1.5 GB free); not restarted until the user asked.
+
+## 2026-12-02 — CT FU (Fulfilment Details Update), 7 statuses
+- **Finding (SIT DB, read only):** FU only follows an FA with "Change contract extension" on a contract WITH a performance bond (CT260000000000850/856/895: `ct_amendment.is_contract_extend = 1`, `ct_contract_amount.is_bond_req = 1`). Our CT260000000002328 has no bond → its extension FA made no FU. Used CT260000000002301 (bond).
+- **New:** CT-112 (FA with extension, Months = 1), CT-131..138 (`updateFulfilmentBond`, `cancelFulfilmentDraft`, `ctTaskAction` FU); flows ct-fu-draft-cancel / ct-fu-reject / ct-fu-revise. `createFa` now allows a new FA after a finished one.
+- **LOCATOR_OR_TIMING** CT-137: header "SUPPLEMENTAL CONTRACT PERFORMANCE BOND" is upper case by CSS only → case-insensitive XPath (translate).
+- **SCRIPT** CT-13x not found: a `sed` insert put the MODULE_STEPS lines into one comment line → fixed by splitting (use node/Edit, not sed `a\`, for multi-line inserts).
+- **BLOCKED** CT-136: two open tasks on the contract (CA "Create Draft AC/SA", approver "Review FA") → `bpmTask: "Review FA"` on the approver steps; `openTask`/`findTask` take a task-status filter (`/Fulfilment Details/i`) so the CA opens the FU task, not the SA task.
+- **LOCATOR_OR_TIMING** CT-136: the FU review screen has no "Approver Settings" menu (remarks on Fulfilment Details) → `ctTaskAction` skips a missing menu. DB showed 54050 unchanged → `qa retry`, then 54250.
+- **SIT** ERR_CONNECTION_RESET once at 15:41 (environment).
+- Result: CT260000000002301 FU 54000 → 54300; 54050 → 54250; 54050 → 54100 → 54150 → 54200; SA 57750 → 57800 → 57600 after. Coverage 597/804.

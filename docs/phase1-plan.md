@@ -247,3 +247,9 @@ SC sub-workflows (48).
 2. fl-contract from that contract; dp-sq-pr / dp-add-to-cart → fl-noncontract.
 3. Remaining Direct LOA flows (16), then dp-compare, dp-assign-code, sq-product*.
 4. Officer lookup via Task Status Search (replace data-overrides fallback).
+
+### 2026-12-02 16:10 — FU DONE (CT complete)
+- All 7 FU statuses VERIFIED on CT260000000002301 (bonded contract) after an extension FA (CT-112): flows ct-fu-draft-cancel, ct-fu-reject, ct-fu-revise. FU needs extension FA + performance bond (SIT DB evidence, see repair-log).
+- Coverage **597/804 (74.3%)** = 228 run + 369 simulated. CT 204/210 (6 never used on SIT).
+- Also: `.data/SIT/ptj-qt-count.csv` — all 19,817 active PTJ with QT counts (user question; read only).
+- **Next:** CM code requests (13), PP/PE (14), SC sub-workflows (48), FL CN (2).

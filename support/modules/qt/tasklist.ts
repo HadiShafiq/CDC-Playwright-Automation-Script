@@ -40,13 +40,14 @@ async function readRows(page: Page): Promise<Row[]> {
   );
 }
 
-export async function findTask(page: Page, baseURL: string, docNo: string, maxPages = 20): Promise<Row | null> {
+export async function findTask(page: Page, baseURL: string, docNo: string, maxPages = 20, status?: RegExp): Promise<Row | null> {
   await page.goto(`${baseURL}/web/epapp/task-list`);
   await pfIdle(page);
   for (let p = 0; p < maxPages; p++) {
     // the number can share the first cell with its order ("CO260000000006663\n60000730212600002" for a DO, SIT
     // 2026-11-25) or sit in the second cell: exact first, then any whole word of the first two cells
-    const rows = await readRows(page);
+    // status: pick the task of one workflow when the document has several (CT FU next to SA, 2026-12-02)
+    const rows = (await readRows(page)).filter((r) => !status || status.test(r.status));
     const hit = rows.find((r) => r.docNo === docNo) ?? rows.find((r) => `${r.docNo} ${r.refNo}`.split(/\s+/).includes(docNo));
     if (hit) return hit;
     const nexts = page.locator('.ui-paginator-next:not(.ui-state-disabled)');
@@ -58,12 +59,12 @@ export async function findTask(page: Page, baseURL: string, docNo: string, maxPa
 }
 
 /** Open docNo's task (claiming a group task first); waits up to waitMinutes for BPM to create it. */
-export async function openTask(page: Page, baseURL: string, docNo: string, log: (m: string) => void, waitMinutes = 8): Promise<Row> {
-  let hit = await findTask(page, baseURL, docNo);
+export async function openTask(page: Page, baseURL: string, docNo: string, log: (m: string) => void, waitMinutes = 8, status?: RegExp): Promise<Row> {
+  let hit = await findTask(page, baseURL, docNo, 20, status);
   for (let waited = 0; !hit?.linkId && waited < waitMinutes * 60; waited += 20) {
     if (waited === 0) log(`${docNo} not on this user's task list yet: waiting up to ${waitMinutes} min`);
     await page.waitForTimeout(20_000);
-    hit = await findTask(page, baseURL, docNo);
+    hit = await findTask(page, baseURL, docNo, 20, status);
   }
   if (!hit?.linkId) throw new Error(`${docNo} is not in this account's My Task (no result)`);
   for (let i = 0; hit?.claimId && i < 3; i++) {
@@ -75,7 +76,7 @@ export async function openTask(page: Page, baseURL: string, docNo: string, log: 
       await pfIdle(page);
     }
     await page.waitForTimeout(2000);
-    hit = await findTask(page, baseURL, docNo);
+    hit = await findTask(page, baseURL, docNo, 20, status);
     log(`claimed ${docNo}: now in ${hit?.section || '?'}`);
   }
   if (hit?.claimId) throw new Error(`Could not claim ${docNo} from the task list`);

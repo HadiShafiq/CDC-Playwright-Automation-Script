@@ -1,0 +1,97 @@
+{
+  "flowRunId": "ct-fu-draft-cancel_20261202-154326",
+  "flowId": "ct-fu-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T15:43:26+08:00",
+  "updatedAt": "2026-12-02T15:45:31+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-137": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_154327",
+          "startedAt": "2026-12-02T15:44:03+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-draft-cancel\\01_CT-137\\2026-12-02_154327",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-12-02T15:44:26+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Update CT260000000002301 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FU_DRAFT",
+      "db": {
+        "kind": "CT:FU",
+        "docNo": "CT260000000002301",
+        "expected": 54000,
+        "statusId": 54000,
+        "en": "Pending Fulfilment Details Submission",
+        "bm": "Menunggu Penyerahan Maklumat Pemenuhan",
+        "at": "2026-12-02 15:44:23",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:44:26+08:00"
+      }
+    },
+    "CT-138": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_154327",
+          "startedAt": "2026-12-02T15:44:59+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-draft-cancel\\02_CT-138\\2026-12-02_154327",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": 54000
+          },
+          "endedAt": "2026-12-02T15:45:31+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Update CT260000000002301 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FU_CANCELLED",
+      "db": {
+        "kind": "CT:FU",
+        "docNo": "CT260000000002301",
+        "expected": 54300,
+        "statusId": 54300,
+        "en": "Fulfilment Details Cancelled",
+        "bm": "Maklumat Pemenuhan Dibatalkan",
+        "at": "2026-12-02 15:45:23",
+        "ok": true,
+        "checkedAt": "2026-12-02T15:45:31+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

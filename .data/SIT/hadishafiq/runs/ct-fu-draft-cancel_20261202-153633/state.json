@@ -1,0 +1,61 @@
+{
+  "flowRunId": "ct-fu-draft-cancel_20261202-153633",
+  "flowId": "ct-fu-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T15:36:33+08:00",
+  "updatedAt": "2026-12-02T15:38:00+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002301"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-137": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_153634",
+          "startedAt": "2026-12-02T15:36:44+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-draft-cancel\\01_CT-137\\2026-12-02_153634",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "endedAt": "2026-12-02T15:36:45+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "CT-137 is \"automation\": \"module\" but has no function in support/modules/index.ts"
+        },
+        {
+          "runId": "2026-12-02_153749",
+          "startedAt": "2026-12-02T15:37:59+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fu-draft-cancel\\01_CT-137\\2026-12-02_153749",
+          "dbBefore": {
+            "kind": "CT:FU",
+            "docNo": "CT260000000002301",
+            "statusId": null
+          },
+          "selfHeal": "the SIT DB still shows CT260000000002301 at null , as before the attempt",
+          "endedAt": "2026-12-02T15:38:00+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "CT-137 is \"automation\": \"module\" but has no function in support/modules/index.ts"
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

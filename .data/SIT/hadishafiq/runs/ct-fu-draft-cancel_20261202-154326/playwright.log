@@ -1,0 +1,25 @@
+
+Running 2 tests using 1 worker
+
+[15:43:33] ct-fu-draft-cancel/01_CT-137: Waiting for memory before CT-137: 0.9 GB free, need 1.2 GB
+[15:44:04] ct-fu-draft-cancel/01_CT-137: CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) — role Contract Administrator, login: account of KAT-040
+[15:44:04] ct-fu-draft-cancel/01_CT-137: CT-137: login 000011113333 (account of KAT-040)
+[15:44:08] ct-fu-draft-cancel/01_CT-137: CT-137: Logged in as 000011113333
+[15:44:11] ct-fu-draft-cancel/01_CT-137: CT-137: CT260000000002301: Contract Maintenance → Fulfilment Details Update
+[15:44:13] ct-fu-draft-cancel/01_CT-137: CT-137: supplemental bond row: ACE SYNERGY INSURANCE BERHAD ui-button ui-button
+[15:44:15] ct-fu-draft-cancel/01_CT-137: CT-137: upload File_pdf_for_testing.pdf via dialog: no message
+[15:44:23] ct-fu-draft-cancel/01_CT-137: CT-137: FU save: Fulfilment Details Update CT260000000002301 is saved.
+[15:44:26] ct-fu-draft-cancel/01_CT-137: DB status CT:FU CT260000000002301: 54000 Pending Fulfilment Details Submission / Menunggu Penyerahan Maklumat Pemenuhan (expected 54000, OK)
+[15:44:27] ct-fu-draft-cancel/01_CT-137: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 01 CT-137 Contract Administrator saves a fulfilment details update draft (Fulfilment Details Update → Save) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/01_CT-137 @CT-137 (55.1s)
+[15:44:29] ct-fu-draft-cancel/02_CT-138: Waiting for memory before CT-138: 1.1 GB free, need 1.2 GB
+[15:44:59] ct-fu-draft-cancel/02_CT-138: CT-138 Contract Administrator cancels the fulfilment details update draft (Cancel) — role Contract Administrator, login: account of KAT-040
+[15:44:59] ct-fu-draft-cancel/02_CT-138: CT-138: login 000011113333 (account of KAT-040)
+[15:45:06] ct-fu-draft-cancel/02_CT-138: CT-138: Logged in as 000011113333
+[15:45:12] ct-fu-draft-cancel/02_CT-138: CT-138: dialog: "Confirmation Are you sure you want to cancel the Fulfilment Details Update? Yes No" -> Yes
+[15:45:30] ct-fu-draft-cancel/02_CT-138: Closed the TERKINI announcement
+[15:45:31] ct-fu-draft-cancel/02_CT-138: DB status CT:FU CT260000000002301: 54300 Fulfilment Details Cancelled / Maklumat Pemenuhan Dibatalkan (expected 54300, OK)
+[15:45:32] ct-fu-draft-cancel/02_CT-138: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fu-draft-cancel [EN] Fulfilment details update: draft → cancel (54000 → 54300) › 02 CT-138 Contract Administrator cancels the fulfilment details update draft (Cancel) @flow-ct-fu-draft-cancel @module-ct @lang-en @FLOW @ct-fu-draft-cancel/02_CT-138 @CT-138 (1.1m)
+
+  2 passed (2.1m)
