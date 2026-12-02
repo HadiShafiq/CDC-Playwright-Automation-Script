@@ -1,0 +1,39 @@
+
+Running 1 test using 1 worker
+
+[12:54:37] ct-circular-pq/01_CT-321: CT-321 Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it — role Contract Administrator, login: account of KAT-040
+[12:54:37] ct-circular-pq/01_CT-321: CT-321: login 000011113333 (account of KAT-040)
+[12:54:42] ct-circular-pq/01_CT-321: CT-321: Logged in as 000011113333
+[12:55:15] ct-circular-pq/01_CT-321: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq [EN] Treasury Circular (PP) PQ central panel contract created (58105) — WIP › 01 CT-321 Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it @flow-ct-circular-pq @module-ct @lang-en @FLOW @ct-circular-pq/01_CT-321 @CT-321 (37.9s)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq [EN] Treasury Circular (PP) PQ central panel contract created (58105) — WIP › 01 CT-321 Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it @flow-ct-circular-pq @module-ct @lang-en @FLOW @ct-circular-pq/01_CT-321 @CT-321 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('//label[normalize-space()="Quotation / Tender"]/preceding::div[contains(@class,"ui-chkbox-box")][1]').first()
+
+
+       at ..\support\modules\ct\circular.ts:215
+
+      213 |   if ((await ref.count()) && !(await ref.inputValue()).trim()) await ref.fill(`QA/PP/${stamp}`);
+      214 |   // Procurement Method (mandatory): Quotation / Tender
+    > 215 |   await page.locator('xpath=//label[normalize-space()="Quotation / Tender"]/preceding::div[contains(@class,"ui-chkbox-box")][1]').first().click();
+          |                                                                                                                                           ^
+      216 |   await pfIdle(page);
+      217 |   await pickToday(page, 'input[id$="popupButtonCal_input"]');
+      218 |   await pickMonthsAhead(page, 'input[id$="popupButtonCal1_input"]', 12);
+        at createPanelCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:215:139)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_125429\flows-en-ct.flow-ct-circul-0639b-nel-contract-and-submits-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_125429\flows-en-ct.flow-ct-circul-0639b-nel-contract-and-submits-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq [EN] Treasury Circular (PP) PQ central panel contract created (58105) — WIP › 01 CT-321 Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it @flow-ct-circular-pq @module-ct @lang-en @FLOW @ct-circular-pq/01_CT-321 @CT-321 

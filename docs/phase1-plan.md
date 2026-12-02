@@ -216,6 +216,29 @@ DBeaver workspace `EP` with the "SIT" connection (sit-db reads `%APPDATA%\DBeave
 Oracle client sqlplus at `C:\oracle\product\10.2.0\client_1\bin\sqlplus.exe` (or env `SQLPLUS_PATH`); network/VPN to SIT;
 then `npm run qa -- doctor --env sit`.
 
+**2026-12-02 (CQ done):** qt-central-full COMPLETED (QT-007 passed once SIT ERR-000001 cleared): QT260000000004629 →
+LA260000000004275 → ct-fd-agreement-central → **central contract CT260000000002339** (FD/AC 56600; KAT-040/042 read no
+message again → self-heal from the DB; runner now keeps the self-healed step's document in run docs). New CT-319 (Save
+creation draft, 58000) + CT-320 (Cancel draft, 58020), flow **ct-circular-cq-draft-cancel VERIFIED** (CQ…689).
+ct-circular-cq-revise-reject VERIFIED (CQ…690: 58005 → 58010 → 58015 → 58030); ct-circular-cq + ct-circular-cq-cancel
+VERIFIED (CQ…691 → CX260000000000262 → 58085). **All 19 CQ statuses proven. Coverage 571/804 = 71.0%** (199 real +
+372 simulated). CT open: PQ 19 (needs a central PANEL contract: QT with contract type Central Panel → LOA → contract),
+FU 7 (Fulfilment Details update: SIT makes it inside the FA → SA chain, e.g. CT260000000000895: Create Draft AC/SA 57750
+→ task "Create FA" = FU 54050 → "Review FA" = FU 54200 → Review AC/SA; our CT…2328 FA had no FU — find which FA change
+needs the FD update). Then CE/CU code requests (CM 13), PP/PE (14), SC sub-workflows (48), FL CN (2).
+
+**2026-12-02 13:30 (PQ):** PQ needs NO contract (SIT: 0 of 1227 PQ link one). New `createPanelCircular` (Details +
+Procurement Method Q/T; Item: All/General/Service, Item Group + UOM lookups; Item > Supplier by MOF 357-0002294531;
+Category Code 220100; approver Dahlia Omar). Steps CT-401..420 = CQ steps with status + 100 (`circularSteps()` in
+support/modules/index.ts); 9 ct-circular-pq* flows. PQ update form uses circularNameTxt1 (loads late); PQ remarks box
+has no textAreaId (found by the "Remarks" label). **Proven 15/19 PQ** on CQ260000000000692 (58105 → 58125 → update
+58140/58145/58150/58165/58160/58135 → cancellation 58170/58175/58180/58190/58185) and CQ…693 (58100 → 58120). The
+chain was stopped by Claude Code (low PC memory) after draft-cancel. **Left:** ct-circular-pq-revise-reject (58110,
+58115, 58130) and ct-circular-pq → ct-circular-pq-update-cancel --input TC=<new> (58155). Then recount coverage, FU.
+**13:50: DONE — all 19 PQ VERIFIED** (revise-reject on CQ…694; update-cancel on CQ…695). **Coverage 590/804 = 73.4%**
+(218 real + 372 simulated). CT left: FU 7 only (+ 6 never used). Next: FU, then CM code requests (13), PP/PE (14),
+SC sub-workflows (48).
+
 ## Older next actions (2026-11-23, mostly done)
 - 2026-11-24: user allowed Claude to run SQL ("for sql u can run it"): only the allow-listed SQ date gates and status simulations (sit-db sitExecute, QA_AUTO_SQL=1 / qa simulate --run), each logged in knowledge/data-change-audit.md.
 0. **User:** run `npm run qa -- cr --env sit --cr EXAMPLE --scenario S01 --prep`, then `--exec` (proves prepared-data precheck,

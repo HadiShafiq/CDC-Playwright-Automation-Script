@@ -1,0 +1,96 @@
+{
+  "flowRunId": "ct-circular-pq-draft-cancel_20261202-132627",
+  "flowId": "ct-circular-pq-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T13:26:27+08:00",
+  "updatedAt": "2026-12-02T13:27:24+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000693"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-419": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132627",
+          "startedAt": "2026-12-02T13:26:31+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-draft-cancel\\01_CT-419\\2026-12-02_132627",
+          "endedAt": "2026-12-02T13:27:02+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000693 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "TC": "CQ260000000000693"
+      },
+      "login": "account of KAT-040",
+      "checkpoint": "PQ_DRAFT",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000693",
+        "expected": 58100,
+        "statusId": 58100,
+        "en": "Pending Treasury Circular (PP) Central Panel Contract Creation Submission",
+        "bm": "Menunggu Penyerahan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:27:00",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:27:02+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-420": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132627",
+          "startedAt": "2026-12-02T13:27:04+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-draft-cancel\\02_CT-420\\2026-12-02_132627",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000693",
+            "statusId": 58100
+          },
+          "endedAt": "2026-12-02T13:27:24+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000693 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_CREATION_CANCELLED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000693",
+        "expected": 58120,
+        "statusId": 58120,
+        "en": "Treasury Circular (PP) Central Panel Contract Creation Cancelled",
+        "bm": "Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Dibatalkan",
+        "at": "2026-12-02 13:27:21",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:27:24+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

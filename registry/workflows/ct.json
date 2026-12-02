@@ -2773,6 +2773,735 @@
           "evidence": "SIT CQ transitions (read 2026-11-30): 58025/58060/58065→58070, 58070→58075 (16), 58075→58080 (9), 58080→58090 (4), 58090→58070 (10), 58070→58085 (44)"
         }
       }
+    },
+    "CT-319": {
+      "title": "Contract administrator saves a new central contract circular as a draft (Creation → Save)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts createCircular(saveOnly) — 2026-12-02",
+      "instructions": "Treasury Circular (PP) Central Contract Creation → details, PP PDF, contact person, Contract List, Approver Settings (Dahlia Omar) → Save.",
+      "inputs": [],
+      "outputs": [
+        {
+          "doc": "TC"
+        }
+      ],
+      "checkpoint": {
+        "id": "CQ_DRAFT",
+        "description": "Pending Treasury Circular (PP) Central Contract Creation Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 ct-circular-cq-draft-cancel: CQ260000000000689",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58000,
+          "en": "Pending Treasury Circular (PP) Central Contract Creation Submission",
+          "bm": null,
+          "evidence": "SIT run 2026-12-02 ct-circular-cq-draft-cancel: CQ260000000000689"
+        }
+      }
+    },
+    "CT-320": {
+      "title": "Contract administrator cancels the draft circular creation (task → Cancel)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts circularTask — 2026-12-02",
+      "instructions": "Contract administrator opens the draft circular task and presses Cancel (confirm Yes).",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CQ_CREATION_CANCELLED",
+        "description": "Treasury Circular (PP) Central Contract Creation Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 ct-circular-cq-draft-cancel: CQ260000000000689",
+        "db": {
+          "kind": "TC:CQ",
+          "statusId": 58020,
+          "en": "Treasury Circular (PP)  Central Contract Creation Cancelled",
+          "bm": null,
+          "evidence": "SIT run 2026-12-02 ct-circular-cq-draft-cancel: CQ260000000000689"
+        }
+      }
+    },
+    "CT-401": {
+      "title": "Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/ct/circular.ts createPanelCircular — WIP 2026-12-02",
+      "instructions": "Treasury Circular (PP) Central Panel Contract Creation → details (Procurement Method), PP PDF, contact person → Item → Category Code → Approver Settings (Dahlia Omar) → Submit.",
+      "inputs": [],
+      "outputs": [
+        {
+          "doc": "TC"
+        }
+      ],
+      "checkpoint": {
+        "id": "PQ_SUBMITTED",
+        "description": "PQ at 58105 Pending Central Panel Contract Creation Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58105,
+          "en": "Pending Treasury Circular (PP) Central Panel Contract Creation Approval",
+          "bm": null,
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-402": {
+      "title": "Reviewer approves the central panel contract circular (Review Circular Contract → Approve)",
+      "role": "Circular reviewer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "000011112222: My Task \"Review Circular Contract\" → remarks → Approve.",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_APPROVED",
+        "description": "Treasury Circular (PP) Central Panel Contract Creation Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58125,
+          "en": "Treasury Circular (PP) Central Panel Contract Creation Approved",
+          "bm": "Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Diluluskan",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-403": {
+      "title": "Reviewer sends the central panel contract circular back for revision (Review Circular Contract → Revise)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Reviewer sends the central panel contract circular back for revision (Review Circular Contract → Revise)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_REVISE",
+        "description": "Pending Treasury Circular (PP) Central Panel Contract Creation Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58110,
+          "en": "Pending Treasury Circular (PP) Central Panel Contract Creation Revision",
+          "bm": "Menunggu Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-404": {
+      "title": "Contract administrator resubmits the revised circular (Revise Circular Contract → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Contract administrator resubmits the revised circular (Revise Circular Contract → Submit)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_RESUBMITTED",
+        "description": "Pending Treasury Circular (PP) Central Panel Contract Creation Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58115,
+          "en": "Pending Treasury Circular (PP) Central Panel Contract Creation Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-405": {
+      "title": "Reviewer rejects the resubmitted circular (Review Circular Contract → Reject)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Reviewer rejects the resubmitted circular (Review Circular Contract → Reject)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_REJECTED",
+        "description": "Treasury Circular (PP) Central Panel Contract Creation Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58130,
+          "en": "Treasury Circular (PP) Central Panel Contract Creation Rejected",
+          "bm": "Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Ditolak",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-406": {
+      "title": "Contract administrator updates an approved central panel contract circular (Treasury Circular (PP) Maintenance → Update → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Treasury Circular (PP) Maintenance → type Central Contract, circular no. → Search → Update → … → Submit",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_UPDATE_SUBMITTED",
+        "description": "Pending Treasury Circular (PP) Central Panel Contract Update Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58140,
+          "en": "Pending Treasury Circular (PP) Central Panel Contract Update Approval",
+          "bm": "Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-407": {
+      "title": "Reviewer sends the circular update back for revision (Review Circular Contract → Revise)",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Reviewer sends the circular update back for revision (Review Circular Contract → Revise)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_UPDATE_REVISE",
+        "description": "Pending Treasury Circular (PP) Central Panel Contract Update Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58145,
+          "en": "Pending Treasury Circular (PP) Central Panel Contract Update Revision",
+          "bm": "Menunggu Kaji Semula Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-408": {
+      "title": "Contract administrator resubmits the revised circular update",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Contract administrator resubmits the revised circular update",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_UPDATE_RESUBMITTED",
+        "description": "Pending Treasury Circular (PP) Central Panel Contract Update Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58150,
+          "en": "Pending Treasury Circular (PP) Central Panel Contract Update Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-409": {
+      "title": "Reviewer rejects the resubmitted circular update",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Reviewer rejects the resubmitted circular update",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_UPDATE_REJECTED",
+        "description": "Treasury Circular (PP) Central Panel Contract Update Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58165,
+          "en": "Treasury Circular (PP) Central Panel Contract Update Rejected",
+          "bm": "Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Ditolak",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-410": {
+      "title": "Reviewer approves the circular update",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Reviewer approves the circular update",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_UPDATE_APPROVED",
+        "description": "Treasury Circular (PP) Central Panel Contract Update Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58160,
+          "en": "Treasury Circular (PP) Central Panel Contract Update Approved",
+          "bm": "Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Diluluskan",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-411": {
+      "title": "Contract administrator saves a circular update as a draft (Maintenance → Update → Save)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Treasury Circular (PP) Maintenance → type Central Contract, circular no. → Search → Update → … → Submit",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_UPDATE_DRAFT",
+        "description": "Pending Treasury Circular (PP) Central Panel Contract Update Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58135,
+          "en": "Pending Treasury Circular (PP) Central Panel Contract Update Submission",
+          "bm": "Menunggu Penyerahan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-412": {
+      "title": "Contract administrator submits the draft circular update (Submit Circular Contract → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Contract administrator submits the draft circular update (Submit Circular Contract → Submit)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_DRAFT_UPDATE_SUBMITTED",
+        "description": "Pending Treasury Circular (PP) Central Panel Contract Update Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58140,
+          "en": "Pending Treasury Circular (PP) Central Panel Contract Update Approval",
+          "bm": "Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-413": {
+      "title": "Contract administrator cancels the draft circular update (Submit Circular Contract → Cancel)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Contract administrator cancels the draft circular update (Submit Circular Contract → Cancel)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_UPDATE_CANCELLED",
+        "description": "Treasury Circular (PP) Central Panel Contract Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58155,
+          "en": "Treasury Circular (PP) Central Panel Contract Cancelled",
+          "bm": "Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Dibatalkan",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-414": {
+      "title": "Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit)",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_CANCEL_REQUESTED",
+        "description": "Pending Cancellation Treasury Circular (PP) Central Panel Contract Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58170,
+          "en": "Pending Cancellation Treasury Circular (PP) Central Panel Contract Approval",
+          "bm": "Menunggu Kelulusan Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-415": {
+      "title": "Reviewer sends the cancellation back for revision",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Reviewer sends the cancellation back for revision",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_CANCEL_REVISE",
+        "description": "Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58175,
+          "en": "Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision",
+          "bm": "Menunggu Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-416": {
+      "title": "Contract administrator resubmits the cancellation request",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Contract administrator resubmits the cancellation request",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_CANCEL_RESUBMITTED",
+        "description": "Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58180,
+          "en": "Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-417": {
+      "title": "Reviewer rejects the cancellation",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Reviewer rejects the cancellation",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_CANCEL_REJECTED",
+        "description": "Cancellation Treasury Circular (PP) Central Panel Contract Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58190,
+          "en": "Cancellation Treasury Circular (PP) Central Panel Contract Rejected",
+          "bm": "Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Ditolak",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-418": {
+      "title": "Reviewer approves the cancellation",
+      "role": "Contract Approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Reviewer approves the cancellation",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_CANCEL_APPROVED",
+        "description": "Cancellation Treasury Circular (PP) Central Panel Contract Approved",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58185,
+          "en": "Cancellation Treasury Circular (PP) Central Panel Contract Approved",
+          "bm": "Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Diluluskan",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-419": {
+      "title": "Contract administrator saves a new central panel contract circular as a draft (Creation → Save)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Treasury Circular (PP) Central Contract Creation → details, PP PDF, contact person, Contract List, Approver Settings (Dahlia Omar) → Save.",
+      "inputs": [],
+      "outputs": [
+        {
+          "doc": "TC"
+        }
+      ],
+      "checkpoint": {
+        "id": "PQ_DRAFT",
+        "description": "Pending Treasury Circular (PP) Central Panel Contract Creation Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58100,
+          "en": "Pending Treasury Circular (PP) Central Panel Contract Creation Submission",
+          "bm": "Menunggu Penyerahan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
+    },
+    "CT-420": {
+      "title": "Contract administrator cancels the draft circular creation (task → Cancel)",
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/index.ts circularSteps(PQ) — 2026-12-02",
+      "instructions": "Contract administrator opens the draft circular task and presses Cancel (confirm Yes).",
+      "inputs": [
+        {
+          "var": "circularNo",
+          "doc": "TC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "PQ_CREATION_CANCELLED",
+        "description": "Treasury Circular (PP) Central Panel Contract Creation Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)",
+        "db": {
+          "kind": "TC:PQ",
+          "statusId": 58120,
+          "en": "Treasury Circular (PP) Central Panel Contract Creation Cancelled",
+          "bm": "Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Dibatalkan",
+          "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
+        }
+      }
     }
   },
   "flows": [
@@ -3234,6 +3963,125 @@
       "steps": [
         "CT-314",
         "CT-318"
+      ]
+    },
+    {
+      "id": "ct-circular-cq-draft-cancel",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) CQ creation draft → cancel (58000 → 58020)",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02: CQ260000000000689 58000 → 58020 on central contract CT260000000002339 (QA_CENTRAL_CT).",
+      "steps": [
+        "CT-319",
+        "CT-320"
+      ]
+    },
+    {
+      "id": "ct-circular-pq",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) central contract created and approved (PQ 58125)",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02 on CQ260000000000692/695 (PQ needs no contract).",
+      "steps": [
+        "CT-401",
+        "CT-402"
+      ]
+    },
+    {
+      "id": "ct-circular-pq-revise-reject",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) PQ: create → revise → resubmit → reject",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02 on CQ260000000000694 (PQ needs no contract).",
+      "steps": [
+        "CT-401",
+        "CT-403",
+        "CT-404",
+        "CT-405"
+      ]
+    },
+    {
+      "id": "ct-circular-pq-update",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) PQ update → approve",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02 on CQ260000000000692 (PQ needs no contract).",
+      "steps": [
+        "CT-406",
+        "CT-410"
+      ]
+    },
+    {
+      "id": "ct-circular-pq-update-revise-reject",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) PQ update → revise → resubmit → reject",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02 on CQ260000000000692 (PQ needs no contract).",
+      "steps": [
+        "CT-406",
+        "CT-407",
+        "CT-408",
+        "CT-409"
+      ]
+    },
+    {
+      "id": "ct-circular-pq-update-draft",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) PQ update draft → submit → revise → resubmit → reject",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02 on CQ260000000000692 (PQ needs no contract).",
+      "steps": [
+        "CT-411",
+        "CT-412",
+        "CT-407",
+        "CT-408",
+        "CT-409"
+      ]
+    },
+    {
+      "id": "ct-circular-pq-update-cancel",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) PQ update draft → cancel",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02 on CQ260000000000695 (PQ needs no contract).",
+      "steps": [
+        "CT-411",
+        "CT-413"
+      ]
+    },
+    {
+      "id": "ct-circular-pq-cancel-revise-reject",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) PQ cancellation → revise → resubmit → reject",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02 on CQ260000000000692 (PQ needs no contract).",
+      "steps": [
+        "CT-414",
+        "CT-415",
+        "CT-416",
+        "CT-417"
+      ]
+    },
+    {
+      "id": "ct-circular-pq-cancel",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) PQ cancellation → approve",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02 on CQ260000000000692 (PQ needs no contract).",
+      "steps": [
+        "CT-414",
+        "CT-418"
+      ]
+    },
+    {
+      "id": "ct-circular-pq-draft-cancel",
+      "submodule": "circular",
+      "title": "Treasury Circular (PP) PQ creation draft → cancel (58100 → 58120)",
+      "verification": "execution",
+      "notes": "VERIFIED 2026-12-02 on CQ260000000000693 (PQ needs no contract).",
+      "steps": [
+        "CT-419",
+        "CT-420"
       ]
     }
   ]

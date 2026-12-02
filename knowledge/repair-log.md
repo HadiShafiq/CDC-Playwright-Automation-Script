@@ -93,3 +93,14 @@ One entry per failure investigated. Never change an expected result just to make
 - 2026-11-30 18:30–18:45: qt-central-full_20261130-182351 (QT260000000004629, QT 60004) — QT-007 stops 3× on ERR-000001
   opening "Publishing Detail" (also in a read-only probe, without any Save) → SIT server-side, not the script; same step
   passed on QT260000000004618 at ~11:40. Resume the run later (morning): `qa retry --step QT-007` then `qa resume`.
+- 2026-12-02: qt-central-full_20261130-182351 resumed (QT-007 passed after the SIT ERR-000001 cleared) → COMPLETED:
+  QT260000000004629 → LA260000000004275. ct-fd-agreement-central_20261202-111514: KAT-040 submitted again without a
+  readable message; self-heal proved FD 50150 on CT260000000002339 but did not keep the CT → KAT-041 BLOCKED "needs a
+  Contract (CT)". Fix: selfHeal 'done' now stores the checkpoint's document in run docs (flow-runner.ts); CT added to
+  the run state by hand, run resumed.
+- 2026-12-02 PQ (central panel circular, no contract): createPanelCircular mapped by probes (Procurement Method text is
+  not a <label>; item row columns by index; Item > Supplier "Listing - Supplier" by MOF No.). PQ update form uses
+  circularNameTxt1 and fills ~2 s late; PQ Remarks textarea has no textAreaId (ERR-100022 "Remarks is mandatory") →
+  remarks() helper finds it by the "Remarks" label. CT-411 twice timed out waiting for the update name field (passed on
+  the self-heal retry, DB unchanged) → wait for the VISIBLE field. All 19 PQ statuses VERIFIED (CQ…692–695).
+- 2026-12-02 13:27: PQ chain stopped by Claude Code (low PC memory, 1.5 GB free); not restarted until the user asked.

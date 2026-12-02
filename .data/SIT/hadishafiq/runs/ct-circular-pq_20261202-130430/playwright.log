@@ -1,0 +1,16 @@
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq [EN] Treasury Circular (PP) central contract created and approved (PQ 58125) › 01 CT-401 Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it @flow-ct-circular-pq @module-ct @lang-en @FLOW @ct-circular-pq/01_CT-401 @CT-401
+[13:04:41] ct-circular-pq/02_CT-402: CT-402 Reviewer approves the central panel contract circular (Review Circular Contract → Approve) — role Circular reviewer, login: Katalon default account of the step
+[13:04:41] ct-circular-pq/02_CT-402: CT-402: login 000011112222 (role user)
+[13:04:44] ct-circular-pq/02_CT-402: CT-402: Logged in as 000011112222
+[13:04:48] ct-circular-pq/02_CT-402: CT-402: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[13:04:50] ct-circular-pq/02_CT-402: CT-402: PQ Approve: Treasury Circular (PP) - Central Panel Contract CQ260000000000692 is successfully approved.
+[13:04:53] ct-circular-pq/02_CT-402: Closed the TERKINI announcement
+[13:04:53] ct-circular-pq/02_CT-402: DB status TC:PQ CQ260000000000692: 58125 Treasury Circular (PP) Central Panel Contract Creation Approved / Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Diluluskan (expected 58125, OK)
+[13:04:54] ct-circular-pq/02_CT-402: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq [EN] Treasury Circular (PP) central contract created and approved (PQ 58125) › 02 CT-402 Reviewer approves the central panel contract circular (Review Circular Contract → Approve) @flow-ct-circular-pq @module-ct @lang-en @FLOW @ct-circular-pq/02_CT-402 @CT-402 (14.9s)
+
+  1 skipped
+  1 passed (23.1s)

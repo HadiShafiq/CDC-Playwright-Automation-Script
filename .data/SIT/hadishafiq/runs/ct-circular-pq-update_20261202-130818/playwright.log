@@ -1,0 +1,44 @@
+
+Running 2 tests using 1 worker
+
+[13:08:24] ct-circular-pq-update/01_CT-406: CT-406 Contract administrator updates an approved central panel contract circular (Treasury Circular (PP) Maintenance → Update → Submit) — role Contract Administrator, login: Katalon default account of the step
+[13:08:24] ct-circular-pq-update/01_CT-406: CT-406: login 000011113333 (role user)
+[13:08:27] ct-circular-pq-update/01_CT-406: CT-406: Logged in as 000011113333
+[13:08:28] ct-circular-pq-update/01_CT-406: CT-406: maintenance row: CQ260000000000692 QA-PP-PQ-202612021301 QA AUTOMATION CENTRAL PANEL CONTRACT 202612021301 02/12/2026 01/12/2027 Treasury Circular (PP) Central Panel Contract Creation Approved Option
+[13:08:28] ct-circular-pq-update/01_CT-406: CT-406: row actions: Option
+[13:08:29] ct-circular-pq-update/01_CT-406: CT-406: Option menu: View | Update
+[13:08:31] ct-circular-pq-update/01_CT-406: CT-406: after "Update": /web/epapp/circular-maintenance?p_auth=Kv0jRcNY&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fpanel%2FcircularBase.xhtml#! · fields: circularNoTxt1=QA-PP-PQ-20261202130| ; circularNameTxt1=QA AUTOMATION CENTRA| ; circularRefTxt1=QA/PP/202612021301|File Reference No. ; circularTermTxt1=0|Days ; inputTxt1=02/12/2026|Start Date ; inputTxt2=01/12/2027|End Date ; j_idt161=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt163=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; email=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; phoneNo=0388882000|Contact Person Name Address Email Telephone No. ; j_idt224=|Harun Din, 02/12/2026 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[13:08:31] ct-circular-pq-update/01_CT-406: CT-406: menus: Treasury Circular (PP) Details - Central Panel Contract | Item | Category Code | Approver Settings and Notice Period
+[13:08:34] ct-circular-pq-update/01_CT-406: CT-406: after 3 s: fields: circularNoTxt1=QA-PP-PQ-20261202130| ; circularNameTxt1=QA AUTOMATION CENTRA| ; circularRefTxt1=QA/PP/202612021301|File Reference No. ; circularTermTxt1=0|Days ; inputTxt1=02/12/2026|Start Date ; inputTxt2=01/12/2027|End Date ; j_idt161=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt163=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; email=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; phoneNo=0388882000|Contact Person Name Address Email Telephone No. ; j_idt224=|Harun Din, 02/12/2026 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Attach File(s) || 
+[13:08:38] ct-circular-pq-update/01_CT-406: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update [EN] Treasury Circular (PP) PQ update → approve › 01 CT-406 Contract administrator updates an approved central panel contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-pq-update @module-ct @lang-en @FLOW @ct-circular-pq-update/01_CT-406 @CT-406 (15.5s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update [EN] Treasury Circular (PP) PQ update → approve › 02 CT-410 Reviewer approves the circular update @flow-ct-circular-pq-update @module-ct @lang-en @FLOW @ct-circular-pq-update/02_CT-410 @CT-410
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update [EN] Treasury Circular (PP) PQ update → approve › 01 CT-406 Contract administrator updates an approved central panel contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-pq-update @module-ct @lang-en @FLOW @ct-circular-pq-update/01_CT-406 @CT-406 
+
+    Error: Circular maintenance Update mapping (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\circular.ts:420
+
+      418 |     log(`after 3 s: ${await describe(page)}`);
+      419 |     await page.screenshot({ path: `${process.env.TEMP ?? '.'}/qa-probe/${wf}-maint-${action}.png`, fullPage: true }).catch(() => {});
+    > 420 |     throw new Error(`Circular maintenance ${action} mapping (diagnosis stop: nothing saved)`);
+          |           ^
+      421 |   }
+      422 |   if (action !== 'Update') throw new Error(`circularMaintenance: ${action} is not built yet`);
+      423 |   // Update (SIT 2026-11-30): the creation form, filled → change the name, approver, remarks → Submit → 58040
+        at circularMaintenance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:420:11)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_130819\flows-en-ct.flow-ct-circul-4ed44-ntenance-→-Update-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_130819\flows-en-ct.flow-ct-circul-4ed44-ntenance-→-Update-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update [EN] Treasury Circular (PP) PQ update → approve › 01 CT-406 Contract administrator updates an approved central panel contract circular (Treasury Circular (PP) Maintenance → Update → Submit) @flow-ct-circular-pq-update @module-ct @lang-en @FLOW @ct-circular-pq-update/01_CT-406 @CT-406 
+  1 did not run

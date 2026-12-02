@@ -1,0 +1,61 @@
+{
+  "flowRunId": "ct-circular-pq_20261202-130430",
+  "flowId": "ct-circular-pq",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T13:04:30+08:00",
+  "updatedAt": "2026-12-02T13:04:53+08:00",
+  "from": "CT-402",
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000692"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-402": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_130431",
+          "startedAt": "2026-12-02T13:04:40+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq\\02_CT-402\\2026-12-02_130431",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58105
+          },
+          "endedAt": "2026-12-02T13:04:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000692 is successfully approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_APPROVED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58125,
+        "statusId": 58125,
+        "en": "Treasury Circular (PP) Central Panel Contract Creation Approved",
+        "bm": "Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Diluluskan",
+        "at": "2026-12-02 13:04:50",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:04:53+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

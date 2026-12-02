@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-11-30T00:34:19+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 94 of our documents, 429 simulations. Do not edit by hand.
+Generated 2026-12-02T13:52:00+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 114 of our documents, 429 simulations. Do not edit by hand.
 
-**Proven: 547/804 (68.0%)** = 173 real runs + 374 simulated.
+**Proven: 590/804 (73.4%)** = 218 real runs + 372 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
-| CT | 210 | 60 | 94 | 0 | 50 | 0 | 6 | 0 |
+| CT | 210 | 103 | 94 | 0 | 7 | 0 | 6 | 0 |
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
-| SC | 308 | 64 | 141 | 0 | 48 | 13 | 40 | 2 |
+| SC | 308 | 66 | 139 | 0 | 48 | 13 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 173 | 374 | 0 | 127 | 19 | 106 | 5 |
+| **All** | 804 | 218 | 372 | 0 | 84 | 19 | 106 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -99,25 +99,25 @@ Generated 2026-11-30T00:34:19+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | COM | 59000 | Pending Contract Owner Submission | SIMULATED | CT260000000002293 |
 | COM | 59200 | Contract Owner Management Completed | RUN | CT260000000002293 |
 | COM | 59250 | Contract Owner Management Cancelled | SIMULATED | CT260000000002293 |
-| CQ | 58000 | Pending Treasury Circular (PP) Central Contract Creation Submission | OPEN_NO_FLOW |  |
-| CQ | 58005 | Pending Treasury Circular (PP) Central Contract Creation Approval | OPEN_NO_FLOW |  |
-| CQ | 58010 | Pending Treasury Circular (PP) Central Contract Creation Revision | OPEN_NO_FLOW |  |
-| CQ | 58015 | Pending Treasury Circular (PP) Central Contract Creation Revision Approval | OPEN_NO_FLOW |  |
-| CQ | 58020 | Treasury Circular (PP)  Central Contract Creation Cancelled | OPEN_NO_FLOW |  |
-| CQ | 58025 | Treasury Circular (PP)  Central Contract Creation Approved | OPEN_NO_FLOW |  |
-| CQ | 58030 | Treasury Circular (PP) Central Contract Creation Rejected | OPEN_NO_FLOW |  |
-| CQ | 58035 | Pending Treasury Circular (PP) Central Contract Update Submission | OPEN_NO_FLOW |  |
-| CQ | 58040 | Pending Treasury Circular (PP) Central Contract Update Approval | OPEN_NO_FLOW |  |
-| CQ | 58045 | Pending Treasury Circular (PP) Central Contract Update Revision | OPEN_NO_FLOW |  |
-| CQ | 58050 | Pending Treasury Circular (PP) Central Contract Update Revision Approval | OPEN_NO_FLOW |  |
-| CQ | 58055 | Treasury Circular (PP) Central Contract Update Cancelled | OPEN_NO_FLOW |  |
-| CQ | 58060 | Treasury Circular (PP) Central Contract Update Approved | OPEN_NO_FLOW |  |
-| CQ | 58065 | Treasury Circular (PP) Central Contract Update Rejected | OPEN_NO_FLOW |  |
-| CQ | 58070 | Pending Cancellation Treasury Circular (PP) Central Contract Approval | OPEN_NO_FLOW |  |
-| CQ | 58075 | Pending Cancellation Treasury Circular (PP) Central Contract Revision | OPEN_NO_FLOW |  |
-| CQ | 58080 | Pending Cancellation Treasury Circular (PP) Central Contract Revision Approval | OPEN_NO_FLOW |  |
-| CQ | 58085 | Cancellation Treasury Circular (PP) Central Contract Approved | OPEN_NO_FLOW |  |
-| CQ | 58090 | Cancellation Treasury Circular (PP) Central Contract Rejected | OPEN_NO_FLOW |  |
+| CQ | 58000 | Pending Treasury Circular (PP) Central Contract Creation Submission | RUN | CQ260000000000689 |
+| CQ | 58005 | Pending Treasury Circular (PP) Central Contract Creation Approval | RUN | CQ260000000000687 |
+| CQ | 58010 | Pending Treasury Circular (PP) Central Contract Creation Revision | RUN | CQ260000000000690 |
+| CQ | 58015 | Pending Treasury Circular (PP) Central Contract Creation Revision Approval | RUN | CQ260000000000690 |
+| CQ | 58020 | Treasury Circular (PP)  Central Contract Creation Cancelled | RUN | CQ260000000000689 |
+| CQ | 58025 | Treasury Circular (PP)  Central Contract Creation Approved | RUN | CQ260000000000687 |
+| CQ | 58030 | Treasury Circular (PP) Central Contract Creation Rejected | RUN | CQ260000000000690 |
+| CQ | 58035 | Pending Treasury Circular (PP) Central Contract Update Submission | RUN | CQ260000000000687 |
+| CQ | 58040 | Pending Treasury Circular (PP) Central Contract Update Approval | RUN | CQ260000000000687 |
+| CQ | 58045 | Pending Treasury Circular (PP) Central Contract Update Revision | RUN | CQ260000000000687 |
+| CQ | 58050 | Pending Treasury Circular (PP) Central Contract Update Revision Approval | RUN | CQ260000000000687 |
+| CQ | 58055 | Treasury Circular (PP) Central Contract Update Cancelled | RUN | CQ260000000000687 |
+| CQ | 58060 | Treasury Circular (PP) Central Contract Update Approved | RUN | CQ260000000000687 |
+| CQ | 58065 | Treasury Circular (PP) Central Contract Update Rejected | RUN | CQ260000000000687 |
+| CQ | 58070 | Pending Cancellation Treasury Circular (PP) Central Contract Approval | RUN | CQ260000000000687 |
+| CQ | 58075 | Pending Cancellation Treasury Circular (PP) Central Contract Revision | RUN | CQ260000000000687 |
+| CQ | 58080 | Pending Cancellation Treasury Circular (PP) Central Contract Revision Approval | RUN | CQ260000000000687 |
+| CQ | 58085 | Cancellation Treasury Circular (PP) Central Contract Approved | RUN | CQ260000000000691 |
+| CQ | 58090 | Cancellation Treasury Circular (PP) Central Contract Rejected | RUN | CQ260000000000687 |
 | CRA | 97000 | Pending Contract Admin Administrative Submission | CANNOT_NEVER_USED |  |
 | CRA | 97050 | Pending Contract Admin Administrative Approval | CANNOT_NEVER_USED |  |
 | CRA | 97100 | Pending Contract Admin Administrative Revision | CANNOT_NEVER_USED |  |
@@ -199,25 +199,25 @@ Generated 2026-11-30T00:34:19+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | NT | 54910 | Notification Setting Approved | RUN | CT260000000002301 |
 | NT | 54950 | Notification Setting Rejected | RUN | CT260000000002301 |
 | NT | 54990 | Notification Setting Cancelled | SIMULATED | CT260000000002301 |
-| PQ | 58100 | Pending Treasury Circular (PP) Central Panel Contract Creation Submission | OPEN_NO_FLOW |  |
-| PQ | 58105 | Pending Treasury Circular (PP) Central Panel Contract Creation Approval | OPEN_NO_FLOW |  |
-| PQ | 58110 | Pending Treasury Circular (PP) Central Panel Contract Creation Revision | OPEN_NO_FLOW |  |
-| PQ | 58115 | Pending Treasury Circular (PP) Central Panel Contract Creation Revision Approval | OPEN_NO_FLOW |  |
-| PQ | 58120 | Treasury Circular (PP) Central Panel Contract Creation Cancelled | OPEN_NO_FLOW |  |
-| PQ | 58125 | Treasury Circular (PP) Central Panel Contract Creation Approved | OPEN_NO_FLOW |  |
-| PQ | 58130 | Treasury Circular (PP) Central Panel Contract Creation Rejected | OPEN_NO_FLOW |  |
-| PQ | 58135 | Pending Treasury Circular (PP) Central Panel Contract Update Submission | OPEN_NO_FLOW |  |
-| PQ | 58140 | Pending Treasury Circular (PP) Central Panel Contract Update Approval | OPEN_NO_FLOW |  |
-| PQ | 58145 | Pending Treasury Circular (PP) Central Panel Contract Update Revision | OPEN_NO_FLOW |  |
-| PQ | 58150 | Pending Treasury Circular (PP) Central Panel Contract Update Revision Approval | OPEN_NO_FLOW |  |
-| PQ | 58155 | Treasury Circular (PP) Central Panel Contract Cancelled | OPEN_NO_FLOW |  |
-| PQ | 58160 | Treasury Circular (PP) Central Panel Contract Update Approved | OPEN_NO_FLOW |  |
-| PQ | 58165 | Treasury Circular (PP) Central Panel Contract Update Rejected | OPEN_NO_FLOW |  |
-| PQ | 58170 | Pending Cancellation Treasury Circular (PP) Central Panel Contract Approval | OPEN_NO_FLOW |  |
-| PQ | 58175 | Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision | OPEN_NO_FLOW |  |
-| PQ | 58180 | Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision Approval | OPEN_NO_FLOW |  |
-| PQ | 58185 | Cancellation Treasury Circular (PP) Central Panel Contract Approved | OPEN_NO_FLOW |  |
-| PQ | 58190 | Cancellation Treasury Circular (PP) Central Panel Contract Rejected | OPEN_NO_FLOW |  |
+| PQ | 58100 | Pending Treasury Circular (PP) Central Panel Contract Creation Submission | RUN | CQ260000000000693 |
+| PQ | 58105 | Pending Treasury Circular (PP) Central Panel Contract Creation Approval | RUN | CQ260000000000692 |
+| PQ | 58110 | Pending Treasury Circular (PP) Central Panel Contract Creation Revision | RUN | CQ260000000000694 |
+| PQ | 58115 | Pending Treasury Circular (PP) Central Panel Contract Creation Revision Approval | RUN | CQ260000000000694 |
+| PQ | 58120 | Treasury Circular (PP) Central Panel Contract Creation Cancelled | RUN | CQ260000000000693 |
+| PQ | 58125 | Treasury Circular (PP) Central Panel Contract Creation Approved | RUN | CQ260000000000692 |
+| PQ | 58130 | Treasury Circular (PP) Central Panel Contract Creation Rejected | RUN | CQ260000000000694 |
+| PQ | 58135 | Pending Treasury Circular (PP) Central Panel Contract Update Submission | RUN | CQ260000000000692 |
+| PQ | 58140 | Pending Treasury Circular (PP) Central Panel Contract Update Approval | RUN | CQ260000000000692 |
+| PQ | 58145 | Pending Treasury Circular (PP) Central Panel Contract Update Revision | RUN | CQ260000000000692 |
+| PQ | 58150 | Pending Treasury Circular (PP) Central Panel Contract Update Revision Approval | RUN | CQ260000000000692 |
+| PQ | 58155 | Treasury Circular (PP) Central Panel Contract Cancelled | RUN | CQ260000000000695 |
+| PQ | 58160 | Treasury Circular (PP) Central Panel Contract Update Approved | RUN | CQ260000000000692 |
+| PQ | 58165 | Treasury Circular (PP) Central Panel Contract Update Rejected | RUN | CQ260000000000692 |
+| PQ | 58170 | Pending Cancellation Treasury Circular (PP) Central Panel Contract Approval | RUN | CQ260000000000692 |
+| PQ | 58175 | Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision | RUN | CQ260000000000692 |
+| PQ | 58180 | Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision Approval | RUN | CQ260000000000692 |
+| PQ | 58185 | Cancellation Treasury Circular (PP) Central Panel Contract Approved | RUN | CQ260000000000692 |
+| PQ | 58190 | Cancellation Treasury Circular (PP) Central Panel Contract Rejected | RUN | CQ260000000000692 |
 | RA | 59100 | Pending Designation of Contract Administrator Submission | SIMULATED | CT260000000002301 |
 | RA | 59150 | Pending Designation of Contract Administrator Approval | RUN | CT260000000002301 |
 | RA | 59300 | Contract Administrator Designation Application Approved | RUN | CT260000000002301 |
@@ -225,11 +225,11 @@ Generated 2026-11-30T00:34:19+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | RA | 59350 | Contract Administrator Designation Application Rejected | RUN | CT260000000002301 |
 | RA | 59400 | Contract Administrator Designation Application Cancelled | SIMULATED | CT260000000002301 |
 | RC | 58600 | Pending Cancel Treasury Circular (PP) Submission | CANNOT_NEVER_USED |  |
-| RC | 58650 | Pending Cancel Treasury Circular (PP) Approval | OPEN_NO_FLOW |  |
-| RC | 58700 | Pending Cancel Treasury Circular (PP) Revision | OPEN_NO_FLOW |  |
-| RC | 58750 | Pending Cancel Treasury Circular (PP) Revision Approval | OPEN_NO_FLOW |  |
-| RC | 58800 | Cancel Treasury Circular (PP) Approved | OPEN_NO_FLOW |  |
-| RC | 58850 | Cancel Treasury Circular (PP) Rejected | OPEN_NO_FLOW |  |
+| RC | 58650 | Pending Cancel Treasury Circular (PP) Approval | RUN | CX260000000000261 |
+| RC | 58700 | Pending Cancel Treasury Circular (PP) Revision | RUN | CX260000000000263 |
+| RC | 58750 | Pending Cancel Treasury Circular (PP) Revision Approval | RUN | CX260000000000263 |
+| RC | 58800 | Cancel Treasury Circular (PP) Approved | RUN | CX260000000000262 |
+| RC | 58850 | Cancel Treasury Circular (PP) Rejected | RUN | CX260000000000261 |
 | RF | 55000 | Pending Factoring Submission | SIMULATED | CT260000000002315 |
 | RF | 55050 | Pending Factoring Acknowledgement | RUN | CT260000000002315 |
 | RF | 55060 | Factoring Acknowledgement Rejected | RUN | CT260000000002315 |
@@ -693,7 +693,7 @@ Generated 2026-11-30T00:34:19+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QT | 60045 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
 | QT | 60046 | QT Cancellation Request From User Approved By BPK,MoF | SIMULATED | QT260000000004524 |
 | QT | 60047 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | SIMULATED | QT260000000004524 |
-| QT | 60048 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | SIMULATED | QT260000000004524 |
+| QT | 60048 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | RUN | QT260000000004618 |
 | QT | 60049 | Pending Recommendation (Revise Briefing Paper) | SIMULATED | QT260000000004524 |
 | QT | 60051 | Pending Document Approval for Publication (Reschedule) | SIMULATED | QT260000000004524 |
 | QT | 60052 | Pending Presentation/Demonstration Invitation | SIMULATED | QT260000000004524 |
@@ -752,7 +752,7 @@ Generated 2026-11-30T00:34:19+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62225 | Letter of Intent Cancelled (Reverse LOI) | SIMULATED | QT260000000004524 |
 | SF | 62226 | Letter of Acceptance Cancelled (Reverse LOA) | SIMULATED | QT260000000004524 |
 | SF | 62227 | Pending Letter of Acceptance Acknowledgement (Supplier Action) | SIMULATED | QT260000000004524 |
-| SF | 62228 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | SIMULATED | QT260000000004524 |
+| SF | 62228 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | RUN | QT260000000004618 |
 | SF | 62229 | Pending Supplier Finalization Decision (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62230 | Pending Supplier Finalization After Bidding (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |

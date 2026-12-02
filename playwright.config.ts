@@ -69,7 +69,7 @@ export default defineConfig({
     {
       name: 'chromium',
       // Phase 1 flows, data prep and CR suites change SIT data in long chains: they run only in the "flows" project.
-      testIgnore: [/auth\.setup\.ts/, /[\\/]tests[\\/](flows|data-prep|cr-suites|tools|sm)[\\/]/],
+      testIgnore: [/auth\.setup\.ts/, /[\\/]tests[\\/](flows|data-prep|cr-suites|tools|sm|katalon)[\\/]/],
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1600, height: 900 },
@@ -81,7 +81,8 @@ export default defineConfig({
       // Select explicitly: --project=flows (the QA CLI does). Each step logs in by itself, so no saved session.
       name: 'flows',
       // tests/sm: the automated MOF chain (registration, catalogue, soft cert, update profile); it changes SIT data too.
-      testMatch: /[\\/]tests[\\/](flows|data-prep|cr-suites|sm)[\\/].*\.spec\.ts$/,
+      // tests/katalon: the 64 converted Katalon specs (npm run katalon:sit); they log in by themselves, like the flows.
+      testMatch: /[\\/]tests[\\/](flows|data-prep|cr-suites|sm|katalon)[\\/].*\.spec\.ts$/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 900 } },
     },
     {

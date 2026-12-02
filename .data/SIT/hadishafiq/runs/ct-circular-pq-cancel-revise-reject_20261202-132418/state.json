@@ -1,0 +1,175 @@
+{
+  "flowRunId": "ct-circular-pq-cancel-revise-reject_20261202-132418",
+  "flowId": "ct-circular-pq-cancel-revise-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T13:24:18+08:00",
+  "updatedAt": "2026-12-02T13:25:29+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000692"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-414": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132419",
+          "startedAt": "2026-12-02T13:24:23+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-cancel-revise-reject\\01_CT-414\\2026-12-02_132419",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58165
+          },
+          "endedAt": "2026-12-02T13:24:46+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Panel Contract CX260000000000263 is successfully submitted to Dahlia Omar."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_CANCEL_REQUESTED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58170,
+        "statusId": 58170,
+        "en": "Pending Cancellation Treasury Circular (PP) Central Panel Contract Approval",
+        "bm": "Menunggu Kelulusan Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:24:42",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:24:46+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-415": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132419",
+          "startedAt": "2026-12-02T13:24:48+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-cancel-revise-reject\\02_CT-415\\2026-12-02_132419",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58170
+          },
+          "endedAt": "2026-12-02T13:24:59+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Panel Contract CX260000000000263 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_CANCEL_REVISE",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58175,
+        "statusId": 58175,
+        "en": "Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision",
+        "bm": "Menunggu Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:24:54",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:24:59+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-416": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132419",
+          "startedAt": "2026-12-02T13:25:00+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-cancel-revise-reject\\03_CT-416\\2026-12-02_132419",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58175
+          },
+          "endedAt": "2026-12-02T13:25:16+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Panel Contract CX260000000000263 is successfully submitted to Dahlia Omar."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_CANCEL_RESUBMITTED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58180,
+        "statusId": 58180,
+        "en": "Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:25:11",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:25:16+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-417": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132419",
+          "startedAt": "2026-12-02T13:25:17+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-cancel-revise-reject\\04_CT-417\\2026-12-02_132419",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58180
+          },
+          "endedAt": "2026-12-02T13:25:29+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Panel Contract CX260000000000263 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_CANCEL_REJECTED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58190,
+        "statusId": 58190,
+        "en": "Cancellation Treasury Circular (PP) Central Panel Contract Rejected",
+        "bm": "Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Ditolak",
+        "at": "2026-12-02 13:25:24",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:25:29+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

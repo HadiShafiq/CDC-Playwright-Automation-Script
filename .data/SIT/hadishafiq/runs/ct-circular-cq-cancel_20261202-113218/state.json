@@ -1,0 +1,99 @@
+{
+  "flowRunId": "ct-circular-cq-cancel_20261202-113218",
+  "flowId": "ct-circular-cq-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T11:32:18+08:00",
+  "updatedAt": "2026-12-02T11:33:12+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000691"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-314": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_113219",
+          "startedAt": "2026-12-02T11:32:27+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel\\01_CT-314\\2026-12-02_113219",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000691",
+            "statusId": 58025
+          },
+          "endedAt": "2026-12-02T11:32:55+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000262 is successfully submitted to Dahlia Omar."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_CANCEL_REQUESTED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000691",
+        "expected": 58070,
+        "statusId": 58070,
+        "en": "Pending Cancellation Treasury Circular (PP) Central Contract Approval",
+        "bm": "Menunggu Kelulusan Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+        "at": "2026-12-02 11:32:50",
+        "ok": true,
+        "checkedAt": "2026-12-02T11:32:55+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-318": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_113219",
+          "startedAt": "2026-12-02T11:32:57+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-cancel\\02_CT-318\\2026-12-02_113219",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000691",
+            "statusId": 58070
+          },
+          "endedAt": "2026-12-02T11:33:12+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Application for Cancellation of Treasury Circular (PP) - Central Contract CX260000000000262 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_CANCEL_APPROVED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000691",
+        "expected": 58085,
+        "statusId": 58085,
+        "en": "Cancellation Treasury Circular (PP) Central Contract Approved",
+        "bm": "Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Pusat Diluluskan",
+        "at": "2026-12-02 11:33:07",
+        "ok": true,
+        "checkedAt": "2026-12-02T11:33:12+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

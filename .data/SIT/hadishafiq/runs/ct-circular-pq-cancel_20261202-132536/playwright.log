@@ -1,0 +1,25 @@
+
+Running 2 tests using 1 worker
+
+[13:25:42] ct-circular-pq-cancel/01_CT-414: CT-414 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) — role Contract Administrator, login: Katalon default account of the step
+[13:25:42] ct-circular-pq-cancel/01_CT-414: CT-414: login 000011113333 (role user)
+[13:25:44] ct-circular-pq-cancel/01_CT-414: CT-414: Logged in as 000011113333
+[13:25:47] ct-circular-pq-cancel/01_CT-414: CT-414: Add dialog: Cancelled Circulars PP / PKP No. Central Contract / Central Panel Contract Name CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG CT 7 ENG Page 1 / 16 p p 12345678910 p p Select Cancel
+[13:25:47] ct-circular-pq-cancel/01_CT-414: CT-414: Add dialog menus: 
+[13:25:52] ct-circular-pq-cancel/01_CT-414: CT-414: Add dialog: QA-PP-PQ-202612021301 found: QA-PP-PQ-202612021301 QA AUTOMATION CENTRAL PANEL CONTRACT 202612021301 (update QA) (update QA)
+[13:25:53] ct-circular-pq-cancel/01_CT-414: CT-414: approver: Dahlia Omar=436781; shown: -
+[13:26:02] ct-circular-pq-cancel/01_CT-414: CT-414: PQ cancel request: Application for Cancellation of Treasury Circular (PP) - Central Panel Contract CX260000000000264 is successfully submitted to Dahlia Omar.
+[13:26:05] ct-circular-pq-cancel/01_CT-414: Closed the TERKINI announcement
+[13:26:06] ct-circular-pq-cancel/01_CT-414: DB status TC:PQ CQ260000000000692: 58170 Pending Cancellation Treasury Circular (PP) Central Panel Contract Approval / Menunggu Kelulusan Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat (expected 58170, OK)
+[13:26:07] ct-circular-pq-cancel/01_CT-414: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-cancel [EN] Treasury Circular (PP) PQ cancellation → approve › 01 CT-414 Contract administrator requests cancellation of the circular (Cancel Treasury Circular (PP) Request → Submit) @flow-ct-circular-pq-cancel @module-ct @lang-en @FLOW @ct-circular-pq-cancel/01_CT-414 @CT-414 (26.0s)
+[13:26:08] ct-circular-pq-cancel/02_CT-418: CT-418 Reviewer approves the cancellation — role Contract Approver, login: Katalon default account of the step
+[13:26:08] ct-circular-pq-cancel/02_CT-418: CT-418: login 000011112222 (role user)
+[13:26:09] ct-circular-pq-cancel/02_CT-418: CT-418: Logged in as 000011112222
+[13:26:16] ct-circular-pq-cancel/02_CT-418: CT-418: PQ Approve: Application for Cancellation of Treasury Circular (PP) - Central Panel Contract CX260000000000264 is approved.
+[13:26:18] ct-circular-pq-cancel/02_CT-418: Closed the TERKINI announcement
+[13:26:19] ct-circular-pq-cancel/02_CT-418: DB status TC:PQ CQ260000000000692: 58185 Cancellation Treasury Circular (PP) Central Panel Contract Approved / Pembatalan Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Diluluskan (expected 58185, OK)
+[13:26:20] ct-circular-pq-cancel/02_CT-418: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-cancel [EN] Treasury Circular (PP) PQ cancellation → approve › 02 CT-418 Reviewer approves the cancellation @flow-ct-circular-pq-cancel @module-ct @lang-en @FLOW @ct-circular-pq-cancel/02_CT-418 @CT-418 (13.2s)
+
+  2 passed (43.1s)

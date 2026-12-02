@@ -1,0 +1,96 @@
+{
+  "flowRunId": "ct-circular-cq-draft-cancel_20261202-112817",
+  "flowId": "ct-circular-cq-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T11:28:17+08:00",
+  "updatedAt": "2026-12-02T11:29:17+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000689"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-319": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_112818",
+          "startedAt": "2026-12-02T11:28:26+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-draft-cancel\\01_CT-319\\2026-12-02_112818",
+          "endedAt": "2026-12-02T11:28:51+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Contract CQ260000000000689 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "TC": "CQ260000000000689"
+      },
+      "login": "account of KAT-040",
+      "checkpoint": "CQ_DRAFT",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000689",
+        "expected": 58000,
+        "statusId": 58000,
+        "en": "Pending Treasury Circular (PP) Central Contract Creation Submission",
+        "bm": "Menunggu Penyerahan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+        "at": "2026-12-02 11:28:47",
+        "ok": true,
+        "checkedAt": "2026-12-02T11:28:51+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-320": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_112818",
+          "startedAt": "2026-12-02T11:28:52+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-draft-cancel\\02_CT-320\\2026-12-02_112818",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000689",
+            "statusId": 58000
+          },
+          "endedAt": "2026-12-02T11:29:17+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Contract CQ260000000000689 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_CREATION_CANCELLED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000689",
+        "expected": 58020,
+        "statusId": 58020,
+        "en": "Treasury Circular (PP)  Central Contract Creation Cancelled",
+        "bm": "Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Dibatalkan",
+        "at": "2026-12-02 11:29:11",
+        "ok": true,
+        "checkedAt": "2026-12-02T11:29:17+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

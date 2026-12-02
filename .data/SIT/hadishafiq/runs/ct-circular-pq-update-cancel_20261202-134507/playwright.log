@@ -1,0 +1,74 @@
+
+Running 2 tests using 1 worker
+
+[13:45:21] ct-circular-pq-update-cancel/01_CT-411: CT-411 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) — role Contract Administrator, login: Katalon default account of the step
+[13:45:21] ct-circular-pq-update-cancel/01_CT-411: CT-411: login 000011113333 (role user)
+[13:45:27] ct-circular-pq-update-cancel/01_CT-411: CT-411: Logged in as 000011113333
+[13:45:28] ct-circular-pq-update-cancel/01_CT-411: CT-411: maintenance row: CQ260000000000695 QA-PP-PQ-202612021344 QA AUTOMATION CENTRAL PANEL CONTRACT 202612021344 02/12/2026 01/12/2027 Treasury Circular (PP) Central Panel Contract Creation Approved Option
+[13:45:28] ct-circular-pq-update-cancel/01_CT-411: CT-411: row actions: Option
+[13:45:29] ct-circular-pq-update-cancel/01_CT-411: CT-411: Option menu: View | Update
+[13:45:31] ct-circular-pq-update-cancel/01_CT-411: CT-411: after "Update": /web/epapp/circular-maintenance?p_auth=Y4b8YnlV&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fpanel%2FcircularBase.xhtml#! · fields: circularNoTxt=| ; circularNameTxt=| ; j_idt62=|File Reference No. ; j_idt65=0|Days ; popupButtonCal_input=|ui-button ; popupButtonCal1_input=|ui-button ; j_idt224=|Harun Din, 02/12/2026 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[13:45:31] ct-circular-pq-update-cancel/01_CT-411: CT-411: menus: Treasury Circular (PP) Details - Central Panel Contract | Item | Category Code | Approver Settings and Notice Period
+[13:46:36] ct-circular-pq-update-cancel/01_CT-411: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update-cancel [EN] Treasury Circular (PP) PQ update draft → cancel › 01 CT-411 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) @flow-ct-circular-pq-update-cancel @module-ct @lang-en @FLOW @ct-circular-pq-update-cancel/01_CT-411 @CT-411 (1.3m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update-cancel [EN] Treasury Circular (PP) PQ update draft → cancel › 02 CT-413 Contract administrator cancels the draft circular update (Submit Circular Contract → Cancel) @flow-ct-circular-pq-update-cancel @module-ct @lang-en @FLOW @ct-circular-pq-update-cancel/02_CT-413 @CT-413
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update-cancel [EN] Treasury Circular (PP) PQ update draft → cancel › 01 CT-411 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) @flow-ct-circular-pq-update-cancel @module-ct @lang-en @FLOW @ct-circular-pq-update-cancel/01_CT-411 @CT-411 
+
+    TimeoutError: locator.waitFor: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for locator('[id$="circularNameUpTxt"], [id$="circularNameTxt1"]').first() to be visible
+
+
+       at ..\support\modules\ct\circular.ts:432
+
+      430 |   // CQ: circularNameUpTxt; PQ (panel form, loads ~2 s later): circularNameTxt1 (SIT 2026-12-02)
+      431 |   const name = page.locator('[id$="circularNameUpTxt"], [id$="circularNameTxt1"]').first();
+    > 432 |   await name.waitFor({ timeout: 60_000 });
+          |              ^
+      433 |   await page.waitForFunction((sel) => !!(document.querySelector(sel) as HTMLTextAreaElement | null)?.value, wf === 'CQ' ? '[id$="circularNameUpTxt"]' : '[id$="circularNameTxt1"]', { timeout: 30_000 }).catch(() => {});
+      434 |   const cur = (await name.inputValue()).replace(/ (update QA)$/, '');
+      435 |   await name.fill(`${cur} (update QA)`.slice(0, 200));
+        at circularMaintenance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:432:14)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_134508\flows-en-ct.flow-ct-circul-d075a-aintenance-→-Update-→-Save--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_134508\flows-en-ct.flow-ct-circul-d075a-aintenance-→-Update-→-Save--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update-cancel [EN] Treasury Circular (PP) PQ update draft → cancel › 01 CT-411 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) @flow-ct-circular-pq-update-cancel @module-ct @lang-en @FLOW @ct-circular-pq-update-cancel/01_CT-411 @CT-411 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[13:47:51] ct-circular-pq-update-cancel/01_CT-411: SELF-HEAL CT-411: retry once — the SIT DB still shows CQ260000000000695 at 58125 Treasury Circular (PP) Central Panel Contract Creation Approved, as before the attempt
+[13:47:52] ct-circular-pq-update-cancel/01_CT-411: CT-411 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) — role Contract Administrator, login: Katalon default account of the step
+[13:47:52] ct-circular-pq-update-cancel/01_CT-411: CT-411: login 000011113333 (role user)
+[13:47:57] ct-circular-pq-update-cancel/01_CT-411: CT-411: Logged in as 000011113333
+[13:47:58] ct-circular-pq-update-cancel/01_CT-411: CT-411: maintenance row: CQ260000000000695 QA-PP-PQ-202612021344 QA AUTOMATION CENTRAL PANEL CONTRACT 202612021344 02/12/2026 01/12/2027 Treasury Circular (PP) Central Panel Contract Creation Approved Option
+[13:47:58] ct-circular-pq-update-cancel/01_CT-411: CT-411: row actions: Option
+[13:47:59] ct-circular-pq-update-cancel/01_CT-411: CT-411: Option menu: View | Update
+[13:48:01] ct-circular-pq-update-cancel/01_CT-411: CT-411: after "Update": /web/epapp/circular-maintenance?p_auth=X9hrp2qb&p_p_id=ctCircularMaintenance_WAR_NGePportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_ctCircularMaintenance_WAR_NGePportlet__facesViewIdRender=%2Fxhtml%2Fct%2Fcircular%2Fpanel%2FcircularBase.xhtml#! · fields: circularNoTxt1=QA-PP-PQ-20261202134| ; circularNameTxt1=QA AUTOMATION CENTRA| ; circularRefTxt1=QA/PP/202612021344|File Reference No. ; circularTermTxt1=0|Days ; inputTxt1=02/12/2026|Start Date ; inputTxt2=01/12/2027|End Date ; j_idt161=QA Pegawai Hubungan|Contact Person Name Address Email Telephone No. ; j_idt163=Aras 1, Kompleks Kem|Contact Person Name Address Email Telephone No. ; email=qa.automation@exampl|Contact Person Name Address Email Telephone No. ; phoneNo=0388882000|Contact Person Name Address Email Telephone No. ; j_idt224=|Harun Din, 02/12/2026 || buttons: << Back,Save,Submit,Add,Delete,Add,Delete,Attach File(s) ||  · dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[13:48:01] ct-circular-pq-update-cancel/01_CT-411: CT-411: menus: Treasury Circular (PP) Details - Central Panel Contract | Item | Category Code | Approver Settings and Notice Period
+[13:48:02] ct-circular-pq-update-cancel/01_CT-411: CT-411: approver: Dahlia Omar=436781; shown: Dahlia Omar
+[13:48:09] ct-circular-pq-update-cancel/01_CT-411: CT-411: PQ update save: Treasury Circular (PP) - Central Panel Contract CQ260000000000695 is saved.
+[13:48:11] ct-circular-pq-update-cancel/01_CT-411: DB status TC:PQ CQ260000000000695: 58135 Pending Treasury Circular (PP) Central Panel Contract Update Submission / Menunggu Penyerahan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat (expected 58135, OK)
+[13:48:12] ct-circular-pq-update-cancel/01_CT-411: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update-cancel [EN] Treasury Circular (PP) PQ update draft → cancel › 01 CT-411 Contract administrator saves a circular update as a draft (Maintenance → Update → Save) @flow-ct-circular-pq-update-cancel @module-ct @lang-en @FLOW @ct-circular-pq-update-cancel/01_CT-411 @CT-411 (22.7s)
+[13:48:14] ct-circular-pq-update-cancel/02_CT-413: CT-413 Contract administrator cancels the draft circular update (Submit Circular Contract → Cancel) — role Contract Administrator, login: Katalon default account of the step
+[13:48:14] ct-circular-pq-update-cancel/02_CT-413: CT-413: login 000011113333 (role user)
+[13:48:17] ct-circular-pq-update-cancel/02_CT-413: CT-413: Logged in as 000011113333
+[13:48:22] ct-circular-pq-update-cancel/02_CT-413: CT-413: dialog: "Are you sure you want to delete this record? Yes No" -> Yes
+[13:48:34] ct-circular-pq-update-cancel/02_CT-413: CT-413: PQ Cancel: Treasury Circular (PP) - Central Panel Contract CQ260000000000695 is cancelled.
+[13:48:37] ct-circular-pq-update-cancel/02_CT-413: Closed the TERKINI announcement
+[13:48:37] ct-circular-pq-update-cancel/02_CT-413: DB status TC:PQ CQ260000000000695: 58155 Treasury Circular (PP) Central Panel Contract Cancelled / Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Dibatalkan (expected 58155, OK)
+[13:48:38] ct-circular-pq-update-cancel/02_CT-413: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq-update-cancel [EN] Treasury Circular (PP) PQ update draft → cancel › 02 CT-413 Contract administrator cancels the draft circular update (Submit Circular Contract → Cancel) @flow-ct-circular-pq-update-cancel @module-ct @lang-en @FLOW @ct-circular-pq-update-cancel/02_CT-413 @CT-413 (25.4s)
+
+  2 passed (60.0s)

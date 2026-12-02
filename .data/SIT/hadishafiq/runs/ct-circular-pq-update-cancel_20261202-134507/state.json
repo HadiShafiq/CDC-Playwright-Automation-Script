@@ -1,0 +1,115 @@
+{
+  "flowRunId": "ct-circular-pq-update-cancel_20261202-134507",
+  "flowId": "ct-circular-pq-update-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T13:45:07+08:00",
+  "updatedAt": "2026-12-02T13:48:37+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000695"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-411": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_134508",
+          "startedAt": "2026-12-02T13:45:21+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-cancel\\01_CT-411\\2026-12-02_134508",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000695",
+            "statusId": 58125
+          },
+          "endedAt": "2026-12-02T13:46:34+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 60000ms exceeded."
+        },
+        {
+          "runId": "2026-12-02_134738",
+          "startedAt": "2026-12-02T13:47:51+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-cancel\\01_CT-411\\2026-12-02_134738",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000695",
+            "statusId": 58125
+          },
+          "selfHeal": "the SIT DB still shows CQ260000000000695 at 58125 Treasury Circular (PP) Central Panel Contract Creation Approved, as before the attempt",
+          "endedAt": "2026-12-02T13:48:11+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000695 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_UPDATE_DRAFT",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000695",
+        "expected": 58135,
+        "statusId": 58135,
+        "en": "Pending Treasury Circular (PP) Central Panel Contract Update Submission",
+        "bm": "Menunggu Penyerahan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:48:09",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:48:11+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-413": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_134738",
+          "startedAt": "2026-12-02T13:48:13+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-cancel\\02_CT-413\\2026-12-02_134738",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000695",
+            "statusId": 58135
+          },
+          "endedAt": "2026-12-02T13:48:37+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000695 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_UPDATE_CANCELLED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000695",
+        "expected": 58155,
+        "statusId": 58155,
+        "en": "Treasury Circular (PP) Central Panel Contract Cancelled",
+        "bm": "Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Dibatalkan",
+        "at": "2026-12-02 13:48:32",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:48:37+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

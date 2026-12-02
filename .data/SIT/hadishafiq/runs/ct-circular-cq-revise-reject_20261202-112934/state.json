@@ -1,0 +1,172 @@
+{
+  "flowRunId": "ct-circular-cq-revise-reject_20261202-112934",
+  "flowId": "ct-circular-cq-revise-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T11:29:34+08:00",
+  "updatedAt": "2026-12-02T11:30:59+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000690"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-301": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_112935",
+          "startedAt": "2026-12-02T11:29:43+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-revise-reject\\01_CT-301\\2026-12-02_112935",
+          "endedAt": "2026-12-02T11:30:12+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Contract CQ260000000000690 is successfully submitted to Central Contract Circular Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "TC": "CQ260000000000690"
+      },
+      "login": "account of KAT-040",
+      "checkpoint": "CQ_SUBMITTED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000690",
+        "expected": 58005,
+        "statusId": 58005,
+        "en": "Pending Treasury Circular (PP) Central Contract Creation Approval",
+        "bm": "Menunggu Kelulusan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+        "at": "2026-12-02 11:30:07",
+        "ok": true,
+        "checkedAt": "2026-12-02T11:30:12+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-303": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_112935",
+          "startedAt": "2026-12-02T11:30:14+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-revise-reject\\02_CT-303\\2026-12-02_112935",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000690",
+            "statusId": 58005
+          },
+          "endedAt": "2026-12-02T11:30:29+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Contract CQ260000000000690 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_REVISE",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000690",
+        "expected": 58010,
+        "statusId": 58010,
+        "en": "Pending Treasury Circular (PP) Central Contract Creation Revision",
+        "bm": "Menunggu Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+        "at": "2026-12-02 11:30:23",
+        "ok": true,
+        "checkedAt": "2026-12-02T11:30:29+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-304": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_112935",
+          "startedAt": "2026-12-02T11:30:32+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-revise-reject\\03_CT-304\\2026-12-02_112935",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000690",
+            "statusId": 58010
+          },
+          "endedAt": "2026-12-02T11:30:45+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Contract CQ260000000000690 is successfully submitted to Central Contract Circular Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_RESUBMITTED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000690",
+        "expected": 58015,
+        "statusId": 58015,
+        "en": "Pending Treasury Circular (PP) Central Contract Creation Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat",
+        "at": "2026-12-02 11:30:40",
+        "ok": true,
+        "checkedAt": "2026-12-02T11:30:45+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-305": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_112935",
+          "startedAt": "2026-12-02T11:30:46+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-cq-revise-reject\\04_CT-305\\2026-12-02_112935",
+          "dbBefore": {
+            "kind": "TC:CQ",
+            "docNo": "CQ260000000000690",
+            "statusId": 58015
+          },
+          "endedAt": "2026-12-02T11:30:59+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Contract CQ260000000000690 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CQ_REJECTED",
+      "db": {
+        "kind": "TC:CQ",
+        "docNo": "CQ260000000000690",
+        "expected": 58030,
+        "statusId": 58030,
+        "en": "Treasury Circular (PP) Central Contract Creation Rejected",
+        "bm": "Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Ditolak",
+        "at": "2026-12-02 11:30:55",
+        "ok": true,
+        "checkedAt": "2026-12-02T11:30:59+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

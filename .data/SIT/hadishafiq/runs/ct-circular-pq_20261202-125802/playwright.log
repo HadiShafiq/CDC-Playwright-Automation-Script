@@ -1,0 +1,43 @@
+
+Running 1 test using 1 worker
+
+[12:58:11] ct-circular-pq/01_CT-321: CT-321 Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it — role Contract Administrator, login: account of KAT-040
+[12:58:11] ct-circular-pq/01_CT-321: CT-321: login 000011113333 (account of KAT-040)
+[12:58:14] ct-circular-pq/01_CT-321: CT-321: Logged in as 000011113333
+[12:58:24] ct-circular-pq/01_CT-321: CT-321: upload File_pdf_for_testing.pdf via dialog: no message
+[12:58:26] ct-circular-pq/01_CT-321: CT-321: details filled; messages: -
+[12:58:28] ct-circular-pq/01_CT-321: CT-321: Item Group: Perabot Logam (1)
+[12:58:29] ct-circular-pq/01_CT-321: CT-321: UOM: M-2 1 / square meter
+[12:58:29] ct-circular-pq/01_CT-321: CT-321: Item row: All General Service Active || fields: panelItemGroupTxtAreaId=Perabot Logam (1)|All General Service Active ; j_idt350=|All General Service Active ; panelItemUomTxtAreaId=1 / square meter|All General Service Active ; j_idt396=1.000|All General Service Active ; j_idt398=0.00|All General Service Active ; j_idt690=|Harun Din, 02/12/2026 12:58:14 || buttons: Save,Submit,Add Item Group,Bulk Update Supplier,Bulk Update,Add,Delete,Add,Delete,Attach File(s) ||  || messages: -
+[12:58:31] ct-circular-pq/01_CT-321: CT-321: after clicking the item line: fields: panelItemGroupTxtAreaId=Perabot Logam (1)|All General Service Active ; j_idt350=|All General Service Active ; panelItemUomTxtAreaId=1 / square meter|All General Service Active ; j_idt396=1.000|All General Service Active ; j_idt398=0.00|All General Service Active ; j_idt690=|Harun Din, 02/12/2026 12:58:14 || buttons: Save,Submit,Add Item Group,Bulk Update Supplier,Bulk Update,Add,Delete,Add,Delete,Attach File(s) ||  || dialogs:  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  || messages: -
+[12:58:33] ct-circular-pq/01_CT-321: Closed the TERKINI announcement
+[12:58:34] ct-circular-pq/01_CT-321: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq [EN] Treasury Circular (PP) PQ central panel contract created (58105) — WIP › 01 CT-321 Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it @flow-ct-circular-pq @module-ct @lang-en @FLOW @ct-circular-pq/01_CT-321 @CT-321 (23.7s)
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq [EN] Treasury Circular (PP) PQ central panel contract created (58105) — WIP › 01 CT-321 Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it @flow-ct-circular-pq @module-ct @lang-en @FLOW @ct-circular-pq/01_CT-321 @CT-321 
+
+    Error: PQ Item supplier mapping (diagnosis stop: nothing saved)
+
+       at ..\support\modules\ct\circular.ts:273
+
+      271 |   log(`after clicking the item line: ${await describe(page)} || dialogs: ${(await dialogs(page)) || '-'} || messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
+      272 |   await page.screenshot({ path: `${process.env.TEMP ?? '.'}/qa-probe/PQ-Item-filled.png`, fullPage: true }).catch(() => {});
+    > 273 |   if (process.env.QA_CIRCULAR_PROBE === '1') throw new Error('PQ Item supplier mapping (diagnosis stop: nothing saved)');
+          |                                                    ^
+      274 |   throw new Error(`PQ creation: supplier / Category Code not mapped yet (approver ${approver}, saveOnly ${saveOnly})`);
+      275 | }
+      276 |
+        at createPanelCircular (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\circular.ts:273:52)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_125803\flows-en-ct.flow-ct-circul-0639b-nel-contract-and-submits-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_125803\flows-en-ct.flow-ct-circul-0639b-nel-contract-and-submits-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-pq [EN] Treasury Circular (PP) PQ central panel contract created (58105) — WIP › 01 CT-321 Contract administrator creates a Treasury Circular (PP) for a central panel contract and submits it @flow-ct-circular-pq @module-ct @lang-en @FLOW @ct-circular-pq/01_CT-321 @CT-321 

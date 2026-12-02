@@ -1,0 +1,38 @@
+{
+  "flowRunId": "ct-circular-pq_20261202-125428",
+  "flowId": "ct-circular-pq",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T12:54:28+08:00",
+  "updatedAt": "2026-12-02T12:55:13+08:00",
+  "from": null,
+  "to": null,
+  "docs": {},
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-321": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_125429",
+          "startedAt": "2026-12-02T12:54:37+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq\\01_CT-321\\2026-12-02_125429",
+          "endedAt": "2026-12-02T12:55:13+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

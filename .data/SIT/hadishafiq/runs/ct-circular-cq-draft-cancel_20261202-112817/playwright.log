@@ -1,0 +1,32 @@
+
+Running 2 tests using 1 worker
+
+[11:28:26] ct-circular-cq-draft-cancel/01_CT-319: CT-319 Contract administrator saves a new central contract circular as a draft (Creation → Save) — role Contract Administrator, login: account of KAT-040
+[11:28:26] ct-circular-cq-draft-cancel/01_CT-319: CT-319: login 000011113333 (account of KAT-040)
+[11:28:28] ct-circular-cq-draft-cancel/01_CT-319: CT-319: Logged in as 000011113333
+[11:28:34] ct-circular-cq-draft-cancel/01_CT-319: CT-319: upload File_pdf_for_testing.pdf via dialog: no message
+[11:28:35] ct-circular-cq-draft-cancel/01_CT-319: CT-319: details filled; messages: -
+[11:28:35] ct-circular-cq-draft-cancel/01_CT-319: CT-319: Contract menu: fields: j_idt430=|Harun Din, 02/12/2026 11:28:28 || buttons: Save,Submit,Add,Delete,Attach File(s) ||  || messages: -
+[11:28:37] ct-circular-cq-draft-cancel/01_CT-319: CT-319: Contract List Add dialog:  ##  ## Contract List - Select One - Search File Reference No. Physical Contract No. Contract No. Business / Company Name No records found OK Close ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[11:28:37] ct-circular-cq-draft-cancel/01_CT-319: CT-319: Contract List menus: contractSearchId_input: - Select One - / Contract No. / Contract Title / Physical Contract No. / Business / Company Name
+[11:28:38] ct-circular-cq-draft-cancel/01_CT-319: CT-319: Contract List rows (empty search):  wertyu-33 tttttttt CT190000000000857 NORA DESIGN & PARTNER |  999887-776 CC/MOF/25516 CT190000000000670 M MAXIMA ENTERPRISE |  asddsew-232 CT250000000001201 CT250000000001201 Disciplinary Action Bersatu 93 |  5245345634-1 598191859 CT250000000002196 NONDACTNEW4 |  784512589-1 101561 CT250000000002199 NONDACTNEW5; messages: -
+[11:28:39] ct-circular-cq-draft-cancel/01_CT-319: CT-319: Contract List search CT260000000002339:  TEST/QA/1796034248537-QA/ PHY-CT260000000002339 CT260000000002339 FIRST ALLIED SECURITY SERVICES SDN. BHD.
+[11:28:39] ct-circular-cq-draft-cancel/01_CT-319: CT-319: Contract List: CT260000000002339 added; messages: -
+[11:28:40] ct-circular-cq-draft-cancel/01_CT-319: CT-319: Approver menu: fields:  || buttons: Save,Submit || picklist src[CENTRAL CONTRACT CIRCULAR APPROVER GPKI,Dahlia Omar,PANEL CIRCULAR APPROVER GPKI,Putron,Rozita Bt Ali,Wan Hasmanirah Bt Wan Mohammad] tgt[]
+[11:28:40] ct-circular-cq-draft-cancel/01_CT-319: CT-319: approver: Dahlia Omar=436781; shown: -
+[11:28:47] ct-circular-cq-draft-cancel/01_CT-319: CT-319: CQ save: Treasury Circular (PP) - Central Contract CQ260000000000689 is saved.
+[11:28:50] ct-circular-cq-draft-cancel/01_CT-319: Closed the TERKINI announcement
+[11:28:51] ct-circular-cq-draft-cancel/01_CT-319: DB status TC:CQ CQ260000000000689: 58000 Pending Treasury Circular (PP) Central Contract Creation Submission / Menunggu Penyerahan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58000, OK)
+[11:28:51] ct-circular-cq-draft-cancel/01_CT-319: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-draft-cancel [EN] Treasury Circular (PP) CQ creation draft → cancel (58000 → 58020) › 01 CT-319 Contract administrator saves a new central contract circular as a draft (Creation → Save) @flow-ct-circular-cq-draft-cancel @module-ct @lang-en @FLOW @ct-circular-cq-draft-cancel/01_CT-319 @CT-319 (25.6s)
+[11:28:53] ct-circular-cq-draft-cancel/02_CT-320: CT-320 Contract administrator cancels the draft circular creation (task → Cancel) — role Contract Administrator, login: Katalon default account of the step
+[11:28:53] ct-circular-cq-draft-cancel/02_CT-320: CT-320: login 000011113333 (role user)
+[11:28:55] ct-circular-cq-draft-cancel/02_CT-320: CT-320: Logged in as 000011113333
+[11:29:01] ct-circular-cq-draft-cancel/02_CT-320: CT-320: dialog: "Are you sure you want to delete this record? Yes No" -> Yes
+[11:29:13] ct-circular-cq-draft-cancel/02_CT-320: CT-320: CQ Cancel: Treasury Circular (PP) - Central Contract CQ260000000000689 is cancelled.
+[11:29:16] ct-circular-cq-draft-cancel/02_CT-320: Closed the TERKINI announcement
+[11:29:17] ct-circular-cq-draft-cancel/02_CT-320: DB status TC:CQ CQ260000000000689: 58020 Treasury Circular (PP)  Central Contract Creation Cancelled / Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Dibatalkan (expected 58020, OK)
+[11:29:17] ct-circular-cq-draft-cancel/02_CT-320: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-draft-cancel [EN] Treasury Circular (PP) CQ creation draft → cancel (58000 → 58020) › 02 CT-320 Contract administrator cancels the draft circular creation (task → Cancel) @flow-ct-circular-cq-draft-cancel @module-ct @lang-en @FLOW @ct-circular-cq-draft-cancel/02_CT-320 @CT-320 (25.7s)
+
+  2 passed (58.9s)

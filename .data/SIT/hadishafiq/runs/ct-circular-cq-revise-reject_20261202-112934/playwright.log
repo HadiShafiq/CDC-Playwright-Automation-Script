@@ -1,0 +1,48 @@
+
+Running 4 tests using 1 worker
+
+[11:29:43] ct-circular-cq-revise-reject/01_CT-301: CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it — role Contract Administrator, login: account of KAT-040
+[11:29:43] ct-circular-cq-revise-reject/01_CT-301: CT-301: login 000011113333 (account of KAT-040)
+[11:29:47] ct-circular-cq-revise-reject/01_CT-301: CT-301: Logged in as 000011113333
+[11:29:53] ct-circular-cq-revise-reject/01_CT-301: CT-301: upload File_pdf_for_testing.pdf via dialog: no message
+[11:29:55] ct-circular-cq-revise-reject/01_CT-301: CT-301: details filled; messages: -
+[11:29:55] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract menu: fields: j_idt430=|Harun Din, 02/12/2026 11:29:47 || buttons: Save,Submit,Add,Delete,Attach File(s) ||  || messages: -
+[11:29:57] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract List Add dialog:  ##  ## Contract List - Select One - Search File Reference No. Physical Contract No. Contract No. Business / Company Name No records found OK Close ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ##  ## 
+[11:29:57] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract List menus: contractSearchId_input: - Select One - / Contract No. / Contract Title / Physical Contract No. / Business / Company Name
+[11:29:57] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract List rows (empty search):  wertyu-33 tttttttt CT190000000000857 NORA DESIGN & PARTNER |  999887-776 CC/MOF/25516 CT190000000000670 M MAXIMA ENTERPRISE |  asddsew-232 CT250000000001201 CT250000000001201 Disciplinary Action Bersatu 93 |  5245345634-1 598191859 CT250000000002196 NONDACTNEW4 |  784512589-1 101561 CT250000000002199 NONDACTNEW5; messages: -
+[11:29:58] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract List search CT260000000002339:  TEST/QA/1796034248537-QA/ PHY-CT260000000002339 CT260000000002339 FIRST ALLIED SECURITY SERVICES SDN. BHD.
+[11:29:59] ct-circular-cq-revise-reject/01_CT-301: CT-301: Contract List: CT260000000002339 added; messages: -
+[11:29:59] ct-circular-cq-revise-reject/01_CT-301: CT-301: Approver menu: fields:  || buttons: Save,Submit || picklist src[CENTRAL CONTRACT CIRCULAR APPROVER GPKI,Dahlia Omar,PANEL CIRCULAR APPROVER GPKI,Putron,Rozita Bt Ali,Wan Hasmanirah Bt Wan Mohammad] tgt[]
+[11:29:59] ct-circular-cq-revise-reject/01_CT-301: CT-301: approver: Dahlia Omar=436781; shown: -
+[11:30:09] ct-circular-cq-revise-reject/01_CT-301: CT-301: CQ submit: Treasury Circular (PP) - Central Contract CQ260000000000690 is successfully submitted to Central Contract Circular Approver.
+[11:30:12] ct-circular-cq-revise-reject/01_CT-301: Closed the TERKINI announcement
+[11:30:12] ct-circular-cq-revise-reject/01_CT-301: DB status TC:CQ CQ260000000000690: 58005 Pending Treasury Circular (PP) Central Contract Creation Approval / Menunggu Kelulusan Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58005, OK)
+[11:30:13] ct-circular-cq-revise-reject/01_CT-301: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 01 CT-301 Contract administrator creates a Treasury Circular (PP) for a central contract and submits it @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/01_CT-301 @CT-301 (30.2s)
+[11:30:14] ct-circular-cq-revise-reject/02_CT-303: CT-303 Reviewer sends the central contract circular back for revision (Review Circular Contract → Revise) — role Contract Approver, login: Katalon default account of the step
+[11:30:14] ct-circular-cq-revise-reject/02_CT-303: CT-303: login 000011112222 (role user)
+[11:30:19] ct-circular-cq-revise-reject/02_CT-303: CT-303: Logged in as 000011112222
+[11:30:27] ct-circular-cq-revise-reject/02_CT-303: CT-303: CQ Revise: Treasury Circular (PP) - Central Contract CQ260000000000690 is sent for revision.
+[11:30:29] ct-circular-cq-revise-reject/02_CT-303: DB status TC:CQ CQ260000000000690: 58010 Pending Treasury Circular (PP) Central Contract Creation Revision / Menunggu Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58010, OK)
+[11:30:31] ct-circular-cq-revise-reject/02_CT-303: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 02 CT-303 Reviewer sends the central contract circular back for revision (Review Circular Contract → Revise) @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/02_CT-303 @CT-303 (18.0s)
+[11:30:32] ct-circular-cq-revise-reject/03_CT-304: CT-304 Contract administrator resubmits the revised circular (Revise Circular Contract → Submit) — role Contract Administrator, login: Katalon default account of the step
+[11:30:32] ct-circular-cq-revise-reject/03_CT-304: CT-304: login 000011113333 (role user)
+[11:30:35] ct-circular-cq-revise-reject/03_CT-304: CT-304: Logged in as 000011113333
+[11:30:39] ct-circular-cq-revise-reject/03_CT-304: CT-304: resubmit screen: fields:  || buttons: Save,Submit || picklist src[CENTRAL CONTRACT CIRCULAR APPROVER GPKI,PANEL CIRCULAR APPROVER GPKI,Putron,Rozita Bt Ali,Wan Hasmanirah Bt Wan Mohammad] tgt[Dahlia Omar]
+[11:30:41] ct-circular-cq-revise-reject/03_CT-304: CT-304: CQ Submit: Treasury Circular (PP) - Central Contract CQ260000000000690 is successfully submitted to Central Contract Circular Approver.
+[11:30:44] ct-circular-cq-revise-reject/03_CT-304: Closed the TERKINI announcement
+[11:30:45] ct-circular-cq-revise-reject/03_CT-304: DB status TC:CQ CQ260000000000690: 58015 Pending Treasury Circular (PP) Central Contract Creation Revision Approval / Menunggu Kelulusan Kaji Semula Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat (expected 58015, OK)
+[11:30:45] ct-circular-cq-revise-reject/03_CT-304: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 03 CT-304 Contract administrator resubmits the revised circular (Revise Circular Contract → Submit) @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/03_CT-304 @CT-304 (14.6s)
+[11:30:47] ct-circular-cq-revise-reject/04_CT-305: CT-305 Reviewer rejects the resubmitted circular (Review Circular Contract → Reject) — role Contract Approver, login: Katalon default account of the step
+[11:30:47] ct-circular-cq-revise-reject/04_CT-305: CT-305: login 000011112222 (role user)
+[11:30:50] ct-circular-cq-revise-reject/04_CT-305: CT-305: Logged in as 000011112222
+[11:30:54] ct-circular-cq-revise-reject/04_CT-305: CT-305: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[11:30:56] ct-circular-cq-revise-reject/04_CT-305: CT-305: CQ Reject: Treasury Circular (PP) - Central Contract CQ260000000000690 is rejected.
+[11:30:59] ct-circular-cq-revise-reject/04_CT-305: Closed the TERKINI announcement
+[11:30:59] ct-circular-cq-revise-reject/04_CT-305: DB status TC:CQ CQ260000000000690: 58030 Treasury Circular (PP) Central Contract Creation Rejected / Penciptaan Pekeliling Perbendaharaan (PP) Kontrak Pusat Ditolak (expected 58030, OK)
+[11:31:00] ct-circular-cq-revise-reject/04_CT-305: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-circular-cq-revise-reject [EN] Treasury Circular (PP) CQ: create → revise → resubmit → reject › 04 CT-305 Reviewer rejects the resubmitted circular (Review Circular Contract → Reject) @flow-ct-circular-cq-revise-reject @module-ct @lang-en @FLOW @ct-circular-cq-revise-reject/04_CT-305 @CT-305 (14.7s)
+
+  4 passed (1.4m)

@@ -1,0 +1,38 @@
+{
+  "flowRunId": "ct-circular-pq_20261202-130025",
+  "flowId": "ct-circular-pq",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T13:00:25+08:00",
+  "updatedAt": "2026-12-02T13:01:03+08:00",
+  "from": null,
+  "to": null,
+  "docs": {},
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-321": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_130026",
+          "startedAt": "2026-12-02T13:00:34+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq\\01_CT-321\\2026-12-02_130026",
+          "endedAt": "2026-12-02T13:01:03+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "PQ creation filled (diagnosis stop before Save/Submit: nothing saved)"
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

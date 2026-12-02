@@ -1,0 +1,61 @@
+{
+  "flowRunId": "ct-circular-pq-update-revise-reject_20261202-130501",
+  "flowId": "ct-circular-pq-update-revise-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T13:05:01+08:00",
+  "updatedAt": "2026-12-02T13:07:40+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000692"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-406": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_130502",
+          "startedAt": "2026-12-02T13:05:07+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-revise-reject\\01_CT-406\\2026-12-02_130502",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58125
+          },
+          "endedAt": "2026-12-02T13:05:49+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.inputValue: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-02_130653",
+          "startedAt": "2026-12-02T13:06:58+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-revise-reject\\01_CT-406\\2026-12-02_130653",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58125
+          },
+          "selfHeal": "the SIT DB still shows CQ260000000000692 at 58125 Treasury Circular (PP) Central Panel Contract Creation Approved, as before the attempt",
+          "endedAt": "2026-12-02T13:07:40+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.inputValue: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

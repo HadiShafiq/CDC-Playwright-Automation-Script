@@ -902,6 +902,9 @@ async function selfHeal(ctx: ItemCtx, step: StepDef, rec: StepRecord, s: RunStat
           r.checkpoint = step.checkpoint.id;
           r.db = { kind: db.kind, docNo: no, expected: db.statusId, statusId: c.statusId, en: c.en, bm: c.bm, at: c.at, ok: true, checkedAt: nowMy() };
           r.attempts.at(-1)!.selfHeal = `DB shows ${c.statusId} ${c.en}: the attempt went through`;
+          // the step's output document (e.g. KAT-040 CT read only from the DB): later steps need it (2026-12-02)
+          const docKey = parseKind(db.kind).doc;
+          if (!(x.docs as Record<string, string>)[docKey]) (x.docs as Record<string, string>)[docKey] = no;
           if (x.status === 'uncertain' || x.status === 'failed') x.status = 'in-progress';
           delete x.blockedReason;
         });

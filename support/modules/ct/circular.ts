@@ -86,6 +86,11 @@ async function chooseApproverSynced(page: Page, name: string, log: (m: string) =
   log(`approver: ${synced || '(none)'}; shown: ${(await tgt.allInnerTexts()).join(', ') || '-'}`);
 }
 
+/** The Remarks box: CQ screens use id …textAreaId; PQ screens an unnamed textarea under the "Remarks" label (2026-12-02). */
+function remarks(page: Page) {
+  return page.locator('textarea[id$="textAreaId"]').or(page.locator('xpath=//*[normalize-space(text())="Remarks"]/following::textarea[1]')).filter({ visible: true }).first();
+}
+
 async function openMenu(page: Page, label: string) {
   // exact text: "Contract" is also part of "Treasury Circular (PP) Details - Central Contract"
   await page.locator('li.ui-tabmenuitem:visible a', { hasText: new RegExp(`^\\s*${label.replace(/[()]/g, '\\$&')}\\s*$`) }).first().click();
@@ -97,7 +102,7 @@ async function openMenu(page: Page, label: string) {
  * file reference, start today, end in 12 months, the circular PDF), one contact person → Contract menu (logged) →
  * Approver Settings and Notice Period (Dahlia Omar) → remarks → Submit → 58005 / 58105. Returns the TC number.
  */
-export async function createCircular(ctx: StageCtx, wf: 'CQ' | 'PQ', approver = 'Dahlia Omar'): Promise<{ messages: string[]; outputs?: Record<string, string> }> {
+export async function createCircular(ctx: StageCtx, wf: 'CQ' | 'PQ', approver = 'Dahlia Omar', saveOnly = false): Promise<{ messages: string[]; outputs?: Record<string, string> }> {
   const { page, log } = ctx;
   await page.goto(`${ctx.baseURL}${CREATE_URL[wf]}`);
   await page.locator('textarea[id$="circularNoTxt"]').waitFor({ timeout: 60_000 });
@@ -171,19 +176,181 @@ export async function createCircular(ctx: StageCtx, wf: 'CQ' | 'PQ', approver = 
   await openMenu(page, 'Approver Settings and Notice Period');
   log(`Approver menu: ${await describe(page)}`);
   // remarks first (a blur can re-render), approver last
-  const remarkBox = page.locator('textarea[id$="textAreaId"]:visible').first();
+  const remarkBox = remarks(page);
   if ((await remarkBox.count()) && !(await remarkBox.inputValue()).trim()) await remarkBox.fill(`Treasury circular ${wf} (QA automation)`);
   await chooseApproverSynced(page, approver, log);
-  const msgs = await pressAndConfirm(page, 'Submit', log);
-  log(`${wf} submit: ${msgs.join(' | ') || 'no message'}`);
-  const no = msgs.join(' ').match(/\bCQ\d{12,15}\b/)?.[0] ?? '';
-  if (!no) throw new Error(`${wf} submit: no circular number in the messages (${msgs.join(' | ') || 'no message'})`);
+  // saveOnly (CT-319): Save keeps the creation as a draft (58000 Pending Creation Submission)
+  const msgs = saveOnly ? (await clickButton(page, 'Save'), await pageMessages(page)) : await pressAndConfirm(page, 'Submit', log);
+  log(`${wf} ${saveOnly ? 'save' : 'submit'}: ${msgs.join(' | ') || 'no message'}`);
+  const no = msgs.join(' ').match(/\b(CQ|PQ)\d{12,15}\b/)?.[0] ?? '';
+  if (!no) throw new Error(`${wf} ${saveOnly ? 'save' : 'submit'}: no circular number in the messages (${msgs.join(' | ') || 'no message'})`);
+  const target = saveOnly ? (wf === 'CQ' ? 58000 : 58100) : wf === 'CQ' ? 58005 : 58105;
   let st = circularStatus(no, wf);
-  for (let i = 0; i < 12 && st !== (wf === 'CQ' ? 58005 : 58105); i++) {
+  for (let i = 0; i < 12 && st !== target; i++) {
     await page.waitForTimeout(5000);
     st = circularStatus(no, wf);
   }
   return { messages: [...msgs, `${no} ${wf} ${st}`].map(clean), outputs: { TC: no } };
+}
+
+/** Visible dialogs' text (for mapping a new screen). */
+async function dialogs(page: Page): Promise<string> {
+  return page.evaluate(() =>
+    [...document.querySelectorAll('.ui-dialog')].filter((d) => (d as HTMLElement).offsetWidth && getComputedStyle(d).display !== 'none').map((d) => (d as HTMLElement).innerText.replace(/\s+/g, ' ').slice(0, 1500)).join(' ## '),
+  );
+}
+
+/**
+ * CT-321 (PQ), contract administrator: Treasury Circular (PP) - Central Panel Contract Creation. SIT 2026-12-02: no
+ * Contract menu (0 of 1227 PQ circulars link a contract); menus Details (same fields as CQ + mandatory Procurement
+ * Method DN/DP/QT) | Item (CT_PANEL_ITEM: category, type, name, UOM, coverage → suppliers CT_PANEL_SUPPLIER by MOF no.)
+ * | Category Code | Approver Settings and Notice Period. Reference CQ260000000000647: one item, one supplier.
+ * QA_CIRCULAR_PROBE=1: fill the details, log the Item / Category Code menus and their Add dialogs, stop before Save.
+ */
+export async function createPanelCircular(ctx: StageCtx, approver = 'Dahlia Omar', saveOnly = false): Promise<{ messages: string[]; outputs?: Record<string, string> }> {
+  const { page, log } = ctx;
+  await page.goto(`${ctx.baseURL}${CREATE_URL.PQ}`);
+  await page.locator('textarea[id$="circularNoTxt"]').waitFor({ timeout: 60_000 });
+  const stamp = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 16).replace(/[-T:]/g, '');
+  await page.locator('textarea[id$="circularNoTxt"]').fill(`QA-PP-PQ-${stamp}`);
+  await page.locator('textarea[id$="circularNameTxt"]').fill(`QA AUTOMATION CENTRAL PANEL CONTRACT ${stamp}`);
+  const ref = page.locator('xpath=//*[contains(normalize-space(text()),"File Reference No")]/following::textarea[1]').first();
+  if ((await ref.count()) && !(await ref.inputValue()).trim()) await ref.fill(`QA/PP/${stamp}`);
+  // Procurement Method (mandatory): Quotation / Tender
+  await page.locator('xpath=//*[normalize-space(text())="Quotation / Tender"]/preceding::div[contains(@class,"ui-chkbox-box")][1]').first().click();
+  await pfIdle(page);
+  await pickToday(page, 'input[id$="popupButtonCal_input"]');
+  await pickMonthsAhead(page, 'input[id$="popupButtonCal1_input"]', 12);
+  const attach = page.locator('label', { hasText: /^\s*\*?\s*Treasury Circular \(PP\)\s*$/ }).first().locator('xpath=following::button[1]');
+  await dialogUpload(page, '', DECISION_PDF, log, attach);
+  const contactAdd = page.locator('xpath=//*[normalize-space()="CONTACT PERSON DETAILS" or normalize-space()="Contact Person Details"]/following::button[.//span[normalize-space()="Add"]][1]').first();
+  await contactAdd.click();
+  await pfIdle(page);
+  const row = page.locator('xpath=//*[contains(normalize-space(),"Contact Person Name")]/following::tbody[1]/tr[1]').first();
+  const vals = ['QA Pegawai Hubungan', 'Aras 1, Kompleks Kementerian Kewangan, Putrajaya', 'qa.automation@example.com', '0388882000'];
+  const boxes = row.locator('input[type=text], textarea');
+  for (let i = 0; i < Math.min(vals.length, await boxes.count()); i++) {
+    if (!(await boxes.nth(i).inputValue()).trim()) {
+      await boxes.nth(i).fill(vals[i]);
+      await boxes.nth(i).blur();
+      await pfIdle(page);
+    }
+  }
+  log(`details filled; messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
+  // Item (probed 2026-12-02): Add → inline row: Coverage (311 All / 312 Zone), Item Category (263 Specific / 264
+  // General), Item Group (lookup dialog "Listing - Item Group"), Item Type (198 Product / 199 Service), Item Name, UOM
+  // (lookup "Listing - UOM"), Minimum Order Qty, Procurement Amount Limit/year, Status. Reference PQ: All/General/Service.
+  await openMenu(page, 'Item');
+  await page.getByRole('button', { name: 'Add', exact: true }).filter({ visible: true }).first().click();
+  await pfIdle(page);
+  const r = page.locator('tr[data-ri]').filter({ visible: true }).first();
+  const selId = async (suffix: RegExp) => (await r.evaluate((tr, src) => [...tr.querySelectorAll('select')].find((s) => new RegExp(src).test(s.id) || [...(s as HTMLSelectElement).options].some((o) => new RegExp(src).test(o.text)))?.id.replace(/_input$/, '') ?? '', suffix.source));
+  await pfSelect(page, await selId(/^All$/), 'All');
+  await pfSelect(page, await selId(/^General$/), 'General');
+  await pfSelect(page, await selId(/^Service$/), 'Service');
+  const lov = async (link: string, what: string) => {
+    await r.locator(`a[id$="${link}"]`).first().click();
+    await pfIdle(page);
+    const dlg = page.locator('.ui-dialog').filter({ visible: true }).filter({ hasText: `Listing - ${what}` }).last();
+    await dlg.waitFor({ timeout: 30_000 });
+    const first = dlg.locator('tr[data-ri]').first();
+    const txt = clean(await first.innerText());
+    await first.click();
+    await pfIdle(page);
+    await dlg.getByRole('button', { name: 'Select', exact: true }).click();
+    await pfIdle(page);
+    log(`${what}: ${txt}`);
+  };
+  await lov('itemGroupLovIdlovLink', 'Item Group');
+  // columns: 0 tick | 1 coverage | 2 category | 3 group | 4 type | 5 name | 6 UOM | 7 min qty | 8 amount | 9 status
+  const nameBox = r.locator('td').nth(5).locator('textarea, input[type=text]').first();
+  await nameBox.fill(`QA PANEL ITEM ${stamp}`);
+  await nameBox.blur();
+  await pfIdle(page);
+  await lov('uomLovIdlovLink', 'UOM');
+  const amt = r.locator('td').nth(8).locator('input[type=text]').first();
+  await amt.fill('100000.00');
+  await amt.blur();
+  await pfIdle(page);
+  log(`Item row: ${clean(await r.innerText())} || ${await describe(page)} || messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
+  // click the item line → the supplier details of that item
+  await r.locator('td').nth(1).click();
+  await pfIdle(page);
+  await page.waitForTimeout(1500);
+  log(`after clicking the item line: ${await describe(page)} || dialogs: ${(await dialogs(page)) || '-'} || messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
+  await page.screenshot({ path: `${process.env.TEMP ?? '.'}/qa-probe/PQ-Item-filled.png`, fullPage: true }).catch(() => {});
+  // Item > Supplier: Add (the second Add on the menu, under the supplier table)
+  const supAdd = page.locator('xpath=//*[normalize-space()="Business / Company Name"]/following::button[.//span[normalize-space()="Add"]][1]').first();
+  await supAdd.click();
+  await pfIdle(page);
+  await page.waitForTimeout(1500);
+  log(`supplier Add: ${await describe(page)} || dialogs: ${(await dialogs(page)) || '-'} || messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
+  const sdlg = page.locator('.ui-dialog').filter({ visible: true }).last();
+  if (await sdlg.count()) log(`supplier dialog selects: ${await sdlg.evaluate((d) => [...d.querySelectorAll('select')].map((s) => `${s.id.split(':').pop()}: ${[...(s as HTMLSelectElement).options].map((o) => o.text.trim()).join(' / ')}`).join(' ;; '))}`);
+  await page.screenshot({ path: `${process.env.TEMP ?? '.'}/qa-probe/PQ-Supplier.png`, fullPage: true }).catch(() => {});
+  // "Listing - Supplier" (34 807 pages): search by MOF No. → our own supplier (sm-mof-new, 2026-11-18) → Select
+  const mof = process.env.QA_PANEL_MOF ?? '357-0002294531';
+  const sBy = await sdlg.evaluate((d) => (d.querySelector('select') as HTMLSelectElement | null)?.id.replace(/_input$/, '') ?? '');
+  if (sBy) await pfSelect(page, sBy, 'MOF No.');
+  await sdlg.locator('input[type=text]:visible:not([id$="_focus"])').last().fill(mof);
+  await sdlg.getByRole('button', { name: 'Search', exact: true }).click();
+  await pfIdle(page);
+  const sRow = sdlg.locator('tr[data-ri]').filter({ hasText: mof }).first();
+  if (!(await sRow.count())) throw new Error(`PQ supplier: MOF ${mof} not in the Supplier listing (${clean(await sdlg.innerText()).slice(0, 300)})`);
+  log(`supplier: ${clean(await sRow.innerText())}`);
+  await sRow.click();
+  await pfIdle(page);
+  await sdlg.getByRole('button', { name: 'Select', exact: true }).click();
+  await pfIdle(page);
+  await page.waitForTimeout(1000);
+  log(`supplier table: ${clean(await page.locator('xpath=//*[normalize-space()="Business / Company Name"]/ancestor::table[1]').first().innerText()).slice(0, 400)} || ${await describe(page)} || messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
+  // a supplier row may need its bank account chosen
+  const bank = page.locator('xpath=//*[normalize-space()="Business / Company Name"]/ancestor::table[1]//select').first();
+  if (await bank.count()) {
+    const opts = await bank.evaluate((s) => [...(s as HTMLSelectElement).options].map((o) => o.text.trim()));
+    log(`supplier bank options: ${opts.join(' / ')}`);
+    const pickB = opts.find((o) => o && !/select one/i.test(o));
+    if (pickB) await pfSelect(page, (await bank.getAttribute('id'))!.replace(/_input$/, ''), pickB);
+  }
+  await page.screenshot({ path: `${process.env.TEMP ?? '.'}/qa-probe/PQ-Supplier.png`, fullPage: true }).catch(() => {});
+  // Category Code: Add → "Category Code Search" (Category / Sub Category / Division) → OK
+  await openMenu(page, 'Category Code');
+  await page.getByRole('button', { name: 'Add', exact: true }).filter({ visible: true }).first().click();
+  await pfIdle(page);
+  const cdlg = page.locator('.ui-dialog').filter({ visible: true }).filter({ hasText: 'Category Code Search' }).last();
+  await cdlg.waitFor({ timeout: 30_000 });
+  const cSel = async (n: number) => (await cdlg.locator('select').nth(n).getAttribute('id'))?.replace(/_input$/, '') ?? '';
+  const firstOpt = async (n: number) => cdlg.locator('select').nth(n).evaluate((s) => [...(s as HTMLSelectElement).options].map((o) => o.text.trim()).find((t) => t && !/select one/i.test(t)) ?? '');
+  await pfSelect(page, await cSel(0), (await cdlg.locator('select').nth(0).evaluate((s) => [...(s as HTMLSelectElement).options].map((o) => o.text.trim()).find((t) => /^22 - PERKHIDMATAN$/.test(t)) ?? '')) || (await firstOpt(0)));
+  await pfIdle(page);
+  for (const n of [1, 2]) {
+    const o = await firstOpt(n);
+    if (o) {
+      await pfSelect(page, await cSel(n), o);
+      await pfIdle(page);
+    }
+  }
+  log(`Category Code dialog: ${clean(await cdlg.innerText()).slice(0, 600)}`);
+  await cdlg.getByRole('button', { name: 'OK', exact: true }).click();
+  await pfIdle(page);
+  log(`Category Code menu: ${clean(await page.locator('tr[data-ri]').filter({ visible: true }).allInnerTexts().then((t) => t.join(' | '))) || 'no rows'} || messages: ${(await pageMessages(page)).join(' | ') || '-'}`);
+  await openMenu(page, 'Approver Settings and Notice Period');
+  const remarkBox = remarks(page);
+  if ((await remarkBox.count()) && !(await remarkBox.inputValue()).trim()) await remarkBox.fill('Treasury circular PQ (QA automation)');
+  await chooseApproverSynced(page, approver, log);
+  log(`Approver menu: ${await describe(page)}`);
+  if (process.env.QA_CIRCULAR_PROBE === '1') throw new Error('PQ creation filled (diagnosis stop before Save/Submit: nothing saved)');
+  const msgs = saveOnly ? (await clickButton(page, 'Save'), await pageMessages(page)) : await pressAndConfirm(page, 'Submit', log);
+  log(`PQ ${saveOnly ? 'save' : 'submit'}: ${msgs.join(' | ') || 'no message'}`);
+  const no = msgs.join(' ').match(/\b(CQ|PQ)\d{12,15}\b/)?.[0] ?? '';
+  if (!no) throw new Error(`PQ ${saveOnly ? 'save' : 'submit'}: no circular number in the messages (${msgs.join(' | ') || 'no message'})`);
+  const target = saveOnly ? 58100 : 58105;
+  let st = circularStatus(no, 'PQ');
+  for (let i = 0; i < 12 && st !== target; i++) {
+    await page.waitForTimeout(5000);
+    st = circularStatus(no, 'PQ');
+  }
+  return { messages: [...msgs, `${no} PQ ${st}`].map(clean), outputs: { TC: no } };
 }
 
 /** A reviewer / creator task on a circular (Review / Revise Circular Contract): open, remarks, press `button`. */
@@ -200,7 +367,7 @@ export async function circularTask(ctx: StageCtx, no: string, wf: 'CQ' | 'PQ', b
     if (!(await page.locator('.ui-picklist:visible ul.ui-picklist-target li').count())) await chooseApproverSynced(page, 'Dahlia Omar', log);
     log(`resubmit screen: ${await describe(page)}`);
   }
-  const remarkBox = page.locator('textarea[id$="textAreaId"]:visible').first();
+  const remarkBox = remarks(page);
   if ((await remarkBox.count()) && !(await remarkBox.inputValue()).trim()) await remarkBox.fill(`${button} (QA automation)`);
   const msgs = await pressAndConfirm(page, button, log);
   log(`${wf} ${button}: ${msgs.join(' | ') || 'no message'}`);
@@ -252,16 +419,23 @@ export async function circularMaintenance(ctx: StageCtx, no: string, wf: 'CQ' | 
       await openMenu(page, 'Contract');
       log(`Contract menu: ${await describe(page)} · rows: ${(await page.locator('tr[data-ri]').filter({ visible: true }).allInnerTexts()).map(clean).join(' | ') || 'none'}`);
     }
+    await page.waitForTimeout(3000);
+    log(`after 3 s: ${await describe(page)}`);
+    await page.screenshot({ path: `${process.env.TEMP ?? '.'}/qa-probe/${wf}-maint-${action}.png`, fullPage: true }).catch(() => {});
     throw new Error(`Circular maintenance ${action} mapping (diagnosis stop: nothing saved)`);
   }
   if (action !== 'Update') throw new Error(`circularMaintenance: ${action} is not built yet`);
   // Update (SIT 2026-11-30): the creation form, filled → change the name, approver, remarks → Submit → 58040
   const from = circularStatus(no, wf);
-  const name = page.locator('[id$="circularNameUpTxt"]').first();
+  // CQ: circularNameUpTxt; PQ (panel form, loads ~2 s later): circularNameTxt1 (SIT 2026-12-02)
+  // the visible one: 2026-12-02 CT-411 waited 60 s on .first() twice (passed on the retry) → pick the visible field
+  const name = page.locator('[id$="circularNameUpTxt"], [id$="circularNameTxt1"]').filter({ visible: true }).first();
+  await name.waitFor({ timeout: 60_000 });
+  await page.waitForFunction((sel) => !!(document.querySelector(sel) as HTMLTextAreaElement | null)?.value, wf === 'CQ' ? '[id$="circularNameUpTxt"]' : '[id$="circularNameTxt1"]', { timeout: 30_000 }).catch(() => {});
   const cur = (await name.inputValue()).replace(/ (update QA)$/, '');
   await name.fill(`${cur} (update QA)`.slice(0, 200));
   await openMenu(page, 'Approver Settings and Notice Period');
-  const remarkBox = page.locator('textarea[id$="textAreaId"]:visible').first();
+  const remarkBox = remarks(page);
   if ((await remarkBox.count()) && !(await remarkBox.inputValue()).trim()) await remarkBox.fill(`Treasury circular ${wf} update (QA automation)`);
   await chooseApproverSynced(page, 'Dahlia Omar', log);
   // saveOnly: Save keeps the update as a draft (58035 Pending Update Submission)
@@ -319,7 +493,7 @@ export async function cancelCircular(ctx: StageCtx, no: string, wf: 'CQ' | 'PQ',
   await dlg.getByRole('button', { name: 'Select', exact: true }).click();
   await pfIdle(page);
   if (!(await page.locator('tr[data-ri]').filter({ visible: true }).filter({ hasText: pp }).count())) throw new Error(`Cancel request: ${no} (${pp}) was not added`);
-  const remarkBox = page.locator('textarea[id$="textAreaId"]:visible').first();
+  const remarkBox = remarks(page);
   if ((await remarkBox.count()) && !(await remarkBox.inputValue()).trim()) await remarkBox.fill(`Cancel treasury circular ${wf} (QA automation)`);
   await chooseApproverSynced(page, approver, log);
   const msgs = await pressAndConfirm(page, 'Submit', log);

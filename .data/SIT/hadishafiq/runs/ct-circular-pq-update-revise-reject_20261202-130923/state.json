@@ -1,0 +1,109 @@
+{
+  "flowRunId": "ct-circular-pq-update-revise-reject_20261202-130923",
+  "flowId": "ct-circular-pq-update-revise-reject",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T13:09:23+08:00",
+  "updatedAt": "2026-12-02T13:15:53+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000692"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-406": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_130924",
+          "startedAt": "2026-12-02T13:09:30+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-revise-reject\\01_CT-406\\2026-12-02_130924",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58125
+          },
+          "endedAt": "2026-12-02T13:09:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000692 is successfully submitted to Panel Circular Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_UPDATE_SUBMITTED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58140,
+        "statusId": 58140,
+        "en": "Pending Treasury Circular (PP) Central Panel Contract Update Approval",
+        "bm": "Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:09:48",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:09:53+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-407": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_130924",
+          "startedAt": "2026-12-02T13:09:54+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-revise-reject\\02_CT-407\\2026-12-02_130924",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58140
+          },
+          "endedAt": "2026-12-02T13:12:21+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Remarks is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Remarks is mandatory. (ERR-100022)",
+          "error": "PQ Revise: still 58140 (Remarks is mandatory. (ERR-100022))"
+        },
+        {
+          "runId": "2026-12-02_131325",
+          "startedAt": "2026-12-02T13:13:30+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-revise-reject\\02_CT-407\\2026-12-02_131325",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58140
+          },
+          "selfHeal": "the SIT DB still shows CQ260000000000692 at 58140 Pending Treasury Circular (PP) Central Panel Contract Update Approval, as before the attempt",
+          "endedAt": "2026-12-02T13:15:53+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Remarks is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Remarks is mandatory. (ERR-100022)",
+          "error": "PQ Revise: still 58140 (Remarks is mandatory. (ERR-100022))"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

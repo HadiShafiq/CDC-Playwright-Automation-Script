@@ -1,0 +1,234 @@
+{
+  "flowRunId": "ct-circular-pq-update-draft_20261202-131919",
+  "flowId": "ct-circular-pq-update-draft",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T13:19:19+08:00",
+  "updatedAt": "2026-12-02T13:24:10+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "TC": "CQ260000000000692"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-411": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_131920",
+          "startedAt": "2026-12-02T13:19:24+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-draft\\01_CT-411\\2026-12-02_131920",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58160
+          },
+          "endedAt": "2026-12-02T13:21:48+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Record has already been updated by other user. Please retrieve the information again (ERR-100048)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100048: Record has already been updated by other user. Please retrieve the information again (ERR-100048)",
+          "error": "PQ update: CQ260000000000692 is at 58160 (was 58160), not 58135 (Record has already been updated by other user. Please retrieve the information again (ERR-100048))"
+        },
+        {
+          "runId": "2026-12-02_132252",
+          "startedAt": "2026-12-02T13:23:01+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-draft\\01_CT-411\\2026-12-02_132252",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58160
+          },
+          "selfHeal": "the SIT DB still shows CQ260000000000692 at 58160 Treasury Circular (PP) Central Panel Contract Update Approved, as before the attempt",
+          "endedAt": "2026-12-02T13:23:20+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000692 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_UPDATE_DRAFT",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58135,
+        "statusId": 58135,
+        "en": "Pending Treasury Circular (PP) Central Panel Contract Update Submission",
+        "bm": "Menunggu Penyerahan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:23:16",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:23:20+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-412": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132252",
+          "startedAt": "2026-12-02T13:23:22+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-draft\\02_CT-412\\2026-12-02_132252",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58135
+          },
+          "endedAt": "2026-12-02T13:23:33+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000692 is successfully submitted to Panel Circular Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_DRAFT_UPDATE_SUBMITTED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58140,
+        "statusId": 58140,
+        "en": "Pending Treasury Circular (PP) Central Panel Contract Update Approval",
+        "bm": "Menunggu Kelulusan Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:23:28",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:23:33+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-407": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132252",
+          "startedAt": "2026-12-02T13:23:34+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-draft\\03_CT-407\\2026-12-02_132252",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58140
+          },
+          "endedAt": "2026-12-02T13:23:45+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000692 is sent for revise."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_UPDATE_REVISE",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58145,
+        "statusId": 58145,
+        "en": "Pending Treasury Circular (PP) Central Panel Contract Update Revision",
+        "bm": "Menunggu Kaji Semula Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:23:40",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:23:45+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-408": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132252",
+          "startedAt": "2026-12-02T13:23:46+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-draft\\04_CT-408\\2026-12-02_132252",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58145
+          },
+          "endedAt": "2026-12-02T13:23:58+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000692 is successfully submitted to Panel Circular Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_UPDATE_RESUBMITTED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58150,
+        "statusId": 58150,
+        "en": "Pending Treasury Circular (PP) Central Panel Contract Update Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat",
+        "at": "2026-12-02 13:23:53",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:23:58+08:00",
+        "observeOnly": true
+      }
+    },
+    "CT-409": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_132252",
+          "startedAt": "2026-12-02T13:23:59+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-circular-pq-update-draft\\05_CT-409\\2026-12-02_132252",
+          "dbBefore": {
+            "kind": "TC:PQ",
+            "docNo": "CQ260000000000692",
+            "statusId": 58150
+          },
+          "endedAt": "2026-12-02T13:24:10+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Treasury Circular (PP) - Central Panel Contract CQ260000000000692 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PQ_UPDATE_REJECTED",
+      "db": {
+        "kind": "TC:PQ",
+        "docNo": "CQ260000000000692",
+        "expected": 58165,
+        "statusId": 58165,
+        "en": "Treasury Circular (PP) Central Panel Contract Update Rejected",
+        "bm": "Kemaskini Pekeliling Perbendaharaan (PP) Kontrak Panel Berpusat Ditolak",
+        "at": "2026-12-02 13:24:05",
+        "ok": true,
+        "checkedAt": "2026-12-02T13:24:10+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

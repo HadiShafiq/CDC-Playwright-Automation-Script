@@ -2159,7 +2159,7 @@
     "env": "SIT",
     "tester": "hadishafiq",
     "module": "qt",
-    "checkpoint": "SPEC_SIGNED_OFF",
+    "checkpoint": "QT_LOA_VERIFIED",
     "verification": "verified",
     "createdBy": {
       "flowRunId": "qt-central-full_20261130-182351",
@@ -2167,10 +2167,216 @@
     },
     "lastStep": {
       "flowRunId": "qt-central-full_20261130-182351",
-      "stepId": "QT-006"
+      "stepId": "QT-023"
     },
     "createdAt": "2026-11-30T18:24:24+08:00",
-    "lastVerifiedAt": "2026-11-30T18:29:34+08:00",
+    "lastVerifiedAt": "2026-12-02T11:14:49+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "LA260000000004275",
+    "docType": "LA",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "qt",
+    "checkpoint": "QT_LOA_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-central-full_20261130-182351",
+      "stepId": "QT-021"
+    },
+    "lastStep": {
+      "flowRunId": "qt-central-full_20261130-182351",
+      "stepId": "QT-021"
+    },
+    "createdAt": "2026-12-02T11:11:21+08:00",
+    "lastVerifiedAt": "2026-12-02T11:11:21+08:00",
+    "parents": [
+      "QT260000000004629"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CT260000000002339",
+    "docType": "CT",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "AGREEMENT_APPROVED",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "ct-fd-agreement-central_20261202-111514",
+      "stepId": "KAT-043"
+    },
+    "createdAt": "2026-12-02T11:23:13+08:00",
+    "lastVerifiedAt": "2026-12-02T11:28:02+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CQ260000000000689",
+    "docType": "TC",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "CQ_CREATION_CANCELLED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-circular-cq-draft-cancel_20261202-112817",
+      "stepId": "CT-319"
+    },
+    "lastStep": {
+      "flowRunId": "ct-circular-cq-draft-cancel_20261202-112817",
+      "stepId": "CT-320"
+    },
+    "createdAt": "2026-12-02T11:28:51+08:00",
+    "lastVerifiedAt": "2026-12-02T11:29:17+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CQ260000000000690",
+    "docType": "TC",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "CQ_REJECTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-circular-cq-revise-reject_20261202-112934",
+      "stepId": "CT-301"
+    },
+    "lastStep": {
+      "flowRunId": "ct-circular-cq-revise-reject_20261202-112934",
+      "stepId": "CT-305"
+    },
+    "createdAt": "2026-12-02T11:30:12+08:00",
+    "lastVerifiedAt": "2026-12-02T11:30:59+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CQ260000000000691",
+    "docType": "TC",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "CQ_CANCEL_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-circular-cq_20261202-113116",
+      "stepId": "CT-301"
+    },
+    "lastStep": {
+      "flowRunId": "ct-circular-cq-cancel_20261202-113218",
+      "stepId": "CT-318"
+    },
+    "createdAt": "2026-12-02T11:31:53+08:00",
+    "lastVerifiedAt": "2026-12-02T11:33:12+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CQ260000000000692",
+    "docType": "TC",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "PQ_CANCEL_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-circular-pq_20261202-130134",
+      "stepId": "CT-321"
+    },
+    "lastStep": {
+      "flowRunId": "ct-circular-pq-cancel_20261202-132536",
+      "stepId": "CT-418"
+    },
+    "createdAt": "2026-12-02T13:02:17+08:00",
+    "lastVerifiedAt": "2026-12-02T13:26:19+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CQ260000000000693",
+    "docType": "TC",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "PQ_CREATION_CANCELLED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-circular-pq-draft-cancel_20261202-132627",
+      "stepId": "CT-419"
+    },
+    "lastStep": {
+      "flowRunId": "ct-circular-pq-draft-cancel_20261202-132627",
+      "stepId": "CT-420"
+    },
+    "createdAt": "2026-12-02T13:27:02+08:00",
+    "lastVerifiedAt": "2026-12-02T13:27:24+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CQ260000000000694",
+    "docType": "TC",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "PQ_REJECTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-circular-pq-revise-reject_20261202-134145",
+      "stepId": "CT-401"
+    },
+    "lastStep": {
+      "flowRunId": "ct-circular-pq-revise-reject_20261202-134145",
+      "stepId": "CT-405"
+    },
+    "createdAt": "2026-12-02T13:43:07+08:00",
+    "lastVerifiedAt": "2026-12-02T13:43:57+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CQ260000000000695",
+    "docType": "TC",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "PQ_UPDATE_CANCELLED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-circular-pq_20261202-134404",
+      "stepId": "CT-401"
+    },
+    "lastStep": {
+      "flowRunId": "ct-circular-pq-update-cancel_20261202-134507",
+      "stepId": "CT-413"
+    },
+    "createdAt": "2026-12-02T13:44:43+08:00",
+    "lastVerifiedAt": "2026-12-02T13:48:37+08:00",
     "parents": [],
     "reuse": "available",
     "cr": null,
