@@ -1,0 +1,41 @@
+
+Running 1 test using 1 worker
+
+[16:27:20] cm-item-code/01_CM-001: CM-001 Supplier requests a new item code (UNSPSC) from the catalogue — role Supplier Administrator, login: Katalon default account of the step
+[16:27:25] cm-item-code/01_CM-001: Closed the TERKINI announcement
+[16:27:27] cm-item-code/01_CM-001: CM-001: Logged in as 900101921645
+[16:27:29] cm-item-code/01_CM-001: CM-001: dashboard links: Upload Catalogue
+[16:27:32] cm-item-code/01_CM-001: CM-001: upload catalogue buttons: Search | Reset | Request Item
+[16:27:32] cm-item-code/01_CM-001: CM-001: select item buttons: Skip to Content | My Sites | OWNER 1617 | Overview | My Application | Task List | More | eP App | Create New Catalogue Item | Search | Reset | Request Item
+[16:27:39] cm-item-code/01_CM-001: CM-001: choose item buttons: Skip to Content | My Sites | OWNER 1617 | Overview | My Application | Task List | More | eP App | Create New Catalogue Item | << Back | Search | Request Extension Code | Add to Catalogue
+[16:27:43] cm-item-code/01_CM-001: Closed the TERKINI announcement
+[16:27:44] cm-item-code/01_CM-001: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code [EN] Item code request (CU): supplier request → review › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code @module-cm @lang-en @FLOW @cm-item-code/01_CM-001 @CM-001 (25.4s)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code [EN] Item code request (CU): supplier request → review › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code @module-cm @lang-en @FLOW @cm-item-code/01_CM-001 @CM-001 
+
+    Error: CM probe (diagnosis stop: nothing added or saved)
+
+       at ..\support\modules\cm\code-request.ts:68
+
+      66 |   log(`choose item buttons: ${(await visibleTexts(page, 'button, a')).filter((t) => t.length < 60).join(' | ')}`);
+      67 |   await page.screenshot({ path: 'test-results/cm-probe-3.png', fullPage: true });
+    > 68 |   throw new Error('CM probe (diagnosis stop: nothing added or saved)');
+         |         ^
+      69 | }
+      70 |
+      71 | /** Current status of a code request (CU or CE). */
+        at probeCatalogue (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:68:9)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_162654\flows-en-cm.flow-cm-item-c-27de7-e-UNSPSC-from-the-catalogue-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_162654\flows-en-cm.flow-cm-item-c-27de7-e-UNSPSC-from-the-catalogue-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code [EN] Item code request (CU): supplier request → review › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code @module-cm @lang-en @FLOW @cm-item-code/01_CM-001 @CM-001 

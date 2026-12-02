@@ -1,0 +1,24 @@
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/01_CM-001 @CM-001
+  -  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 02 CM-005 Catalogue officer submits the request without a code (Submit → item code creation) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/02_CM-005 @CM-005
+[19:22:09] cm-item-code-create/03_CM-006: CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) — role Codification Administrator (Create Temporary Code group), login: Katalon default account of the step
+[19:22:12] cm-item-code-create/03_CM-006: Closed the TERKINI announcement
+[19:22:12] cm-item-code-create/03_CM-006: CM-006: login 250000998001
+[19:22:14] cm-item-code-create/03_CM-006: CM-006: Logged in as 250000998001
+[19:22:18] cm-item-code-create/03_CM-006: CM-006: Segment lookup: Listing - Segment SEARCH - Select One - Search Reset RESULT UNSPSC Code Tajuk UNSPSC (Bahasa Melayu) Tajuk UNSPSC (English) 10000000 Audit Family BM qwertyuiopasdfghjklzxcvbnm testingggggggggggggggg
+[19:22:21] cm-item-code-create/03_CM-006: CM-006: Segment: 14000000 / BAHAN DAN PRODUK BERASASKAN KERTAS / PAPER MATERIALS AND PRODUCTS
+[19:22:22] cm-item-code-create/03_CM-006: CM-006: Family lookup: Listing - Family SEARCH - Select One - Search Reset RESULT UNSPSC Code Tajuk UNSPSC (Bahasa Melayu) Tajuk UNSPSC (English) 14100000 BAHAN BERASASKAN KERTAS PAPER MATERIALS 14110000 test PRODUK BERAS
+[19:22:25] cm-item-code-create/03_CM-006: CM-006: Family: 14110000 / test PRODUK BERASASKAN KERTAS / PAPER PRODUCTS
+[19:22:26] cm-item-code-create/03_CM-006: CM-006: Class lookup: Listing - Class SEARCH - Select One - Search Reset RESULT UNSPSC Code Tajuk UNSPSC (Bahasa Melayu) Tajuk UNSPSC (English) 14111500 KERTAS PERCETAKAN DAN KERTAS TULIS test PRINTING AND WRITING PAPER
+[19:22:29] cm-item-code-create/03_CM-006: CM-006: Class: 14111500 / KERTAS PERCETAKAN DAN KERTAS TULIS / test PRINTING AND WRITING PAPER
+[19:22:30] cm-item-code-create/03_CM-006: CM-006: Commodity: 14111590 / QA KERTAS UJIAN 14111590 / QA TEST PAPER 14111590
+[19:22:32] cm-item-code-create/03_CM-006: CM-006: CU create code: Request RNC021226-0006 has been successfully submitted to (CDC) Working Committee.
+[19:22:34] cm-item-code-create/03_CM-006: Closed the TERKINI announcement
+[19:22:34] cm-item-code-create/03_CM-006: DB status RC:CU RNC021226-0006: 15015 UNSPSC Completion / Kod UNSPSC Selesai (expected 15015, OK)
+[19:22:35] cm-item-code-create/03_CM-006: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 03 CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/03_CM-006 @CM-006 (27.9s)
+
+  2 skipped
+  1 passed (38.8s)

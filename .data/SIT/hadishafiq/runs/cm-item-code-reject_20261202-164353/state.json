@@ -1,0 +1,60 @@
+{
+  "flowRunId": "cm-item-code-reject_20261202-164353",
+  "flowId": "cm-item-code-reject",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T16:43:53+08:00",
+  "updatedAt": "2026-12-02T16:44:40+08:00",
+  "from": "CM-002",
+  "to": null,
+  "docs": {
+    "RC": "RNC021226-0003"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-002": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_164355",
+          "startedAt": "2026-12-02T16:44:19+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-item-code-reject\\02_CM-002\\2026-12-02_164355",
+          "dbBefore": {
+            "kind": "RC:CU",
+            "docNo": "RNC021226-0003",
+            "statusId": 15011
+          },
+          "endedAt": "2026-12-02T16:44:40+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request RNC021226-0003 has been rejected and submitted to Supplier."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CU_REJECTED",
+      "db": {
+        "kind": "RC:CU",
+        "docNo": "RNC021226-0003",
+        "expected": 15017,
+        "statusId": 15017,
+        "en": "Item Code Request Rejected",
+        "bm": "Permintaan Kod Item Ditolak",
+        "at": "2026-12-02 16:44:35",
+        "ok": true,
+        "checkedAt": "2026-12-02T16:44:40+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

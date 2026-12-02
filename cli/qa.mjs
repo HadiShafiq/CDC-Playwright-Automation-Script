@@ -11,7 +11,7 @@ import readline from 'node:readline/promises';
 import { spawn } from 'node:child_process';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl'];
+const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl', 'cm'];
 const DOC_TYPES = ['AA', 'AP', 'PD', 'PL', 'TC', 'CX', 'RC', 'QT', 'SQ', 'PI', 'RN', 'PR', 'PO', 'LA', 'CT', 'CR', 'CO', 'DO', 'FN', 'SD', 'IN', 'DN', 'CN', 'PA'];
 const ENVS = { SIT: 'http://ngepsit.eperolehan.com.my', UAT: 'http://ngepuat.eperolehan.com.my' };
 const tty = process.stdout.isTTY;

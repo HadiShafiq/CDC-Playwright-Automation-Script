@@ -1,0 +1,40 @@
+{
+  "flowRunId": "cm-probe-review_20261202-182903",
+  "flowId": "cm-probe-review",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T18:29:03+08:00",
+  "updatedAt": "2026-12-02T18:29:28+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RC": "RNC021226-0006"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-099": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_182904",
+          "startedAt": "2026-12-02T18:29:11+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-probe-review\\01_CM-099\\2026-12-02_182904",
+          "endedAt": "2026-12-02T18:29:28+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "CM review probe (diagnosis stop: nothing submitted)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

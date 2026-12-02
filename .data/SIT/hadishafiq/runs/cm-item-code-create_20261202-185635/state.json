@@ -1,0 +1,71 @@
+{
+  "flowRunId": "cm-item-code-create_20261202-185635",
+  "flowId": "cm-item-code-create",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T18:56:35+08:00",
+  "updatedAt": "2026-12-02T19:02:52+08:00",
+  "from": "CM-006",
+  "to": null,
+  "docs": {
+    "RC": "RNC021226-0006"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-006": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_185636",
+          "startedAt": "2026-12-02T18:56:40+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-item-code-create\\03_CM-006\\2026-12-02_185636",
+          "dbBefore": {
+            "kind": "RC:CU",
+            "docNo": "RNC021226-0006",
+            "statusId": 15014
+          },
+          "endedAt": "2026-12-02T18:59:10+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "14000000 Code is existing record."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "CU create code: still 15014 (14000000 Code is existing record.)"
+        },
+        {
+          "runId": "2026-12-02_190014",
+          "startedAt": "2026-12-02T19:00:23+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-item-code-create\\03_CM-006\\2026-12-02_190014",
+          "dbBefore": {
+            "kind": "RC:CU",
+            "docNo": "RNC021226-0006",
+            "statusId": 15014
+          },
+          "selfHeal": "the SIT DB still shows RNC021226-0006 at 15014 Pending Item Code Creation, as before the attempt",
+          "endedAt": "2026-12-02T19:02:52+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "14000000 Code is existing record."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "CU create code: still 15014 (14000000 Code is existing record.)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

@@ -1,0 +1,24 @@
+
+Running 2 tests using 1 worker
+
+[19:05:38] cm-extension-code-reject/01_CM-011: CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) — role Supplier Administrator, login: Katalon default account of the step
+[19:05:40] cm-extension-code-reject/01_CM-011: Closed the TERKINI announcement
+[19:05:45] cm-extension-code-reject/01_CM-011: CM-011: Logged in as 900101921645
+[19:05:55] cm-extension-code-reject/01_CM-011: CM-011: CE row added: QA TYPE 021905 QA BRAND 021905 021905 MM QA WHITE 021905
+[19:06:00] cm-extension-code-reject/01_CM-011: CM-011: CE submit: Your request RNE021226-0003 has been successfully submitted to Catalogue Administrator.
+[19:06:02] cm-extension-code-reject/01_CM-011: Closed the TERKINI announcement
+[19:06:02] cm-extension-code-reject/01_CM-011: DB status RC:CE RNE021226-0003: 15001 Pending Extension Code Review / Menunggu Semakan Kod Lanjutan (expected 15001, OK)
+[19:06:03] cm-extension-code-reject/01_CM-011: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-reject [EN] CE: request → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-reject @module-cm @lang-en @FLOW @cm-extension-code-reject/01_CM-011 @CM-011 (25.5s)
+[19:06:04] cm-extension-code-reject/02_CM-012: CM-012 Catalogue officer rejects the extension code request (Reject) — role Catalogue officer, login: Katalon default account of the step
+[19:06:08] cm-extension-code-reject/02_CM-012: Closed the TERKINI announcement
+[19:06:08] cm-extension-code-reject/02_CM-012: CM-012: login 250000998002
+[19:06:10] cm-extension-code-reject/02_CM-012: CM-012: Logged in as 250000998002
+[19:06:15] cm-extension-code-reject/02_CM-012: CM-012: claimed RNE021226-0003: now in My Task
+[19:06:18] cm-extension-code-reject/02_CM-012: CM-012: CE Reject: Request RNE021226-0003 has been rejected and submitted to Supplier.
+[19:06:20] cm-extension-code-reject/02_CM-012: Closed the TERKINI announcement
+[19:06:20] cm-extension-code-reject/02_CM-012: DB status RC:CE RNE021226-0003: 15009 Extension Code Request Rejected / Permintaan Kod Lanjutan Ditolak (expected 15009, OK)
+[19:06:21] cm-extension-code-reject/02_CM-012: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-reject [EN] CE: request → reject (15009) › 02 CM-012 Catalogue officer rejects the extension code request (Reject) @flow-cm-extension-code-reject @module-cm @lang-en @FLOW @cm-extension-code-reject/02_CM-012 @CM-012 (17.8s)
+
+  2 passed (50.0s)

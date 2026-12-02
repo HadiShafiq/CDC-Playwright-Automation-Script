@@ -1,0 +1,45 @@
+{
+  "flowRunId": "cm-extension-code-recommend_20261202-184053",
+  "flowId": "cm-extension-code-recommend",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T18:40:53+08:00",
+  "updatedAt": "2026-12-02T18:41:18+08:00",
+  "from": "CM-013",
+  "to": null,
+  "docs": {
+    "RC": "RNE021226-0001"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-013": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_184054",
+          "startedAt": "2026-12-02T18:41:03+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-recommend\\02_CM-013\\2026-12-02_184054",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0001",
+            "statusId": 15001
+          },
+          "endedAt": "2026-12-02T18:41:18+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Button \"Recommend To Supplier\" not found"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

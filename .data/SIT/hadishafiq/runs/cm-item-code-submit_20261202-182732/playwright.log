@@ -1,0 +1,46 @@
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-submit [EN] CU: request → submit with a code › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code-submit @module-cm @lang-en @FLOW @cm-item-code-submit/01_CM-001 @CM-001
+[18:27:42] cm-item-code-submit/02_CM-004: CM-004 Catalogue officer submits the request with an existing item code chosen (Submit) — role Catalogue officer (Review Request group), login: Katalon default account of the step
+[18:27:45] cm-item-code-submit/02_CM-004: Closed the TERKINI announcement
+[18:27:45] cm-item-code-submit/02_CM-004: CM-004: login 250000998002
+[18:27:48] cm-item-code-submit/02_CM-004: CM-004: Logged in as 250000998002
+[18:27:57] cm-item-code-submit/02_CM-004: CM-004: after picking 14111512: url /web/epapp/review-unspsc-code; buttons Request Extension Code | Search | << Back; dialogs -
+[18:28:00] cm-item-code-submit/02_CM-004: CM-004: extension result: N A N A N A N/A
+[18:28:02] cm-item-code-submit/02_CM-004: CM-004: after action: buttons Submit | Recommend To Supplier | Reject | Item Code Search
+[18:28:02] cm-item-code-submit/02_CM-004: CM-004: recommended: 141115120000000000 KERTAS GRAF N A N A N A N/A
+[18:28:05] cm-item-code-submit/02_CM-004: Closed the TERKINI announcement
+[18:28:07] cm-item-code-submit/02_CM-004: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-submit [EN] CU: request → submit with a code › 02 CM-004 Catalogue officer submits the request with an existing item code chosen (Submit) @flow-cm-item-code-submit @module-cm @lang-en @FLOW @cm-item-code-submit/02_CM-004 @CM-004 (26.4s)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-submit [EN] CU: request → submit with a code › 02 CM-004 Catalogue officer submits the request with an existing item code chosen (Submit) @flow-cm-item-code-submit @module-cm @lang-en @FLOW @cm-item-code-submit/02_CM-004 @CM-004 
+
+    Error: Button "Submit" not found
+
+       at ..\support\modules\qt\pf.ts:106
+
+      104 |     { label, inDialog },
+      105 |   );
+    > 106 |   if (!ok) throw new Error(`Button "${label}" not found${inDialog ? ` in ${inDialog}` : ''}`);
+          |                  ^
+      107 |   // a modal overlay can keep Playwright's actionability check waiting on a visible dialog button (Review RA reject
+      108 |   // confirmation, SIT 2026-11-29): after 10 s click the same button through the DOM
+      109 |   await page
+        at clickButton (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:106:18)
+        at pressAndConfirm (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:119:3)
+        at reviewItemCode (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:238:16)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_182733\flows-en-cm.flow-cm-item-c-e8252-ng-item-code-chosen-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_182733\flows-en-cm.flow-cm-item-c-e8252-ng-item-code-chosen-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-submit [EN] CU: request → submit with a code › 02 CM-004 Catalogue officer submits the request with an existing item code chosen (Submit) @flow-cm-item-code-submit @module-cm @lang-en @FLOW @cm-item-code-submit/02_CM-004 @CM-004 
+  1 skipped

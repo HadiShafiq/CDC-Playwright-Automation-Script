@@ -18,7 +18,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | Module | Active | FLOW | FLOW_MANUAL | UI_NO_FLOW | SYSTEM | NEVER_USED |
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
-| CM | 28 | 0 | 0 | 13 | 1 | 14 |
+| CM | 28 | 11 | 2 | 2 | 1 | 12 |
 | CT | 210 | 87 | 17 | 72 | 11 | 23 |
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
@@ -43,14 +43,14 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | CD | 15023 | Extension Maintenance Rejection | Penolakan untuk Kemaskini Kod Lanjut | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/cm/CD/15023-Extension-Maintenance-Rejection.spec.ts) |
 | CD | 15024 | Extension Maintenance Completion | Kemaskini Kod Lanjut Selesai | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/cm/CD/15024-Extension-Maintenance-Completion.spec.ts) |
 | CD | 15025 | Pending Extension Code Endorsement | Menunggu Kelulusan Kod Lanjutan | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/cm/CD/15025-Pending-Extension-Code-Endorsement.spec.ts) |
-| CE | 15001 | Pending Extension Code Review | Menunggu Semakan Kod Lanjutan | 7541 (2026-10-07) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CE/15001-Pending-Extension-Code-Review.spec.ts) |
-| CE | 15002 | Extension Recommendation | Kod Lanjutan Disyorkan | 433 (2026-09-24) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CE/15002-Extension-Recommendation.spec.ts) |
-| CE | 15003 | Extension Code Request Completed | Permintaan Kod Lanjutan Selesai | 3339 (2026-11-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CE/15003-Extension-Code-Request-Completed.spec.ts) |
-| CE | 15004 | Pending Extension Code Approval | Menunggu Penyemakan Kod Lanjutan | 4036 (2026-11-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CE/15004-Pending-Extension-Code-Approval.spec.ts) |
+| CE | 15001 | Pending Extension Code Review | Menunggu Semakan Kod Lanjutan | 7541 (2026-10-07) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CE/15001-Pending-Extension-Code-Review.spec.ts) |
+| CE | 15002 | Extension Recommendation | Kod Lanjutan Disyorkan | 433 (2026-09-24) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CE/15002-Extension-Recommendation.spec.ts) |
+| CE | 15003 | Extension Code Request Completed | Permintaan Kod Lanjutan Selesai | 3339 (2026-11-16) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CE/15003-Extension-Code-Request-Completed.spec.ts) |
+| CE | 15004 | Pending Extension Code Approval | Menunggu Penyemakan Kod Lanjutan | 4036 (2026-11-16) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CE/15004-Pending-Extension-Code-Approval.spec.ts) |
 | CE | 15005 | Item Code Request Completed | Permintaan Kod Item Selesai | 2803 (2019-04-01) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CE/15005-Item-Code-Request-Completed.spec.ts) |
-| CE | 15007 | Extension Code Acknowledgement | Kod Lanjutan Penghargaan | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/cm/CE/15007-Extension-Code-Acknowledgement.spec.ts) |
-| CE | 15008 | Pending Extension Code Review (Revise) | Menunggu Semakan Kod Lanjutan (Kaji Semula) | 71 (2026-07-30) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CE/15008-Pending-Extension-Code-Review-Revise.spec.ts) |
-| CE | 15009 | Extension Code Request Rejected | Permintaan Kod Lanjutan Ditolak | 29 (2026-06-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CE/15009-Extension-Code-Request-Rejected.spec.ts) |
+| CE | 15007 | Extension Code Acknowledgement | Kod Lanjutan Penghargaan | 0 | FLOW_MANUAL | [flow](../tests/data-prep/en/by-status/cm/CE/15007-Extension-Code-Acknowledgement.spec.ts) |
+| CE | 15008 | Pending Extension Code Review (Revise) | Menunggu Semakan Kod Lanjutan (Kaji Semula) | 71 (2026-07-30) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CE/15008-Pending-Extension-Code-Review-Revise.spec.ts) |
+| CE | 15009 | Extension Code Request Rejected | Permintaan Kod Lanjutan Ditolak | 29 (2026-06-23) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CE/15009-Extension-Code-Request-Rejected.spec.ts) |
 | CMF | 11001 | Draft | Draf | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/cm/CMF/11001-Draft.spec.ts) |
 | CMF | 11002 | Pending Approval | Menunggu Kelulusan | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/cm/CMF/11002-Pending-Approval.spec.ts) |
 | CMF | 11003 | Approved | Diluluskan | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/cm/CMF/11003-Approved.spec.ts) |
@@ -58,13 +58,13 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | CMF | 11005 | Published | Diiklankan | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/cm/CMF/11005-Published.spec.ts) |
 | CMF | 11006 | Expired | Tamat Tempoh | 0 | SYSTEM | [never-used-type](../tests/data-prep/en/by-status/cm/CMF/11006-Expired.spec.ts) |
 | CMF | 11007 | Direct Published | Terus Diiklankan | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/cm/CMF/11007-Direct-Published.spec.ts) |
-| CU | 15006 | Item Code Acknowledgement | Kod Item Penghargaan | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/cm/CU/15006-Item-Code-Acknowledgement.spec.ts) |
-| CU | 15011 | Pending Item Code Review | Menunggu Semakan Kod Item | 19916 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CU/15011-Pending-Item-Code-Review.spec.ts) |
-| CU | 15012 | UNSPSC Recommendation | Kod UNSPSC Disyorkan | 1984 (2026-10-12) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CU/15012-UNSPSC-Recommendation.spec.ts) |
-| CU | 15014 | Pending Item Code Creation | Menunggu Penciptaan Kod Item | 694 (2026-11-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CU/15014-Pending-Item-Code-Creation.spec.ts) |
-| CU | 15015 | UNSPSC Completion | Kod UNSPSC Selesai | 2425 (2026-11-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CU/15015-UNSPSC-Completion.spec.ts) |
+| CU | 15006 | Item Code Acknowledgement | Kod Item Penghargaan | 0 | FLOW_MANUAL | [flow](../tests/data-prep/en/by-status/cm/CU/15006-Item-Code-Acknowledgement.spec.ts) |
+| CU | 15011 | Pending Item Code Review | Menunggu Semakan Kod Item | 19916 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CU/15011-Pending-Item-Code-Review.spec.ts) |
+| CU | 15012 | UNSPSC Recommendation | Kod UNSPSC Disyorkan | 1984 (2026-10-12) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CU/15012-UNSPSC-Recommendation.spec.ts) |
+| CU | 15014 | Pending Item Code Creation | Menunggu Penciptaan Kod Item | 694 (2026-11-16) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CU/15014-Pending-Item-Code-Creation.spec.ts) |
+| CU | 15015 | UNSPSC Completion | Kod UNSPSC Selesai | 2425 (2026-11-16) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CU/15015-UNSPSC-Completion.spec.ts) |
 | CU | 15016 | Pending Item Code Creation (Revise) | Menunggu Penciptaan Kod Item (Kaji Semula) | 59 (2026-10-12) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CU/15016-Pending-Item-Code-Creation-Revise.spec.ts) |
-| CU | 15017 | Item Code Request Rejected | Permintaan Kod Item Ditolak | 133 (2026-07-09) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/cm/CU/15017-Item-Code-Request-Rejected.spec.ts) |
+| CU | 15017 | Item Code Request Rejected | Permintaan Kod Item Ditolak | 133 (2026-07-09) | FLOW | [flow](../tests/data-prep/en/by-status/cm/CU/15017-Item-Code-Request-Rejected.spec.ts) |
 | CU | 15018 | Pending Item Code Review (Revise) | Menunggu Semakan Kod Item (Kaji Semula) | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/cm/CU/15018-Pending-Item-Code-Review-Revise.spec.ts) |
 
 ## CT

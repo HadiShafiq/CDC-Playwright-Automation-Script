@@ -253,3 +253,8 @@ SC sub-workflows (48).
 - Coverage **597/804 (74.3%)** = 228 run + 369 simulated. CT 204/210 (6 never used on SIT).
 - Also: `.data/SIT/ptj-qt-count.csv` — all 19,817 active PTJ with QT counts (user question; read only).
 - **Next:** CM code requests (13), PP/PE (14), SC sub-workflows (48), FL CN (2).
+
+### 2026-12-02 19:30 — CM code requests (partial)
+- New module `cm` (registry/workflows/cm.json, support/modules/cm/code-request.ts). VERIFIED on SIT: CU 15011/15012/15014/15017, CE 15001/15004/15008/15009 (our supplier's RNC021226-0002..0006, RNE021226-0001..0004).
+- User allowed catalogue master data creation for CM (temp UNSPSC code, publish extension).
+- **Next:** resume cm-extension-code-approve from CM-018 on RNE021226-0021 (claimed by 910824105677) → 15003; temp code on RNC021226-0006 → 15015/15016; CE 15002 open. Then PP/PE (14), SC sub-workflows, FL CN.

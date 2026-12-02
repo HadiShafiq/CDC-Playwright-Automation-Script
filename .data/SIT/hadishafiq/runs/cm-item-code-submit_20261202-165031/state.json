@@ -1,0 +1,95 @@
+{
+  "flowRunId": "cm-item-code-submit_20261202-165031",
+  "flowId": "cm-item-code-submit",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T16:50:31+08:00",
+  "updatedAt": "2026-12-02T16:55:02+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RC": "RNC021226-0005"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-001": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_165032",
+          "startedAt": "2026-12-02T16:50:38+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-item-code-submit\\01_CM-001\\2026-12-02_165032",
+          "endedAt": "2026-12-02T16:50:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Your request RNC021226-0005 has been successfully submitted to Catalogue Administrator."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RC": "RNC021226-0005"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CU_SUBMITTED",
+      "db": {
+        "kind": "RC:CU",
+        "docNo": "RNC021226-0005",
+        "expected": 15011,
+        "statusId": 15011,
+        "en": "Pending Item Code Review",
+        "bm": "Menunggu Semakan Kod Item",
+        "at": "2026-12-02 16:50:48",
+        "ok": true,
+        "checkedAt": "2026-12-02T16:50:52+08:00"
+      }
+    },
+    "CM-004": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_165032",
+          "startedAt": "2026-12-02T16:50:55+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-item-code-submit\\02_CM-004\\2026-12-02_165032",
+          "dbBefore": {
+            "kind": "RC:CU",
+            "docNo": "RNC021226-0005",
+            "statusId": 15011
+          },
+          "endedAt": "2026-12-02T16:52:19+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Item code 14111512 was not added to SEARCH AND RECOMMEND"
+        },
+        {
+          "runId": "2026-12-02_165325",
+          "startedAt": "2026-12-02T16:53:40+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-item-code-submit\\02_CM-004\\2026-12-02_165325",
+          "dbBefore": {
+            "kind": "RC:CU",
+            "docNo": "RNC021226-0005",
+            "statusId": 15011
+          },
+          "selfHeal": "the SIT DB still shows RNC021226-0005 at 15011 Pending Item Code Review, as before the attempt",
+          "endedAt": "2026-12-02T16:55:02+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Item code 14111512 was not added to SEARCH AND RECOMMEND"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

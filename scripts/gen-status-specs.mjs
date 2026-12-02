@@ -21,7 +21,7 @@ const active = read('registry/active-statuses.json').statuses;
 const usage = fs.existsSync(path.join(root, 'registry/db-usage.json')) ? read('registry/db-usage.json').usage : {};
 const typeUsed = (m, t) => Object.keys(usage).some((k) => k.startsWith(`${m}|${t}|`));
 const schema = read('registry/db-schema.json');
-const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl'];
+const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl', 'cm'];
 const files = MODULES.map((m) => read(`registry/workflows/${m}.json`));
 const steps = Object.fromEntries(files.flatMap((d) => Object.entries(d.steps).map(([id, s]) => [id, { id, module: d.module, ...s }])));
 const flows = files.flatMap((d) => d.flows.map((f) => ({ submodule: 'main', ...f, module: d.module })));

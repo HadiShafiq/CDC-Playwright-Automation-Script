@@ -1,0 +1,92 @@
+
+Running 2 tests using 1 worker
+
+[16:45:22] cm-item-code-recommend/01_CM-001: CM-001 Supplier requests a new item code (UNSPSC) from the catalogue — role Supplier Administrator, login: Katalon default account of the step
+[16:45:25] cm-item-code-recommend/01_CM-001: Closed the TERKINI announcement
+[16:45:30] cm-item-code-recommend/01_CM-001: CM-001: Logged in as 900101921645
+[16:45:38] cm-item-code-recommend/01_CM-001: CM-001: CU submit: Your request RNC021226-0004 has been successfully submitted to Catalogue Administrator.
+[16:45:41] cm-item-code-recommend/01_CM-001: Closed the TERKINI announcement
+[16:45:42] cm-item-code-recommend/01_CM-001: DB status RC:CU RNC021226-0004: 15011 Pending Item Code Review / Menunggu Semakan Kod Item (expected 15011, OK)
+[16:45:43] cm-item-code-recommend/01_CM-001: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/01_CM-001 @CM-001 (21.6s)
+[16:45:45] cm-item-code-recommend/02_CM-003: CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) — role Catalogue officer (Review Request group), login: Katalon default account of the step
+[16:45:49] cm-item-code-recommend/02_CM-003: Closed the TERKINI announcement
+[16:45:49] cm-item-code-recommend/02_CM-003: CM-003: login 250000998002
+[16:45:54] cm-item-code-recommend/02_CM-003: CM-003: Logged in as 250000998002
+[16:45:59] cm-item-code-recommend/02_CM-003: CM-003: claimed RNC021226-0004: now in My Task
+[16:46:34] cm-item-code-recommend/02_CM-003: CM-003: recommended: (none)
+[16:47:13] cm-item-code-recommend/02_CM-003: Closed the TERKINI announcement
+[16:47:19] cm-item-code-recommend/02_CM-003: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 02 CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/02_CM-003 @CM-003 (1.6m)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 02 CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/02_CM-003 @CM-003 
+
+    Error: Item code 14111512 was not added to SEARCH AND RECOMMEND
+
+       at ..\support\modules\cm\code-request.ts:280
+
+      278 |   if (!(await rec.innerText().catch(() => '')).includes(code)) {
+      279 |     await page.screenshot({ path: 'test-results/cm-pick.png', fullPage: true });
+    > 280 |     throw new Error(`Item code ${code} was not added to SEARCH AND RECOMMEND`);
+          |           ^
+      281 |   }
+      282 | }
+      283 |
+        at pickItemCode (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:280:11)
+        at reviewItemCode (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:235:13)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_164458\flows-en-cm.flow-cm-item-c-6cfe5-lier-Recommend-To-Supplier--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_164458\flows-en-cm.flow-cm-item-c-6cfe5-lier-Recommend-To-Supplier--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 02 CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/02_CM-003 @CM-003 
+  1 passed (2.4m)
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/01_CM-001 @CM-001
+[16:48:37] cm-item-code-recommend/02_CM-003: SELF-HEAL CM-003: retry once — the SIT DB still shows RNC021226-0004 at 15011 Pending Item Code Review, as before the attempt
+[16:48:39] cm-item-code-recommend/02_CM-003: CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) — role Catalogue officer (Review Request group), login: Katalon default account of the step
+[16:48:49] cm-item-code-recommend/02_CM-003: Closed the TERKINI announcement
+[16:48:49] cm-item-code-recommend/02_CM-003: CM-003: login 250000998002
+[16:49:02] cm-item-code-recommend/02_CM-003: CM-003: Logged in as 250000998002
+[16:49:39] cm-item-code-recommend/02_CM-003: CM-003: recommended: (none)
+[16:50:18] cm-item-code-recommend/02_CM-003: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 02 CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/02_CM-003 @CM-003 (1.7m)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 02 CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/02_CM-003 @CM-003 
+
+    Error: Item code 14111512 was not added to SEARCH AND RECOMMEND
+
+       at ..\support\modules\cm\code-request.ts:280
+
+      278 |   if (!(await rec.innerText().catch(() => '')).includes(code)) {
+      279 |     await page.screenshot({ path: 'test-results/cm-pick.png', fullPage: true });
+    > 280 |     throw new Error(`Item code ${code} was not added to SEARCH AND RECOMMEND`);
+          |           ^
+      281 |   }
+      282 | }
+      283 |
+        at pickItemCode (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:280:11)
+        at reviewItemCode (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:235:13)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_164822\flows-en-cm.flow-cm-item-c-6cfe5-lier-Recommend-To-Supplier--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_164822\flows-en-cm.flow-cm-item-c-6cfe5-lier-Recommend-To-Supplier--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 02 CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/02_CM-003 @CM-003 
+  1 skipped

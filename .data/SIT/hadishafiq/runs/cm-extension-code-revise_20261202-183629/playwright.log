@@ -1,0 +1,56 @@
+
+Running 4 tests using 1 worker
+
+[18:36:40] cm-extension-code-revise/01_CM-011: CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) — role Supplier Administrator, login: Katalon default account of the step
+[18:36:43] cm-extension-code-revise/01_CM-011: Closed the TERKINI announcement
+[18:36:44] cm-extension-code-revise/01_CM-011: CM-011: Logged in as 900101921645
+[18:37:48] cm-extension-code-revise/01_CM-011: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/01_CM-011 @CM-011 (1.1m)
+  -  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 02 CM-014 Catalogue officer submits the extension code request for approval (Submit) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/02_CM-014 @CM-014
+  -  3 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 03 CM-015 Approver sends the extension code request back for review (Revise) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/03_CM-015 @CM-015
+  -  4 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 04 CM-016 Catalogue officer rejects the revised extension code request (Reject) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/04_CM-016 @CM-016
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/01_CM-011 @CM-011 
+
+    TimeoutError: locator.waitFor: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Request Item' }).or(getByRole('button', { name: 'Add new item' })).first() to be visible
+        - waiting for "http://ngepsit.eperolehan.com.my/web/epapp/task-list" navigation to finish...
+        - navigated to "http://ngepsit.eperolehan.com.my/web/epapp/task-list"
+
+
+       at ..\support\modules\cm\code-request.ts:100
+
+       98 |   await page.locator('a').filter({ hasText: /Upload Catalogue|Muat Naik Katalog/ }).first().click();
+       99 |   await pfIdle(page);
+    > 100 |   await page.getByRole('button', { name: 'Request Item' }).or(page.getByRole('button', { name: 'Add new item' })).first().waitFor({ timeout: 60_000 });
+          |                                                                                                                           ^
+      101 |   const addNew = page.getByRole('button', { name: 'Add new item' });
+      102 |   if (await addNew.isVisible().catch(() => false)) {
+      103 |     await addNew.click();
+        at openUploadCatalogue (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:100:123)
+        at requestExtensionCode (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:164:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_183629\flows-en-cm.flow-cm-extens-38a83-tem-Request-Extension-Code--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_183629\flows-en-cm.flow-cm-extens-38a83-tem-Request-Extension-Code--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/01_CM-011 @CM-011 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[18:38:56] cm-extension-code-revise/01_CM-011: BLOCKED: CM-011 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run cm-extension-code-revise_20261202-183629 --step CM-011
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/01_CM-011 @CM-011
+  -  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 02 CM-014 Catalogue officer submits the extension code request for approval (Submit) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/02_CM-014 @CM-014
+  -  3 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 03 CM-015 Approver sends the extension code request back for review (Revise) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/03_CM-015 @CM-015
+  -  4 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 04 CM-016 Catalogue officer rejects the revised extension code request (Reject) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/04_CM-016 @CM-016
+
+  4 skipped

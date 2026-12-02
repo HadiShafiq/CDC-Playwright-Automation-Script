@@ -1,0 +1,93 @@
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/01_CM-001 @CM-001
+  -  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 02 CM-005 Catalogue officer submits the request without a code (Submit → item code creation) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/02_CM-005 @CM-005
+[18:56:41] cm-item-code-create/03_CM-006: CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) — role Codification Administrator (Create Temporary Code group), login: Katalon default account of the step
+[18:56:44] cm-item-code-create/03_CM-006: Closed the TERKINI announcement
+[18:56:44] cm-item-code-create/03_CM-006: CM-006: login 250000998001
+[18:56:46] cm-item-code-create/03_CM-006: CM-006: Logged in as 250000998001
+[18:56:50] cm-item-code-create/03_CM-006: CM-006: Segment: 14000000 / BAHAN DAN PRODUK BERASASKAN KERTAS / PAPER MATERIALS AND PRODUCTS
+[18:56:51] cm-item-code-create/03_CM-006: CM-006: Family: 14110000 / PRODUK BERASASKAN KERTAS / PAPER PRODUCTS
+[18:56:51] cm-item-code-create/03_CM-006: CM-006: Class: 14111500 / KERTAS PERCETAKAN DAN KERTAS TULIS / PRINTING AND WRITING PAPER
+[18:56:52] cm-item-code-create/03_CM-006: CM-006: Commodity: 14111590 / QA KERTAS UJIAN 14111590 / QA TEST PAPER 14111590
+[18:56:54] cm-item-code-create/03_CM-006: CM-006: CU create code: 14000000 Code is existing record.
+[18:59:10] cm-item-code-create/03_CM-006: Closed the TERKINI announcement
+[18:59:12] cm-item-code-create/03_CM-006: Signed out (SSO logout)
+  ✘  3 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 03 CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/03_CM-006 @CM-006 (2.5m)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 03 CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/03_CM-006 @CM-006 
+
+    Error: CU create code: still 15014 (14000000 Code is existing record.)
+
+       at ..\support\modules\cm\code-request.ts:431
+
+      429 |     st = requestStatus(no, 'CU');
+      430 |   }
+    > 431 |   if (st === before) throw new Error(`CU create code: still ${before} (${msgs.join(' | ') || 'no message'})`);
+          |                            ^
+      432 |   return { messages: [...msgs, `${no} CU ${st} (code ${code})`].map(clean) };
+      433 | }
+      434 |
+        at createTemporaryCode (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:431:28)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_185636\flows-en-cm.flow-cm-item-c-f6633-te-Temporary-Code-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_185636\flows-en-cm.flow-cm-item-c-f6633-te-Temporary-Code-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 03 CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/03_CM-006 @CM-006 
+  2 skipped
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/01_CM-001 @CM-001
+  -  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 02 CM-005 Catalogue officer submits the request without a code (Submit → item code creation) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/02_CM-005 @CM-005
+[19:00:22] cm-item-code-create/03_CM-006: SELF-HEAL CM-006: retry once — the SIT DB still shows RNC021226-0006 at 15014 Pending Item Code Creation, as before the attempt
+[19:00:23] cm-item-code-create/03_CM-006: CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) — role Codification Administrator (Create Temporary Code group), login: Katalon default account of the step
+[19:00:27] cm-item-code-create/03_CM-006: Closed the TERKINI announcement
+[19:00:27] cm-item-code-create/03_CM-006: CM-006: login 250000998001
+[19:00:28] cm-item-code-create/03_CM-006: CM-006: Logged in as 250000998001
+[19:00:32] cm-item-code-create/03_CM-006: CM-006: Segment: 14000000 / BAHAN DAN PRODUK BERASASKAN KERTAS / PAPER MATERIALS AND PRODUCTS
+[19:00:33] cm-item-code-create/03_CM-006: CM-006: Family: 14110000 / PRODUK BERASASKAN KERTAS / PAPER PRODUCTS
+[19:00:34] cm-item-code-create/03_CM-006: CM-006: Class: 14111500 / KERTAS PERCETAKAN DAN KERTAS TULIS / PRINTING AND WRITING PAPER
+[19:00:35] cm-item-code-create/03_CM-006: CM-006: Commodity: 14111590 / QA KERTAS UJIAN 14111590 / QA TEST PAPER 14111590
+[19:00:37] cm-item-code-create/03_CM-006: CM-006: CU create code: 14000000 Code is existing record.
+[19:02:52] cm-item-code-create/03_CM-006: Closed the TERKINI announcement
+[19:02:54] cm-item-code-create/03_CM-006: Signed out (SSO logout)
+  ✘  3 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 03 CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/03_CM-006 @CM-006 (2.6m)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 03 CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/03_CM-006 @CM-006 
+
+    Error: CU create code: still 15014 (14000000 Code is existing record.)
+
+       at ..\support\modules\cm\code-request.ts:431
+
+      429 |     st = requestStatus(no, 'CU');
+      430 |   }
+    > 431 |   if (st === before) throw new Error(`CU create code: still ${before} (${msgs.join(' | ') || 'no message'})`);
+          |                            ^
+      432 |   return { messages: [...msgs, `${no} CU ${st} (code ${code})`].map(clean) };
+      433 | }
+      434 |
+        at createTemporaryCode (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:431:28)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_190014\flows-en-cm.flow-cm-item-c-f6633-te-Temporary-Code-→-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_190014\flows-en-cm.flow-cm-item-c-f6633-te-Temporary-Code-→-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (15014) → temporary code created (15015) › 03 CM-006 Codification administrator creates a temporary item code (Create Temporary Code → Submit) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/03_CM-006 @CM-006 
+  2 skipped

@@ -1,0 +1,60 @@
+{
+  "flowRunId": "cm-item-code-create_20261202-192156",
+  "flowId": "cm-item-code-create",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T19:21:56+08:00",
+  "updatedAt": "2026-12-02T19:22:35+08:00",
+  "from": "CM-006",
+  "to": null,
+  "docs": {
+    "RC": "RNC021226-0006"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-006": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_192156",
+          "startedAt": "2026-12-02T19:22:08+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-item-code-create\\03_CM-006\\2026-12-02_192156",
+          "dbBefore": {
+            "kind": "RC:CU",
+            "docNo": "RNC021226-0006",
+            "statusId": 15014
+          },
+          "endedAt": "2026-12-02T19:22:34+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request RNC021226-0006 has been successfully submitted to (CDC) Working Committee."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CU_CODE_CREATED",
+      "db": {
+        "kind": "RC:CU",
+        "docNo": "RNC021226-0006",
+        "expected": 15015,
+        "statusId": 15015,
+        "en": "UNSPSC Completion",
+        "bm": "Kod UNSPSC Selesai",
+        "at": "2026-12-02 19:22:30",
+        "ok": true,
+        "checkedAt": "2026-12-02T19:22:34+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

@@ -1,0 +1,94 @@
+{
+  "flowRunId": "cm-extension-code-reject_20261202-190530",
+  "flowId": "cm-extension-code-reject",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T19:05:30+08:00",
+  "updatedAt": "2026-12-02T19:06:20+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RC": "RNE021226-0003"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-011": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_190531",
+          "startedAt": "2026-12-02T19:05:38+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-reject\\01_CM-011\\2026-12-02_190531",
+          "endedAt": "2026-12-02T19:06:02+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Your request RNE021226-0003 has been successfully submitted to Catalogue Administrator."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RC": "RNE021226-0003"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CE_SUBMITTED",
+      "db": {
+        "kind": "RC:CE",
+        "docNo": "RNE021226-0003",
+        "expected": 15001,
+        "statusId": 15001,
+        "en": "Pending Extension Code Review",
+        "bm": "Menunggu Semakan Kod Lanjutan",
+        "at": "2026-12-02 19:05:58",
+        "ok": true,
+        "checkedAt": "2026-12-02T19:06:02+08:00"
+      }
+    },
+    "CM-012": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_190531",
+          "startedAt": "2026-12-02T19:06:04+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-reject\\02_CM-012\\2026-12-02_190531",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0003",
+            "statusId": 15001
+          },
+          "endedAt": "2026-12-02T19:06:20+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request RNE021226-0003 has been rejected and submitted to Supplier."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CE_REJECTED",
+      "db": {
+        "kind": "RC:CE",
+        "docNo": "RNE021226-0003",
+        "expected": 15009,
+        "statusId": 15009,
+        "en": "Extension Code Request Rejected",
+        "bm": "Permintaan Kod Lanjutan Ditolak",
+        "at": "2026-12-02 19:06:16",
+        "ok": true,
+        "checkedAt": "2026-12-02T19:06:20+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

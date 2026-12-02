@@ -1,0 +1,87 @@
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-recommend [EN] CE: request → recommend existing extensions (15002) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-recommend @module-cm @lang-en @FLOW @cm-extension-code-recommend/01_CM-011 @CM-011
+[18:31:57] cm-extension-code-recommend/02_CM-013: CM-013 Catalogue officer recommends existing extensions to the supplier (Recommend To Supplier) — role Catalogue officer, login: Katalon default account of the step
+[18:32:01] cm-extension-code-recommend/02_CM-013: Closed the TERKINI announcement
+[18:32:01] cm-extension-code-recommend/02_CM-013: CM-013: login 250000998002
+[18:32:05] cm-extension-code-recommend/02_CM-013: CM-013: Logged in as 250000998002
+[18:32:10] cm-extension-code-recommend/02_CM-013: CM-013: existing extension set to N A (8 selects)
+[18:32:12] cm-extension-code-recommend/02_CM-013: Closed the TERKINI announcement
+[18:32:14] cm-extension-code-recommend/02_CM-013: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-recommend [EN] CE: request → recommend existing extensions (15002) › 02 CM-013 Catalogue officer recommends existing extensions to the supplier (Recommend To Supplier) @flow-cm-extension-code-recommend @module-cm @lang-en @FLOW @cm-extension-code-recommend/02_CM-013 @CM-013 (18.8s)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-recommend [EN] CE: request → recommend existing extensions (15002) › 02 CM-013 Catalogue officer recommends existing extensions to the supplier (Recommend To Supplier) @flow-cm-extension-code-recommend @module-cm @lang-en @FLOW @cm-extension-code-recommend/02_CM-013 @CM-013 
+
+    Error: Button "Recommend To Supplier" not found
+
+       at ..\support\modules\qt\pf.ts:106
+
+      104 |     { label, inDialog },
+      105 |   );
+    > 106 |   if (!ok) throw new Error(`Button "${label}" not found${inDialog ? ` in ${inDialog}` : ''}`);
+          |                  ^
+      107 |   // a modal overlay can keep Playwright's actionability check waiting on a visible dialog button (Review RA reject
+      108 |   // confirmation, SIT 2026-11-29): after 10 s click the same button through the DOM
+      109 |   await page
+        at clickButton (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:106:18)
+        at pressAndConfirm (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:119:3)
+        at extensionTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:360:16)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_183144\flows-en-cm.flow-cm-extens-36ffc-lier-Recommend-To-Supplier--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_183144\flows-en-cm.flow-cm-extens-36ffc-lier-Recommend-To-Supplier--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-recommend [EN] CE: request → recommend existing extensions (15002) › 02 CM-013 Catalogue officer recommends existing extensions to the supplier (Recommend To Supplier) @flow-cm-extension-code-recommend @module-cm @lang-en @FLOW @cm-extension-code-recommend/02_CM-013 @CM-013 
+  1 skipped
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-recommend [EN] CE: request → recommend existing extensions (15002) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-recommend @module-cm @lang-en @FLOW @cm-extension-code-recommend/01_CM-011 @CM-011
+[18:33:25] cm-extension-code-recommend/02_CM-013: SELF-HEAL CM-013: retry once — the SIT DB still shows RNE021226-0001 at 15001 Pending Extension Code Review, as before the attempt
+[18:33:27] cm-extension-code-recommend/02_CM-013: CM-013 Catalogue officer recommends existing extensions to the supplier (Recommend To Supplier) — role Catalogue officer, login: Katalon default account of the step
+[18:33:32] cm-extension-code-recommend/02_CM-013: Closed the TERKINI announcement
+[18:33:32] cm-extension-code-recommend/02_CM-013: CM-013: login 250000998002
+[18:33:35] cm-extension-code-recommend/02_CM-013: CM-013: Logged in as 250000998002
+[18:33:40] cm-extension-code-recommend/02_CM-013: CM-013: existing extension set to N A (8 selects)
+[18:33:42] cm-extension-code-recommend/02_CM-013: Closed the TERKINI announcement
+[18:33:44] cm-extension-code-recommend/02_CM-013: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-recommend [EN] CE: request → recommend existing extensions (15002) › 02 CM-013 Catalogue officer recommends existing extensions to the supplier (Recommend To Supplier) @flow-cm-extension-code-recommend @module-cm @lang-en @FLOW @cm-extension-code-recommend/02_CM-013 @CM-013 (19.3s)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-recommend [EN] CE: request → recommend existing extensions (15002) › 02 CM-013 Catalogue officer recommends existing extensions to the supplier (Recommend To Supplier) @flow-cm-extension-code-recommend @module-cm @lang-en @FLOW @cm-extension-code-recommend/02_CM-013 @CM-013 
+
+    Error: Button "Recommend To Supplier" not found
+
+       at ..\support\modules\qt\pf.ts:106
+
+      104 |     { label, inDialog },
+      105 |   );
+    > 106 |   if (!ok) throw new Error(`Button "${label}" not found${inDialog ? ` in ${inDialog}` : ''}`);
+          |                  ^
+      107 |   // a modal overlay can keep Playwright's actionability check waiting on a visible dialog button (Review RA reject
+      108 |   // confirmation, SIT 2026-11-29): after 10 s click the same button through the DOM
+      109 |   await page
+        at clickButton (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:106:18)
+        at pressAndConfirm (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:119:3)
+        at extensionTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:360:16)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_183316\flows-en-cm.flow-cm-extens-36ffc-lier-Recommend-To-Supplier--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_183316\flows-en-cm.flow-cm-extens-36ffc-lier-Recommend-To-Supplier--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-recommend [EN] CE: request → recommend existing extensions (15002) › 02 CM-013 Catalogue officer recommends existing extensions to the supplier (Recommend To Supplier) @flow-cm-extension-code-recommend @module-cm @lang-en @FLOW @cm-extension-code-recommend/02_CM-013 @CM-013 
+  1 skipped

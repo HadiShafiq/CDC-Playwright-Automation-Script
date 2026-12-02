@@ -1,0 +1,132 @@
+{
+  "flowRunId": "cm-extension-code-approve_20261202-191720",
+  "flowId": "cm-extension-code-approve",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T19:17:20+08:00",
+  "updatedAt": "2026-12-02T19:21:43+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RC": "RNE021226-0021"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-011": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_191721",
+          "startedAt": "2026-12-02T19:17:28+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-approve\\01_CM-011\\2026-12-02_191721",
+          "endedAt": "2026-12-02T19:17:48+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Your request RNE021226-0021 has been successfully submitted to Catalogue Administrator."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RC": "RNE021226-0021"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CE_SUBMITTED",
+      "db": {
+        "kind": "RC:CE",
+        "docNo": "RNE021226-0021",
+        "expected": 15001,
+        "statusId": 15001,
+        "en": "Pending Extension Code Review",
+        "bm": "Menunggu Semakan Kod Lanjutan",
+        "at": "2026-12-02 19:17:44",
+        "ok": true,
+        "checkedAt": "2026-12-02T19:17:48+08:00"
+      }
+    },
+    "CM-014": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_191721",
+          "startedAt": "2026-12-02T19:17:49+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-approve\\02_CM-014\\2026-12-02_191721",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0021",
+            "statusId": 15001
+          },
+          "endedAt": "2026-12-02T19:18:07+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request RNE021226-0021 has been successfully submitted to (CDC) Working Committee."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CE_SUBMITTED_APPROVAL",
+      "db": {
+        "kind": "RC:CE",
+        "docNo": "RNE021226-0021",
+        "expected": 15004,
+        "statusId": 15004,
+        "en": "Pending Extension Code Approval",
+        "bm": "Menunggu Penyemakan Kod Lanjutan",
+        "at": "2026-12-02 19:18:03",
+        "ok": true,
+        "checkedAt": "2026-12-02T19:18:07+08:00"
+      }
+    },
+    "CM-018": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_191721",
+          "startedAt": "2026-12-02T19:18:08+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-approve\\03_CM-018\\2026-12-02_191721",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0021",
+            "statusId": 15004
+          },
+          "endedAt": "2026-12-02T19:19:21+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 60000ms exceeded."
+        },
+        {
+          "runId": "2026-12-02_192025",
+          "startedAt": "2026-12-02T19:20:34+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-approve\\03_CM-018\\2026-12-02_192025",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0021",
+            "statusId": 15004
+          },
+          "selfHeal": "the SIT DB still shows RNE021226-0021 at 15004 Pending Extension Code Approval, as before the attempt",
+          "endedAt": "2026-12-02T19:21:43+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 60000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

@@ -1,0 +1,52 @@
+
+Running 2 tests using 1 worker
+
+[18:44:34] cm-extension-code-reject/01_CM-011: CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) — role Supplier Administrator, login: Katalon default account of the step
+[18:44:36] cm-extension-code-reject/01_CM-011: Closed the TERKINI announcement
+[18:44:37] cm-extension-code-reject/01_CM-011: CM-011: Logged in as 900101921645
+[18:45:40] cm-extension-code-reject/01_CM-011: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-reject [EN] CE: request → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-reject @module-cm @lang-en @FLOW @cm-extension-code-reject/01_CM-011 @CM-011 (1.1m)
+  -  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-reject [EN] CE: request → reject (15009) › 02 CM-012 Catalogue officer rejects the extension code request (Reject) @flow-cm-extension-code-reject @module-cm @lang-en @FLOW @cm-extension-code-reject/02_CM-012 @CM-012
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-reject [EN] CE: request → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-reject @module-cm @lang-en @FLOW @cm-extension-code-reject/01_CM-011 @CM-011 
+
+    TimeoutError: locator.waitFor: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Request Item' }).or(getByRole('button', { name: 'Add new item' })).first() to be visible
+        - waiting for "http://ngepsit.eperolehan.com.my/web/epapp/task-list" navigation to finish...
+        - navigated to "http://ngepsit.eperolehan.com.my/web/epapp/task-list"
+
+
+       at ..\support\modules\cm\code-request.ts:106
+
+      104 |   await link.click();
+      105 |   await pfIdle(page);
+    > 106 |   await page.getByRole('button', { name: 'Request Item' }).or(page.getByRole('button', { name: 'Add new item' })).first().waitFor({ timeout: 60_000 });
+          |                                                                                                                           ^
+      107 |   const addNew = page.getByRole('button', { name: 'Add new item' });
+      108 |   if (await addNew.isVisible().catch(() => false)) {
+      109 |     await addNew.click();
+        at openUploadCatalogue (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:106:123)
+        at requestExtensionCode (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:170:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_184430\flows-en-cm.flow-cm-extens-9f587-tem-Request-Extension-Code--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_184430\flows-en-cm.flow-cm-extens-9f587-tem-Request-Extension-Code--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-reject [EN] CE: request → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-reject @module-cm @lang-en @FLOW @cm-extension-code-reject/01_CM-011 @CM-011 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[18:46:45] cm-extension-code-reject/01_CM-011: BLOCKED: CM-011 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run cm-extension-code-reject_20261202-184429 --step CM-011
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-reject [EN] CE: request → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-reject @module-cm @lang-en @FLOW @cm-extension-code-reject/01_CM-011 @CM-011
+  -  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-reject [EN] CE: request → reject (15009) › 02 CM-012 Catalogue officer rejects the extension code request (Reject) @flow-cm-extension-code-reject @module-cm @lang-en @FLOW @cm-extension-code-reject/02_CM-012 @CM-012
+
+  2 skipped

@@ -1,0 +1,13 @@
+
+Running 1 test using 1 worker
+
+[16:40:09] cm-item-code/01_CM-001: CM-001 Supplier requests a new item code (UNSPSC) from the catalogue — role Supplier Administrator, login: Katalon default account of the step
+[16:40:12] cm-item-code/01_CM-001: Closed the TERKINI announcement
+[16:40:18] cm-item-code/01_CM-001: CM-001: Logged in as 900101921645
+[16:40:26] cm-item-code/01_CM-001: CM-001: CU submit: Your request RNC021226-0003 has been successfully submitted to Catalogue Administrator.
+[16:40:31] cm-item-code/01_CM-001: Closed the TERKINI announcement
+[16:40:35] cm-item-code/01_CM-001: DB status RC:CU RNC021226-0003: 15011 Pending Item Code Review / Menunggu Semakan Kod Item (expected 15011, OK)
+[16:40:36] cm-item-code/01_CM-001: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code [EN] Item code request (CU): supplier request → review › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code @module-cm @lang-en @FLOW @cm-item-code/01_CM-001 @CM-001 (27.8s)
+
+  1 passed (43.5s)

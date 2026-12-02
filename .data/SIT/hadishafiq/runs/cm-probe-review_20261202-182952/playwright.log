@@ -1,0 +1,40 @@
+
+Running 1 test using 1 worker
+
+[18:30:00] cm-probe-review/01_CM-099: CM-099 (probe) catalogue reviewer opens the code request task — diagnosis only, nothing submitted — role Catalogue officer, login: Katalon default account of the step
+[18:30:02] cm-probe-review/01_CM-099: Closed the TERKINI announcement
+[18:30:02] cm-probe-review/01_CM-099: CM-099: login 250000998002
+[18:30:09] cm-probe-review/01_CM-099: CM-099: Logged in as 250000998002
+[18:30:14] cm-probe-review/01_CM-099: CM-099: claimed RNE021226-0001: now in My Task
+[18:30:16] cm-probe-review/01_CM-099: CM-099: review buttons: Submit | Recommend To Supplier | Reject
+[18:30:18] cm-probe-review/01_CM-099: Closed the TERKINI announcement
+[18:30:20] cm-probe-review/01_CM-099: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-probe-review [EN] (probe) open the reviewer task of a code request › 01 CM-099 (probe) catalogue reviewer opens the code request task — diagnosis only, nothing submitted @flow-cm-probe-review @module-cm @lang-en @FLOW @cm-probe-review/01_CM-099 @CM-099 (20.5s)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-probe-review [EN] (probe) open the reviewer task of a code request › 01 CM-099 (probe) catalogue reviewer opens the code request task — diagnosis only, nothing submitted @flow-cm-probe-review @module-cm @lang-en @FLOW @cm-probe-review/01_CM-099 @CM-099 
+
+    Error: CM review probe (diagnosis stop: nothing submitted)
+
+       at ..\support\modules\cm\code-request.ts:219
+
+      217 |     await page.screenshot({ path: 'test-results/cm-review-2.png', fullPage: true });
+      218 |   }
+    > 219 |   throw new Error('CM review probe (diagnosis stop: nothing submitted)');
+          |         ^
+      220 | }
+      221 |
+      222 | /**
+        at probeReview (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:219:9)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_182953\flows-en-cm.flow-cm-probe--6472a-osis-only-nothing-submitted-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_182953\flows-en-cm.flow-cm-probe--6472a-osis-only-nothing-submitted-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-probe-review [EN] (probe) open the reviewer task of a code request › 01 CM-099 (probe) catalogue reviewer opens the code request task — diagnosis only, nothing submitted @flow-cm-probe-review @module-cm @lang-en @FLOW @cm-probe-review/01_CM-099 @CM-099 

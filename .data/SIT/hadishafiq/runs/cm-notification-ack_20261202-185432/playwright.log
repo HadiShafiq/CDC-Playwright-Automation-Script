@@ -1,0 +1,38 @@
+
+Running 1 test using 1 worker
+
+[18:54:40] cm-notification-ack/01_CM-007: CM-007 Supplier acknowledges the item code result notification — role Supplier Administrator, login: Katalon default account of the step
+[18:54:42] cm-notification-ack/01_CM-007: Closed the TERKINI announcement
+[18:54:46] cm-notification-ack/01_CM-007: CM-007: Logged in as 900101921645
+[18:54:51] cm-notification-ack/01_CM-007: CM-007: notification buttons: Add to Catalogue | Finish
+[18:54:54] cm-notification-ack/01_CM-007: Closed the TERKINI announcement
+[18:54:56] cm-notification-ack/01_CM-007: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-notification-ack [EN] Supplier acknowledges a code request notification (CU) › 01 CM-007 Supplier acknowledges the item code result notification @flow-cm-notification-ack @module-cm @lang-en @FLOW @cm-notification-ack/01_CM-007 @CM-007 (17.1s)
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-notification-ack [EN] Supplier acknowledges a code request notification (CU) › 01 CM-007 Supplier acknowledges the item code result notification @flow-cm-notification-ack @module-cm @lang-en @FLOW @cm-notification-ack/01_CM-007 @CM-007 
+
+    Error: RNC021226-0004: no acknowledge button (buttons: Add to Catalogue | Finish)
+
+       at ..\support\modules\cm\code-request.ts:450
+
+      448 |   await page.screenshot({ path: 'test-results/cm-notification.png', fullPage: true });
+      449 |   const name = buttons.find((b) => /^(Acknowledge|Acknowledgement|Submit|OK|Confirm|Complete|Close)$/i.test(b));
+    > 450 |   if (!name) throw new Error(`${no}: no acknowledge button (buttons: ${buttons.join(' | ')})`);
+          |                    ^
+      451 |   const msgs = await pressAndConfirm(page, name, log);
+      452 |   log(`${wf} ${name}: ${msgs.join(' | ') || 'no message'}`);
+      453 |   await page.waitForTimeout(5000);
+        at ackNotification (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:450:20)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_185432\flows-en-cm.flow-cm-notifi-5c22c-em-code-result-notification-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_185432\flows-en-cm.flow-cm-notifi-5c22c-em-code-result-notification-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-notification-ack [EN] Supplier acknowledges a code request notification (CU) › 01 CM-007 Supplier acknowledges the item code result notification @flow-cm-notification-ack @module-cm @lang-en @FLOW @cm-notification-ack/01_CM-007 @CM-007 

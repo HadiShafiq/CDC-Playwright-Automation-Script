@@ -1,0 +1,39 @@
+{
+  "flowRunId": "cm-extension-code-reject_20261202-184429",
+  "flowId": "cm-extension-code-reject",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T18:44:29+08:00",
+  "updatedAt": "2026-12-02T18:46:45+08:00",
+  "from": null,
+  "to": null,
+  "docs": {},
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-011": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_184430",
+          "startedAt": "2026-12-02T18:44:34+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-reject\\01_CM-011\\2026-12-02_184430",
+          "endedAt": "2026-12-02T18:45:39+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 60000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "CM-011 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run cm-extension-code-reject_20261202-184429 --step CM-011"
+}

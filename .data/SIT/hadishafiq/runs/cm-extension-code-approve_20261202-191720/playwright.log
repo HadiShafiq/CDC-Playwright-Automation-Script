@@ -1,0 +1,111 @@
+
+Running 4 tests using 1 worker
+
+[19:17:28] cm-extension-code-approve/01_CM-011: CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) — role Supplier Administrator, login: Katalon default account of the step
+[19:17:30] cm-extension-code-approve/01_CM-011: Closed the TERKINI announcement
+[19:17:31] cm-extension-code-approve/01_CM-011: CM-011: Logged in as 900101921645
+[19:17:41] cm-extension-code-approve/01_CM-011: CM-011: CE row added: QA TYPE 021917 QA BRAND 021917 021917 MM QA WHITE 021917
+[19:17:46] cm-extension-code-approve/01_CM-011: CM-011: CE submit: Your request RNE021226-0021 has been successfully submitted to Catalogue Administrator.
+[19:17:47] cm-extension-code-approve/01_CM-011: Closed the TERKINI announcement
+[19:17:48] cm-extension-code-approve/01_CM-011: DB status RC:CE RNE021226-0021: 15001 Pending Extension Code Review / Menunggu Semakan Kod Lanjutan (expected 15001, OK)
+[19:17:48] cm-extension-code-approve/01_CM-011: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/01_CM-011 @CM-011 (21.1s)
+[19:17:50] cm-extension-code-approve/02_CM-014: CM-014 Catalogue officer submits the extension code request for approval (Submit) — role Catalogue officer, login: Katalon default account of the step
+[19:17:53] cm-extension-code-approve/02_CM-014: Closed the TERKINI announcement
+[19:17:53] cm-extension-code-approve/02_CM-014: CM-014: login 250000998002
+[19:17:56] cm-extension-code-approve/02_CM-014: CM-014: Logged in as 250000998002
+[19:18:01] cm-extension-code-approve/02_CM-014: CM-014: claimed RNE021226-0021: now in My Task
+[19:18:02] cm-extension-code-approve/02_CM-014: CM-014: dialog: "Confirmation Message Are you sure you want to submit this request review? Yes No" -> Yes
+[19:18:04] cm-extension-code-approve/02_CM-014: CM-014: CE Submit: Request RNE021226-0021 has been successfully submitted to (CDC) Working Committee.
+[19:18:06] cm-extension-code-approve/02_CM-014: Closed the TERKINI announcement
+[19:18:07] cm-extension-code-approve/02_CM-014: DB status RC:CE RNE021226-0021: 15004 Pending Extension Code Approval / Menunggu Penyemakan Kod Lanjutan (expected 15004, OK)
+[19:18:07] cm-extension-code-approve/02_CM-014: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 02 CM-014 Catalogue officer submits the extension code request for approval (Submit) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/02_CM-014 @CM-014 (18.7s)
+[19:18:09] cm-extension-code-approve/03_CM-018: CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve) — role Extension code approver, login: Katalon default account of the step
+[19:18:12] cm-extension-code-approve/03_CM-018: Closed the TERKINI announcement
+[19:18:12] cm-extension-code-approve/03_CM-018: CM-018: login 910824105677
+[19:18:13] cm-extension-code-approve/03_CM-018: CM-018: Logged in as 910824105677
+[19:18:18] cm-extension-code-approve/03_CM-018: CM-018: claimed RNE021226-0021: now in My Task
+[19:19:21] cm-extension-code-approve/03_CM-018: Closed the TERKINI announcement
+[19:19:23] cm-extension-code-approve/03_CM-018: Signed out (SSO logout)
+  ✘  3 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 03 CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/03_CM-018 @CM-018 (1.3m)
+  -  4 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 04 CM-017 Supplier acknowledges the extension code result notification @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/04_CM-017 @CM-017
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 03 CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/03_CM-018 @CM-018 
+
+    TimeoutError: locator.waitFor: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Approve', exact: true }).first() to be visible
+
+
+       at ..\support\modules\cm\code-request.ts:360
+
+      358 |   await ctx.as(officer);
+      359 |   await openTask(page, ctx.baseURL, no, log);
+    > 360 |   await page.getByRole('button', { name: button, exact: true }).first().waitFor({ timeout: 60_000 });
+          |                                                                         ^
+      361 |   if (existing) {
+      362 |     const menus = page.locator('xpath=//*[normalize-space(text())="Existing Extension"]/ancestor::table[1]//div[contains(@class,"ui-selectonemenu")]');
+      363 |     // Recommend stays disabled with N A (SIT 2026-12-02): pick a real existing value (the first after Select One / N A)
+        at extensionTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:360:73)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_191721\flows-en-cm.flow-cm-extens-fd175-h-Extension-Code-→-Approve--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_191721\flows-en-cm.flow-cm-extens-fd175-h-Extension-Code-→-Approve--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 03 CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/03_CM-018 @CM-018 
+  1 did not run
+  2 passed (2.0m)
+
+Running 4 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/01_CM-011 @CM-011
+  -  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 02 CM-014 Catalogue officer submits the extension code request for approval (Submit) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/02_CM-014 @CM-014
+[19:20:33] cm-extension-code-approve/03_CM-018: SELF-HEAL CM-018: retry once — the SIT DB still shows RNE021226-0021 at 15004 Pending Extension Code Approval, as before the attempt
+[19:20:34] cm-extension-code-approve/03_CM-018: CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve) — role Extension code approver, login: Katalon default account of the step
+[19:20:38] cm-extension-code-approve/03_CM-018: Closed the TERKINI announcement
+[19:20:38] cm-extension-code-approve/03_CM-018: CM-018: login 910824105677
+[19:20:39] cm-extension-code-approve/03_CM-018: CM-018: Logged in as 910824105677
+[19:21:46] cm-extension-code-approve/03_CM-018: Signed out (SSO logout)
+  ✘  3 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 03 CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/03_CM-018 @CM-018 (1.2m)
+  -  4 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 04 CM-017 Supplier acknowledges the extension code result notification @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/04_CM-017 @CM-017
+
+
+  1) [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 03 CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/03_CM-018 @CM-018 
+
+    TimeoutError: locator.waitFor: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Approve', exact: true }).first() to be visible
+
+
+       at ..\support\modules\cm\code-request.ts:360
+
+      358 |   await ctx.as(officer);
+      359 |   await openTask(page, ctx.baseURL, no, log);
+    > 360 |   await page.getByRole('button', { name: button, exact: true }).first().waitFor({ timeout: 60_000 });
+          |                                                                         ^
+      361 |   if (existing) {
+      362 |     const menus = page.locator('xpath=//*[normalize-space(text())="Existing Extension"]/ancestor::table[1]//div[contains(@class,"ui-selectonemenu")]');
+      363 |     // Recommend stays disabled with N A (SIT 2026-12-02): pick a real existing value (the first after Select One / N A)
+        at extensionTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\cm\code-request.ts:360:73)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\cm.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-02_192025\flows-en-cm.flow-cm-extens-fd175-h-Extension-Code-→-Approve--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-02_192025\flows-en-cm.flow-cm-extens-fd175-h-Extension-Code-→-Approve--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 03 CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/03_CM-018 @CM-018 
+  2 skipped
+  1 did not run

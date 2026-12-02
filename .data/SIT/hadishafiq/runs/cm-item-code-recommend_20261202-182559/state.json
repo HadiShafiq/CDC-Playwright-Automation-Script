@@ -1,0 +1,60 @@
+{
+  "flowRunId": "cm-item-code-recommend_20261202-182559",
+  "flowId": "cm-item-code-recommend",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T18:25:59+08:00",
+  "updatedAt": "2026-12-02T18:27:15+08:00",
+  "from": "CM-003",
+  "to": null,
+  "docs": {
+    "RC": "RNC021226-0004"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-003": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_182600",
+          "startedAt": "2026-12-02T18:26:45+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-item-code-recommend\\02_CM-003\\2026-12-02_182600",
+          "dbBefore": {
+            "kind": "RC:CU",
+            "docNo": "RNC021226-0004",
+            "statusId": 15011
+          },
+          "endedAt": "2026-12-02T18:27:15+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request RNC021226-0004 has been successfully submitted to Supplier for publishing."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CU_RECOMMENDED",
+      "db": {
+        "kind": "RC:CU",
+        "docNo": "RNC021226-0004",
+        "expected": 15012,
+        "statusId": 15012,
+        "en": "UNSPSC Recommendation",
+        "bm": "Kod UNSPSC Disyorkan",
+        "at": "2026-12-02 18:27:11",
+        "ok": true,
+        "checkedAt": "2026-12-02T18:27:15+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

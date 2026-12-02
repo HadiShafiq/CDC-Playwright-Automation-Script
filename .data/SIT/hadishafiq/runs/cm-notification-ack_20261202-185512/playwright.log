@@ -1,0 +1,14 @@
+
+Running 1 test using 1 worker
+
+[18:55:21] cm-notification-ack/01_CM-007: CM-007 Supplier acknowledges the item code result notification — role Supplier Administrator, login: Katalon default account of the step
+[18:55:24] cm-notification-ack/01_CM-007: Closed the TERKINI announcement
+[18:55:27] cm-notification-ack/01_CM-007: CM-007: Logged in as 900101921645
+[18:55:32] cm-notification-ack/01_CM-007: CM-007: notification buttons: Add to Catalogue | Finish
+[18:55:34] cm-notification-ack/01_CM-007: CM-007: CU Finish: Request RNC021226-0004 has been successfully submitted to Codification Administrator.
+[18:55:41] cm-notification-ack/01_CM-007: Closed the TERKINI announcement
+[18:56:15] cm-notification-ack/01_CM-007: DB status RC:CU RNC021226-0004: 15012 UNSPSC Recommendation / Kod UNSPSC Disyorkan (expected 15006, different — observe-only, reported)
+[18:56:15] cm-notification-ack/01_CM-007: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-notification-ack [EN] Supplier acknowledges a code request notification (CU) › 01 CM-007 Supplier acknowledges the item code result notification @flow-cm-notification-ack @module-cm @lang-en @FLOW @cm-notification-ack/01_CM-007 @CM-007 (55.7s)
+
+  1 passed (1.0m)

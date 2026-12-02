@@ -1,0 +1,13 @@
+
+Running 1 test using 1 worker
+
+[16:35:35] cm-extension-code/01_CM-011: CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) — role Supplier Administrator, login: Katalon default account of the step
+[16:35:38] cm-extension-code/01_CM-011: Closed the TERKINI announcement
+[16:35:43] cm-extension-code/01_CM-011: CM-011: Logged in as 900101921645
+[16:35:52] cm-extension-code/01_CM-011: CM-011: CE row added: QA TYPE 021635 QA BRAND 021635 021635 MM QA WHITE 021635
+[16:35:55] cm-extension-code/01_CM-011: CM-011: CE submit: Your request RNE021226-0001 has been successfully submitted to Catalogue Administrator.
+[16:35:59] cm-extension-code/01_CM-011: DB status RC:CE RNE021226-0001: 15001 Pending Extension Code Review / Menunggu Semakan Kod Lanjutan (expected 15001, OK)
+[16:36:01] cm-extension-code/01_CM-011: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code [EN] Extension code request (CE): supplier request → review › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code @module-cm @lang-en @FLOW @cm-extension-code/01_CM-011 @CM-011 (27.6s)
+
+  1 passed (40.2s)

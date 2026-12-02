@@ -1,3 +1,4 @@
+import { ackNotification, createTemporaryCode, extensionTask, probeCatalogue, probeReview, requestExtensionCode, requestItemCode, reviewItemCode } from './cm/code-request';
 import type { Page } from '@playwright/test';
 import type { DocType } from '../core/documents';
 import type { EnvConfig } from '../../config/environments';
@@ -315,6 +316,23 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'CT-276': { run: async (ctx) => ackFactoring(ctx, need(ctx, 'CT'), 'Reject', 'XF') },
   'CT-277': { loginAs: '580401035583', run: async (ctx) => endorseFactoring(ctx, need(ctx, 'CT'), 'XF', 'Reject', 55300) },
   'CT-101': { run: async (ctx) => createFa(ctx, need(ctx, 'CT'), process.env.QA_FA_TYPES ? { types: process.env.QA_FA_TYPES.split(',') } : {}) },
+  // CM code requests (support/modules/cm/code-request.ts, 2026-12-02)
+  'CM-001': { selfLogin: true, run: async (ctx) => (process.env.QA_CM_PROBE === '1' ? probeCatalogue(ctx) : requestItemCode(ctx)) },
+  'CM-002': { selfLogin: true, run: async (ctx) => reviewItemCode(ctx, need(ctx, 'RC'), 'Reject', false) },
+  'CM-003': { selfLogin: true, run: async (ctx) => reviewItemCode(ctx, need(ctx, 'RC'), 'Recommend To Supplier', true) },
+  'CM-004': { selfLogin: true, run: async (ctx) => reviewItemCode(ctx, need(ctx, 'RC'), 'Submit', true) },
+  'CM-005': { selfLogin: true, run: async (ctx) => reviewItemCode(ctx, need(ctx, 'RC'), 'Submit', false) },
+  'CM-006': { selfLogin: true, run: async (ctx) => createTemporaryCode(ctx, need(ctx, 'RC')) },
+  'CM-007': { selfLogin: true, run: async (ctx) => ackNotification(ctx, need(ctx, 'RC'), 'CU') },
+  'CM-017': { selfLogin: true, run: async (ctx) => ackNotification(ctx, need(ctx, 'RC'), 'CE') },
+  'CM-011': { selfLogin: true, run: async (ctx) => requestExtensionCode(ctx) },
+  'CM-012': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Reject', 15001) },
+  'CM-013': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Recommend To Supplier', 15001, true) },
+  'CM-014': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Submit', 15001) },
+  'CM-015': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Revise', 15004) },
+  'CM-016': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Reject', 15008) },
+  'CM-018': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Approve', 15004) },
+  'CM-099': { selfLogin: true, run: async (ctx) => probeReview(ctx, need(ctx, 'RC')) },
   'CT-112': { run: async (ctx) => createFa(ctx, need(ctx, 'CT'), { types: ['Change contract extension'] }) },
   // CT: Fulfilment Details Update (FU) after an extension FA on a bonded contract (2026-12-02)
   'CT-131': { run: async (ctx) => updateFulfilmentBond(ctx, need(ctx, 'CT')) },

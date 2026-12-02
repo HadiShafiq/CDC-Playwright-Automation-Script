@@ -1,0 +1,676 @@
+{
+  "module": "cm",
+  "name": "Catalogue Management (CM): code requests",
+  "description": "Code requests in CM_REQUEST_CODE / CM_WORKFLOW_STATUS: CU item code request (RNC…) and CE extension code request (RNE…). SIT DB 2026-12-02: requests carry SUPPLIER_ID (a supplier asks from the catalogue screens); reviewers are a BPM group of catalogue officers.",
+  "steps": {
+    "CM-001": {
+      "title": "Supplier requests a new item code (UNSPSC) from the catalogue",
+      "role": "Supplier Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts requestItemCode — screen probed 2026-12-02 (our MOF supplier)",
+      "instructions": "Supplier: Overview → Upload Catalogue → Request Item → ITEM CODE REQUEST FORM: Item type Product, Item Name, Request Description, Type, Brand, Measurement, Color → Submit.",
+      "inputs": [],
+      "outputs": [
+        {
+          "doc": "RC",
+          "message": null
+        }
+      ],
+      "checkpoint": {
+        "id": "CU_SUBMITTED",
+        "description": "CU at 15011 Pending Item Code Review",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: RNC021226-0002..0006 → 15011 (runs cm-item-code*)",
+        "db": {
+          "kind": "RC:CU",
+          "statusId": 15011,
+          "en": "Pending Item Code Review",
+          "bm": "Menunggu Semakan Kod Item",
+          "evidence": "SIT RNC021226-0001 2026-12-02 11:08:55 (another user's request, read only)"
+        }
+      }
+    },
+    "CM-011": {
+      "title": "Supplier requests an extension code for an existing UNSPSC item (Request Extension Code)",
+      "role": "Supplier Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts requestExtensionCode — screen probed 2026-12-02",
+      "instructions": "Supplier: Upload Catalogue → search UNSPSC 14111512 → item → Choose Item → Request Extension Code → Add → tick Request New for Type, Brand, Measurement, Color, type the values → OK → Submit.",
+      "inputs": [],
+      "outputs": [
+        {
+          "doc": "RC",
+          "message": null
+        }
+      ],
+      "checkpoint": {
+        "id": "CE_SUBMITTED",
+        "description": "CE at 15001 Pending Extension Code Review",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: RNE021226-0001..0004, 0021 → 15001",
+        "db": {
+          "kind": "RC:CE",
+          "statusId": 15001,
+          "en": "Pending Extension Code Review",
+          "bm": "Menunggu Semakan Kod Lanjutan",
+          "evidence": "SIT RNE011226-0021 2026-12-01 15:31:06 (another user, read only)"
+        }
+      }
+    },
+    "CM-099": {
+      "title": "(probe) catalogue reviewer opens the code request task — diagnosis only, nothing submitted",
+      "role": "Catalogue officer",
+      "stateChanging": false,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts probeReview",
+      "instructions": "Exploration step.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CM_PROBE",
+        "description": "probe",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "probe"
+      }
+    },
+    "CM-002": {
+      "title": "Catalogue officer rejects the item code request (Reject)",
+      "role": "Catalogue officer (Review Request group)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts reviewItemCode — screen probed 2026-12-02 (RNC021226-0003), reviewer 250000998002",
+      "instructions": "Task List → the request → remark → Reject.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CU_REJECTED",
+        "description": "CU at 15017 Item Code Request Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: RNC021226-0003 15011 → 15017",
+        "db": {
+          "kind": "RC:CU",
+          "statusId": 15017,
+          "en": "Item Code Request Rejected",
+          "bm": "Permintaan Kod Item Ditolak",
+          "evidence": "SIT CU transitions (cm_workflow_status, read 2026-12-02): 15011 → 15015 (1976) | 15012 (1799) | 15014 (677) | 15017 (88)"
+        }
+      }
+    },
+    "CM-003": {
+      "title": "Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier)",
+      "role": "Catalogue officer (Review Request group)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts reviewItemCode — screen probed 2026-12-02 (RNC021226-0003), reviewer 250000998002",
+      "instructions": "Task List → the request → Item Code Search → 14111512 → result → Recommend To Supplier.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CU_RECOMMENDED",
+        "description": "CU at 15012 UNSPSC Recommendation",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: RNC021226-0004 15011 → 15012 \"submitted to Supplier for publishing\"",
+        "db": {
+          "kind": "RC:CU",
+          "statusId": 15012,
+          "en": "UNSPSC Recommendation",
+          "bm": "Kod UNSPSC Disyorkan",
+          "evidence": "SIT CU transitions (cm_workflow_status, read 2026-12-02): 15011 → 15015 (1976) | 15012 (1799) | 15014 (677) | 15017 (88)"
+        }
+      }
+    },
+    "CM-004": {
+      "title": "Catalogue officer submits the request with an existing item code chosen (Submit)",
+      "role": "Catalogue officer (Review Request group)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts reviewItemCode — screen probed 2026-12-02 (RNC021226-0003), reviewer 250000998002",
+      "instructions": "Task List → the request → Item Code Search → 14111512 → result → Submit.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CU_COMPLETED",
+        "description": "CU at 15015 UNSPSC Completion",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "not yet run (2026-12-02)",
+        "db": {
+          "kind": "RC:CU",
+          "statusId": 15015,
+          "en": "UNSPSC Completion",
+          "bm": "Kod UNSPSC Selesai",
+          "evidence": "SIT CU transitions (cm_workflow_status, read 2026-12-02): 15011 → 15015 (1976) | 15012 (1799) | 15014 (677) | 15017 (88)",
+          "observeOnly": true
+        }
+      }
+    },
+    "CM-005": {
+      "title": "Catalogue officer submits the request without a code (Submit → item code creation)",
+      "role": "Catalogue officer (Review Request group)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts reviewItemCode — screen probed 2026-12-02 (RNC021226-0003), reviewer 250000998002",
+      "instructions": "Task List → the request → Submit (no code chosen).",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CU_TO_CREATION",
+        "description": "CU at 15014 Pending Item Code Creation",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: RNC021226-0006 15011 → 15014 \"submitted to Codification Administrator\"",
+        "db": {
+          "kind": "RC:CU",
+          "statusId": 15014,
+          "en": "Pending Item Code Creation",
+          "bm": "Menunggu Penciptaan Kod Item",
+          "evidence": "SIT CU transitions (cm_workflow_status, read 2026-12-02): 15011 → 15015 (1976) | 15012 (1799) | 15014 (677) | 15017 (88)"
+        }
+      }
+    },
+    "CM-012": {
+      "title": "Catalogue officer rejects the extension code request (Reject)",
+      "role": "Catalogue officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts extensionTask — screen probed 2026-12-02 (RNE021226-0001); officer = claimer / group member (never 660000000005)",
+      "instructions": "Task List → Review Extension → remark → Reject.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CE_REJECTED",
+        "description": "CE at 15009 Extension Code Request Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: RNE021226-0003 15001 → 15009",
+        "db": {
+          "kind": "RC:CE",
+          "statusId": 15009,
+          "en": "Extension Code Request Rejected",
+          "bm": "Permintaan Kod Lanjutan Ditolak",
+          "evidence": "SIT CE transitions (cm_workflow_status, read 2026-12-02): 15001 → 15004 | 15002 | 15009; 15004 → 15003 | 15008; 15008 → 15004 | 15009"
+        }
+      }
+    },
+    "CM-013": {
+      "title": "Catalogue officer recommends existing extensions to the supplier (Recommend To Supplier)",
+      "role": "Catalogue officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts extensionTask — screen probed 2026-12-02 (RNE021226-0001); officer = claimer / group member (never 660000000005)",
+      "instructions": "Task List → Review Extension → Existing Extension N A for each attribute → Recommend To Supplier.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CE_RECOMMENDED",
+        "description": "CE at 15002 Extension Recommendation",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "OPEN 2026-12-02: Recommend To Supplier stays disabled with existing extensions chosen; recommending via Item Code Search records CU 15012 on the RNE number (RNE021226-0002), not CE 15002",
+        "db": {
+          "kind": "RC:CE",
+          "statusId": 15002,
+          "en": "Extension Recommendation",
+          "bm": "Kod Lanjutan Disyorkan",
+          "evidence": "SIT CE transitions (cm_workflow_status, read 2026-12-02): 15001 → 15004 | 15002 | 15009; 15004 → 15003 | 15008; 15008 → 15004 | 15009"
+        }
+      }
+    },
+    "CM-014": {
+      "title": "Catalogue officer submits the extension code request for approval (Submit)",
+      "role": "Catalogue officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts extensionTask — screen probed 2026-12-02 (RNE021226-0001); officer = claimer / group member (never 660000000005)",
+      "instructions": "Task List → Review Extension → remark → Submit.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CE_SUBMITTED_APPROVAL",
+        "description": "CE at 15004 Pending Extension Code Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: RNE021226-0004 15001 → 15004 (and RNE021226-0021)",
+        "db": {
+          "kind": "RC:CE",
+          "statusId": 15004,
+          "en": "Pending Extension Code Approval",
+          "bm": "Menunggu Penyemakan Kod Lanjutan",
+          "evidence": "SIT CE transitions (cm_workflow_status, read 2026-12-02): 15001 → 15004 | 15002 | 15009; 15004 → 15003 | 15008; 15008 → 15004 | 15009"
+        }
+      }
+    },
+    "CM-015": {
+      "title": "Approver sends the extension code request back for review (Revise)",
+      "role": "Extension code approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts extensionTask — screen probed 2026-12-02 (RNE021226-0001); officer = claimer / group member (never 660000000005)",
+      "instructions": "Task List → Approve and Publish Extension Code → remark → Revise.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CE_REVISE",
+        "description": "CE at 15008 Pending Extension Code Review (Revise)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: RNE021226-0004 15004 → 15008",
+        "db": {
+          "kind": "RC:CE",
+          "statusId": 15008,
+          "en": "Pending Extension Code Review (Revise)",
+          "bm": "Menunggu Semakan Kod Lanjutan (Kaji Semula)",
+          "evidence": "SIT CE transitions (cm_workflow_status, read 2026-12-02): 15001 → 15004 | 15002 | 15009; 15004 → 15003 | 15008; 15008 → 15004 | 15009"
+        }
+      }
+    },
+    "CM-016": {
+      "title": "Catalogue officer rejects the revised extension code request (Reject)",
+      "role": "Catalogue officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts extensionTask — screen probed 2026-12-02 (RNE021226-0001); officer = claimer / group member (never 660000000005)",
+      "instructions": "Task List → Review Extension (revise) → remark → Reject.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CE_REVISE_REJECTED",
+        "description": "CE at 15009 Extension Code Request Rejected",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-02: RNE021226-0004 15008 → 15009",
+        "db": {
+          "kind": "RC:CE",
+          "statusId": 15009,
+          "en": "Extension Code Request Rejected",
+          "bm": "Permintaan Kod Lanjutan Ditolak",
+          "evidence": "SIT CE transitions (cm_workflow_status, read 2026-12-02): 15001 → 15004 | 15002 | 15009; 15004 → 15003 | 15008; 15008 → 15004 | 15009"
+        }
+      }
+    },
+    "CM-006": {
+      "title": "Codification administrator creates a temporary item code (Create Temporary Code → Submit)",
+      "role": "Codification Administrator (Create Temporary Code group)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts createTemporaryCode — screen probed 2026-12-02 (RNC021226-0006); creates catalogue master data (allowed by the user 2026-12-02)",
+      "instructions": "Task List → Create Temporary Code → CREATE UNSPSC CODE: segment 14000000, family 14110000, class 14111500, new commodity 1411159x with QA titles → Submit.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CU_CODE_CREATED",
+        "description": "CU at 15015 UNSPSC Completion",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "not yet run (2026-12-02)",
+        "db": {
+          "kind": "RC:CU",
+          "statusId": 15015,
+          "en": "UNSPSC Completion",
+          "bm": "Kod UNSPSC Selesai",
+          "evidence": "SIT CU transitions (cm_workflow_status, read 2026-12-02): 15011 → 15015 (1976) | 15012 (1799) | 15014 (677) | 15017 (88)"
+        }
+      }
+    },
+    "CM-007": {
+      "title": "Supplier acknowledges the item code result notification",
+      "role": "Supplier Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts ackNotification (2026-12-02)",
+      "instructions": "Supplier: Task List → the request notification task → acknowledge.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CU_NOTIFIED",
+        "description": "notification acknowledged (15006 Item Code Acknowledgement expected, never seen on SIT)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "SIT 2026-12-02: Finish on RNC021226-0004 / RNE021226-0002 closes the notification (\"submitted to Codification Administrator\"); status stays 15012, 15006 not written",
+        "db": {
+          "kind": "RC:CU",
+          "statusId": 15006,
+          "en": "Item Code Acknowledgement",
+          "bm": "Kod Item Penghargaan",
+          "observeOnly": true,
+          "evidence": "active-statuses.json; never used on SIT (2026-12-02)"
+        }
+      }
+    },
+    "CM-017": {
+      "title": "Supplier acknowledges the extension code result notification",
+      "role": "Supplier Administrator",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts ackNotification (2026-12-02)",
+      "instructions": "Supplier: Task List → the request notification task → acknowledge.",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CE_NOTIFIED",
+        "description": "notification acknowledged (15007 Extension Code Acknowledgement expected, never seen on SIT)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "not yet run (2026-12-02)",
+        "db": {
+          "kind": "RC:CE",
+          "statusId": 15007,
+          "en": "Extension Code Acknowledgement",
+          "bm": "Kod Lanjutan Penghargaan",
+          "observeOnly": true,
+          "evidence": "active-statuses.json; never used on SIT (2026-12-02)"
+        }
+      }
+    },
+    "CM-018": {
+      "title": "Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve)",
+      "role": "Extension code approver",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/cm/code-request.ts extensionTask — screen probed 2026-12-02 (RNE021226-0001); officer = claimer / group member (never 660000000005)",
+      "instructions": "Task List → Approve and Publish Extension Code → remark → Approve. Publishes new extension values (allowed by the user 2026-12-02).",
+      "inputs": [
+        {
+          "var": "no",
+          "doc": "RC"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "CE_PUBLISHED",
+        "description": "CE at 15003 Extension Code Request Completed",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "not yet run (2026-12-02)",
+        "db": {
+          "kind": "RC:CE",
+          "statusId": 15003,
+          "en": "Extension Code Request Completed",
+          "bm": "Permintaan Kod Lanjutan Selesai",
+          "evidence": "SIT CE transitions (cm_workflow_status, read 2026-12-02): 15001 → 15004 | 15002 | 15009; 15004 → 15003 | 15008; 15008 → 15004 | 15009"
+        }
+      }
+    }
+  },
+  "flows": [
+    {
+      "id": "cm-item-code",
+      "submodule": "code-request",
+      "title": "Item code request (CU): supplier request (15011)",
+      "verification": "execution",
+      "notes": "Built 2026-12-02; reviewer 250000998002 (never 660000000005, DO NOT USE BY MMZ).",
+      "steps": [
+        "CM-001"
+      ]
+    },
+    {
+      "id": "cm-item-code-reject",
+      "submodule": "code-request",
+      "title": "CU: request → reject (15017)",
+      "verification": "execution",
+      "notes": "Built 2026-12-02; reviewer 250000998002 (never 660000000005, DO NOT USE BY MMZ).",
+      "steps": [
+        "CM-001",
+        "CM-002"
+      ]
+    },
+    {
+      "id": "cm-item-code-recommend",
+      "submodule": "code-request",
+      "title": "CU: request → recommend an existing code (15012)",
+      "verification": "execution",
+      "notes": "Built 2026-12-02; reviewer 250000998002 (never 660000000005, DO NOT USE BY MMZ).",
+      "steps": [
+        "CM-001",
+        "CM-003"
+      ]
+    },
+    {
+      "id": "cm-item-code-submit",
+      "submodule": "code-request",
+      "title": "CU: request → submit with a code",
+      "verification": "unverified",
+      "notes": "Built 2026-12-02; reviewer 250000998002 (never 660000000005, DO NOT USE BY MMZ).",
+      "steps": [
+        "CM-001",
+        "CM-004"
+      ]
+    },
+    {
+      "id": "cm-item-code-create",
+      "submodule": "code-request",
+      "title": "CU: request → submit without a code (15014) → temporary code created (15015)",
+      "verification": "unverified",
+      "notes": "Built 2026-12-02; reviewer 250000998002 (never 660000000005, DO NOT USE BY MMZ).",
+      "steps": [
+        "CM-001",
+        "CM-005",
+        "CM-006"
+      ]
+    },
+    {
+      "id": "cm-extension-code",
+      "submodule": "code-request",
+      "title": "Extension code request (CE): supplier request → review",
+      "verification": "unverified",
+      "notes": "Being built 2026-12-02.",
+      "steps": [
+        "CM-011"
+      ]
+    },
+    {
+      "id": "cm-probe-review",
+      "submodule": "code-request",
+      "title": "(probe) open the reviewer task of a code request",
+      "verification": "unverified",
+      "notes": "diagnosis only",
+      "steps": [
+        "CM-099"
+      ]
+    },
+    {
+      "id": "cm-extension-code-reject",
+      "submodule": "code-request",
+      "title": "CE: request → reject (15009)",
+      "verification": "execution",
+      "notes": "Built 2026-12-02. Approve and Publish (15003/15005) not automated: it publishes new extension values to the shared catalogue master (ask the user first).",
+      "steps": [
+        "CM-011",
+        "CM-012"
+      ]
+    },
+    {
+      "id": "cm-extension-code-recommend",
+      "submodule": "code-request",
+      "title": "CE: request → recommend existing extensions (15002)",
+      "verification": "unverified",
+      "notes": "Built 2026-12-02. Approve and Publish (15003/15005) not automated: it publishes new extension values to the shared catalogue master (ask the user first).",
+      "steps": [
+        "CM-011",
+        "CM-013"
+      ]
+    },
+    {
+      "id": "cm-extension-code-revise",
+      "submodule": "code-request",
+      "title": "CE: request → submit (15004) → revise (15008) → reject (15009)",
+      "verification": "execution",
+      "notes": "Built 2026-12-02. Approve and Publish (15003/15005) not automated: it publishes new extension values to the shared catalogue master (ask the user first).",
+      "steps": [
+        "CM-011",
+        "CM-014",
+        "CM-015",
+        "CM-016"
+      ]
+    },
+    {
+      "id": "cm-notification-ack",
+      "submodule": "code-request",
+      "title": "Supplier acknowledges a code request notification (CU)",
+      "verification": "unverified",
+      "notes": "2026-12-02",
+      "steps": [
+        "CM-007"
+      ]
+    },
+    {
+      "id": "cm-notification-ack-ce",
+      "submodule": "code-request",
+      "title": "Supplier acknowledges a code request notification (CE)",
+      "verification": "unverified",
+      "notes": "2026-12-02",
+      "steps": [
+        "CM-017"
+      ]
+    },
+    {
+      "id": "cm-extension-code-approve",
+      "submodule": "code-request",
+      "title": "CE: request → submit (15004) → approve and publish (15003) → supplier notification",
+      "verification": "unverified",
+      "notes": "Publishes extension values (QA-named) for 14111512: allowed by the user 2026-12-02.",
+      "steps": [
+        "CM-011",
+        "CM-014",
+        "CM-018",
+        "CM-017"
+      ]
+    }
+  ]
+}

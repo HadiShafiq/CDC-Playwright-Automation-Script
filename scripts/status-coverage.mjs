@@ -19,7 +19,7 @@ const usage = fs.existsSync(path.join(root, 'registry/db-usage.json')) ? read('r
 const schema = read('registry/db-schema.json');
 const specs = fs.existsSync(path.join(root, 'registry/status-specs.json')) ? read('registry/status-specs.json').index : {};
 const gates = read('registry/gates.json');
-const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl'];
+const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl', 'cm'];
 const files = MODULES.map((m) => read(`registry/workflows/${m}.json`));
 
 // kind ('LA', 'CT:FD', 'QT:OC', 'AA:CP') → workflow prefix + doc type, e.g. SC|LA, CT|FD, SC|OC, PM|CP

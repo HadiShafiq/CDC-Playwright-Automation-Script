@@ -1,0 +1,145 @@
+{
+  "flowRunId": "cm-extension-code-recommend_20261202-190301",
+  "flowId": "cm-extension-code-recommend",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T19:03:01+08:00",
+  "updatedAt": "2026-12-02T19:14:53+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RC": "RNE021226-0002"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-011": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_190302",
+          "startedAt": "2026-12-02T19:03:08+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-recommend\\01_CM-011\\2026-12-02_190302",
+          "endedAt": "2026-12-02T19:03:30+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Your request RNE021226-0002 has been successfully submitted to Catalogue Administrator."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RC": "RNE021226-0002"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CE_SUBMITTED",
+      "db": {
+        "kind": "RC:CE",
+        "docNo": "RNE021226-0002",
+        "expected": 15001,
+        "statusId": 15001,
+        "en": "Pending Extension Code Review",
+        "bm": "Menunggu Semakan Kod Lanjutan",
+        "at": "2026-12-02 19:03:27",
+        "ok": true,
+        "checkedAt": "2026-12-02T19:03:30+08:00"
+      }
+    },
+    "CM-013": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_190302",
+          "startedAt": "2026-12-02T19:03:32+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-recommend\\02_CM-013\\2026-12-02_190302",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0002",
+            "statusId": 15001
+          },
+          "endedAt": "2026-12-02T19:03:53+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Button \"Recommend To Supplier\" not found"
+        },
+        {
+          "runId": "2026-12-02_190457",
+          "startedAt": "2026-12-02T19:05:06+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-recommend\\02_CM-013\\2026-12-02_190457",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0002",
+            "statusId": 15001
+          },
+          "selfHeal": "the SIT DB still shows RNE021226-0002 at 15001 Pending Extension Code Review, as before the attempt",
+          "endedAt": "2026-12-02T19:05:22+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Button \"Recommend To Supplier\" not found"
+        },
+        {
+          "runId": "2026-12-02_190858",
+          "startedAt": "2026-12-02T19:09:09+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-recommend\\02_CM-013\\2026-12-02_190858",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0002",
+            "statusId": 15001
+          },
+          "endedAt": "2026-12-02T19:09:21+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Button \"Recommend To Supplier\" not found"
+        },
+        {
+          "runId": "2026-12-02_191020",
+          "startedAt": "2026-12-02T19:10:31+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-recommend\\02_CM-013\\2026-12-02_191020",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0002",
+            "statusId": 15001
+          },
+          "endedAt": "2026-12-02T19:11:15+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-02_191202",
+          "startedAt": "2026-12-02T19:12:13+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-recommend\\02_CM-013\\2026-12-02_191202",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0002",
+            "statusId": 15001
+          },
+          "endedAt": "2026-12-02T19:14:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request RNE021226-0002 has been successfully submitted to Supplier for publishing."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "CE Recommend To Supplier: still 15001 (Request RNE021226-0002 has been successfully submitted to Supplier for publishing.; Request RNE021226-0002 has been successfully submitted to Supplier for publishing.)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

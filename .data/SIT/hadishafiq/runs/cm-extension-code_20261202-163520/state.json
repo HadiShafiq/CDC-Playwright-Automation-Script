@@ -1,0 +1,57 @@
+{
+  "flowRunId": "cm-extension-code_20261202-163520",
+  "flowId": "cm-extension-code",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T16:35:20+08:00",
+  "updatedAt": "2026-12-02T16:35:59+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RC": "RNE021226-0001"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-011": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_163521",
+          "startedAt": "2026-12-02T16:35:35+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code\\01_CM-011\\2026-12-02_163521",
+          "endedAt": "2026-12-02T16:35:59+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Your request RNE021226-0001 has been successfully submitted to Catalogue Administrator."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RC": "RNE021226-0001"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CE_SUBMITTED",
+      "db": {
+        "kind": "RC:CE",
+        "docNo": "RNE021226-0001",
+        "expected": 15001,
+        "statusId": 15001,
+        "en": "Pending Extension Code Review",
+        "bm": "Menunggu Semakan Kod Lanjutan",
+        "at": "2026-12-02 16:35:54",
+        "ok": true,
+        "checkedAt": "2026-12-02T16:35:59+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

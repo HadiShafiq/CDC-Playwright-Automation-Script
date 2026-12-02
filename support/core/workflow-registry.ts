@@ -3,7 +3,7 @@ import path from 'node:path';
 import { ROOT } from './context';
 import { isDocType, type DocType } from './documents';
 
-export const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl'] as const;
+export const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl', 'cm'] as const;
 export type ModuleId = (typeof MODULES)[number];
 export type Verification = 'execution' | 'source' | 'documentation' | 'unverified';
 

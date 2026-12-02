@@ -1,0 +1,23 @@
+
+Running 2 tests using 1 worker
+
+[16:55:26] cm-item-code-create/01_CM-001: CM-001 Supplier requests a new item code (UNSPSC) from the catalogue — role Supplier Administrator, login: Katalon default account of the step
+[16:55:28] cm-item-code-create/01_CM-001: Closed the TERKINI announcement
+[16:55:32] cm-item-code-create/01_CM-001: CM-001: Logged in as 900101921645
+[16:55:40] cm-item-code-create/01_CM-001: CM-001: CU submit: Your request RNC021226-0006 has been successfully submitted to Catalogue Administrator.
+[16:55:43] cm-item-code-create/01_CM-001: Closed the TERKINI announcement
+[16:55:44] cm-item-code-create/01_CM-001: DB status RC:CU RNC021226-0006: 15011 Pending Item Code Review / Menunggu Semakan Kod Item (expected 15011, OK)
+[16:55:45] cm-item-code-create/01_CM-001: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (item code creation) › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/01_CM-001 @CM-001 (20.5s)
+[16:55:48] cm-item-code-create/02_CM-005: CM-005 Catalogue officer submits the request without a code (Submit → item code creation) — role Catalogue officer (Review Request group), login: Katalon default account of the step
+[16:55:52] cm-item-code-create/02_CM-005: Closed the TERKINI announcement
+[16:55:52] cm-item-code-create/02_CM-005: CM-005: login 250000998002
+[16:56:08] cm-item-code-create/02_CM-005: CM-005: Logged in as 250000998002
+[16:56:18] cm-item-code-create/02_CM-005: CM-005: claimed RNC021226-0006: now in My Task
+[16:56:21] cm-item-code-create/02_CM-005: CM-005: CU Submit: Request RNC021226-0006 has been successfully submitted to Codification Administrator.
+[16:56:49] cm-item-code-create/02_CM-005: Closed the TERKINI announcement
+[16:56:50] cm-item-code-create/02_CM-005: DB status RC:CU RNC021226-0006: 15014 Pending Item Code Creation / Menunggu Penciptaan Kod Item (expected 15014, OK)
+[16:56:51] cm-item-code-create/02_CM-005: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-create [EN] CU: request → submit without a code (item code creation) › 02 CM-005 Catalogue officer submits the request without a code (Submit → item code creation) @flow-cm-item-code-create @module-cm @lang-en @FLOW @cm-item-code-create/02_CM-005 @CM-005 (1.1m)
+
+  2 passed (1.5m)

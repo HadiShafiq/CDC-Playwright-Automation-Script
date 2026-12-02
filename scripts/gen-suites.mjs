@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
-const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl'];
+const MODULES = ['pm', 'sm', 'qt', 'sq', 'dp', 'direct-loa', 'ct', 'fl', 'cm'];
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const gates = read('registry/gates.json');
 const dbSchema = read('registry/db-schema.json');

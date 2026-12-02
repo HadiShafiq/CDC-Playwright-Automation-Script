@@ -1,0 +1,44 @@
+
+Running 4 tests using 1 worker
+
+[19:06:35] cm-extension-code-revise/01_CM-011: CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) — role Supplier Administrator, login: Katalon default account of the step
+[19:06:37] cm-extension-code-revise/01_CM-011: Closed the TERKINI announcement
+[19:06:39] cm-extension-code-revise/01_CM-011: CM-011: Logged in as 900101921645
+[19:06:49] cm-extension-code-revise/01_CM-011: CM-011: CE row added: QA TYPE 021906 QA BRAND 021906 021906 MM QA WHITE 021906
+[19:06:53] cm-extension-code-revise/01_CM-011: CM-011: CE submit: Your request RNE021226-0004 has been successfully submitted to Catalogue Administrator.
+[19:06:55] cm-extension-code-revise/01_CM-011: Closed the TERKINI announcement
+[19:06:55] cm-extension-code-revise/01_CM-011: DB status RC:CE RNE021226-0004: 15001 Pending Extension Code Review / Menunggu Semakan Kod Lanjutan (expected 15001, OK)
+[19:06:56] cm-extension-code-revise/01_CM-011: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/01_CM-011 @CM-011 (21.3s)
+[19:06:57] cm-extension-code-revise/02_CM-014: CM-014 Catalogue officer submits the extension code request for approval (Submit) — role Catalogue officer, login: Katalon default account of the step
+[19:07:01] cm-extension-code-revise/02_CM-014: Closed the TERKINI announcement
+[19:07:01] cm-extension-code-revise/02_CM-014: CM-014: login 250000998002
+[19:07:03] cm-extension-code-revise/02_CM-014: CM-014: Logged in as 250000998002
+[19:07:08] cm-extension-code-revise/02_CM-014: CM-014: claimed RNE021226-0004: now in My Task
+[19:07:10] cm-extension-code-revise/02_CM-014: CM-014: dialog: "Confirmation Message Are you sure you want to submit this request review? Yes No" -> Yes
+[19:07:12] cm-extension-code-revise/02_CM-014: CM-014: CE Submit: Request RNE021226-0004 has been successfully submitted to (CDC) Working Committee.
+[19:07:13] cm-extension-code-revise/02_CM-014: Closed the TERKINI announcement
+[19:07:14] cm-extension-code-revise/02_CM-014: DB status RC:CE RNE021226-0004: 15004 Pending Extension Code Approval / Menunggu Penyemakan Kod Lanjutan (expected 15004, OK)
+[19:07:14] cm-extension-code-revise/02_CM-014: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 02 CM-014 Catalogue officer submits the extension code request for approval (Submit) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/02_CM-014 @CM-014 (18.4s)
+[19:07:16] cm-extension-code-revise/03_CM-015: CM-015 Approver sends the extension code request back for review (Revise) — role Extension code approver, login: Katalon default account of the step
+[19:07:19] cm-extension-code-revise/03_CM-015: Closed the TERKINI announcement
+[19:07:19] cm-extension-code-revise/03_CM-015: CM-015: login 910824105677
+[19:07:21] cm-extension-code-revise/03_CM-015: CM-015: Logged in as 910824105677
+[19:07:26] cm-extension-code-revise/03_CM-015: CM-015: claimed RNE021226-0004: now in My Task
+[19:07:30] cm-extension-code-revise/03_CM-015: CM-015: CE Revise: Request RNE021226-0004 has been successfully submitted to Catalogue Administrator for revision.
+[19:07:31] cm-extension-code-revise/03_CM-015: Closed the TERKINI announcement
+[19:07:32] cm-extension-code-revise/03_CM-015: DB status RC:CE RNE021226-0004: 15008 Pending Extension Code Review (Revise) / Menunggu Semakan Kod Lanjutan (Kaji Semula) (expected 15008, OK)
+[19:07:32] cm-extension-code-revise/03_CM-015: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 03 CM-015 Approver sends the extension code request back for review (Revise) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/03_CM-015 @CM-015 (18.0s)
+[19:07:34] cm-extension-code-revise/04_CM-016: CM-016 Catalogue officer rejects the revised extension code request (Reject) — role Catalogue officer, login: Katalon default account of the step
+[19:07:37] cm-extension-code-revise/04_CM-016: Closed the TERKINI announcement
+[19:07:37] cm-extension-code-revise/04_CM-016: CM-016: login 250000998002
+[19:07:39] cm-extension-code-revise/04_CM-016: CM-016: Logged in as 250000998002
+[19:07:43] cm-extension-code-revise/04_CM-016: CM-016: CE Reject: Request RNE021226-0004 has been rejected and submitted to Supplier.
+[19:07:45] cm-extension-code-revise/04_CM-016: Closed the TERKINI announcement
+[19:07:46] cm-extension-code-revise/04_CM-016: DB status RC:CE RNE021226-0004: 15009 Extension Code Request Rejected / Permintaan Kod Lanjutan Ditolak (expected 15009, OK)
+[19:07:47] cm-extension-code-revise/04_CM-016: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-revise [EN] CE: request → submit (15004) → revise (15008) → reject (15009) › 04 CM-016 Catalogue officer rejects the revised extension code request (Reject) @flow-cm-extension-code-revise @module-cm @lang-en @FLOW @cm-extension-code-revise/04_CM-016 @CM-016 (14.2s)
+
+  4 passed (1.3m)

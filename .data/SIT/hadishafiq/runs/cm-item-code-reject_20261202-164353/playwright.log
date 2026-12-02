@@ -1,0 +1,15 @@
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-reject [EN] CU: request → reject (15017) › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code-reject @module-cm @lang-en @FLOW @cm-item-code-reject/01_CM-001 @CM-001
+[16:44:21] cm-item-code-reject/02_CM-002: CM-002 Catalogue officer rejects the item code request (Reject) — role Catalogue officer (Review Request group), login: Katalon default account of the step
+[16:44:26] cm-item-code-reject/02_CM-002: Closed the TERKINI announcement
+[16:44:27] cm-item-code-reject/02_CM-002: CM-002: login 250000998002
+[16:44:31] cm-item-code-reject/02_CM-002: CM-002: Logged in as 250000998002
+[16:44:37] cm-item-code-reject/02_CM-002: CM-002: CU Reject: Request RNC021226-0003 has been rejected and submitted to Supplier.
+[16:44:40] cm-item-code-reject/02_CM-002: DB status RC:CU RNC021226-0003: 15017 Item Code Request Rejected / Permintaan Kod Item Ditolak (expected 15017, OK)
+[16:44:41] cm-item-code-reject/02_CM-002: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-reject [EN] CU: request → reject (15017) › 02 CM-002 Catalogue officer rejects the item code request (Reject) @flow-cm-item-code-reject @module-cm @lang-en @FLOW @cm-item-code-reject/02_CM-002 @CM-002 (23.7s)
+
+  1 skipped
+  1 passed (46.7s)

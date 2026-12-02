@@ -1,0 +1,20 @@
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 01 CM-001 Supplier requests a new item code (UNSPSC) from the catalogue @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/01_CM-001 @CM-001
+[18:26:15] cm-item-code-recommend/02_CM-003: Waiting for memory before CM-003: 1.2 GB free, need 1.2 GB
+[18:26:46] cm-item-code-recommend/02_CM-003: CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) — role Catalogue officer (Review Request group), login: Katalon default account of the step
+[18:26:49] cm-item-code-recommend/02_CM-003: Closed the TERKINI announcement
+[18:26:49] cm-item-code-recommend/02_CM-003: CM-003: login 250000998002
+[18:26:57] cm-item-code-recommend/02_CM-003: CM-003: Logged in as 250000998002
+[18:27:05] cm-item-code-recommend/02_CM-003: CM-003: after picking 14111512: url /web/epapp/review-unspsc-code; buttons Request Extension Code | Search | << Back; dialogs -
+[18:27:08] cm-item-code-recommend/02_CM-003: CM-003: extension result: N A N A N A N/A
+[18:27:11] cm-item-code-recommend/02_CM-003: CM-003: after action: buttons Submit | Recommend To Supplier | Reject | Item Code Search
+[18:27:11] cm-item-code-recommend/02_CM-003: CM-003: recommended: 141115120000000000 KERTAS GRAF N A N A N A N/A
+[18:27:13] cm-item-code-recommend/02_CM-003: CM-003: CU Recommend To Supplier: Request RNC021226-0004 has been successfully submitted to Supplier for publishing.
+[18:27:15] cm-item-code-recommend/02_CM-003: DB status RC:CU RNC021226-0004: 15012 UNSPSC Recommendation / Kod UNSPSC Disyorkan (expected 15012, OK)
+[18:27:16] cm-item-code-recommend/02_CM-003: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-item-code-recommend [EN] CU: request → recommend an existing code (15012) › 02 CM-003 Catalogue officer recommends an existing item code to the supplier (Recommend To Supplier) @flow-cm-item-code-recommend @module-cm @lang-en @FLOW @cm-item-code-recommend/02_CM-003 @CM-003 (1.0m)
+
+  1 skipped
+  1 passed (1.3m)

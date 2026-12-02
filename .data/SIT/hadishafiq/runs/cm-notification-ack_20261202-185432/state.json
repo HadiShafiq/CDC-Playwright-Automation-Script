@@ -1,0 +1,45 @@
+{
+  "flowRunId": "cm-notification-ack_20261202-185432",
+  "flowId": "cm-notification-ack",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T18:54:32+08:00",
+  "updatedAt": "2026-12-02T18:54:54+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RC": "RNC021226-0004"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-007": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-02_185432",
+          "startedAt": "2026-12-02T18:54:40+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-notification-ack\\01_CM-007\\2026-12-02_185432",
+          "dbBefore": {
+            "kind": "RC:CU",
+            "docNo": "RNC021226-0004",
+            "statusId": 15012
+          },
+          "endedAt": "2026-12-02T18:54:54+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "RNC021226-0004: no acknowledge button (buttons: Add to Catalogue | Finish)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

@@ -114,3 +114,12 @@ One entry per failure investigated. Never change an expected result just to make
 - **LOCATOR_OR_TIMING** CT-136: the FU review screen has no "Approver Settings" menu (remarks on Fulfilment Details) → `ctTaskAction` skips a missing menu. DB showed 54050 unchanged → `qa retry`, then 54250.
 - **SIT** ERR_CONNECTION_RESET once at 15:41 (environment).
 - Result: CT260000000002301 FU 54000 → 54300; 54050 → 54250; 54050 → 54100 → 54150 → 54200; SA 57750 → 57800 → 57600 after. Coverage 597/804.
+
+## 2026-12-02 — CM code requests (new module `cm`, support/modules/cm/code-request.ts)
+- Requests are made by the supplier (CM_REQUEST_CODE.SUPPLIER_ID): Upload Catalogue → Request Item (CU) / Choose Item → Request Extension Code (CE). Reviewer = BPM group; account 660000000005 is named "DO NOT USE BY MMZ - CATALOGUE ADMIN" → excluded (it claimed RNC021226-0002 once during a probe, no decision made). Reviewer 250000998002 / codification 250000998001.
+- **LOCATOR_OR_TIMING** recommend: picking an item code opens Extension Attribute selects → N A → Search → green "+" in RESULT; Submit is not offered once a code is recommended (only Recommend).
+- **ENV/DATA** supplier with an open notification task lands on Task List (Overview too) → acknowledge it with "Finish" (CM-007) before new requests.
+- **OPEN** CE 15002: Recommend To Supplier stays disabled (existing values or cleared inputs); Item Code Search path writes CU 15012 on the RNE number.
+- **OPEN** CU temp code (15015): typed segment refused ("14000000 Code is existing record") → lookups added, not yet run.
+- Background chain killed by Claude Code for low memory at 19:20 during CM-018 (RNE021226-0021 at 15004, task claimed by 910824105677). Not restarted.
+- Proven: CU 15011, 15012, 15014, 15017; CE 15001, 15004, 15008, 15009.

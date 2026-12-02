@@ -1,0 +1,61 @@
+{
+  "flowRunId": "cm-notification-ack_20261202-191611",
+  "flowId": "cm-notification-ack",
+  "module": "cm",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-02T19:16:11+08:00",
+  "updatedAt": "2026-12-02T19:17:12+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RC": "RNE021226-0002"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CM-007": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-02_191612",
+          "startedAt": "2026-12-02T19:16:20+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-notification-ack\\01_CM-007\\2026-12-02_191612",
+          "dbBefore": {
+            "kind": "RC:CU",
+            "docNo": "RNE021226-0002",
+            "statusId": 15012
+          },
+          "endedAt": "2026-12-02T19:17:12+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request RNE021226-0002 has been successfully submitted to Codification Administrator."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CU_NOTIFIED",
+      "db": {
+        "kind": "RC:CU",
+        "docNo": "RNE021226-0002",
+        "expected": 15006,
+        "statusId": 15012,
+        "en": "UNSPSC Recommendation",
+        "bm": "Kod UNSPSC Disyorkan",
+        "at": "2026-12-02 19:12:36",
+        "ok": false,
+        "checkedAt": "2026-12-02T19:17:12+08:00",
+        "observeOnly": true
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}
