@@ -7,7 +7,7 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-12-02T19:17:20+08:00",
-  "updatedAt": "2026-12-02T19:21:43+08:00",
+  "updatedAt": "2026-12-03T13:44:58+08:00",
   "from": null,
   "to": null,
   "docs": {
@@ -88,7 +88,7 @@
       }
     },
     "CM-018": {
-      "state": "failed",
+      "state": "completed-unverified",
       "attempts": [
         {
           "runId": "2026-12-02_191721",
@@ -120,13 +120,81 @@
           "messages": [],
           "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
           "error": "locator.waitFor: Timeout 60000ms exceeded."
+        },
+        {
+          "runId": "2026-12-03_133128",
+          "startedAt": "2026-12-03T13:37:08+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-approve\\03_CM-018\\2026-12-03_133128",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0021",
+            "statusId": 15004
+          },
+          "endedAt": "2026-12-03T13:40:30+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request RNE021226-0021 has been successfully submitted to Supplier for publishing."
+            }
+          ]
         }
       ],
       "outputs": {},
-      "login": "Katalon default account of the step"
+      "login": "Katalon default account of the step",
+      "checkpoint": "CE_PUBLISHED",
+      "db": {
+        "kind": "RC:CE",
+        "docNo": "RNE021226-0021",
+        "expected": 15003,
+        "statusId": 15003,
+        "en": "Extension Code Request Completed",
+        "bm": "Permintaan Kod Lanjutan Selesai",
+        "at": "2026-12-03 13:37:28",
+        "ok": true,
+        "checkedAt": "2026-12-03T13:40:30+08:00"
+      }
+    },
+    "CM-017": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-03_133128",
+          "startedAt": "2026-12-03T13:41:03+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\cm-extension-code-approve\\04_CM-017\\2026-12-03_133128",
+          "dbBefore": {
+            "kind": "RC:CE",
+            "docNo": "RNE021226-0021",
+            "statusId": 15003
+          },
+          "endedAt": "2026-12-03T13:44:58+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request RNE021226-0021 has been successfully submitted to (CDC) Working Committee."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "CE_NOTIFIED",
+      "db": {
+        "kind": "RC:CE",
+        "docNo": "RNE021226-0021",
+        "expected": 15007,
+        "statusId": 15003,
+        "en": "Extension Code Request Completed",
+        "bm": "Permintaan Kod Lanjutan Selesai",
+        "at": "2026-12-03 13:37:28",
+        "ok": false,
+        "checkedAt": "2026-12-03T13:44:58+08:00",
+        "observeOnly": true
+      }
     }
   },
   "allowRerun": [],
   "vars": {},
-  "status": "failed"
+  "status": "completed"
 }

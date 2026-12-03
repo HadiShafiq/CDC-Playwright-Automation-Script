@@ -331,7 +331,7 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'CM-014': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Submit', 15001) },
   'CM-015': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Revise', 15004) },
   'CM-016': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Reject', 15008) },
-  'CM-018': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Approve', 15004) },
+  'CM-018': { selfLogin: true, run: async (ctx) => extensionTask(ctx, need(ctx, 'RC'), 'Endorse and Publish', 15004) },
   'CM-099': { selfLogin: true, run: async (ctx) => probeReview(ctx, need(ctx, 'RC')) },
   'CT-112': { run: async (ctx) => createFa(ctx, need(ctx, 'CT'), { types: ['Change contract extension'] }) },
   // CT: Fulfilment Details Update (FU) after an extension FA on a bonded contract (2026-12-02)

@@ -109,3 +109,31 @@ Running 4 tests using 1 worker
     [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 03 CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Approve) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/03_CM-018 @CM-018 
   2 skipped
   1 did not run
+
+Running 4 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 01 CM-011 Supplier requests an extension code for an existing UNSPSC item (Request Extension Code) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/01_CM-011 @CM-011
+  -  2 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 02 CM-014 Catalogue officer submits the extension code request for approval (Submit) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/02_CM-014 @CM-014
+[13:31:37] cm-extension-code-approve/03_CM-018: Waiting for memory before CM-018: 0.7 GB free, need 1.2 GB
+[13:37:09] cm-extension-code-approve/03_CM-018: CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Endorse and Publish) — role Extension code approver, login: Katalon default account of the step
+[13:37:16] cm-extension-code-approve/03_CM-018: Closed the TERKINI announcement
+[13:37:16] cm-extension-code-approve/03_CM-018: CM-018: login 910824105677
+[13:37:19] cm-extension-code-approve/03_CM-018: CM-018: Logged in as 910824105677
+[13:40:25] cm-extension-code-approve/03_CM-018: CM-018: CE Endorse and Publish: Request RNE021226-0021 has been successfully submitted to Supplier for publishing.
+[13:40:30] cm-extension-code-approve/03_CM-018: DB status RC:CE RNE021226-0021: 15003 Extension Code Request Completed / Permintaan Kod Lanjutan Selesai (expected 15003, OK)
+[13:40:31] cm-extension-code-approve/03_CM-018: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 03 CM-018 Approver approves and publishes the extension code (Approve and Publish Extension Code → Endorse and Publish) @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/03_CM-018 @CM-018 (8.9m)
+[13:40:33] cm-extension-code-approve/04_CM-017: Waiting for memory before CM-017: 1.2 GB free, need 1.2 GB
+[13:41:04] cm-extension-code-approve/04_CM-017: CM-017 Supplier acknowledges the extension code result notification — role Supplier Administrator, login: Katalon default account of the step
+[13:41:06] cm-extension-code-approve/04_CM-017: Closed the TERKINI announcement
+[13:41:10] cm-extension-code-approve/04_CM-017: CM-017: Logged in as 900101921645
+[13:41:18] cm-extension-code-approve/04_CM-017: CM-017: notification buttons: Add to Catalogue | Finish
+[13:44:19] cm-extension-code-approve/04_CM-017: CM-017: CE Finish: Request RNE021226-0021 has been successfully submitted to (CDC) Working Committee.
+[13:44:58] cm-extension-code-approve/04_CM-017: DB status RC:CE RNE021226-0021: 15003 Extension Code Request Completed / Permintaan Kod Lanjutan Selesai (expected 15007, different — observe-only, reported)
+[13:44:59] cm-extension-code-approve/04_CM-017: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\cm.flow.spec.ts:12:11 › cm-extension-code-approve [EN] CE: request → submit (15004) → approve and publish (15003) → supplier notification › 04 CM-017 Supplier acknowledges the extension code result notification @flow-cm-extension-code-approve @module-cm @lang-en @FLOW @cm-extension-code-approve/04_CM-017 @CM-017 (4.5m)
+
+  Slow test file: [flows] › tests\flows\en\cm.flow.spec.ts (13.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 skipped
+  2 passed (13.5m)
