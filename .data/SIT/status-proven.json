@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T16:07:58+08:00",
+ "at": "2026-12-03T14:23:36+08:00",
  "rows": [
   {
    "module": "CD",
@@ -78,36 +78,36 @@
    "docType": "CE",
    "statusId": 15001,
    "en": "Pending Extension Code Review",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNE021226-0001"
   },
   {
    "module": "CM",
    "docType": "CE",
    "statusId": 15002,
    "en": "Extension Recommendation",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "SIMULATED",
+   "evidence": "RNE021226-0021"
   },
   {
    "module": "CM",
    "docType": "CE",
    "statusId": 15003,
    "en": "Extension Code Request Completed",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNE021226-0021"
   },
   {
    "module": "CM",
    "docType": "CE",
    "statusId": 15004,
    "en": "Pending Extension Code Approval",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNC021226-0006"
   },
   {
    "module": "CM",
@@ -115,35 +115,35 @@
    "statusId": 15005,
    "en": "Item Code Request Completed",
    "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "RNE021226-0021"
   },
   {
    "module": "CM",
    "docType": "CE",
    "statusId": 15007,
    "en": "Extension Code Acknowledgement",
-   "class": "NEVER_USED",
-   "state": "CANNOT_NEVER_USED",
-   "evidence": ""
+   "class": "FLOW_MANUAL",
+   "state": "SIMULATED",
+   "evidence": "RNE021226-0021"
   },
   {
    "module": "CM",
    "docType": "CE",
    "statusId": 15008,
    "en": "Pending Extension Code Review (Revise)",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNE021226-0004"
   },
   {
    "module": "CM",
    "docType": "CE",
    "statusId": 15009,
    "en": "Extension Code Request Rejected",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNE021226-0003"
   },
   {
    "module": "CM",
@@ -213,45 +213,45 @@
    "docType": "CU",
    "statusId": 15006,
    "en": "Item Code Acknowledgement",
-   "class": "NEVER_USED",
-   "state": "CANNOT_NEVER_USED",
-   "evidence": ""
+   "class": "FLOW_MANUAL",
+   "state": "SIMULATED",
+   "evidence": "RNC021226-0006"
   },
   {
    "module": "CM",
    "docType": "CU",
    "statusId": 15011,
    "en": "Pending Item Code Review",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNC021226-0002"
   },
   {
    "module": "CM",
    "docType": "CU",
    "statusId": 15012,
    "en": "UNSPSC Recommendation",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNC021226-0004"
   },
   {
    "module": "CM",
    "docType": "CU",
    "statusId": 15014,
    "en": "Pending Item Code Creation",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNC021226-0006"
   },
   {
    "module": "CM",
    "docType": "CU",
    "statusId": 15015,
    "en": "UNSPSC Completion",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNC021226-0006"
   },
   {
    "module": "CM",
@@ -259,17 +259,17 @@
    "statusId": 15016,
    "en": "Pending Item Code Creation (Revise)",
    "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "RNC021226-0006"
   },
   {
    "module": "CM",
    "docType": "CU",
    "statusId": 15017,
    "en": "Item Code Request Rejected",
-   "class": "UI_NO_FLOW",
-   "state": "OPEN_NO_FLOW",
-   "evidence": ""
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "RNC021226-0003"
   },
   {
    "module": "CM",
@@ -277,8 +277,8 @@
    "statusId": 15018,
    "en": "Pending Item Code Review (Revise)",
    "class": "NEVER_USED",
-   "state": "CANNOT_NEVER_USED",
-   "evidence": ""
+   "state": "SIMULATED",
+   "evidence": "RNC021226-0006"
   },
   {
    "module": "CT",
@@ -6308,7 +6308,7 @@
    "en": "Pending Supplier Response",
    "class": "FLOW",
    "state": "RUN",
-   "evidence": "SQ260000000002365"
+   "evidence": "SQ260000000002366"
   },
   {
    "module": "SC",

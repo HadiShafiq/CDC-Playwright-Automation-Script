@@ -80,6 +80,19 @@ Architecture decisions (Claude, within the approved plan):
   automatic lookup through Task Status Search is not built yet (needs live exploration).
 - Displayed status text per checkpoint is unknown until read on screen (Task Status Search / document lists).
 
+## PTJ staff + committee roles (2026-12-03 .. 12-05)
+- 282/282 staff of `List PTJ & ID.xlsx` created by sys (168 committee staff as Common User) + first login done; 4 PTJ
+  activated for eP (IS_EP_PTJ). Tools: `tests/tools/ptj-users-create`, `ptj-first-login`, `org-profile-probe`.
+- Committee roles come ONLY from appointment in a QT. `QA_QT_PTJ=<ptj>` runs the QT steps with that PTJ's Excel staff.
+  Quotation 2-Tier QT (…4686-4692) gave SC/OC/TEC/FEC/QC for all 7 QT PTJ. Tender 1-Tier QT gives EC + PB members:
+  `QA_QT_TIER=1 QA_QT_PRICE=600000 QA_FC_COMMITTEE="Procurement Board"` (price typed so Procurement Method = Tender;
+  spec unit price = price/200; tab "Procurement Board Secretary"; PB Agency Representative "Others").
+- 2026-12-04 end: 246/282 staff complete (25010101 36/36 via QT260000000004703). 42010304/42040101/42150101 Tender QTs
+  …4704/4706/4707 at 60030 Pending BPK Approval → continue `qt-to-recommendation --from QT-008`; 51120501, 52010600,
+  52010700 not started. Role check: compare `.data/SIT/ptj-staff.json` roles with PM_USER_ROLE.
+- BPK: SIT adds SC_QT_APPROVAL 335 "Government Procurement Division" at document submit (dialog "requires BPK
+  approval"); the rule is not proven (not price/mode/tier/Open For). Test after the roles.
+
 ## Handoff 2026-11-25 (moving to another PC) — continue from here
 **Proven so far: 347/804 active statuses (43%)** = 44 by real flows + 303 by simulation (CT 25, SM 33, FL 105, SC 130;
 all sandboxes restored, results in `.data/SIT/simulate/module-<M>.json` and `docs/status-coverage.md`).
@@ -258,3 +271,20 @@ SC sub-workflows (48).
 - New module `cm` (registry/workflows/cm.json, support/modules/cm/code-request.ts). VERIFIED on SIT: CU 15011/15012/15014/15017, CE 15001/15004/15008/15009 (our supplier's RNC021226-0002..0006, RNE021226-0001..0004).
 - User allowed catalogue master data creation for CM (temp UNSPSC code, publish extension).
 - **Next:** resume cm-extension-code-approve from CM-018 on RNE021226-0021 (claimed by 910824105677) → 15003; temp code on RNC021226-0006 → 15015/15016; CE 15002 open. Then PP/PE (14), SC sub-workflows, FL CN.
+
+### 2026-12-03 14:40 — remaining statuses + PTJ staff
+- Simulated the 6 CM statuses that had a sandbox (CE 15002/15005/15007 on RNE021226-0021, CU 15006/15016/15018 on RNC021226-0006; restored). **Coverage 613/804 (76.2%)** = 238 run + 375 simulated.
+- The other 191 cannot be simulated with the data we have (dry runs, all modules, QA_METHODS=simulate,flow,never-used-type,unmapped):
+  - 102 doc types never used on SIT and not mapped to a table (SM DA/RGS/SPY, FL PY/SI/FC/RS/A59, SC BD/BGT/BSA/BSV/MS/QTA/TD/TS/PR/A1/A2, CM CD/CMF, CT CRA/LA, CD CAP): no document exists → developer question.
+  - 73 need a real sub-document of our own (no sandbox): SC QC 8, PCB 8, EC 7, EPV 8, DAR 6, SE 6, QDR 5, PTJ 5, PD 15; PP PP 8 / PE 6; FL CN 3; CT RC 1. These need committee / plan roles → the PTJ staff below.
+- PTJ staff (user's `List PTJ & ID.xlsx`): 282 logins over 17 PTJ (7 PTJ × 38 QT/tender + plan roles, 10 PTJ × 3 plan roles); **none exist on SIT** (PM_USER, 2026-12-03). User decision: created by each PTJ's PTJ Admin; user adds the PTJ Admin logins to credentials.xlsx. SIT PTJ_ADMIN found for 13 PTJ (e.g. test admins 400000000001 / 200000000001 / 500000000001 / 880088001234); none for 52010700, 29110200, 32010106, 50010201. Read-only check tool: `tests/tools/ptj-users.tool.spec.ts`.
+- **2026-12-03 15:45 PTJ staff, first pass:** 40 users created and checked in PM_USER (8 per PTJ in 25010101, 42010304, 51120501, 42150101, 52010600: Desk Officer, LOA Signer, Committee Appointment Approver, Publication Approver, QC Chairperson, QC Desk Officer, Plan Officer, Plan Verification). Module `support/modules/pm/ptj-user.ts`, tool `tests/tools/ptj-users-create.tool.spec.ts` (QA_PTJ, QA_ADMIN, QA_DRY), results `.data/SIT/ptj-staff-created.json`. Staff mailbox: row "PTJ staff mailbox" in credentials.xlsx; grade 44, salutation Cik, Contract Signer approval limit RM 100,000,000 (ERR-770148 otherwise).
+  - SIT mails each new user a **temporary password** to that mailbox; the user's target password (credentials.xlsx) needs a first login + password change.
+  - A PTJ Admin can assign only 24 roles: SC/EC/OC/TEC/FEC, Procurement Board, QC member and Plan Approval are NOT offered (140 users of the 5 PTJ skipped). SIT gave those roles via the committee appointment workflow or EP_ADMIN (DB created_by).
+  - Not done: 42040101 (test admin locked, real admins fail login), 32041201, 42011001, 21114114, 21080101, 18011200 (admins fail login), 25160104 + 38060100 (admin logs in but /web/epapp/user is "Not Found"), 52010700, 29110200, 32010106 (no admin at all), 50010201 (only a Kumpulan PTJ admin, 800204085890, not tried). Technical Support (830830112233) cannot: its organisation is fixed to Commerce Dot Com.
+- **2026-12-03 16:20 PTJ staff, final:** with the system administrator `sys` (credentials.xlsx) **102/282 created** and checked in PM_USER: 12 per QT PTJ (25010101, 42010304, 51120501, 42150101, 52010600, 42040101, 52010700) + 3 plan roles each in 32041201, 42011001, 21114114, 21080101, 38060100, 18011200. Not possible: 168 users whose only role is SC/EC/OC/TEC/FEC chair/secretary/member, QC member or PB member (no admin, not even sys, is offered those roles; SIT gives them through the committee appointment workflow); 12 users in PTJ with IS_EP_PTJ = 0 (25160104, 29110200, 32010106, 50010201: not in the PTJ search).
+- **2026-12-03 17:00:** user approved: the 168 committee staff created with Common User (committee role comes with the appointment) → **270/282 in PM_USER**. First login (temporary password from the staff mailbox in Gmail, change to the target password in credentials.xlsx) automated: `tests/tools/ptj-first-login.tool.spec.ts`, progress `.data/SIT/ptj-staff-password.json`; Gmail sign-in must be done by hand once (Google blocks automated sign-in), profile `.auth/profile-gmail/`.
+- **2026-12-03 evening:** first login + password change done for **all 270** PTJ staff (progress `.data/SIT/ptj-staff-password.json`: 270 done). A SIT Bad Gateway outage interrupted 123 (before Submit), rerun OK; the tool now stops after 5 errors in a row; `QA_VERIFY=1` confirms by logging in with the target password. Next: use these staff for the committee/plan sub-workflows (73 statuses blocked on sub-documents).
+- **2026-12-03 night:** PTJ 25160104 activated for eP by sys (Organisation Profile Maintenance, "PTJ identified for Procurement"; DB IS_EP_PTJ=1) → its 3 staff created + first login → **273/282**. 29110200, 32010106, 50010201: Update refused (mandatory address/contact empty): waiting for the user on dummy SIT address data.
+- **2026-12-04:** 29110200, 32010106, 50010201 activated for eP (dummy SIT office address/contact filled; `org-profile-probe.tool.spec.ts` QA_SET_EP_PTJ=1 QA_FILL_ADDR=1) → their 9 staff created + first login. **PTJ staff complete: 282/282** (114 Excel role, 168 Common User until appointed to a committee).
+- **2026-12-04 committee roles:** `QA_QT_PTJ=<PTJ>` runs the QT flow with the Excel staff of that PTJ. SC roles for all 7 QT PTJ (QT260000000004686–4692); PTJ 25010101 also OC/TEC/FEC (QT-012..015) and QC (QT-016, new handler "Assign FC Member") → QT 60012 / SF 62213. Open: EC (1-Tier QT), PB members (tender-value QT), the other 6 PTJ.

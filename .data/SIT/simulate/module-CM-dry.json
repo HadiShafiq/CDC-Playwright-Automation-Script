@@ -1,107 +1,125 @@
 {
   "module": "CM",
-  "at": "2026-11-29T10:14:19+08:00",
+  "at": "2026-12-03T14:14:14+08:00",
   "dry": true,
   "sandbox": {
-    "CE": null,
-    "CU": null
+    "CE": "RNE021226-0021",
+    "CU": "RNC021226-0006"
   },
   "results": [
     {
-      "wf": "CE",
-      "status": 15001,
-      "en": "Pending Extension Code Review",
-      "result": "no sandbox RC with a CE workflow row"
+      "wf": "CD",
+      "status": 15021,
+      "en": "Pending Extension Maintenance Approval",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "CD",
+      "status": 15022,
+      "en": "Pending Publish Extension Maintenance",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "CD",
+      "status": 15023,
+      "en": "Extension Maintenance Rejection",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "CD",
+      "status": 15024,
+      "en": "Extension Maintenance Completion",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "CD",
+      "status": 15025,
+      "en": "Pending Extension Code Endorsement",
+      "result": "no document type mapped"
     },
     {
       "wf": "CE",
       "status": 15002,
       "en": "Extension Recommendation",
-      "result": "no sandbox RC with a CE workflow row"
-    },
-    {
-      "wf": "CE",
-      "status": 15003,
-      "en": "Extension Code Request Completed",
-      "result": "no sandbox RC with a CE workflow row"
-    },
-    {
-      "wf": "CE",
-      "status": 15004,
-      "en": "Pending Extension Code Approval",
-      "result": "no sandbox RC with a CE workflow row"
+      "doc": "RNE021226-0021",
+      "result": "plan 15003 → 15002"
     },
     {
       "wf": "CE",
       "status": 15005,
       "en": "Item Code Request Completed",
-      "result": "no sandbox RC with a CE workflow row"
+      "doc": "RNE021226-0021",
+      "result": "plan 15003 → 15005"
     },
     {
       "wf": "CE",
       "status": 15007,
       "en": "Extension Code Acknowledgement",
-      "result": "no sandbox RC with a CE workflow row"
+      "doc": "RNE021226-0021",
+      "result": "plan 15003 → 15007"
     },
     {
-      "wf": "CE",
-      "status": 15008,
-      "en": "Pending Extension Code Review (Revise)",
-      "result": "no sandbox RC with a CE workflow row"
+      "wf": "CMF",
+      "status": 11001,
+      "en": "Draft",
+      "result": "no document type mapped"
     },
     {
-      "wf": "CE",
-      "status": 15009,
-      "en": "Extension Code Request Rejected",
-      "result": "no sandbox RC with a CE workflow row"
+      "wf": "CMF",
+      "status": 11002,
+      "en": "Pending Approval",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "CMF",
+      "status": 11003,
+      "en": "Approved",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "CMF",
+      "status": 11004,
+      "en": "Rejected",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "CMF",
+      "status": 11005,
+      "en": "Published",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "CMF",
+      "status": 11006,
+      "en": "Expired",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "CMF",
+      "status": 11007,
+      "en": "Direct Published",
+      "result": "no document type mapped"
     },
     {
       "wf": "CU",
       "status": 15006,
       "en": "Item Code Acknowledgement",
-      "result": "no sandbox RC with a CU workflow row"
-    },
-    {
-      "wf": "CU",
-      "status": 15011,
-      "en": "Pending Item Code Review",
-      "result": "no sandbox RC with a CU workflow row"
-    },
-    {
-      "wf": "CU",
-      "status": 15012,
-      "en": "UNSPSC Recommendation",
-      "result": "no sandbox RC with a CU workflow row"
-    },
-    {
-      "wf": "CU",
-      "status": 15014,
-      "en": "Pending Item Code Creation",
-      "result": "no sandbox RC with a CU workflow row"
-    },
-    {
-      "wf": "CU",
-      "status": 15015,
-      "en": "UNSPSC Completion",
-      "result": "no sandbox RC with a CU workflow row"
+      "doc": "RNC021226-0006",
+      "result": "plan 15015 → 15006"
     },
     {
       "wf": "CU",
       "status": 15016,
       "en": "Pending Item Code Creation (Revise)",
-      "result": "no sandbox RC with a CU workflow row"
-    },
-    {
-      "wf": "CU",
-      "status": 15017,
-      "en": "Item Code Request Rejected",
-      "result": "no sandbox RC with a CU workflow row"
+      "doc": "RNC021226-0006",
+      "result": "plan 15015 → 15016"
     },
     {
       "wf": "CU",
       "status": 15018,
       "en": "Pending Item Code Review (Revise)",
-      "result": "no sandbox RC with a CU workflow row"
+      "doc": "RNC021226-0006",
+      "result": "plan 15015 → 15018"
     }
   ]
 }

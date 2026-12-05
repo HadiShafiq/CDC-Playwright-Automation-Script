@@ -281,8 +281,9 @@ async function assignCommittee(ctx: EcCtx, qt: string) {
   const { page, log } = ctx;
   await openTask(page, ctx.baseURL, qt, log);
   const ROLES = [/^Chair/i, /^Secret/i, /^Member/i, /^Member/i];
-  for (const [tab, key] of [['Technical Evaluation Committee', 'TEC'], ['Financial Evaluation Committee', 'FEC'], ['Opening Committee', 'OC'], ['Evaluation Committee', 'EC']] as const) {
+  for (const [tab, key] of [['Technical Evaluation Committee', 'TEC'], ['Financial Evaluation Committee', 'FEC'], ['Opening Committee', 'OC'], ['Evaluation Committee', 'EC'], ['Quotation Committee', 'QC'], ['Procurement Board', 'PB']] as const) {
     if (!(await onTab(page, tab))) continue;
+    if (!QT_SIT.committees[key]) { log(`${tab}: no member list configured, left as SIT shows it`); continue; }
     await openTab(page, tab);
     if (!(await page.getByRole('button', { name: 'Delete', exact: true }).isVisible().catch(() => false))) continue; // approved: read-only
     let shown = '';
@@ -363,21 +364,31 @@ async function consolidateReport(ctx: EcCtx, qt: string) {
 async function assignFcSecretary(ctx: EcCtx, qt: string) {
   const { page, log } = ctx;
   await openTask(page, ctx.baseURL, qt, log);
-  await openTab(page, 'Quotation Committee Secretary');
+  // Quotation: tab "Quotation Committee Secretary"; Tender (SIT 2026-12-04, QT260000000004703): "Procurement Board Secretary"
+  const tab = (await page.locator('li.ui-tabmenuitem:visible, a:visible, span:visible', { hasText: /^\s*Procurement Board Secretary\s*$/ }).count())
+    ? 'Procurement Board Secretary' : 'Quotation Committee Secretary';
+  log(`finalization tab: ${tab}`);
+  await openTab(page, tab);
   await pfIdle(page);
-  const pick = async (end: string) => {
+  const pick = async (end: string, prefer?: string) => {
     for (let i = 0; i < 20; i++) {
-      const sel = await page.evaluate((e) => {
+      const sel = await page.evaluate(({ e, prefer }) => {
         const el = document.querySelector(`select[id$="${e}_input"]`) as HTMLSelectElement | null;
-        const o = el ? [...el.options].find((x) => x.value && !/Select One/i.test(x.text)) : undefined;
-        return el && o ? { id: el.id.replace(/_input$/, ''), text: o.text.trim() } : null;
-      }, end);
+        const real = el ? [...el.options].filter((x) => x.value && !/Select One/i.test(x.text)) : [];
+        const o = (prefer && real.find((x) => x.text.trim().toUpperCase().includes(prefer.toUpperCase()))) || real[0];
+        return el && o ? { id: el.id.replace(/_input$/, ''), text: o.text.trim(), all: real.map((x) => x.text.trim()) } : null;
+      }, { e: end, prefer });
+      if (sel && prefer && !sel.text.toUpperCase().includes(prefer.toUpperCase())) log(`${end}: "${prefer}" not offered (${sel.all.join(' | ')}); using ${sel.text}`);
       if (sel) { await pfSelect(page, sel.id, sel.text); await pfIdle(page); return sel.text; }
       await page.waitForTimeout(500);
     }
     throw new Error(`Assign FC Secretary: no option in ${end}`);
   };
-  log(`finalization committee: ${await pick('finalizationCommittesId')}, secretary: ${await pick('secretaryId')}`);
+  // QA_FC_COMMITTEE (user 2026-12-04): e.g. "Procurement Board" to appoint the PB members; default = first option
+  const committee = await pick('finalizationCommittesId', process.env.QA_FC_COMMITTEE);
+  log(`finalization committee options: ${await page.evaluate(() => [...((document.querySelector('select[id$="finalizationCommittesId_input"]') as HTMLSelectElement | null)?.options ?? [])].map((x) => x.text.trim()).join(' | '))}`);
+  const key = /Procurement Board/i.test(committee) ? 'PB' : 'QC';
+  log(`finalization committee: ${committee}, secretary: ${await pick('secretaryId', QT_SIT.fcSecretaryNames[key])}`);
   await clickButton(page, 'Save');
   log(`save: ${(await pageMessages(page)).join(' | ') || 'no message'}`);
   const msgs = await pressAndConfirm(page, 'Submit', log);
@@ -477,6 +488,52 @@ export async function fillBriefing(page: Page, log: (m: string) => void) {
   }
 }
 
+/**
+ * "Assign FC Member" (FC secretary, SF at 60011; screen "Appoint FC Committee", seen on SIT 2026-12-04 QT260000000004686):
+ * the secretary is listed already; Add the chair and members (QA_QT_PTJ: the Excel QC / PB staff), Save, Submit.
+ * SIT gives them QQC_* / PPB_* when the formation completes.
+ */
+async function assignFcMember(ctx: EcCtx, qt: string) {
+  const { page, log } = ctx;
+  await openTask(page, ctx.baseURL, qt, log);
+  const body = await page.locator('body').innerText();
+  const key = /PROCUREMENT BOARD/i.test(body) ? 'PB' : 'QC';
+  const want = QT_SIT.committees[key];
+  if (!want) throw new Error(`Assign FC Member: no ${key} member list (run with QA_QT_PTJ=<PTJ>)`);
+  const ROLES = [/^Chair/i, /^Secret/i, /^Member/i, /^Member/i];
+  const listed = await page.locator('body').innerText();
+  for (const [i, ic] of want.entries()) {
+    // a retry reopens the task with the members saved before (SIT 2026-12-04): add only the missing ones
+    if (listed.includes(ic)) { log(`${key}: ${ic} already listed`); continue; }
+    log(`${key}: ${await addCommitteeMember(page, ic, ROLES[i], '')}`);
+  }
+  // "Please select representative types is mandatory" (SIT 2026-12-04): each added member's Agency Representative
+  // select gets its first real option; the options are logged
+  const reps = await page.evaluate(() => {
+    const t = [...document.querySelectorAll('table')].find((x) => /Agency Representative/.test(x.tHead?.innerText || ''));
+    if (!t) return [];
+    return [...t.tBodies[0].rows].flatMap((r) =>
+      [...r.querySelectorAll('select')].map((s) => ({ id: s.id.replace(/_input$/, ''), who: (r as HTMLElement).innerText.match(/\d{12}/)?.[0] ?? '?', value: s.value, opts: [...s.options].filter((o) => o.value && !/Select One/i.test(o.text)).map((o) => o.text.trim()) })),
+    );
+  });
+  for (const r of reps) {
+    log(`${r.who} agency representative options: ${r.opts.join(' | ') || 'none'}`);
+    // "Others" (accepted for the Quotation Committee 2026-12-04; "Jkr" on a Procurement Board still gave the mandatory error)
+    const pickRep = r.opts.find((o) => /^Others$/i.test(o)) ?? r.opts[0];
+    const cur = await page.locator(`[id="${r.id}_label"]`).innerText().catch(() => '');
+    if (pickRep && cur.trim() !== pickRep) {
+      await pfSelect(page, r.id, pickRep);
+      await pfIdle(page);
+      log(`${r.who} agency representative: ${pickRep} (was "${cur.trim()}")`);
+    }
+  }
+  await clickButton(page, 'Save');
+  await pfIdle(page);
+  log(`save: ${(await pageMessages(page)).join(' | ') || 'no message'}`);
+  const msgs = await pressAndConfirm(page, 'Submit', log);
+  if (!msgs.some((m) => /success|submitted/i.test(m))) throw new Error(`Assign FC Member submit: ${msgs.join(' | ') || 'no message'}`);
+}
+
 async function approveCommittee(ctx: EcCtx, qt: string) {
   const { page, log } = ctx;
   await openTask(page, ctx.baseURL, qt, log);
@@ -489,6 +546,7 @@ const HANDLERS: [RegExp, (ctx: EcCtx, qt: string) => Promise<void>][] = [
   [/Approve Committee/i, approveCommittee],
   [/Consolidate Report/i, consolidateReport],
   [/Assign FC Secretary/i, assignFcSecretary],
+  [/Assign FC Member/i, assignFcMember],
   // FC = Finalization Committee (Supplier Finalization, SF 622xx, after 60023): same task shapes, "Selection" instead of
   // "Evaluation" (SIT QT260000000003654, read 2026-11-25). Not run on SIT yet: the forms may differ.
   [/Coordinate (EC|OC|TEC|FEC|FC) Meeting/i, coordinateMeeting],

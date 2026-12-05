@@ -1,0 +1,46 @@
+# Flow run qt-to-recommendation_20261204-111959
+
+| | |
+|---|---|
+| Flow | qt-to-recommendation — Quotation / Tender (2 Tier, BPK) to Pending Recommendation |
+| Module | qt |
+| Environment | SIT |
+| Tester | hadishafiq |
+| Language | EN |
+| CR | - |
+| Status | **COMPLETED** |
+| Started / updated | 2026-12-04T11:19:59+08:00 / 2026-12-04T11:21:40+08:00 |
+| Documents | QT QT260000000004687 |
+
+## Items
+
+| # | Item | Result | Checkpoint | Documents | Login | Classification / note |
+|---|---|---|---|---|---|---|
+| 1 | QT-001 Create the Quotation / Tender draft (General Information, Save) | VERIFIED | QT_DRAFT | QT QT260000000004687 | Katalon default account of the step |   |
+| 2 | QT-002 Complete the QT tabs and Submit | VERIFIED | QT_SUBMITTED |  | officer 420103040001: BPM task "Submit Quotation Tender" of QT260000000004687 is ASSIGNED to 420103040001 (SIT WFTASK) |   |
+| 3 | QT-003 Approve the QT and its committee formation | VERIFIED | QT_APPROVED |  | officer 420103040003: BPM task "Approve Committee" of QT260000000004687 is ASSIGNED to 420103040003 (SIT WFTASK) |   |
+| 4 | QT-004 Prepare the specification | not run |  |  |  |   |
+| 5 | QT-005 Every Specification Committee member endorses | not run |  |  |  |   |
+| 6 | QT-006 Specification Committee chair signs off | not run |  |  |  |   |
+| 7 | QT-007 Prepare the QT documents and submit | not run |  |  |  |   |
+| 8 | QT-008 BPK approves | not run |  |  |  |   |
+| 9 | QT-009 Approve the documents for publication | not run |  |  |  |   |
+| 10 | QT-010 Publish the notice | not run |  |  |  |   |
+| 11 | QT-011 Suppliers submit proposals; the QT closes | not run |  |  |  |   |
+| 12 | QT-012 Opening committee formed and approved | not run |  |  |  |   |
+| 13 | QT-013 Opening committee: compliance verification, endorse, sign off | not run |  |  |  |   |
+| 14 | QT-014 Technical evaluation committee: evaluate, endorse, sign off | not run |  |  |  |   |
+| 15 | QT-015 Financial evaluation committee: evaluate, endorse, sign off | not run |  |  |  |   |
+
+## Application messages per step
+
+**QT-001** attempt 2026-12-04T11:20:06+08:00 → verified · evidence `evidence\SIT\FLOW\qt-to-recommendation\01_QT-001\2026-12-04_112000`
+- info: Quotation/Tender QT260000000004687 has been successfully saved. Further action needs to be taken through Task List.
+
+**QT-002** attempt 2026-12-04T11:20:29+08:00 → verified · evidence `evidence\SIT\FLOW\qt-to-recommendation\02_QT-002\2026-12-04_112000`
+- info: Quotation/Tender QT260000000004687 has been successfully saved.
+- info: Quotation/Tender QT260000000004687 is successfully submitted.
+
+**QT-003** attempt 2026-12-04T11:21:22+08:00 → verified · evidence `evidence\SIT\FLOW\qt-to-recommendation\03_QT-003\2026-12-04_112000`
+- info: Quotation/Tender QT260000000004687 is approved.
+

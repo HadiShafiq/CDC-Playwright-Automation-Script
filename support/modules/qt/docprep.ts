@@ -167,7 +167,7 @@ export async function prepareDocuments(ctx: StageCtx, qt: string, { openFor = 'A
   };
   const tabs: [string, string][] = String(tier) === '2' ? [[find(/Opening/i), 'OC'], [find(/Technical/i), 'TEC'], [find(/Financial/i), 'FEC']] : [['Evaluation Committee', 'EC']];
   for (const [tab, key] of tabs) for (const [i, ic] of QT_SIT.committees[key].entries()) log(`${tab}: ${await addCommitteeMember(page, ic, ROLES[i], tab)}`);
-  log(`publication approver: ${await selectApprover(page, QT_SIT.publicationApprover, 'Publication Approval')}`);
+  log(`publication approver: ${await selectApprover(page, QT_SIT.publicationApprover, 'Publication Approval', QT_SIT.users.PUBLICATION_APPROVER)}`);
   log(`validity: ${await setProposalValidity(page, '90')}`);
   log(`scope: ${await setQualificationScope(page, QT_SIT.categoryCode, openFor)}`);
   log(`schedule: ${await setPublishDate(page, 1)}`);

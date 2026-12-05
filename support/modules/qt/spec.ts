@@ -32,7 +32,8 @@ export const SPEC = {
     ],
   },
   // per item: 2 × 100 × unit = the QT price (RM100,000 → RM500)
-  unitPrices: ['500', '500'],
+  // QA_QT_PRICE (user 2026-12-04, Tender QT): the item total recomputes the Procurement Method, so unit = price / 200
+  unitPrices: process.env.QA_QT_PRICE ? [0, 0].map(() => String(Math.round(Number(process.env.QA_QT_PRICE) / 200))) : ['500', '500'],
   variance: { from: '10', to: '10', below: '50', within: '100', above: '0' },
   scoring: {
     technical: { item: '100', other: '0', packagePassing: '50' },

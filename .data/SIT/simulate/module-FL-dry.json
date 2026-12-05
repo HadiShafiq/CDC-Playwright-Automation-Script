@@ -1,11 +1,9 @@
 {
   "module": "FL",
-  "at": "2026-11-29T10:20:12+08:00",
+  "at": "2026-12-03T14:15:49+08:00",
   "dry": true,
   "sandbox": {
-    "LI": "QT260000000004539",
-    "CN": null,
-    "PA": "PA260000000006421"
+    "CN": null
   },
   "results": [
     {
@@ -45,18 +43,22 @@
       "result": "no sandbox CN with a CN workflow row"
     },
     {
-      "wf": "PA",
-      "status": 46000,
-      "en": "Pending Payment Match",
-      "doc": "PA260000000006421",
-      "result": "plan 46005 → 46000"
+      "wf": "FC",
+      "status": 49110,
+      "en": "Pending Factoring Company Verification",
+      "result": "no document type mapped"
     },
     {
-      "wf": "PA",
-      "status": 46002,
-      "en": "Pending Payment Instruction Query Verification",
-      "doc": "PA260000000006421",
-      "result": "plan 46005 → 46002"
+      "wf": "FC",
+      "status": 49120,
+      "en": "Acknowledged",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "FC",
+      "status": 49130,
+      "en": "Rejected",
+      "result": "no document type mapped"
     },
     {
       "wf": "PY",

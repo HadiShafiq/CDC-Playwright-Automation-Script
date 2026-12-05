@@ -49,7 +49,62 @@ export const QT_SIT = {
   categoryCode: '220801', // Kawalan Keselamatan
   price: '100000', // quotation range (≤ RM500,000)
   tier: 2, // SIT QT260000000004342 ran 2 Tier
+  // Finalization Committee secretary to pick in "Assign FC Secretary" (QA_QT_PTJ; otherwise the first one offered)
+  fcSecretaryNames: {} as Record<string, string>,
 };
+
+/**
+ * QA_QT_PTJ=<PTJ code> (user 2026-12-04): run the QT steps with that PTJ's staff from the user's "List PTJ & ID.xlsx"
+ * (.data/SIT/ptj-staff.json): Desk Officer, Committee Appointment / Publication Approver, and the SC/EC/OC/TEC/FEC
+ * chair, secretary, 2 members appointed in the QT (the appointment gives them their committee role on SIT).
+ */
+function applyPtjTeam(ptj: string) {
+  const fs = require('node:fs') as typeof import('node:fs');
+  const path = require('node:path') as typeof import('node:path');
+  const staff = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', '.data', 'SIT', 'ptj-staff.json'), 'utf8')) as { ptj: string; login: string; name: string; roleEn: string }[];
+  const mine = staff.filter((s) => s.ptj === ptj);
+  if (!mine.length) throw new Error(`QA_QT_PTJ=${ptj}: no staff for this PTJ in ptj-staff.json`);
+  const norm = (r: string) => r.toUpperCase().replace(/\s+/g, ' ').trim();
+  const one = (role: string) => {
+    const s = mine.find((x) => norm(x.roleEn) === role);
+    if (!s) throw new Error(`QA_QT_PTJ=${ptj}: no "${role}" in the Excel`);
+    return s;
+  };
+  const team = (c: string) => {
+    const members = mine.filter((x) => norm(x.roleEn) === `${c} COMMITTEE MEMBER`).map((x) => x.login);
+    return [one(`${c} COMMITTEE CHAIRPERSON`).login, one(`${c} COMMITTEE SECRETARY`).login, ...members.slice(0, 2)];
+  };
+  const sc = team('SPECIFICATION');
+  const approver = one('COMMITTEE APPOINTMENT APPROVER');
+  Object.assign(QT_SIT.users, {
+    DESK_OFFICER: one('DESK OFFICER').login,
+    COMMITTEE_APPROVER: approver.login,
+    PUBLICATION_APPROVER: one('PUBLICATION APPROVER').login,
+    SC_CHAIR: sc[0], SC_SECRETARY: sc[1], SC_MEMBER1: sc[2], SC_MEMBER2: sc[3],
+  });
+  QT_SIT.committee = [
+    { ic: sc[0], role: /^Chair/i },
+    { ic: sc[1], role: /^Secret/i },
+    { ic: sc[2], role: /^Member/i },
+    { ic: sc[3], role: /^Member/i },
+  ];
+  // Finalization Committee (formed by its secretary = the Excel "Desk Officer QC / PB"): chair, secretary, 2 members.
+  // SIT gives QQC_MEMBER / PPB_MEMBER when the formation completes (CMT 60202; seen 2026-11-27 on QT260000000004592).
+  const fc = (chair: string, secretary: string, member: string) => [one(chair).login, one(secretary).login, ...mine.filter((x) => norm(x.roleEn) === member).map((x) => x.login).slice(0, 2)];
+  QT_SIT.committees = {
+    OC: team('OPENING'), TEC: team('TECHNICAL EVALUATION'), FEC: team('FINANCIAL EVALUATION'), EC: team('EVALUATION'),
+    QC: fc('QUOTATION COMMITTEE CHAIRPERSON', 'DESK OFFICER QUOTATION COMMITTEE', 'QUOTATION COMMITTEE MEMBER'),
+    PB: fc('PROCUREMENT BOARD CHAIRPERSON', 'DESK OFFICER PROCUREMENT BOARD B', 'PROCUREMENT BOARD MEMBER'),
+  };
+  QT_SIT.fcSecretaryNames = { QC: one('DESK OFFICER QUOTATION COMMITTEE').name, PB: one('DESK OFFICER PROCUREMENT BOARD B').name };
+  Object.assign(QT_SIT.users, { OC_CHAIR: QT_SIT.committees.OC[0], OC_SECRETARY: QT_SIT.committees.OC[1], TEC_CHAIR: QT_SIT.committees.TEC[0], FEC_CHAIR: QT_SIT.committees.FEC[0] });
+  QT_SIT.approver = approver.name;
+  QT_SIT.publicationApprover = one('PUBLICATION APPROVER').name;
+}
+if (process.env.QA_QT_PTJ) applyPtjTeam(process.env.QA_QT_PTJ);
+// user 2026-12-04: 1 Tier + tender value (> RM500,000) QT to appoint the EC and the Procurement Board members
+if (process.env.QA_QT_TIER) QT_SIT.tier = Number(process.env.QA_QT_TIER);
+if (process.env.QA_QT_PRICE) QT_SIT.price = process.env.QA_QT_PRICE;
 
 export interface StageCtx {
   page: Page;
@@ -73,8 +128,11 @@ export async function createDraft({ page, baseURL, log }: StageCtx, title: strin
   await pfIdle(page);
   await page.locator(`[id="${NS}title1"]`).fill(title);
   await page.locator(`[id="${NS}fileno"]`).fill(`TEST/QA/${Date.now()}`);
-  await page.locator(`[id="${NS}expIntendedPrice"]`).fill(o.price);
-  await page.locator(`[id="${NS}expIntendedPrice"]`).blur();
+  // typed key by key + Tab (SIT 2026-12-04, qt-method-probe): fill()+blur() shows the price but does not fire the AJAX
+  // that sets the read-only "Procurement Method" (Quotation / Tender) and the price is not saved (SC_QT empty)
+  await page.locator(`[id="${NS}expIntendedPrice"]`).click();
+  await page.locator(`[id="${NS}expIntendedPrice"]`).pressSequentially(o.price);
+  await page.locator(`[id="${NS}expIntendedPrice"]`).press('Tab');
   await pfIdle(page);
   await pfSelect(page, `${NS}qtmaintainprocTypeBoCategory`, o.procTypeCategory);
   await pfSelect(page, `${NS}procCategory`, o.procCategory);
@@ -95,6 +153,14 @@ export async function createDraft({ page, baseURL, log }: StageCtx, title: strin
     await pfIdle(page);
   }
   await pfIdle(page);
+  // the Procurement Method the system derived from the price (Tender → the Procurement Board at finalization)
+  const procMethod = await page.evaluate(() => {
+    const lab = [...document.querySelectorAll('td,label,span')].find((e) => /^\s*Procurement Method\s*\*?\s*$/.test(e.textContent ?? ''));
+    let n: Element | null | undefined = lab; let val = '';
+    for (let i = 0; i < 4 && n && !/Quotation|Tender/.test(val); i++) { n = n.parentElement; val = [...(n?.querySelectorAll('input') ?? [])].map((x) => (x as HTMLInputElement).value).filter(Boolean).join(' / '); }
+    return val;
+  });
+  log(`before Save: price + Procurement Method = "${procMethod}"`);
   await page.waitForTimeout(1500);
   await page.locator('button:visible', { hasText: /^\s*Save\s*$/ }).first().click();
   await pfIdle(page);
@@ -137,20 +203,27 @@ export async function addCategory(page: Page, code: string, tab = 'Supplier Qual
 }
 
 export async function addCommitteeMember(page: Page, ic: string, roleRe: RegExp, tab = 'Committee Appointment') {
-  await openTab(page, tab);
+  if (tab) await openTab(page, tab); // '' = no tabs (e.g. Appoint FC Committee)
   if ((await committeeText(page)).includes(ic)) return `${ic} already in committee`;
-  const dlgId = await page.evaluate(() => (document.querySelector('[id$=":newspecificationcommitteeid"]') as HTMLElement).id);
+  // the committee dialog: ":newspecificationcommitteeid" (QT tabs) or ":Add2" (Appoint FC Committee, its content loads
+  // only after Add; seen 2026-12-04)
+  const findDlg = () => page.evaluate(() => (document.querySelector('[id$=":newspecificationcommitteeid"], .ui-dialog[id$=":Add2"]') as HTMLElement | null)?.id ?? '');
+  const dlgId = await findDlg();
+  if (!dlgId) throw new Error('committee dialog not found on this screen');
   const open = await page.evaluate((d) => getComputedStyle(document.getElementById(d)!).display !== 'none' && document.getElementById(d)!.getAttribute('aria-hidden') !== 'true', dlgId);
   if (!open) await clickButton(page, 'Add');
+  await page.locator(`[id="${dlgId}"]`).getByText('Identification Type').first().waitFor({ timeout: 15_000 });
   const ids = await page.evaluate((d) => [...document.getElementById(d)!.querySelectorAll('input[type=text],select')].map((e) => e.id), dlgId);
   const idType = ids.find((i) => i.endsWith('_input') && !/ministryDD|PtjGroupDD|PtjDD/.test(i))!.replace(/_input$/, '');
-  const idNo = ids.find((i) => /j_idt\d+$/.test(i))!;
   await pfSelect(page, idType, 'Identification Card');
-  await page.locator(`[id="${idNo}"]`).fill(ic, { force: true });
+  // Identification No.: the text box after its label (the FC dialog has Name first), else the first j_idt box (QT tabs)
+  const byLabel = page.locator(`[id="${dlgId}"]`).locator('xpath=.//*[starts-with(normalize-space(text()),"Identification No")]/following::input[@type="text"][1]').first();
+  if (await byLabel.count()) await byLabel.fill(ic, { force: true });
+  else await page.locator(`[id="${ids.find((i) => /j_idt\d+$/.test(i))!}"]`).fill(ic, { force: true });
   // SIT's search also needs the name (first two words)
   const name = sitQuery(`select user_name from ngep_sit.pm_user where login_id = '${ic.replace(/\D/g, '')}'`)[0]?.[0];
   if (name)
-    await page.locator(`[id="${dlgId}"]`).locator('xpath=.//*[normalize-space(text())="Name"]/following::input[@type="text"][1]').first().fill(name.split(' ').slice(0, 2).join(' '), { force: true });
+    await page.locator(`[id="${dlgId}"]`).locator('xpath=.//*[normalize-space(text())="Name" or starts-with(normalize-space(.),"Name *")][not(self::div)]/following::input[@type="text"][1]').first().fill(name.split(' ').slice(0, 2).join(' '), { force: true });
   await clickButton(page, 'Search', { inDialog: dlgId });
   const row = await page.evaluate(
     ({ d, ic }) => {
@@ -158,15 +231,33 @@ export async function addCommitteeMember(page: Page, ic: string, roleRe: RegExp,
       const r = t && [...t.tBodies[0].rows].find((x) => (x as HTMLElement).innerText.includes(ic));
       if (!r) return null;
       const s = r.querySelector('select');
-      return { cb: (r.querySelector('input[type=checkbox]') as HTMLElement | null)?.id ?? '', sel: s ? s.id.replace(/_input$/, '') : '', opts: s ? [...s.options].map((o) => o.text.trim()) : [] };
+      const cells = [...r.querySelectorAll('td')].map((c) => (c as HTMLElement).innerText.trim());
+      return {
+        ri: r.getAttribute('data-ri') ?? '',
+        cb: (r.querySelector('input[type=checkbox]') as HTMLElement | null)?.id ?? '',
+        sel: s ? s.id.replace(/_input$/, '') : '',
+        opts: s ? [...s.options].map((o) => o.text.trim()) : [],
+        fixedRole: s ? '' : cells[cells.length - 1] ?? '',
+      };
     },
     { d: dlgId, ic },
   );
   if (!row) throw new Error(`${ic} not found in the committee search`);
-  const roleLabel = row.opts.find((o) => roleRe.test(o));
-  if (!roleLabel) throw new Error(`No role matching ${roleRe} for ${ic}: ${row.opts.join('|')}`);
-  await pfSelect(page, row.sel, roleLabel);
-  if (!(await page.locator(`[id="${row.cb}"]`).isChecked())) await page.locator(`[id="${row.cb.replace(/_input$/, '')}"] .ui-chkbox-box`).click({ force: true });
+  let roleLabel: string;
+  if (row.sel) {
+    const l = row.opts.find((o) => roleRe.test(o));
+    if (!l) throw new Error(`No role matching ${roleRe} for ${ic}: ${row.opts.join('|')}`);
+    roleLabel = l;
+    await pfSelect(page, row.sel, roleLabel);
+  } else {
+    // Appoint FC Committee: the Role column is fixed by SIT (Chairperson if the user holds the committee's chair role,
+    // else Member); a different role than wanted is refused, never accepted silently
+    roleLabel = row.fixedRole;
+    if (!roleRe.test(roleLabel)) throw new Error(`${ic}: SIT offers role "${roleLabel}", wanted ${roleRe}`);
+  }
+  const rowLoc = page.locator(`[id="${dlgId}"] tr[data-ri="${row.ri}"]`).filter({ hasText: ic }).first();
+  const checked = row.cb ? await page.locator(`[id="${row.cb}"]`).isChecked() : (await rowLoc.getAttribute('aria-selected')) === 'true';
+  if (!checked) await (row.cb ? page.locator(`[id="${row.cb.replace(/_input$/, '')}"] .ui-chkbox-box`) : rowLoc.locator('.ui-chkbox-box')).click({ force: true });
   await pfIdle(page);
   await clickButton(page, 'OK', { inDialog: dlgId });
   const stuck = await page.evaluate((d) => {
@@ -178,11 +269,21 @@ export async function addCommitteeMember(page: Page, ic: string, roleRe: RegExp,
   return `${ic} added as ${roleLabel}`;
 }
 
-export async function selectApprover(page: Page, name: string, tab = 'Approval') {
+export async function selectApprover(page: Page, name: string, tab = 'Approval', login?: string) {
   await openTab(page, tab);
   const pl = page.locator('.ui-picklist:visible').first();
   if (await pl.locator('.ui-picklist-target li', { hasText: name }).count()) return `${name} already selected`;
   let item = pl.locator('.ui-picklist-source li', { hasText: name }).first();
+  // Two SIT users can share a name (2026-12-04: "Committee Appointment Approver 25010101" = 250101010003 and the older
+  // 200000000022). With a login: pick the item whose value is that user's USER_ID / USER_ORG_ID; never guess.
+  const same = pl.locator('.ui-picklist-source li', { hasText: name });
+  if (login && (await same.count()) > 1) {
+    const ids = sitQuery(`select u.user_id, o.user_org_id from ngep_sit.pm_user u join ngep_sit.pm_user_org o on o.user_id = u.user_id where u.login_id = '${login.replace(/\D/g, '')}'`)[0] ?? [];
+    const values = await same.evaluateAll((els) => els.map((e) => `${e.getAttribute('data-item-value') ?? ''}|${(e as HTMLElement).innerText.trim()}`));
+    const idx = values.findIndex((v) => ids.some((id) => id && v.split('|')[0] === String(id).trim()));
+    if (idx < 0) throw new Error(`Approver "${name}": ${values.length} users share this name and none has the value of ${login} (ids ${ids.join('/')}); items: ${values.join(' ; ')}`);
+    item = same.nth(idx);
+  }
   if (!(await item.count())) {
     const first = pl.locator('.ui-picklist-source li').first();
     if (!(await first.count())) throw new Error(`Approver "${name}" not in the Available list, and the list is empty`);
@@ -207,7 +308,7 @@ export async function completeAndSubmit(ctx: StageCtx, qt: string): Promise<{ me
   await openTask(page, ctx.baseURL, qt, log);
   log(`category: ${await addCategory(page, QT_SIT.categoryCode)}`);
   for (const m of QT_SIT.committee) log(`committee: ${await addCommitteeMember(page, m.ic, m.role)}`);
-  log(`approver: ${await selectApprover(page, QT_SIT.approver)}`);
+  log(`approver: ${await selectApprover(page, QT_SIT.approver, 'Approval', QT_SIT.users.COMMITTEE_APPROVER)}`);
   await clickButton(page, 'Save');
   await page.waitForTimeout(1500);
   log(`save: ${(await pageMessages(page)).join(' | ')}`);

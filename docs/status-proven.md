@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-02T16:07:58+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 114 of our documents, 429 simulations. Do not edit by hand.
+Generated 2026-12-03T14:23:36+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 124 of our documents, 435 simulations. Do not edit by hand.
 
-**Proven: 597/804 (74.3%)** = 228 real runs + 369 simulated.
+**Proven: 613/804 (76.2%)** = 238 real runs + 375 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
-| CM | 28 | 0 | 0 | 0 | 13 | 1 | 14 | 0 |
+| CM | 28 | 10 | 6 | 0 | 0 | 1 | 11 | 0 |
 | CT | 210 | 113 | 91 | 0 | 0 | 0 | 6 | 0 |
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | SC | 308 | 66 | 139 | 0 | 48 | 13 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 228 | 369 | 0 | 77 | 19 | 106 | 5 |
+| **All** | 804 | 238 | 375 | 0 | 64 | 19 | 103 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -41,14 +41,14 @@ Generated 2026-12-02T16:07:58+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CD | 15023 | Extension Maintenance Rejection | CANNOT_NEVER_USED |  |
 | CD | 15024 | Extension Maintenance Completion | CANNOT_NEVER_USED |  |
 | CD | 15025 | Pending Extension Code Endorsement | CANNOT_NEVER_USED |  |
-| CE | 15001 | Pending Extension Code Review | OPEN_NO_FLOW |  |
-| CE | 15002 | Extension Recommendation | OPEN_NO_FLOW |  |
-| CE | 15003 | Extension Code Request Completed | OPEN_NO_FLOW |  |
-| CE | 15004 | Pending Extension Code Approval | OPEN_NO_FLOW |  |
-| CE | 15005 | Item Code Request Completed | OPEN_NO_FLOW |  |
-| CE | 15007 | Extension Code Acknowledgement | CANNOT_NEVER_USED |  |
-| CE | 15008 | Pending Extension Code Review (Revise) | OPEN_NO_FLOW |  |
-| CE | 15009 | Extension Code Request Rejected | OPEN_NO_FLOW |  |
+| CE | 15001 | Pending Extension Code Review | RUN | RNE021226-0001 |
+| CE | 15002 | Extension Recommendation | SIMULATED | RNE021226-0021 |
+| CE | 15003 | Extension Code Request Completed | RUN | RNE021226-0021 |
+| CE | 15004 | Pending Extension Code Approval | RUN | RNC021226-0006 |
+| CE | 15005 | Item Code Request Completed | SIMULATED | RNE021226-0021 |
+| CE | 15007 | Extension Code Acknowledgement | SIMULATED | RNE021226-0021 |
+| CE | 15008 | Pending Extension Code Review (Revise) | RUN | RNE021226-0004 |
+| CE | 15009 | Extension Code Request Rejected | RUN | RNE021226-0003 |
 | CMF | 11001 | Draft | CANNOT_NEVER_USED |  |
 | CMF | 11002 | Pending Approval | CANNOT_NEVER_USED |  |
 | CMF | 11003 | Approved | CANNOT_NEVER_USED |  |
@@ -56,14 +56,14 @@ Generated 2026-12-02T16:07:58+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CMF | 11005 | Published | CANNOT_NEVER_USED |  |
 | CMF | 11006 | Expired | OPEN_SYSTEM |  |
 | CMF | 11007 | Direct Published | CANNOT_NEVER_USED |  |
-| CU | 15006 | Item Code Acknowledgement | CANNOT_NEVER_USED |  |
-| CU | 15011 | Pending Item Code Review | OPEN_NO_FLOW |  |
-| CU | 15012 | UNSPSC Recommendation | OPEN_NO_FLOW |  |
-| CU | 15014 | Pending Item Code Creation | OPEN_NO_FLOW |  |
-| CU | 15015 | UNSPSC Completion | OPEN_NO_FLOW |  |
-| CU | 15016 | Pending Item Code Creation (Revise) | OPEN_NO_FLOW |  |
-| CU | 15017 | Item Code Request Rejected | OPEN_NO_FLOW |  |
-| CU | 15018 | Pending Item Code Review (Revise) | CANNOT_NEVER_USED |  |
+| CU | 15006 | Item Code Acknowledgement | SIMULATED | RNC021226-0006 |
+| CU | 15011 | Pending Item Code Review | RUN | RNC021226-0002 |
+| CU | 15012 | UNSPSC Recommendation | RUN | RNC021226-0004 |
+| CU | 15014 | Pending Item Code Creation | RUN | RNC021226-0006 |
+| CU | 15015 | UNSPSC Completion | RUN | RNC021226-0006 |
+| CU | 15016 | Pending Item Code Creation (Revise) | SIMULATED | RNC021226-0006 |
+| CU | 15017 | Item Code Request Rejected | RUN | RNC021226-0003 |
+| CU | 15018 | Pending Item Code Review (Revise) | SIMULATED | RNC021226-0006 |
 
 ## CT
 
@@ -758,7 +758,7 @@ Generated 2026-12-02T16:07:58+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | SIMULATED | SQ260000000002371 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |

@@ -21,7 +21,7 @@ export async function ssoLogin(page: Page, env: EnvConfig, username: string, pas
     await page.getByRole('textbox', { name: /ID Log Masuk|Login ID/ }).fill(username);
     await page.getByRole('textbox', { name: /Kata Laluan|Password/ }).fill(password);
     await page.getByRole('button', { name: /^(Log Masuk|Login)$/ }).click();
-    const ok = await page.waitForURL((u) => !onLogin(u, env), { timeout: 60_000 }).then(() => true, () => false);
+    const ok = await page.waitForURL((u) => !onLogin(u, env), { timeout: 120_000 }).then(() => true, () => false);
     if (!ok) throw new Error(`Login as ${username} failed: still on the SSO page (wrong password, or the account is not active yet)`);
     await waitForAjaxIdle(page);
     await closeAnnouncement(page);

@@ -1,0 +1,275 @@
+
+Running 15 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 01 QT-001 Create the Quotation / Tender draft (General Information, Save) @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/01_QT-001 @QT-001
+  -   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 02 QT-002 Complete the QT tabs and Submit @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/02_QT-002 @QT-002
+  -   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 03 QT-003 Approve the QT and its committee formation @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/03_QT-003 @QT-003
+[14:30:48] qt-to-recommendation/04_QT-004: BPM task "Finalize Scoring" of QT260000000004690 is open (assigned to 511205010005)
+[14:30:49] qt-to-recommendation/04_QT-004: QT-004 Prepare the specification — role SC Secretary, login: officer 511205010005: BPM task "Finalize Scoring" of QT260000000004690 is ASSIGNED to 511205010005 (SIT WFTASK)
+[14:30:49] qt-to-recommendation/04_QT-004: QT-004: login 511205010005 (BPM assignee)
+[14:30:51] qt-to-recommendation/04_QT-004: QT-004: Logged in as 511205010005
+[14:31:01] qt-to-recommendation/04_QT-004: QT-004: qtContractDuration = 12
+[14:31:01] qt-to-recommendation/04_QT-004: QT-004: justificationProcValueId_2 = QA automation test data.
+[14:31:07] qt-to-recommendation/04_QT-004: QT-004: save: Specification Details for QT260000000004690 is successfully saved.
+[14:31:24] qt-to-recommendation/04_QT-004: QT-004: template save: Template Specification is successfully saved.
+[14:31:48] qt-to-recommendation/04_QT-004: QT-004: template: template completed
+[14:32:20] qt-to-recommendation/04_QT-004: QT-004: price: price completed
+[14:32:22] qt-to-recommendation/04_QT-004: QT-004: Technical Checklist: Bilangan Kakitangan: unticked
+[14:32:27] qt-to-recommendation/04_QT-004: QT-004: Financial Checklist: Penyata bank untuk tiga bulan: unticked; Aset dan Liabiliti (Dari Kunci Kira-kira): unticked; Kemudahan Kredit (Overdraf, Pinjaman Bank): unticked; Pengalaman Syarikat Dengan Kerajaan Persekutuan: unticked; Pengalaman Syarikat Dengan Bukan Kerajaan Persekutuan: unticked
+[14:32:33] qt-to-recommendation/04_QT-004: QT-004: delivery: first PTJ address added
+[14:32:36] qt-to-recommendation/04_QT-004: QT-004: Technical Checklist uploads: none pending
+[14:32:41] qt-to-recommendation/04_QT-004: QT-004: Financial Checklist uploads: DOCUMENT NAME PNA BI
+[14:32:59] qt-to-recommendation/04_QT-004: QT-004: forms: Bilangan Kakitangan: Scores is successfully saved.; bank statement: Scores is successfully saved.; Pengalaman Syarikat Dengan Kerajaan: Scores is successfully saved.; Pengalaman Syarikat Dengan Bukan: Scores is successfully saved.
+[14:33:02] qt-to-recommendation/04_QT-004: QT-004: Technical Scoring schema: schema uploaded
+[14:33:05] qt-to-recommendation/04_QT-004: QT-004: Financial Scoring schema: schema uploaded
+[14:33:10] qt-to-recommendation/04_QT-004: QT-004: save: Specification Details for QT260000000004690 is successfully saved.
+[14:33:13] qt-to-recommendation/04_QT-004: QT-004: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[14:33:24] qt-to-recommendation/04_QT-004: Closed the TERKINI announcement
+[14:33:25] qt-to-recommendation/04_QT-004: DB status QT QT260000000004690: 60025 Pending Specification Endorsement / Menunggu Pengesahan Spesifikasi (expected 60025, OK)
+[14:33:25] qt-to-recommendation/04_QT-004: Signed out (SSO logout)
+  ✓   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 04 QT-004 Prepare the specification @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/04_QT-004 @QT-004 (2.6m)
+[14:33:26] qt-to-recommendation/05_QT-005: Assigned officer not found in BPM: several or group BPM tasks are open for QT260000000004690: "Endorse Scoring" → ?; "Endorse Scoring" → 511205010006; "Endorse Scoring" → 511205010007
+[14:33:27] qt-to-recommendation/05_QT-005: QT-005 Every Specification Committee member endorses — role SC Member, login: officer 511205010006 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)
+[14:33:27] qt-to-recommendation/05_QT-005: QT-005: login 511205010006 (BPM assignee)
+[14:33:28] qt-to-recommendation/05_QT-005: QT-005: Logged in as 511205010006
+[14:33:47] qt-to-recommendation/05_QT-005: Closed the TERKINI announcement
+[14:33:47] qt-to-recommendation/05_QT-005: QT-005: login 511205010007 (switch)
+[14:33:48] qt-to-recommendation/05_QT-005: QT-005: Logged in as 511205010007
+[14:34:05] qt-to-recommendation/05_QT-005: DB status QT QT260000000004690: 60026 Pending Specification Sign Off / Menunggu Perakuan Spesifikasi (expected 60026, OK)
+[14:34:06] qt-to-recommendation/05_QT-005: Signed out (SSO logout)
+  ✓   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 05 QT-005 Every Specification Committee member endorses @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/05_QT-005 @QT-005 (40.2s)
+[14:34:07] qt-to-recommendation/06_QT-006: QT-006 Specification Committee chair signs off — role SC Chair, login: officer 511205010004: BPM task "SignOff Scoring" of QT260000000004690 is ASSIGNED to 511205010004 (SIT WFTASK)
+[14:34:07] qt-to-recommendation/06_QT-006: QT-006: login 511205010004 (BPM assignee)
+[14:34:09] qt-to-recommendation/06_QT-006: QT-006: Logged in as 511205010004
+[14:34:19] qt-to-recommendation/06_QT-006: QT-006: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[14:34:30] qt-to-recommendation/06_QT-006: Closed the TERKINI announcement
+[14:34:30] qt-to-recommendation/06_QT-006: DB status QT QT260000000004690: 60004 Pending Document Preparation / Menunggu Penyediaan Dokumen (expected 60004, OK)
+[14:34:31] qt-to-recommendation/06_QT-006: Signed out (SSO logout)
+  ✓   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 06 QT-006 Specification Committee chair signs off @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/06_QT-006 @QT-006 (25.0s)
+[14:34:32] qt-to-recommendation/07_QT-007: QT-007 Prepare the QT documents and submit — role Desk Officer, login: officer 511205010001: BPM task "Prepare QT Schedule" of QT260000000004690 is ASSIGNED to 511205010001 (SIT WFTASK)
+[14:34:32] qt-to-recommendation/07_QT-007: QT-007: login 511205010001 (BPM assignee)
+[14:34:34] qt-to-recommendation/07_QT-007: QT-007: Logged in as 511205010001
+[14:34:45] qt-to-recommendation/07_QT-007: QT-007: Opening Committee: 511205010014 added as Chairperson
+[14:34:47] qt-to-recommendation/07_QT-007: QT-007: Opening Committee: 511205010015 added as Secretary
+[14:34:49] qt-to-recommendation/07_QT-007: QT-007: Opening Committee: 511205010016 added as Member
+[14:34:51] qt-to-recommendation/07_QT-007: QT-007: Opening Committee: 511205010017 added as Member
+[14:34:53] qt-to-recommendation/07_QT-007: QT-007: Technical Evaluation Committee: 511205010018 added as Chairperson
+[14:34:55] qt-to-recommendation/07_QT-007: QT-007: Technical Evaluation Committee: 511205010019 added as Secretary
+[14:34:57] qt-to-recommendation/07_QT-007: QT-007: Technical Evaluation Committee: 511205010020 added as Member
+[14:34:59] qt-to-recommendation/07_QT-007: QT-007: Technical Evaluation Committee: 511205010021 added as Member
+[14:35:02] qt-to-recommendation/07_QT-007: QT-007: Financial Evaluation Committee: 511205010022 added as Chairperson
+[14:35:04] qt-to-recommendation/07_QT-007: QT-007: Financial Evaluation Committee: 511205010023 added as Secretary
+[14:35:06] qt-to-recommendation/07_QT-007: QT-007: Financial Evaluation Committee: 511205010024 added as Member
+[14:35:08] qt-to-recommendation/07_QT-007: QT-007: Financial Evaluation Committee: 511205010025 added as Member
+[14:35:11] qt-to-recommendation/07_QT-007: QT-007: publication approver: Publication Approver 51120501 selected
+[14:35:14] qt-to-recommendation/07_QT-007: QT-007: validity: validity 9 days
+[14:35:19] qt-to-recommendation/07_QT-007: QT-007: scope: open for All, locality State, all locations, save: Quotation/Tender QT260000000004690 has been successfully saved.
+[14:35:20] qt-to-recommendation/07_QT-007: QT-007: schedule: publish 05/12/2026, closing 12/12/2026 12:00 PM
+[14:35:20] qt-to-recommendation/07_QT-007: QT-007: contact: contact person present
+[14:35:21] qt-to-recommendation/07_QT-007: QT-007: save: Quotation/Tender QT260000000004690 has been successfully saved.
+[14:35:22] qt-to-recommendation/07_QT-007: QT-007: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[14:35:32] qt-to-recommendation/07_QT-007: QT-007: dialog: "Confirmation This Quotation/Tender requires BPK approval. Please check the request details for Government Procurement Di" -> Yes
+[14:35:41] qt-to-recommendation/07_QT-007: Closed the TERKINI announcement
+[14:35:42] qt-to-recommendation/07_QT-007: DB status QT QT260000000004690: 60030 Pending BPK Approval / Menunggu Kelulusan BPK (expected 60030, OK)
+[14:35:42] qt-to-recommendation/07_QT-007: Signed out (SSO logout)
+  ✓   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 07 QT-007 Prepare the QT documents and submit @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/07_QT-007 @QT-007 (1.2m)
+[14:35:43] qt-to-recommendation/08_QT-008: Assigned officer not found in BPM: several or group BPM tasks are open for QT260000000004690: "Approve BPK" → 610232045147/110000000065/100000000065/930120105618/800912129080/700304038900/191011145001/220701145000/200204145001/660000000009/660000000008/100000000165/750926145514/811227065519/760703075087/151515151515
+[14:35:44] qt-to-recommendation/08_QT-008: QT-008 BPK approves — role BPK Approver, login: officer 800912129080 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)
+[14:35:44] qt-to-recommendation/08_QT-008: QT-008: login 800912129080 (BPM assignee)
+[14:35:46] qt-to-recommendation/08_QT-008: QT-008: Logged in as 800912129080
+[14:35:51] qt-to-recommendation/08_QT-008: QT-008: claimed QT260000000004690: now in My Task
+[14:36:04] qt-to-recommendation/08_QT-008: Closed the TERKINI announcement
+[14:36:05] qt-to-recommendation/08_QT-008: DB status QT QT260000000004690: 60005 Pending Document Approval for Publication / Menunggu Kelulusan Dokumen untuk Pengiklanan (expected 60005, OK)
+[14:36:05] qt-to-recommendation/08_QT-008: Signed out (SSO logout)
+  ✓   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 08 QT-008 BPK approves @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/08_QT-008 @QT-008 (23.0s)
+[14:36:06] qt-to-recommendation/09_QT-009: QT-009 Approve the documents for publication — role Publication Approver, login: officer 511205010013: BPM task "Approve Publication" of QT260000000004690 is ASSIGNED to 511205010013 (SIT WFTASK)
+[14:36:06] qt-to-recommendation/09_QT-009: QT-009: login 511205010013 (BPM assignee)
+[14:36:08] qt-to-recommendation/09_QT-009: QT-009: Logged in as 511205010013
+[14:36:16] qt-to-recommendation/09_QT-009: QT-009: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[14:36:23] qt-to-recommendation/09_QT-009: Closed the TERKINI announcement
+[14:36:23] qt-to-recommendation/09_QT-009: DB status QT QT260000000004690: 60007 Pending Notice Publishing / Menunggu Notis Pengiklanan (expected 60007, OK)
+[14:36:24] qt-to-recommendation/09_QT-009: Signed out (SSO logout)
+  ✓   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 09 QT-009 Approve the documents for publication @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/09_QT-009 @QT-009 (18.8s)
+[14:36:25] qt-to-recommendation/10_QT-010: QT-010 Publish the notice — role Tech Support, login: Katalon default account of the step
+[14:36:25] qt-to-recommendation/10_QT-010: QT-010: login 830830112233 (role user)
+[14:36:28] qt-to-recommendation/10_QT-010: QT-010: Logged in as 830830112233
+[14:36:36] qt-to-recommendation/10_QT-010: QT-010: technical support Publish: Pending Notice Publishing → Pending Proposal Preparation QT260000000004690 Publishing Started. Please wait a while for QT publishing.
+[14:36:39] qt-to-recommendation/10_QT-010: Closed the TERKINI announcement
+[14:36:40] qt-to-recommendation/10_QT-010: DB status QT QT260000000004690: 60009 Pending Proposal Preparation / Menunggu Penyediaan Cadangan (expected 60009, OK)
+[14:36:40] qt-to-recommendation/10_QT-010: Signed out (SSO logout)
+  ✓  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 10 QT-010 Publish the notice @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/10_QT-010 @QT-010 (16.5s)
+[14:36:42] qt-to-recommendation/11_QT-011: QT-011 Suppliers submit proposals; the QT closes — role Supplier / Tech Support, login: Katalon default account of the step
+[14:36:42] qt-to-recommendation/11_QT-011: QT-011: login firstallied1234 (role user)
+[14:36:43] qt-to-recommendation/11_QT-011: QT-011: Logged in as firstallied1234
+[14:37:34] qt-to-recommendation/11_QT-011: QT-011: technical: QA AUTO SPEC ALATULIS Click "P: ; Bilangan Kakitangan Click "Pre: ; Jadual Pelaksanaan Click the a: uploaded
+[14:39:13] qt-to-recommendation/11_QT-011: QT-011: financial: QA AUTO SPEC ALATULIS Click "P: done; Penyata bank untuk tiga bulan : done; Aset dan Liabiliti (Dari Kunci: done; Kemudahan Kredit (Overdraf, Pi: done; Pengesahan dari Institusi Kewa: uploaded
+[14:39:16] qt-to-recommendation/11_QT-011: QT-011: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[14:39:18] qt-to-recommendation/11_QT-011: QT-011: supplier firstallied1234 submitted
+[14:39:19] qt-to-recommendation/11_QT-011: QT-011: login mahmood84 (switch)
+[14:39:20] qt-to-recommendation/11_QT-011: QT-011: Logged in as mahmood84
+[14:40:10] qt-to-recommendation/11_QT-011: QT-011: technical: QA AUTO SPEC ALATULIS Click "P: ; Bilangan Kakitangan Click "Pre: ; Jadual Pelaksanaan Click the a: uploaded
+[14:41:55] qt-to-recommendation/11_QT-011: QT-011: financial: QA AUTO SPEC ALATULIS Click "P: done; Penyata bank untuk tiga bulan : done; Aset dan Liabiliti (Dari Kunci: done; Kemudahan Kredit (Overdraf, Pi: done; Pengesahan dari Institusi Kewa: uploaded
+[14:41:57] qt-to-recommendation/11_QT-011: QT-011: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[14:42:00] qt-to-recommendation/11_QT-011: QT-011: supplier mahmood84 submitted
+[14:42:00] qt-to-recommendation/11_QT-011: QT-011: login 830830112233 (switch)
+[14:42:03] qt-to-recommendation/11_QT-011: QT-011: Logged in as 830830112233
+[14:42:09] qt-to-recommendation/11_QT-011: QT-011: technical support Close: Pending Proposal Preparation → Quotation / Tender Closed QT260000000004690 Closing Started. Please wait a while for QT closing.
+[14:42:10] qt-to-recommendation/11_QT-011: DB status QT QT260000000004690: 60022 Quotation / Tender Closed / Sebut Harga / Tender Ditutup (expected 60022, OK)
+[14:42:11] qt-to-recommendation/11_QT-011: Signed out (SSO logout)
+  ✓  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 11 QT-011 Suppliers submit proposals; the QT closes @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/11_QT-011 @QT-011 (5.5m)
+[14:42:12] qt-to-recommendation/12_QT-012: QT-012 Opening committee formed and approved — role Desk Officer / Committee Approver, login: Katalon default account of the step
+[14:42:12] qt-to-recommendation/12_QT-012: QT-012: login 511205010001 (role user)
+[14:42:17] qt-to-recommendation/12_QT-012: QT-012: Logged in as 511205010001
+[14:42:18] qt-to-recommendation/12_QT-012: QT-012: Assign EC/OC Committee -> 511205010001
+[14:42:21] qt-to-recommendation/12_QT-012: Closed the TERKINI announcement
+[14:42:21] qt-to-recommendation/12_QT-012: QT-012: login 511205010001 (switch)
+[14:42:22] qt-to-recommendation/12_QT-012: QT-012: Logged in as 511205010001
+[14:42:29] qt-to-recommendation/12_QT-012: QT-012: Technical Evaluation Committee: 511205010018 already in committee
+[14:42:29] qt-to-recommendation/12_QT-012: QT-012: Technical Evaluation Committee: 511205010019 already in committee
+[14:42:29] qt-to-recommendation/12_QT-012: QT-012: Technical Evaluation Committee: 511205010020 already in committee
+[14:42:29] qt-to-recommendation/12_QT-012: QT-012: Technical Evaluation Committee: 511205010021 already in committee
+[14:42:30] qt-to-recommendation/12_QT-012: QT-012: Financial Evaluation Committee: 511205010022 already in committee
+[14:42:30] qt-to-recommendation/12_QT-012: QT-012: Financial Evaluation Committee: 511205010023 already in committee
+[14:42:30] qt-to-recommendation/12_QT-012: QT-012: Financial Evaluation Committee: 511205010024 already in committee
+[14:42:30] qt-to-recommendation/12_QT-012: QT-012: Financial Evaluation Committee: 511205010025 already in committee
+[14:42:30] qt-to-recommendation/12_QT-012: QT-012: Opening Committee: 511205010014 already in committee
+[14:42:30] qt-to-recommendation/12_QT-012: QT-012: Opening Committee: 511205010015 already in committee
+[14:42:30] qt-to-recommendation/12_QT-012: QT-012: Opening Committee: 511205010016 already in committee
+[14:42:30] qt-to-recommendation/12_QT-012: QT-012: Opening Committee: 511205010017 already in committee
+[14:42:34] qt-to-recommendation/12_QT-012: QT-012: Approve Committee -> 511205010003
+[14:42:35] qt-to-recommendation/12_QT-012: QT-012: login 511205010003 (switch)
+[14:42:36] qt-to-recommendation/12_QT-012: QT-012: Logged in as 511205010003
+[14:42:45] qt-to-recommendation/12_QT-012: QT-012: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[14:47:57] qt-to-recommendation/12_QT-012: DB status QT QT260000000004690: 60010 Pending Proposal Evaluation / Menunggu Penilaian Cadangan (expected 60010, OK)
+[14:47:58] qt-to-recommendation/12_QT-012: Signed out (SSO logout)
+  ✓  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 12 QT-012 Opening committee formed and approved @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/12_QT-012 @QT-012 (5.8m)
+[14:47:59] qt-to-recommendation/13_QT-013: QT-013 Opening committee: compliance verification, endorse, sign off — role OC Chair / Members, login: Katalon default account of the step
+[14:47:59] qt-to-recommendation/13_QT-013: QT-013: login 511205010015 (role user)
+[14:48:03] qt-to-recommendation/13_QT-013: QT-013: Logged in as 511205010015
+[14:48:04] qt-to-recommendation/13_QT-013: QT-013: Coordinate OC Meeting -> 511205010015
+[14:48:07] qt-to-recommendation/13_QT-013: Closed the TERKINI announcement
+[14:48:07] qt-to-recommendation/13_QT-013: QT-013: login 511205010015 (switch)
+[14:48:09] qt-to-recommendation/13_QT-013: QT-013: Logged in as 511205010015
+[14:48:16] qt-to-recommendation/13_QT-013: QT-013: dialog: "Confirmation Are you sure to send the meeting invitation for document compliance review/proposal evaluation to the appoi" -> Yes
+[14:48:19] qt-to-recommendation/13_QT-013: QT-013: Finalize OC Evaluation -> 511205010015
+[14:48:29] qt-to-recommendation/13_QT-013: QT-013: attendance: Proposal Evaluation QT260000000004690 is successfully saved.
+[14:48:32] qt-to-recommendation/13_QT-013: QT-013: meeting: Proposal Evaluation QT260000000004690 is successfully saved.
+[14:48:37] qt-to-recommendation/13_QT-013: QT-013: technical compliance: 1 saved
+[14:48:46] qt-to-recommendation/13_QT-013: QT-013: financial compliance: 6 saved
+[14:48:57] qt-to-recommendation/13_QT-013: QT-013: compliance summary: summary 2/2
+[14:49:00] qt-to-recommendation/13_QT-013: QT-013: dialog: "Confirmation Have the committee members been updated based on attendance? Yes No" -> Yes
+[14:49:03] qt-to-recommendation/13_QT-013: QT-013: Endorse OC Evaluation: no user assignee yet (none), waiting
+[14:49:03] qt-to-recommendation/13_QT-013: QT-013: Endorse OC Evaluation -> 511205010016
+[14:49:04] qt-to-recommendation/13_QT-013: QT-013: login 511205010016 (switch)
+[14:49:05] qt-to-recommendation/13_QT-013: QT-013: Logged in as 511205010016
+[14:49:13] qt-to-recommendation/13_QT-013: QT-013: Endorse OC Evaluation -> 511205010017
+[14:49:14] qt-to-recommendation/13_QT-013: Closed the TERKINI announcement
+[14:49:14] qt-to-recommendation/13_QT-013: QT-013: login 511205010017 (switch)
+[14:49:16] qt-to-recommendation/13_QT-013: QT-013: Logged in as 511205010017
+[14:49:25] qt-to-recommendation/13_QT-013: QT-013: SignOff OC Evaluation -> 511205010014
+[14:49:26] qt-to-recommendation/13_QT-013: Closed the TERKINI announcement
+[14:49:26] qt-to-recommendation/13_QT-013: QT-013: login 511205010014 (switch)
+[14:49:27] qt-to-recommendation/13_QT-013: QT-013: Logged in as 511205010014
+[14:49:34] qt-to-recommendation/13_QT-013: QT-013: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[14:49:38] qt-to-recommendation/13_QT-013: Closed the TERKINI announcement
+[14:49:38] qt-to-recommendation/13_QT-013: DB status QT:OC QT260000000004690: 62004 Compliance Verification Completed / Pengesahan Pematuhan Telah Selesai (expected 62004, OK)
+[14:49:39] qt-to-recommendation/13_QT-013: Signed out (SSO logout)
+  ✓  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 13 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/13_QT-013 @QT-013 (1.7m)
+[14:49:41] qt-to-recommendation/14_QT-014: QT-014 Technical evaluation committee: evaluate, endorse, sign off — role TEC Chair / Members, login: Katalon default account of the step
+[14:49:41] qt-to-recommendation/14_QT-014: QT-014: login 511205010018 (role user)
+[14:49:45] qt-to-recommendation/14_QT-014: QT-014: Logged in as 511205010018
+[14:49:46] qt-to-recommendation/14_QT-014: QT-014: Assign TEC Committee -> 511205010001
+[14:49:49] qt-to-recommendation/14_QT-014: Closed the TERKINI announcement
+[14:49:49] qt-to-recommendation/14_QT-014: QT-014: login 511205010001 (switch)
+[14:49:51] qt-to-recommendation/14_QT-014: QT-014: Logged in as 511205010001
+[14:49:57] qt-to-recommendation/14_QT-014: QT-014: Technical Evaluation Committee: 511205010018 already in committee
+[14:49:57] qt-to-recommendation/14_QT-014: QT-014: Technical Evaluation Committee: 511205010019 already in committee
+[14:49:57] qt-to-recommendation/14_QT-014: QT-014: Technical Evaluation Committee: 511205010020 already in committee
+[14:49:57] qt-to-recommendation/14_QT-014: QT-014: Technical Evaluation Committee: 511205010021 already in committee
+[14:49:57] qt-to-recommendation/14_QT-014: QT-014: Financial Evaluation Committee: 511205010022 already in committee
+[14:49:57] qt-to-recommendation/14_QT-014: QT-014: Financial Evaluation Committee: 511205010023 already in committee
+[14:49:57] qt-to-recommendation/14_QT-014: QT-014: Financial Evaluation Committee: 511205010024 already in committee
+[14:49:57] qt-to-recommendation/14_QT-014: QT-014: Financial Evaluation Committee: 511205010025 already in committee
+[14:50:02] qt-to-recommendation/14_QT-014: QT-014: Approve Committee -> 511205010003
+[14:50:03] qt-to-recommendation/14_QT-014: Closed the TERKINI announcement
+[14:50:03] qt-to-recommendation/14_QT-014: QT-014: login 511205010003 (switch)
+[14:50:04] qt-to-recommendation/14_QT-014: QT-014: Logged in as 511205010003
+[14:50:12] qt-to-recommendation/14_QT-014: QT-014: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[14:55:25] qt-to-recommendation/14_QT-014: QT-014: Coordinate TEC Meeting -> 511205010019
+[14:55:26] qt-to-recommendation/14_QT-014: Closed the TERKINI announcement
+[14:55:26] qt-to-recommendation/14_QT-014: QT-014: login 511205010019 (switch)
+[14:55:27] qt-to-recommendation/14_QT-014: QT-014: Logged in as 511205010019
+[14:55:34] qt-to-recommendation/14_QT-014: QT-014: dialog: "Confirmation Are you sure to send the meeting invitation for document compliance review/proposal evaluation to the appoi" -> Yes
+[14:55:38] qt-to-recommendation/14_QT-014: QT-014: Finalize TEC Evaluation -> 511205010019
+[14:55:46] qt-to-recommendation/14_QT-014: QT-014: attendance: Proposal Evaluation QT260000000004690 is successfully saved.
+[14:55:49] qt-to-recommendation/14_QT-014: QT-014: meeting: Proposal Evaluation QT260000000004690 is successfully saved.
+[14:55:58] qt-to-recommendation/14_QT-014: QT-014: technical scores: Proposal Evaluation Scores is successfully saved.; Proposal Evaluation Scores is successfully saved.
+[14:56:19] qt-to-recommendation/14_QT-014: QT-014: technical summary: PENSEL KAYU 2B BERPEMADAM 2/2; PEN BOLA (BALL POINT) DAK 2/2
+[14:56:52] qt-to-recommendation/14_QT-014: QT-014: dialog: "Confirmation Have the committee members been updated based on attendance? Yes No" -> Yes
+[14:56:56] qt-to-recommendation/14_QT-014: QT-014: Endorse TEC Evaluation -> 511205010020
+[14:56:57] qt-to-recommendation/14_QT-014: Closed the TERKINI announcement
+[14:56:57] qt-to-recommendation/14_QT-014: QT-014: login 511205010020 (switch)
+[14:56:58] qt-to-recommendation/14_QT-014: QT-014: Logged in as 511205010020
+[14:57:08] qt-to-recommendation/14_QT-014: QT-014: Endorse TEC Evaluation: no user assignee yet (none), waiting
+[14:57:08] qt-to-recommendation/14_QT-014: QT-014: Endorse TEC Evaluation -> 511205010021
+[14:57:08] qt-to-recommendation/14_QT-014: Closed the TERKINI announcement
+[14:57:08] qt-to-recommendation/14_QT-014: QT-014: login 511205010021 (switch)
+[14:57:09] qt-to-recommendation/14_QT-014: QT-014: Logged in as 511205010021
+[14:57:20] qt-to-recommendation/14_QT-014: QT-014: SignOff TEC Evaluation -> 511205010018
+[14:57:20] qt-to-recommendation/14_QT-014: Closed the TERKINI announcement
+[14:57:21] qt-to-recommendation/14_QT-014: QT-014: login 511205010018 (switch)
+[14:57:22] qt-to-recommendation/14_QT-014: QT-014: Logged in as 511205010018
+[14:57:28] qt-to-recommendation/14_QT-014: QT-014: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[14:57:32] qt-to-recommendation/14_QT-014: Closed the TERKINI announcement
+[14:57:32] qt-to-recommendation/14_QT-014: DB status QT:TEC QT260000000004690: 62105 Technical Proposal Evaluation Completed / Penilaian Cadangan Teknikal Telah Selesai (expected 62105, OK)
+[14:57:33] qt-to-recommendation/14_QT-014: Signed out (SSO logout)
+  ✓  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 14 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/14_QT-014 @QT-014 (7.9m)
+[14:57:34] qt-to-recommendation/15_QT-015: QT-015 Financial evaluation committee: evaluate, endorse, sign off — role FEC Chair / Members, login: Katalon default account of the step
+[14:57:34] qt-to-recommendation/15_QT-015: QT-015: login 511205010022 (role user)
+[14:57:37] qt-to-recommendation/15_QT-015: QT-015: Logged in as 511205010022
+[14:57:38] qt-to-recommendation/15_QT-015: QT-015: Assign FEC Committee -> 511205010001
+[14:57:42] qt-to-recommendation/15_QT-015: Closed the TERKINI announcement
+[14:57:42] qt-to-recommendation/15_QT-015: QT-015: login 511205010001 (switch)
+[14:57:44] qt-to-recommendation/15_QT-015: QT-015: Logged in as 511205010001
+[14:57:56] qt-to-recommendation/15_QT-015: QT-015: Financial Evaluation Committee: 511205010022 already in committee
+[14:57:56] qt-to-recommendation/15_QT-015: QT-015: Financial Evaluation Committee: 511205010023 already in committee
+[14:57:56] qt-to-recommendation/15_QT-015: QT-015: Financial Evaluation Committee: 511205010024 already in committee
+[14:57:56] qt-to-recommendation/15_QT-015: QT-015: Financial Evaluation Committee: 511205010025 already in committee
+[14:58:00] qt-to-recommendation/15_QT-015: QT-015: Approve Committee -> 511205010003
+[14:58:00] qt-to-recommendation/15_QT-015: QT-015: login 511205010003 (switch)
+[14:58:02] qt-to-recommendation/15_QT-015: QT-015: Logged in as 511205010003
+[14:58:10] qt-to-recommendation/15_QT-015: QT-015: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[15:03:25] qt-to-recommendation/15_QT-015: QT-015: Coordinate FEC Meeting -> 511205010023
+[15:03:26] qt-to-recommendation/15_QT-015: Closed the TERKINI announcement
+[15:03:26] qt-to-recommendation/15_QT-015: QT-015: login 511205010023 (switch)
+[15:03:27] qt-to-recommendation/15_QT-015: QT-015: Logged in as 511205010023
+[15:03:33] qt-to-recommendation/15_QT-015: QT-015: dialog: "Confirmation Are you sure to send the meeting invitation for document compliance review/proposal evaluation to the appoi" -> Yes
+[15:03:37] qt-to-recommendation/15_QT-015: QT-015: Finalize FEC Evaluation -> 511205010023
+[15:03:46] qt-to-recommendation/15_QT-015: QT-015: attendance: Proposal Evaluation QT260000000004690 is successfully saved.
+[15:03:50] qt-to-recommendation/15_QT-015: QT-015: meeting: Proposal Evaluation QT260000000004690 is successfully saved.
+[15:03:53] qt-to-recommendation/15_QT-015: QT-015: financial scores: all already saved (DB), skipped
+[15:04:17] qt-to-recommendation/15_QT-015: QT-015: financial summary: PENSEL KAYU 2B BERPEMADAM 2/2; PEN BOLA (BALL POINT) DAK 2/2
+[15:04:27] qt-to-recommendation/15_QT-015: QT-015: dialog: "Confirmation Have the committee members been updated based on attendance? Yes No" -> Yes
+[15:04:31] qt-to-recommendation/15_QT-015: QT-015: Endorse FEC Evaluation: no user assignee yet (none), waiting
+[15:04:31] qt-to-recommendation/15_QT-015: QT-015: Endorse FEC Evaluation -> 511205010025
+[15:04:32] qt-to-recommendation/15_QT-015: Closed the TERKINI announcement
+[15:04:32] qt-to-recommendation/15_QT-015: QT-015: login 511205010025 (switch)
+[15:04:33] qt-to-recommendation/15_QT-015: QT-015: Logged in as 511205010025
+[15:04:42] qt-to-recommendation/15_QT-015: QT-015: Endorse FEC Evaluation -> 511205010024
+[15:04:43] qt-to-recommendation/15_QT-015: Closed the TERKINI announcement
+[15:04:43] qt-to-recommendation/15_QT-015: QT-015: login 511205010024 (switch)
+[15:04:44] qt-to-recommendation/15_QT-015: QT-015: Logged in as 511205010024
+[15:04:59] qt-to-recommendation/15_QT-015: QT-015: SignOff FEC Evaluation -> 511205010022
+[15:05:00] qt-to-recommendation/15_QT-015: Closed the TERKINI announcement
+[15:05:00] qt-to-recommendation/15_QT-015: QT-015: login 511205010022 (switch)
+[15:05:01] qt-to-recommendation/15_QT-015: QT-015: Logged in as 511205010022
+[15:05:44] qt-to-recommendation/15_QT-015: QT-015: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[15:05:47] qt-to-recommendation/15_QT-015: Closed the TERKINI announcement
+[15:05:48] qt-to-recommendation/15_QT-015: DB status QT QT260000000004690: 60023 Pending Recommendation / Menunggu Pengesyoran (expected 60023, OK)
+[15:05:49] qt-to-recommendation/15_QT-015: Signed out (SSO logout)
+  ✓  15 [flows] › tests\flows\en\qt.flow.spec.ts:12:11 › qt-to-recommendation [EN] Quotation / Tender (2 Tier, BPK) to Pending Recommendation › 15 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation @module-qt @lang-en @FLOW @qt-to-recommendation/15_QT-015 @QT-015 (8.3m)
+
+  Slow test file: [flows] › tests\flows\en\qt.flow.spec.ts (35.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 skipped
+  12 passed (35.1m)
