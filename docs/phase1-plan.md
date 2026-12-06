@@ -106,6 +106,19 @@ Architecture decisions (Claude, within the approved plan):
   (the mask dropped the "0"); `docprep.ts setProposalValidity` now checks and retypes. Quotation prices are encrypted
   (SC_QT_ENCRYPT_DATA), so the BUMT part is proven by our QTs and the experiment only.
 
+### 2026-12-07 — 804 statuses, continued
+- Coverage recount **618/804** (245 run + 373 simulated); + EC 62058/62059 simulated on QT260000000004709 (restored)
+  → **620/804**. SC dry run: no sandbox yet for DAR, EPV, PCB, PD, PTJ, QC, QDR, SE (no QT of ours has those rows).
+- **Tender finalization VERIFIED** (QT260000000004708 → SF 62213 / QT 60012): the Procurement Board meeting needs one
+  member with Agency Representative **Jkr** (ERR-760280) and one **Treasury Secretary General / Representative** = BPK
+  (ERR-760281); set them on the finalization screen with `tests/tools/qt-fc-committee.tool.spec.ts` (Procurement Board
+  → Update Committee, Remark mandatory). ecphase.ts: attendance menu "Procurement Board", no endorsement upload on a
+  Tender. TODO: `assignFcMember` should pick Jkr / Treasury for the two PB members (at appointment "Jkr" once gave
+  "representative types is mandatory"; not retried).
+- **PCB (60250/60251/60253) is a document-preparation step** (QT 60004 → 60029 Pending Procurement Board Approval →
+  PCB → BPK) on QTs with SC_QT_APPROVAL category 340 "Procurement Board": 28 QTs, last 2022-09-06; no QT since. Likely
+  retired on SIT → ask the user/BA before spending more time; not reachable by our current flows.
+
 ## Handoff 2026-11-25 (moving to another PC) — continue from here
 **Proven so far: 347/804 active statuses (43%)** = 44 by real flows + 303 by simulation (CT 25, SM 33, FL 105, SC 130;
 all sandboxes restored, results in `.data/SIT/simulate/module-<M>.json` and `docs/status-coverage.md`).

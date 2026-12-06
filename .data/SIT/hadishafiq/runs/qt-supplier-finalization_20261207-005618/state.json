@@ -1,0 +1,171 @@
+{
+  "flowRunId": "qt-supplier-finalization_20261207-005618",
+  "flowId": "qt-supplier-finalization",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-07T00:56:18+08:00",
+  "updatedAt": "2026-12-07T02:18:10+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004708"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-016": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_005619",
+          "startedAt": "2026-12-07T00:56:24+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-supplier-finalization\\01_QT-016\\2026-12-07_005619",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004708",
+            "statusId": 62201
+          },
+          "endedAt": "2026-12-07T00:57:22+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-07_005826",
+          "startedAt": "2026-12-07T00:58:30+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-supplier-finalization\\01_QT-016\\2026-12-07_005826",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004708",
+            "statusId": 62201
+          },
+          "selfHeal": "the SIT DB still shows QT260000000004708 at 62201 Pending Supplier Finalization Decision, as before the attempt",
+          "endedAt": "2026-12-07T00:59:26+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-07_010301",
+          "startedAt": "2026-12-07T01:03:06+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-supplier-finalization\\01_QT-016\\2026-12-07_010301",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004708",
+            "statusId": 62201
+          },
+          "endedAt": "2026-12-07T01:03:57+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004708 is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "At least 1 member to represent JKR have to attend committee meeting (ERR-760280)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760280: At least 1 member to represent JKR have to attend committee meeting (ERR-760280)",
+          "error": "Finalize FC Selection submit: At least 1 member to represent JKR have to attend committee meeting (ERR-760280)"
+        },
+        {
+          "runId": "2026-12-07_020455",
+          "startedAt": "2026-12-07T02:05:00+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-supplier-finalization\\01_QT-016\\2026-12-07_020455",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004708",
+            "statusId": 62201
+          },
+          "endedAt": "2026-12-07T02:06:07+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004708 is successfully saved."
+            }
+          ],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-07_021033",
+          "startedAt": "2026-12-07T02:10:38+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-supplier-finalization\\01_QT-016\\2026-12-07_021033",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004708",
+            "statusId": 62201
+          },
+          "endedAt": "2026-12-07T02:11:20+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004708 is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "At least 1 member to represent BPK have to attend committee meeting (ERR-760281)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760281: At least 1 member to represent BPK have to attend committee meeting (ERR-760281)",
+          "error": "Finalize FC Selection submit: At least 1 member to represent BPK have to attend committee meeting (ERR-760281)"
+        },
+        {
+          "runId": "2026-12-07_021614",
+          "startedAt": "2026-12-07T02:16:27+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-supplier-finalization\\01_QT-016\\2026-12-07_021614",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004708",
+            "statusId": 62201
+          },
+          "endedAt": "2026-12-07T02:18:10+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004708 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004708 is successfully finalized and submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004708 is successfully endorsed."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004708 is successfully signed off."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "SF_LOI_PREPARATION",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000004708",
+        "expected": 62213,
+        "statusId": 62213,
+        "en": "Pending LOI Preparation / Acknowledgement or Negotiation",
+        "bm": "Menunggu Penyediaan / Maklumbalas Surat Niat atau Rundingan",
+        "at": "2026-12-07 02:18:05",
+        "ok": true,
+        "checkedAt": "2026-12-07T02:18:10+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

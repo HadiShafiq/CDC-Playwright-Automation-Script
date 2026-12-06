@@ -1,22 +1,17 @@
 {
   "module": "SC",
-  "at": "2026-11-29T09:54:07+08:00",
+  "at": "2026-12-07T00:55:17+08:00",
   "dry": false,
   "sandbox": {
-    "LI": "QT260000000004539",
-    "CMT": "QT260000000004524",
     "DAR": null,
-    "EC": null,
+    "EC": "QT260000000004709",
     "EPV": null,
-    "FEC": "QT260000000004524",
     "PCB": null,
     "PD": null,
-    "PI": "PI260000000000804",
     "PTJ": null,
     "QC": null,
     "QDR": null,
-    "SE": null,
-    "SF": "QT260000000004524"
+    "SE": null
   },
   "results": [
     {
@@ -951,146 +946,6 @@
       "result": "OK; restored to 60853"
     },
     {
-      "wf": "CMT",
-      "status": 60202,
-      "en": "Committee Formation Completed",
-      "doc": "QT260000000004524",
-      "result": "already there (real status)"
-    },
-    {
-      "wf": "DAR",
-      "status": 63557,
-      "en": "Pending Desk Officer Assistant Update Approval",
-      "result": "no sandbox QT with a DAR workflow row"
-    },
-    {
-      "wf": "DAR",
-      "status": 63558,
-      "en": "Desk Officer Assistant Update Approval Completed",
-      "result": "no sandbox QT with a DAR workflow row"
-    },
-    {
-      "wf": "DAR",
-      "status": 63559,
-      "en": "Desk Officer Assistant Update Rejected",
-      "result": "no sandbox QT with a DAR workflow row"
-    },
-    {
-      "wf": "DAR",
-      "status": 63560,
-      "en": "Pending Desk Officer Assistant Update (Revision)",
-      "result": "no sandbox QT with a DAR workflow row"
-    },
-    {
-      "wf": "DAR",
-      "status": 63561,
-      "en": "Pending Desk Officer Assistant Update Approval (Revision)",
-      "result": "no sandbox QT with a DAR workflow row"
-    },
-    {
-      "wf": "DAR",
-      "status": 63562,
-      "en": "Desk Officer Assistant's update is cancelled.",
-      "result": "no sandbox QT with a DAR workflow row"
-    },
-    {
-      "wf": "EC",
-      "status": 62050,
-      "en": "Pending Confirmation Evaluation Committee",
-      "result": "no sandbox QT with a EC workflow row"
-    },
-    {
-      "wf": "EC",
-      "status": 62051,
-      "en": "Pending Document Compliance and Proposal Evaluation",
-      "result": "no sandbox QT with a EC workflow row"
-    },
-    {
-      "wf": "EC",
-      "status": 62053,
-      "en": "Pending Proposal Evaluation Endorsement",
-      "result": "no sandbox QT with a EC workflow row"
-    },
-    {
-      "wf": "EC",
-      "status": 62054,
-      "en": "Pending Proposal Evaluation Sign Off",
-      "result": "no sandbox QT with a EC workflow row"
-    },
-    {
-      "wf": "EC",
-      "status": 62055,
-      "en": "Proposal Evaluation Completed",
-      "result": "no sandbox QT with a EC workflow row"
-    },
-    {
-      "wf": "EC",
-      "status": 62058,
-      "en": "Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any)",
-      "result": "no sandbox QT with a EC workflow row"
-    },
-    {
-      "wf": "EC",
-      "status": 62059,
-      "en": "Pending Document Compliance and Proposal Evaluation (Revision)",
-      "result": "no sandbox QT with a EC workflow row"
-    },
-    {
-      "wf": "EPV",
-      "status": 60350,
-      "en": "Pending Approval",
-      "result": "no sandbox QT with a EPV workflow row"
-    },
-    {
-      "wf": "EPV",
-      "status": 60351,
-      "en": "Approved",
-      "result": "no sandbox QT with a EPV workflow row"
-    },
-    {
-      "wf": "EPV",
-      "status": 60352,
-      "en": "Rejected",
-      "result": "no sandbox QT with a EPV workflow row"
-    },
-    {
-      "wf": "EPV",
-      "status": 60353,
-      "en": "Pending Supplier Acceptance",
-      "result": "no sandbox QT with a EPV workflow row"
-    },
-    {
-      "wf": "EPV",
-      "status": 60354,
-      "en": "Accepted",
-      "result": "no sandbox QT with a EPV workflow row"
-    },
-    {
-      "wf": "EPV",
-      "status": 60355,
-      "en": "Cancel Due To Ministry Restructuring",
-      "result": "no sandbox QT with a EPV workflow row"
-    },
-    {
-      "wf": "EPV",
-      "status": 60356,
-      "en": "Proceed Manual Due To Ministry Restructuring",
-      "result": "no sandbox QT with a EPV workflow row"
-    },
-    {
-      "wf": "EPV",
-      "status": 60357,
-      "en": "Revised",
-      "result": "no sandbox QT with a EPV workflow row"
-    },
-    {
-      "wf": "FEC",
-      "status": 62154,
-      "en": "Financial Proposal Evaluation Completed",
-      "doc": "QT260000000004524",
-      "result": "already there (real status)"
-    },
-    {
       "wf": "LI",
       "status": 62400,
       "en": "Pending Letter Of Intent Submission",
@@ -1124,13 +979,6 @@
       "en": "Pending Letter Of Intent Negotiation",
       "doc": "QT260000000004539",
       "result": "OK; restored to 62405"
-    },
-    {
-      "wf": "LI",
-      "status": 62405,
-      "en": "Letter Of Intent Completed",
-      "doc": "QT260000000004539",
-      "result": "already there (real status)"
     },
     {
       "wf": "LI",
@@ -1189,295 +1037,6 @@
       "result": "OK; restored to 62405"
     },
     {
-      "wf": "PCB",
-      "status": 60250,
-      "en": "Pending Procurement Board Approval",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
-      "status": 60251,
-      "en": "Procurement Board Approval Approved",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
-      "status": 60252,
-      "en": "Procurement Board Approval Rejected",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
-      "status": 60253,
-      "en": "Pending Procurement Board Revision",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
-      "status": 60254,
-      "en": "Pending Supplier Acceptance",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
-      "status": 60255,
-      "en": "Pending Procurement Board Revision Approval",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
-      "status": 60256,
-      "en": "Accepted",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
-      "status": 60257,
-      "en": "Cancel Due To Ministry Restructuring",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60800,
-      "en": "Pending Submission",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60801,
-      "en": "Pending Verification",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60802,
-      "en": "Pending Approval",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60803,
-      "en": "Pending Request Note Creation",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60804,
-      "en": "Completed",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60805,
-      "en": "Rejected",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60806,
-      "en": "Pending Simple Quote Creation",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60807,
-      "en": "Purchase in Default Validity Period Expired",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60808,
-      "en": "Cancel Due To Ministry Restructuring",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60810,
-      "en": "Pending Supplier Response for Request to Reduce Minimum Order Quantity",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60811,
-      "en": "Pending Verification of Supplier Response",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60812,
-      "en": "Pending Revision",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60813,
-      "en": "Pending Revision Verification",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60814,
-      "en": "Pending Revision Approval",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60815,
-      "en": "Cancelled",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PI",
-      "status": 60753,
-      "en": "Completed",
-      "doc": "PI260000000000804",
-      "result": "already there (real status)"
-    },
-    {
-      "wf": "PTJ",
-      "status": 60300,
-      "en": "Pending Approval",
-      "result": "no sandbox QT with a PTJ workflow row"
-    },
-    {
-      "wf": "PTJ",
-      "status": 60301,
-      "en": "Approved",
-      "result": "no sandbox QT with a PTJ workflow row"
-    },
-    {
-      "wf": "PTJ",
-      "status": 60302,
-      "en": "Rejected",
-      "result": "no sandbox QT with a PTJ workflow row"
-    },
-    {
-      "wf": "PTJ",
-      "status": 60303,
-      "en": "Pending Revision",
-      "result": "no sandbox QT with a PTJ workflow row"
-    },
-    {
-      "wf": "PTJ",
-      "status": 60304,
-      "en": "Cancel Due To Ministry Restructuring",
-      "result": "no sandbox QT with a PTJ workflow row"
-    },
-    {
-      "wf": "QC",
-      "status": 12340,
-      "en": "Rejected: Test Only",
-      "result": "no sandbox QT with a QC workflow row"
-    },
-    {
-      "wf": "QC",
-      "status": 12341,
-      "en": "Approved: Test Only",
-      "result": "no sandbox QT with a QC workflow row"
-    },
-    {
-      "wf": "QC",
-      "status": 12342,
-      "en": "Pending: Test Only",
-      "result": "no sandbox QT with a QC workflow row"
-    },
-    {
-      "wf": "QC",
-      "status": 63450,
-      "en": "Pending Cancellation",
-      "result": "no sandbox QT with a QC workflow row"
-    },
-    {
-      "wf": "QC",
-      "status": 63451,
-      "en": "Cancelation Rejected",
-      "result": "no sandbox QT with a QC workflow row"
-    },
-    {
-      "wf": "QC",
-      "status": 63452,
-      "en": "Cancellation Approved",
-      "result": "no sandbox QT with a QC workflow row"
-    },
-    {
-      "wf": "QC",
-      "status": 63453,
-      "en": "Cancel Due To Ministry Restructuring",
-      "result": "no sandbox QT with a QC workflow row"
-    },
-    {
-      "wf": "QC",
-      "status": 63454,
-      "en": "Proceed Manual Due To Ministry Restructuring",
-      "result": "no sandbox QT with a QC workflow row"
-    },
-    {
-      "wf": "QDR",
-      "status": 63460,
-      "en": "Pending Desk Officer Maintenance Approval",
-      "result": "no sandbox QT with a QDR workflow row"
-    },
-    {
-      "wf": "QDR",
-      "status": 63461,
-      "en": "Desk Officer Maintenance Approved",
-      "result": "no sandbox QT with a QDR workflow row"
-    },
-    {
-      "wf": "QDR",
-      "status": 63462,
-      "en": "Desk Officer Maintenance Rejected",
-      "result": "no sandbox QT with a QDR workflow row"
-    },
-    {
-      "wf": "QDR",
-      "status": 63463,
-      "en": "Cancel Due To Ministry Restructuring",
-      "result": "no sandbox QT with a QDR workflow row"
-    },
-    {
-      "wf": "QDR",
-      "status": 63464,
-      "en": "Proceed Manual Due To Ministry Restructuring",
-      "result": "no sandbox QT with a QDR workflow row"
-    },
-    {
-      "wf": "SE",
-      "status": 63550,
-      "en": "Pending Specification Preparation",
-      "result": "no sandbox QT with a SE workflow row"
-    },
-    {
-      "wf": "SE",
-      "status": 63551,
-      "en": "Pending Specification Endorsement",
-      "result": "no sandbox QT with a SE workflow row"
-    },
-    {
-      "wf": "SE",
-      "status": 63552,
-      "en": "Pending Specification Sign Off",
-      "result": "no sandbox QT with a SE workflow row"
-    },
-    {
-      "wf": "SE",
-      "status": 63553,
-      "en": "Pending Specification Preparation (Revision)",
-      "result": "no sandbox QT with a SE workflow row"
-    },
-    {
-      "wf": "SE",
-      "status": 63554,
-      "en": "Completed",
-      "result": "no sandbox QT with a SE workflow row"
-    },
-    {
-      "wf": "SE",
-      "status": 63556,
-      "en": "Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any)",
-      "result": "no sandbox QT with a SE workflow row"
-    },
-    {
       "wf": "SF",
       "status": 62200,
       "en": "Pending Confirmation Finalization Committee",
@@ -1497,13 +1056,6 @@
       "en": "Pending Escalation to BPK",
       "doc": "QT260000000004524",
       "result": "OK; restored to 62203"
-    },
-    {
-      "wf": "SF",
-      "status": 62203,
-      "en": "Supplier Finalization Completed",
-      "doc": "QT260000000004524",
-      "result": "already there (real status)"
     },
     {
       "wf": "SF",
@@ -1693,6 +1245,596 @@
       "en": "Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding",
       "doc": "QT260000000004524",
       "result": "OK; restored to 62203"
+    },
+    {
+      "wf": "A1",
+      "status": 62600,
+      "en": "Pending Submission",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "A2",
+      "status": 62601,
+      "en": "Completed",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63350,
+      "en": "Pending Online Bidding",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63351,
+      "en": "Online Bidding Started",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63352,
+      "en": "Online Bidding Completed",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63353,
+      "en": "Online Bidding Paused",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63354,
+      "en": "Online Bidding Cancelled",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63355,
+      "en": "Pending Reschedule Bidding",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BD",
+      "status": 63357,
+      "en": "Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any)",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BGT",
+      "status": 60100,
+      "en": "Pending Approval",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BGT",
+      "status": 60101,
+      "en": "Approved",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BGT",
+      "status": 60102,
+      "en": "Rejected",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BGT",
+      "status": 60103,
+      "en": "Pending Revision",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSA",
+      "status": 63500,
+      "en": "Pending Additional BSV Attendance Approval",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSA",
+      "status": 63501,
+      "en": "Additional BSV Attendance Approved",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSA",
+      "status": 63502,
+      "en": "Additional BSV Attendance Rejected",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSA",
+      "status": 63503,
+      "en": "Pending Briefing/Site Visit Update Approval",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60550,
+      "en": "Pending",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60551,
+      "en": "Completed",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60552,
+      "en": "Cancel",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60553,
+      "en": "Postpone",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "BSV",
+      "status": 60554,
+      "en": "Request Rejected",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "DAR",
+      "status": 63557,
+      "en": "Pending Desk Officer Assistant Update Approval",
+      "result": "no sandbox QT with a DAR workflow row"
+    },
+    {
+      "wf": "DAR",
+      "status": 63558,
+      "en": "Desk Officer Assistant Update Approval Completed",
+      "result": "no sandbox QT with a DAR workflow row"
+    },
+    {
+      "wf": "DAR",
+      "status": 63559,
+      "en": "Desk Officer Assistant Update Rejected",
+      "result": "no sandbox QT with a DAR workflow row"
+    },
+    {
+      "wf": "DAR",
+      "status": 63560,
+      "en": "Pending Desk Officer Assistant Update (Revision)",
+      "result": "no sandbox QT with a DAR workflow row"
+    },
+    {
+      "wf": "DAR",
+      "status": 63561,
+      "en": "Pending Desk Officer Assistant Update Approval (Revision)",
+      "result": "no sandbox QT with a DAR workflow row"
+    },
+    {
+      "wf": "DAR",
+      "status": 63562,
+      "en": "Desk Officer Assistant's update is cancelled.",
+      "result": "no sandbox QT with a DAR workflow row"
+    },
+    {
+      "wf": "EC",
+      "status": 62058,
+      "en": "Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any)",
+      "doc": "QT260000000004709",
+      "result": "OK; restored to 62055"
+    },
+    {
+      "wf": "EC",
+      "status": 62059,
+      "en": "Pending Document Compliance and Proposal Evaluation (Revision)",
+      "doc": "QT260000000004709",
+      "result": "OK; restored to 62055"
+    },
+    {
+      "wf": "EPV",
+      "status": 60350,
+      "en": "Pending Approval",
+      "result": "no sandbox QT with a EPV workflow row"
+    },
+    {
+      "wf": "EPV",
+      "status": 60351,
+      "en": "Approved",
+      "result": "no sandbox QT with a EPV workflow row"
+    },
+    {
+      "wf": "EPV",
+      "status": 60352,
+      "en": "Rejected",
+      "result": "no sandbox QT with a EPV workflow row"
+    },
+    {
+      "wf": "EPV",
+      "status": 60353,
+      "en": "Pending Supplier Acceptance",
+      "result": "no sandbox QT with a EPV workflow row"
+    },
+    {
+      "wf": "EPV",
+      "status": 60354,
+      "en": "Accepted",
+      "result": "no sandbox QT with a EPV workflow row"
+    },
+    {
+      "wf": "EPV",
+      "status": 60355,
+      "en": "Cancel Due To Ministry Restructuring",
+      "result": "no sandbox QT with a EPV workflow row"
+    },
+    {
+      "wf": "EPV",
+      "status": 60356,
+      "en": "Proceed Manual Due To Ministry Restructuring",
+      "result": "no sandbox QT with a EPV workflow row"
+    },
+    {
+      "wf": "EPV",
+      "status": 60357,
+      "en": "Revised",
+      "result": "no sandbox QT with a EPV workflow row"
+    },
+    {
+      "wf": "MS",
+      "status": 62650,
+      "en": "Pending",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "MS",
+      "status": 62651,
+      "en": "Cancelled",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "MS",
+      "status": 62652,
+      "en": "Done",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "MS",
+      "status": 62653,
+      "en": "Postpone",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "PCB",
+      "status": 60250,
+      "en": "Pending Procurement Board Approval",
+      "result": "no sandbox QT with a PCB workflow row"
+    },
+    {
+      "wf": "PCB",
+      "status": 60251,
+      "en": "Procurement Board Approval Approved",
+      "result": "no sandbox QT with a PCB workflow row"
+    },
+    {
+      "wf": "PCB",
+      "status": 60252,
+      "en": "Procurement Board Approval Rejected",
+      "result": "no sandbox QT with a PCB workflow row"
+    },
+    {
+      "wf": "PCB",
+      "status": 60253,
+      "en": "Pending Procurement Board Revision",
+      "result": "no sandbox QT with a PCB workflow row"
+    },
+    {
+      "wf": "PCB",
+      "status": 60254,
+      "en": "Pending Supplier Acceptance",
+      "result": "no sandbox QT with a PCB workflow row"
+    },
+    {
+      "wf": "PCB",
+      "status": 60255,
+      "en": "Pending Procurement Board Revision Approval",
+      "result": "no sandbox QT with a PCB workflow row"
+    },
+    {
+      "wf": "PCB",
+      "status": 60256,
+      "en": "Accepted",
+      "result": "no sandbox QT with a PCB workflow row"
+    },
+    {
+      "wf": "PCB",
+      "status": 60257,
+      "en": "Cancel Due To Ministry Restructuring",
+      "result": "no sandbox QT with a PCB workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60800,
+      "en": "Pending Submission",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60801,
+      "en": "Pending Verification",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60802,
+      "en": "Pending Approval",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60803,
+      "en": "Pending Request Note Creation",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60804,
+      "en": "Completed",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60805,
+      "en": "Rejected",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60806,
+      "en": "Pending Simple Quote Creation",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60807,
+      "en": "Purchase in Default Validity Period Expired",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60808,
+      "en": "Cancel Due To Ministry Restructuring",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60810,
+      "en": "Pending Supplier Response for Request to Reduce Minimum Order Quantity",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60811,
+      "en": "Pending Verification of Supplier Response",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60812,
+      "en": "Pending Revision",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60813,
+      "en": "Pending Revision Verification",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60814,
+      "en": "Pending Revision Approval",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PD",
+      "status": 60815,
+      "en": "Cancelled",
+      "result": "no sandbox PD with a PD workflow row"
+    },
+    {
+      "wf": "PR",
+      "status": 61600,
+      "en": "Pending",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "PR",
+      "status": 61601,
+      "en": "Completed",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "PTJ",
+      "status": 60300,
+      "en": "Pending Approval",
+      "result": "no sandbox QT with a PTJ workflow row"
+    },
+    {
+      "wf": "PTJ",
+      "status": 60301,
+      "en": "Approved",
+      "result": "no sandbox QT with a PTJ workflow row"
+    },
+    {
+      "wf": "PTJ",
+      "status": 60302,
+      "en": "Rejected",
+      "result": "no sandbox QT with a PTJ workflow row"
+    },
+    {
+      "wf": "PTJ",
+      "status": 60303,
+      "en": "Pending Revision",
+      "result": "no sandbox QT with a PTJ workflow row"
+    },
+    {
+      "wf": "PTJ",
+      "status": 60304,
+      "en": "Cancel Due To Ministry Restructuring",
+      "result": "no sandbox QT with a PTJ workflow row"
+    },
+    {
+      "wf": "QC",
+      "status": 12340,
+      "en": "Rejected: Test Only",
+      "result": "no sandbox QT with a QC workflow row"
+    },
+    {
+      "wf": "QC",
+      "status": 12341,
+      "en": "Approved: Test Only",
+      "result": "no sandbox QT with a QC workflow row"
+    },
+    {
+      "wf": "QC",
+      "status": 12342,
+      "en": "Pending: Test Only",
+      "result": "no sandbox QT with a QC workflow row"
+    },
+    {
+      "wf": "QC",
+      "status": 63450,
+      "en": "Pending Cancellation",
+      "result": "no sandbox QT with a QC workflow row"
+    },
+    {
+      "wf": "QC",
+      "status": 63451,
+      "en": "Cancelation Rejected",
+      "result": "no sandbox QT with a QC workflow row"
+    },
+    {
+      "wf": "QC",
+      "status": 63452,
+      "en": "Cancellation Approved",
+      "result": "no sandbox QT with a QC workflow row"
+    },
+    {
+      "wf": "QC",
+      "status": 63453,
+      "en": "Cancel Due To Ministry Restructuring",
+      "result": "no sandbox QT with a QC workflow row"
+    },
+    {
+      "wf": "QC",
+      "status": 63454,
+      "en": "Proceed Manual Due To Ministry Restructuring",
+      "result": "no sandbox QT with a QC workflow row"
+    },
+    {
+      "wf": "QDR",
+      "status": 63460,
+      "en": "Pending Desk Officer Maintenance Approval",
+      "result": "no sandbox QT with a QDR workflow row"
+    },
+    {
+      "wf": "QDR",
+      "status": 63461,
+      "en": "Desk Officer Maintenance Approved",
+      "result": "no sandbox QT with a QDR workflow row"
+    },
+    {
+      "wf": "QDR",
+      "status": 63462,
+      "en": "Desk Officer Maintenance Rejected",
+      "result": "no sandbox QT with a QDR workflow row"
+    },
+    {
+      "wf": "QDR",
+      "status": 63463,
+      "en": "Cancel Due To Ministry Restructuring",
+      "result": "no sandbox QT with a QDR workflow row"
+    },
+    {
+      "wf": "QDR",
+      "status": 63464,
+      "en": "Proceed Manual Due To Ministry Restructuring",
+      "result": "no sandbox QT with a QDR workflow row"
+    },
+    {
+      "wf": "QTA",
+      "status": 63400,
+      "en": "Prepare",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "QTA",
+      "status": 63401,
+      "en": "Pending Approval",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "QTA",
+      "status": 63402,
+      "en": "Completed",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "SE",
+      "status": 63550,
+      "en": "Pending Specification Preparation",
+      "result": "no sandbox QT with a SE workflow row"
+    },
+    {
+      "wf": "SE",
+      "status": 63551,
+      "en": "Pending Specification Endorsement",
+      "result": "no sandbox QT with a SE workflow row"
+    },
+    {
+      "wf": "SE",
+      "status": 63552,
+      "en": "Pending Specification Sign Off",
+      "result": "no sandbox QT with a SE workflow row"
+    },
+    {
+      "wf": "SE",
+      "status": 63553,
+      "en": "Pending Specification Preparation (Revision)",
+      "result": "no sandbox QT with a SE workflow row"
+    },
+    {
+      "wf": "SE",
+      "status": 63554,
+      "en": "Completed",
+      "result": "no sandbox QT with a SE workflow row"
+    },
+    {
+      "wf": "SE",
+      "status": 63556,
+      "en": "Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any)",
+      "result": "no sandbox QT with a SE workflow row"
+    },
+    {
+      "wf": "TD",
+      "status": 60500,
+      "en": "Pending Submission",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "TD",
+      "status": 60501,
+      "en": "Completed",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "TS",
+      "status": 60450,
+      "en": "Pending Submission",
+      "result": "no document type mapped"
+    },
+    {
+      "wf": "TS",
+      "status": 60451,
+      "en": "Completed",
+      "result": "no document type mapped"
     }
   ]
 }

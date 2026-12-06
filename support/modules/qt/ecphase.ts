@@ -414,7 +414,8 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
     await pfIdle(page);
   };
   await selectWith('Done');
-  await page.locator('a, span').filter({ hasText: /^\s*Quotation Committee\s*$/ }).first().click();
+  // the attendance menu is "Quotation Committee" on a quotation, "Procurement Board" on a tender (SIT QT260000000004708, 2026-12-07)
+  await page.locator('a, span').filter({ hasText: /^\s*(Quotation Committee|Procurement Board)\s*$/ }).first().click();
   await pfIdle(page);
   const boxes = page.locator('table:visible').filter({ has: page.locator('th', { hasText: 'Attendance' }) }).last().locator('tbody .ui-chkbox-box');
   const nb = await boxes.count();
@@ -442,6 +443,15 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
   await openTab(page, 'Endorsement Report');
   await pfIdle(page);
   await selectWith('Lowest offered price');
+  // a Tender (Procurement Board) has no upload button on this tab (SIT QT260000000004708, 2026-12-07): the members
+  // endorse in "Supplier Finalization Report Endorsement Status" instead
+  if (!(await page.locator('[id$="endorseReportUploadBtnIdBtn"]').count())) {
+    log('endorsement report: justification "Lowest offered price"; no upload on this QT (Procurement Board)');
+    await clickButton(page, 'Save');
+    const m = await pressAndConfirm(page, 'Submit', log);
+    if (!m.some((x) => /success|submitted/i.test(x))) throw new Error(`Finalize FC Selection submit: ${m.join(' | ') || 'no message'}`);
+    return;
+  }
   await page.locator('[id$="endorseReportUploadBtnIdBtn"]').click();
   await pfIdle(page).catch(() => {});
   const up = page.locator('.ui-dialog:visible').filter({ has: page.locator('input[type=file]') }).last();

@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-03T14:23:36+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 124 of our documents, 435 simulations. Do not edit by hand.
+Generated 2026-12-07T00:46:48+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 144 of our documents, 435 simulations. Do not edit by hand.
 
-**Proven: 613/804 (76.2%)** = 238 real runs + 375 simulated.
+**Proven: 618/804 (76.9%)** = 245 real runs + 373 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-03T14:23:36+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
-| SC | 308 | 66 | 139 | 0 | 48 | 13 | 40 | 2 |
+| SC | 308 | 73 | 137 | 0 | 43 | 13 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 238 | 375 | 0 | 64 | 19 | 103 | 5 |
+| **All** | 804 | 245 | 373 | 0 | 59 | 19 | 103 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -514,7 +514,7 @@ Generated 2026-12-03T14:23:36+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CMT | 60203 | Pending Committee Formation Revision | SIMULATED | QT260000000004524 |
 | CMT | 60204 | Pending Committee Formation Revision Approval | SIMULATED | QT260000000004524 |
 | CMT | 60205 | Pending Appoint Finalization Committee Secretary | RUN | QT260000000004539 |
-| CMT | 60206 | Pending Finalization Committee Formation | SIMULATED | QT260000000004524 |
+| CMT | 60206 | Pending Finalization Committee Formation | RUN | QT260000000004686 |
 | CMT | 60207 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | CMT | 60208 | Proceed Manual Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | CMT | 60209 | Proceed Manual Due To PTJ Code Changed | SIMULATED | QT260000000004524 |
@@ -529,11 +529,11 @@ Generated 2026-12-03T14:23:36+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | DAR | 63560 | Pending Desk Officer Assistant Update (Revision) | OPEN_NO_FLOW |  |
 | DAR | 63561 | Pending Desk Officer Assistant Update Approval (Revision) | OPEN_NO_FLOW |  |
 | DAR | 63562 | Desk Officer Assistant's update is cancelled. | CANNOT_NEVER_USED |  |
-| EC | 62050 | Pending Confirmation Evaluation Committee | OPEN_NO_FLOW |  |
-| EC | 62051 | Pending Document Compliance and Proposal Evaluation | OPEN_NO_FLOW |  |
-| EC | 62053 | Pending Proposal Evaluation Endorsement | OPEN_NO_FLOW |  |
-| EC | 62054 | Pending Proposal Evaluation Sign Off | OPEN_NO_FLOW |  |
-| EC | 62055 | Proposal Evaluation Completed | OPEN_NO_FLOW |  |
+| EC | 62050 | Pending Confirmation Evaluation Committee | RUN | QT260000000004699 |
+| EC | 62051 | Pending Document Compliance and Proposal Evaluation | RUN | QT260000000004699 |
+| EC | 62053 | Pending Proposal Evaluation Endorsement | RUN | QT260000000004699 |
+| EC | 62054 | Pending Proposal Evaluation Sign Off | RUN | QT260000000004699 |
+| EC | 62055 | Proposal Evaluation Completed | RUN | QT260000000004699 |
 | EC | 62058 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | OPEN_SYSTEM |  |
 | EC | 62059 | Pending Document Compliance and Proposal Evaluation (Revision) | OPEN_NO_FLOW |  |
 | EPV | 60350 | Pending Approval | OPEN_NO_FLOW |  |
@@ -676,7 +676,7 @@ Generated 2026-12-03T14:23:36+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QT | 60028 | Pending Specification Approval | SIMULATED | QT260000000004524 |
 | QT | 60029 | Pending Procurement Board Approval | SIMULATED | QT260000000004524 |
 | QT | 60030 | Pending BPK Approval | RUN | QT260000000004524 |
-| QT | 60031 | Pending Reschedule | SIMULATED | QT260000000004524 |
+| QT | 60031 | Pending Reschedule | RUN | QT260000000004704 |
 | QT | 60032 | Archived | SIMULATED | QT260000000004524 |
 | QT | 60033 | Pending Reform New Committee | SIMULATED | QT260000000004524 |
 | QT | 60034 | Pending Specification Committee Chairperson Sign Off | SIMULATED | QT260000000004524 |
