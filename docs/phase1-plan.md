@@ -92,6 +92,12 @@ Architecture decisions (Claude, within the approved plan):
   52010700 not started. Role check: compare `.data/SIT/ptj-staff.json` roles with PM_USER_ROLE.
 - BPK: SIT adds SC_QT_APPROVAL 335 "Government Procurement Division" at document submit (dialog "requires BPK
   approval"); the rule is not proven (not price/mode/tier/Open For). Test after the roles.
+- **2026-12-06 DONE: 282/282 staff have every Excel role** (EC 28/28, PB 35/35). 4704/4706/4707 waited 2 days for
+  BPK → 60031 Pending Reschedule (task "Revise QT Schedule"): `tests/tools/qt-reschedule.tool.spec.ts` moves the publish
+  date to tomorrow and submits → 60005, then `qt-to-recommendation-no-bpk --from QT-009`. 51120501 …4708 (no BPK),
+  52010600 …4709, 52010700 …4710. Spare QT260000000004711 (52010700) left at 60030. On a 1-Tier Tender QT-013 fails
+  (it looks for the Opening/Quotation Committee) only after EC + PB are appointed (SF 62201): expected, not a regression.
+  Next: BPK trigger test (user's option A).
 
 ## Handoff 2026-11-25 (moving to another PC) — continue from here
 **Proven so far: 347/804 active statuses (43%)** = 44 by real flows + 303 by simulation (CT 25, SM 33, FL 105, SC 130;

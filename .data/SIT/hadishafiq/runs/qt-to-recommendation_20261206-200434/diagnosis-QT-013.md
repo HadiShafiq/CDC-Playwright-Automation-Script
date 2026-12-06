@@ -1,0 +1,209 @@
+# Diagnosis QT-013 — Opening committee: compliance verification, endorse, sign off
+
+Run qt-to-recommendation_20261206-200434 · 2026-12-06T20:25:03+08:00
+
+## Error
+```
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('a, span').filter({ hasText: /^\s*Quotation Committee\s*$/ }).first()[22m
+
+```
+
+## Application messages
+- none
+
+## Page
+- URL: http://ngepsit.eperolehan.com.my/home
+- Title: HOME - ePerolehan
+
+```yaml
+- link "Skip to Content":
+  - /url: "#main-content"
+- banner:
+  - heading "ePerolehan" [level=1]:
+    - link "ePerolehan":
+      - /url: http://ngepsit.eperolehan.com.my/home?p_p_auth=GTQAqzXo&p_p_id=49&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_49_struts_action=%2Fmy_sites%2Fview&_49_groupId=10184&_49_privateLayout=false
+      - img "ePerolehan"
+  - emphasis: Portal last updated on 6 November 2026 04:54:51 PM
+  - navigation:
+    - menubar "Site Pages":
+      - menuitem "HOME"
+      - menuitem "ABOUT eP"
+      - menuitem "eP USERS"
+      - menuitem "VALUE ADDED SERVICES"
+      - menuitem "HELP AND REFERENCE"
+      - menuitem "DOWNLOADS"
+      - menuitem "QUICK LINKS"
+      - menuitem "SEARCH "
+- main:
+  - heading [level=1]
+  - list:
+    - link " Options":
+      - /url: javascript:;
+  - link:
+    - /url: "#"
+    - img
+  - link:
+    - /url: /faq-gst
+    - img
+  - link:
+    - /url: /eprocurement
+    - img
+  - link:
+    - /url: "#"
+    - img
+  - link:
+    - /url: /enablement-steps
+    - img
+  - link:
+    - /url: "#"
+    - img
+  - link:
+    - /url: http://ngepsit.eperolehan.com.my/documents/10184/100000001331897/OTP_+Write+Up+-+Bahasa+Melayu+V2.pdf/46129f88-0cbf-4a1e-a322-cff890d2b57e
+    - img
+  - link:
+    - /url: "#"
+    - img
+  - heading [level=1]
+  - list:
+    - link " Options":
+      - /url: javascript:;
+  - heading "Quick Links" [level=2]
+  - paragraph:
+    - link "Login To ePerolehan":
+      - /url: /web/epapp/dashboard
+  - paragraph:
+    - link "New Supplier Registration":
+      - /url: /online-registration
+  - paragraph:
+    - link "Contract Circulars Listing":
+      - /url: /circulars
+  - paragraph:
+    - link "Catalogue Listing":
+      - /url: /e-catalogue
+  - paragraph:
+    - link "Quotation / Tender Notice":
+      - /url: /quotation-tender-notice
+  - paragraph:
+    - link "Item Code Search":
+      - /url: /item-code-search
+  - paragraph:
+    - link "Company Profile / Market Research Access Application":
+      - /url: /company-profile-market-research
+  - paragraph:
+    - link "ePOL":
+      - /url: /epol
+  - paragraph:
+    - link "Cancel New Supplier Account Pre-registration":
+      - /url: /cancel-new-supplier-account-pre-registration
+  - paragraph:
+    - link "Replace Supplier Admin":
+      - /url: /replace-supplier-admin
+  - paragraph:
+    - link "CPTPP":
+      - /url: /cptpp
+  - paragraph:
+    - link "Disciplinary Action Committee":
+      - /url: https://www.mof.gov.my/portal/ms/bisnes/jktt
+  - paragraph:
+    - link "GPKI":
+      - /url: /documents/10184/100000001331897/OTP_Write+UP+-+Bahasa+Melayu.pdf
+  - text: Upcoming Events
+  - list:
+    - listitem:
+      - paragraph:
+        - text: "21"
+        - emphasis: March
+      - text: "2018"
+      - strong:
+        - link "Taklimat Pengaktifan Pembekal sempena HARI TERBUKA KEMENTERIAN KEWANGAN pada esok, 22 Mac 2018 di Putrajaya":
+          - /url: http://ngepsit.eperolehan.com.my/event?p_p_id=eventgallerydetail_WAR_NGePRevampMainPortletportlet&p_p_lifecycle=0&p_p_col_id=column-3&p_p_col_count=1&_eventgallerydetail_WAR_NGePRevampMainPortletportlet_jspPage=%2Fhtml%2Feventgallerydetail%2Fevent.jsp&_eventgallerydetail_WAR_NGePRevampMainPortletportlet_eventArticleId=100000000278293&_eventgallerydetail_WAR_NGePRevampMainPortletportlet_dateDayString=21&_eventgallerydetail_WAR_NGePRevampMainPortletportlet_dateMonthString=March&_eventgallerydetail_WAR_NGePRevampMainPortletportlet_eventLatestVersion=1.0&_eventgallerydetail_WAR_NGePRevampMainPortletportlet_eventType=list
+  - link "» More Events":
+    - /url: http://ngepsit.eperolehan.com.my/event?p_p_id=eventgallerydetail_WAR_NGePRevampMainPortletportlet&p_p_lifecycle=0&p_p_state=normal&p_p_col_id=column-3&p_p_col_count=1&_eventgallerydetail_WAR_NGePRevampMainPortletportlet_tabs1=Upcoming
+  - text: Previous Events Taklimat Dan Panduan Pendaftaran Syarikat 29 April 2015
+  - paragraph: Taklimat Dan Panduan Pendaftaran Syarikat pada 29 April 2016
+  - list:
+    - listitem:
+      - img
+      - strong: Seminar On Transformasi Perolehan Kerajaan
+      - text: 15 August 2015
+      - paragraph: Seminar On Transformasi Perolehan Kerajaan At Pulau Pinang
+  - list:
+    - listitem:
+      - img
+      - strong: Seminar Transformasi Perolehan Kerajaan
+      - text: 10 October 2015
+      - paragraph: Seminar Transformasi Perolehan Kerajaan di Kompleks Pentadbiran Kerajaan
+  - text: Jemputan Menghadiri Taklimat Persediaan Pembekal 01 December 2015
+  - paragraph: Jemputan Menghadiri Taklimat Persediaan Pembekal Bagi Pelaksanaan Perolehan Kerajaan Melalui Sistem ePerolehan Baharu
+  - text: 24 Hours Customer Service Helpdesk
+  - paragraph:
+    - strong: Supplier
+  - table:
+    - rowgroup:
+      - 'row ": +603 7787 1001"':
+        - cell:
+          - img
+        - cell ":"
+        - cell "+603 7787 1001"
+      - 'row ": bantuan@eperolehan.gov.my"':
+        - cell:
+          - img
+        - cell ":"
+        - cell "bantuan@eperolehan.gov.my":
+          - link "bantuan@eperolehan.gov.my":
+            - /url: mailto:bantuan@eperolehan.gov.my
+            - img
+  - paragraph:
+    - strong: Government
+  - table:
+    - rowgroup:
+      - 'row ": +603 7787 1001"':
+        - cell:
+          - img
+        - cell ":"
+        - cell "+603 7787 1001"
+      - 'row ": bantuanptj@eperolehan.gov.my"':
+        - cell:
+          - img
+        - cell ":"
+        - cell "bantuanptj@eperolehan.gov.my":
+          - link "bantuanptj@eperolehan.gov.my":
+            - /url: mailto:bantuanptj@eperolehan.gov.my
+            - img
+  - text: Supplier Registration Helpdesk Unit
+  - paragraph:
+    - strong: Supplier / Government
+  - table:
+    - rowgroup:
+      - 'row ": +603 8882 3166, +603 8882 4341, +603 8882 4339, +603 8882 3209, +603 8882 3082"':
+        - cell:
+          - img
+        - cell ":"
+        - cell "+603 8882 3166, +603 8882 4341, +603 8882 4339, +603 8882 3209, +603 8882 3082"
+      - 'row ": +603 8882 4337"':
+        - cell:
+          - img
+        - cell ":"
+        - cell "+603 8882 4337"
+      - 'row ": ups@treasury.gov.my"':
+        - cell:
+          - img
+        - cell ":"
+        - cell "ups@treasury.gov.my":
+          - link "ups@treasury.gov.my":
+            - /url: mailto:ups@treasury.gov.my
+            - img
+  - heading "Agency Links Agency Links" [level=1]
+  - list:
+    - link " Options":
+      - /url: javascript:;
+```
+
+## Form values (what the page would submit)
+```
+```
+
+## SIT database
+- QT QT260000000004709: 60011 Pending Supplier Finalization · open tasks: Update FC Selection → 520106000034; Update FC Selection → 520106000035; View Evaluation → 520106000032; Update FC Selection → ; Finalize FC Selection → 520106000033

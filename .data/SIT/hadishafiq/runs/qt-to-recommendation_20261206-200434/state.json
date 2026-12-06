@@ -1,0 +1,323 @@
+{
+  "flowRunId": "qt-to-recommendation_20261206-200434",
+  "flowId": "qt-to-recommendation",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-06T20:04:34+08:00",
+  "updatedAt": "2026-12-06T20:25:03+08:00",
+  "from": "QT-008",
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004709"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-008": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_200434",
+          "startedAt": "2026-12-06T20:04:41+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\08_QT-008\\2026-12-06_200434",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004709",
+            "statusId": 60030
+          },
+          "endedAt": "2026-12-06T20:05:08+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004709 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 800912129080 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)",
+      "checkpoint": "BPK_APPROVED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004709",
+        "expected": 60005,
+        "statusId": 60005,
+        "en": "Pending Document Approval for Publication",
+        "bm": "Menunggu Kelulusan Dokumen untuk Pengiklanan",
+        "at": "2026-12-06 20:05:03",
+        "ok": true,
+        "checkedAt": "2026-12-06T20:05:08+08:00"
+      }
+    },
+    "QT-009": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_200434",
+          "startedAt": "2026-12-06T20:05:10+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\09_QT-009\\2026-12-06_200434",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004709",
+            "statusId": 60005
+          },
+          "endedAt": "2026-12-06T20:05:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Publication notice for Quotation/Tender QT260000000004709 has successfully approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 520106000013: BPM task \"Approve Publication\" of QT260000000004709 is ASSIGNED to 520106000013 (SIT WFTASK)",
+      "checkpoint": "PUBLICATION_APPROVED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004709",
+        "expected": 60007,
+        "statusId": 60007,
+        "en": "Pending Notice Publishing",
+        "bm": "Menunggu Notis Pengiklanan",
+        "at": "2026-12-06 20:05:32",
+        "ok": true,
+        "checkedAt": "2026-12-06T20:05:41+08:00"
+      }
+    },
+    "QT-010": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_200434",
+          "startedAt": "2026-12-06T20:05:44+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\10_QT-010\\2026-12-06_200434",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004709",
+            "statusId": 60007
+          },
+          "endedAt": "2026-12-06T20:06:07+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "QT260000000004709 Publishing Started. Please wait a while for QT publishing."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "NOTICE_PUBLISHED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004709",
+        "expected": 60009,
+        "statusId": 60009,
+        "en": "Pending Proposal Preparation",
+        "bm": "Menunggu Penyediaan Cadangan",
+        "at": "2026-12-06 20:05:58",
+        "ok": true,
+        "checkedAt": "2026-12-06T20:06:07+08:00"
+      }
+    },
+    "QT-011": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_200434",
+          "startedAt": "2026-12-06T20:06:09+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\11_QT-011\\2026-12-06_200434",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004709",
+            "statusId": 60009
+          },
+          "endedAt": "2026-12-06T20:11:52+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "The file was uploaded successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal No. PN260000000008372 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "The file was uploaded successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal No. PN260000000008373 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "QT260000000004709 Closing Started. Please wait a while for QT closing."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_CLOSED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004709",
+        "expected": 60022,
+        "statusId": 60022,
+        "en": "Quotation / Tender Closed",
+        "bm": "Sebut Harga / Tender Ditutup",
+        "at": "2026-12-06 20:11:48",
+        "ok": true,
+        "checkedAt": "2026-12-06T20:11:52+08:00"
+      }
+    },
+    "QT-012": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_200434",
+          "startedAt": "2026-12-06T20:11:54+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\12_QT-012\\2026-12-06_200434",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004709",
+            "statusId": 60022
+          },
+          "endedAt": "2026-12-06T20:17:47+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004709 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004709 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "OC_FORMED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004709",
+        "expected": 60010,
+        "statusId": 60010,
+        "en": "Pending Proposal Evaluation",
+        "bm": "Menunggu Penilaian Cadangan",
+        "at": "2026-12-06 20:17:35",
+        "ok": true,
+        "checkedAt": "2026-12-06T20:17:47+08:00"
+      }
+    },
+    "QT-013": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-06_200434",
+          "startedAt": "2026-12-06T20:17:48+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\13_QT-013\\2026-12-06_200434",
+          "dbBefore": {
+            "kind": "QT:OC",
+            "docNo": "QT260000000004709",
+            "statusId": null
+          },
+          "endedAt": "2026-12-06T20:22:59+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000004709 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000004709 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Compliance is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Scores is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004709 is submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004709 is successfully endorsed."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004709 is successfully signed off."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004709 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Desk Officer recommendation for Quotation/Tender QT260000000004709 has been submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004709 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004709 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "QT260000000004709 - Procurement Board is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "QT260000000004709 - Procurement Board is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Meeting details and Authorized Authority for Quotation/Tender QT260000000004709 has been submitted successfully."
+            }
+          ],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-06_202403",
+          "startedAt": "2026-12-06T20:24:13+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\13_QT-013\\2026-12-06_202403",
+          "dbBefore": {
+            "kind": "QT:OC",
+            "docNo": "QT260000000004709",
+            "statusId": null
+          },
+          "selfHeal": "the SIT DB still shows QT260000000004709 at null , as before the attempt",
+          "endedAt": "2026-12-06T20:25:03+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

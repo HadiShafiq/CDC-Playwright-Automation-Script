@@ -1,0 +1,337 @@
+{
+  "flowRunId": "qt-to-recommendation_20261206-171333",
+  "flowId": "qt-to-recommendation",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-06T17:13:33+08:00",
+  "updatedAt": "2026-12-06T17:25:48+08:00",
+  "from": null,
+  "to": "QT-007",
+  "docs": {
+    "QT": "QT260000000004708"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-001": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_171333",
+          "startedAt": "2026-12-06T17:13:36+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\01_QT-001\\2026-12-06_171333",
+          "endedAt": "2026-12-06T17:14:02+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004708 has been successfully saved. Further action needs to be taken through Task List."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "QT": "QT260000000004708"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_DRAFT",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004708",
+        "expected": 60002,
+        "statusId": 60002,
+        "en": "Pending Quotation / Tender Submission",
+        "bm": "Menunggu Penyerahan Sebut Harga / Tender",
+        "at": "2026-12-06 17:13:57",
+        "ok": true,
+        "checkedAt": "2026-12-06T17:14:02+08:00"
+      }
+    },
+    "QT-002": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_171333",
+          "startedAt": "2026-12-06T17:14:04+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\02_QT-002\\2026-12-06_171333",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004708",
+            "statusId": 60002
+          },
+          "endedAt": "2026-12-06T17:15:08+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004708 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004708 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 511205010001: BPM task \"Submit Quotation Tender\" of QT260000000004708 is ASSIGNED to 511205010001 (SIT WFTASK)",
+      "checkpoint": "QT_SUBMITTED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004708",
+        "expected": 60024,
+        "statusId": 60024,
+        "en": "Pending Quotation / Tender Approval",
+        "bm": "Menunggu Kelulusan Sebut Harga / Tender",
+        "at": "2026-12-06 17:15:03",
+        "ok": true,
+        "checkedAt": "2026-12-06T17:15:08+08:00"
+      }
+    },
+    "QT-003": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_171333",
+          "startedAt": "2026-12-06T17:15:10+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\03_QT-003\\2026-12-06_171333",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004708",
+            "statusId": 60024
+          },
+          "endedAt": "2026-12-06T17:15:31+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004708 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 511205010003: BPM task \"Approve Committee\" of QT260000000004708 is ASSIGNED to 511205010003 (SIT WFTASK)",
+      "checkpoint": "QT_APPROVED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004708",
+        "expected": 60003,
+        "statusId": 60003,
+        "en": "Pending Specification Preparation",
+        "bm": "Menunggu Penyediaan Spesifikasi",
+        "at": "2026-12-06 17:15:26",
+        "ok": true,
+        "checkedAt": "2026-12-06T17:15:31+08:00"
+      }
+    },
+    "QT-004": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_171333",
+          "startedAt": "2026-12-06T17:15:33+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\04_QT-004\\2026-12-06_171333",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004708",
+            "statusId": 60003
+          },
+          "endedAt": "2026-12-06T17:18:29+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification Details for QT260000000004708 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Template Specification is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Scores is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Specification Details for QT260000000004708 is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "Error encountered processing your last request! Workflow exception. (ERR-BPM-10030)"
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Spec submit not confirmed: Error encountered processing your last request! Workflow exception. (ERR-BPM-10030)"
+        },
+        {
+          "runId": "2026-12-06_171933",
+          "startedAt": "2026-12-06T17:19:42+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\04_QT-004\\2026-12-06_171933",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004708",
+            "statusId": 60003
+          },
+          "selfHeal": "the SIT DB still shows QT260000000004708 at 60003 Pending Specification Preparation, as before the attempt",
+          "endedAt": "2026-12-06T17:21:14+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification Details for QT260000000004708 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Scores is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Specification Details for QT260000000004708 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Specification, Checklist and Scoring For QT260000000004708 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 511205010005: BPM task \"Finalize Scoring\" of QT260000000004708 is ASSIGNED to 511205010005 (SIT WFTASK)",
+      "checkpoint": "SPEC_PREPARED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004708",
+        "expected": 60025,
+        "statusId": 60025,
+        "en": "Pending Specification Endorsement",
+        "bm": "Menunggu Pengesahan Spesifikasi",
+        "at": "2026-12-06 17:21:05",
+        "ok": true,
+        "checkedAt": "2026-12-06T17:21:14+08:00"
+      }
+    },
+    "QT-005": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_171933",
+          "startedAt": "2026-12-06T17:21:16+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\05_QT-005\\2026-12-06_171933",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004708",
+            "statusId": 60025
+          },
+          "endedAt": "2026-12-06T17:22:07+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification, Checklist and Scoring For QT260000000004708 is successfully endorsed."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 511205010006 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)",
+      "checkpoint": "SPEC_ENDORSED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004708",
+        "expected": 60026,
+        "statusId": 60026,
+        "en": "Pending Specification Sign Off",
+        "bm": "Menunggu Perakuan Spesifikasi",
+        "at": "2026-12-06 17:22:03",
+        "ok": true,
+        "checkedAt": "2026-12-06T17:22:07+08:00"
+      }
+    },
+    "QT-006": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-06_171933",
+          "startedAt": "2026-12-06T17:22:08+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\06_QT-006\\2026-12-06_171933",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004708",
+            "statusId": 60026
+          },
+          "endedAt": "2026-12-06T17:22:42+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification, Checklist and Scoring For QT260000000004708 is successfully signed off."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 511205010004: BPM task \"SignOff Scoring\" of QT260000000004708 is ASSIGNED to 511205010004 (SIT WFTASK)",
+      "checkpoint": "SPEC_SIGNED_OFF",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004708",
+        "expected": 60004,
+        "statusId": 60004,
+        "en": "Pending Document Preparation",
+        "bm": "Menunggu Penyediaan Dokumen",
+        "at": "2026-12-06 17:22:37",
+        "ok": true,
+        "checkedAt": "2026-12-06T17:22:42+08:00"
+      }
+    },
+    "QT-007": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-06_171933",
+          "startedAt": "2026-12-06T17:22:44+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation\\07_QT-007\\2026-12-06_171933",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004708",
+            "statusId": 60004
+          },
+          "endedAt": "2026-12-06T17:25:48+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004708 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004708 is successfully submitted."
+            }
+          ],
+          "classification": "BUSINESS_ASSERTION (high): the step finished but the SIT database status is not the expected one",
+          "error": "Expected outcome not in the database for QT-007: QT260000000004708 is at 60005 Pending Document Approval for Publication, expected 60030 Pending BPK Approval (DOCS_PREPARED)"
+        }
+      ],
+      "outputs": {},
+      "login": "officer 511205010001: BPM task \"Prepare QT Schedule\" of QT260000000004708 is ASSIGNED to 511205010001 (SIT WFTASK)",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004708",
+        "expected": 60030,
+        "statusId": 60005,
+        "en": "Pending Document Approval for Publication",
+        "bm": "Menunggu Kelulusan Dokumen untuk Pengiklanan",
+        "at": "2026-12-06 17:23:37",
+        "ok": false,
+        "checkedAt": "2026-12-06T17:25:48+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}
