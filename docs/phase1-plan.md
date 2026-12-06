@@ -98,6 +98,13 @@ Architecture decisions (Claude, within the approved plan):
   52010600 …4709, 52010700 …4710. Spare QT260000000004711 (52010700) left at 60030. On a 1-Tier Tender QT-013 fails
   (it looks for the Opening/Quotation Committee) only after EC + PB are appointed (SF 62201): expected, not a regression.
   Next: BPK trigger test (user's option A).
+- **BPK trigger (2026-12-07, execution + SIT config):** SIT asks BPK approval (SC_QT_APPROVAL 335, 60030) when the QT
+  breaks a PM_CONFIG_RULE_VALUE rule: proposal validity < QTPVD (90 days); Open For Bumiputera when the value is above
+  BUMT (RM50,000.01–100,000); Open For All when the value is inside BUMT. Experiment: Quotation RM200,000 validity 90 —
+  Open For All QT260000000004712 → 60005 (no BPK), Bumiputera QT260000000004713 → 60030 (BPK). SIT-wide Tenders:
+  Bumiputera 137/139 BPK, validity < 90 210/218, All + 90 days 39/2330. Our "9-day validity" BPKs were a script bug
+  (the mask dropped the "0"); `docprep.ts setProposalValidity` now checks and retypes. Quotation prices are encrypted
+  (SC_QT_ENCRYPT_DATA), so the BUMT part is proven by our QTs and the experiment only.
 
 ## Handoff 2026-11-25 (moving to another PC) — continue from here
 **Proven so far: 347/804 active statuses (43%)** = 44 by real flows + 303 by simulation (CT 25, SM 33, FL 105, SC 130;

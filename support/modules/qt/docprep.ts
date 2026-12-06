@@ -57,6 +57,11 @@ async function setProposalValidity(page: Page, days: string) {
   const msgs = await pageMessages(page);
   const max = msgs.join(' ').match(/ERR-760044[^\d]*?(\d+)|(\d+)[^\d]*ERR-760044/);
   if (max) await enter(max[1] || max[2]); // capped by rule QTPVD: use the stated maximum
+  // the input mask sometimes drops a typed key ("90" saved as "9"): a validity under the QTPVD minimum (90 days) makes
+  // SIT require BPK approval (QT260000000004687-4690, 4702, 4709, 4711 on 2026-12-04..06), so check and retype once
+  else if ((await box.inputValue()).replace(/_/g, '').trim() !== days) await enter(days);
+  const got = (await box.inputValue()).replace(/_/g, '').trim();
+  if (!max && got !== days) throw new Error(`Proposal Validity is "${got}", expected ${days}`);
   return `validity ${(await box.inputValue()).replace(/_/g, '')} days`;
 }
 
