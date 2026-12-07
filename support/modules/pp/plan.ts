@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { sitQuery } from '../../core/sit-db';
-import { pageMessages, pfIdle, pfSelect, pressAndConfirm } from '../qt/pf';
+import { openTab, pageMessages, pfIdle, pfSelect, pressAndConfirm } from '../qt/pf';
 import { openTask } from '../qt/tasklist';
 
 /**
@@ -152,9 +152,11 @@ export async function createPlan(page: Page, baseURL: string, log: Log, o: { typ
  * A plan task from the Task List (Submit Plan / Verify Plan / Review Plan / Revise Plan): open it, fill an empty
  * remark, press the button (Submit, Verify, Approve, Reject, Revise …) and confirm. Logs the buttons offered.
  */
-export async function planTask(page: Page, baseURL: string, log: Log, planNo: string, button: string) {
+export async function planTask(page: Page, baseURL: string, log: Log, planNo: string, button: string, tab?: string) {
   await openTask(page, baseURL, planNo, log);
   await pfIdle(page);
+  // the remark box can sit on a side tab (e.g. QT "Specification Endorsement Status": ERR-100022 without it)
+  if (tab) { await openTab(page, tab); await pfIdle(page); }
   const buttons = await page.evaluate(() => [...new Set([...document.querySelectorAll('button')].filter((b) => (b as HTMLElement).offsetParent).map((b) => (b as HTMLElement).innerText.trim()).filter(Boolean))]);
   log(`${planNo} task buttons: ${buttons.join(' | ')}`);
   await page.evaluate((r) => document.querySelectorAll('textarea').forEach((t) => {
@@ -163,6 +165,6 @@ export async function planTask(page: Page, baseURL: string, log: Log, planNo: st
   }), `${button} (QA automation)`);
   const msgs = await pressAndConfirm(page, button, log);
   log(`${button}: ${msgs.join(' | ') || 'no message'}`);
-  if (!msgs.some((m) => /success|submitted|verified|approved|rejected|revis/i.test(m))) throw new Error(`Plan ${button} (${planNo}) not confirmed: ${msgs.join(' | ') || 'no message'}`);
+  if (!msgs.some((m) => /success|submitted|verified|approved|rejected|revis|endors|sign|cancel/i.test(m))) throw new Error(`Plan ${button} (${planNo}) not confirmed: ${msgs.join(' | ') || 'no message'}`);
   return msgs;
 }

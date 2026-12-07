@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-07T03:38:52+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 148 of our documents, 437 simulations. Do not edit by hand.
+Generated 2026-12-07T12:05:41+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 148 of our documents, 437 simulations. Do not edit by hand.
 
-**Proven: 634/804 (78.9%)** = 259 real runs + 375 simulated.
+**Proven: 638/804 (79.4%)** = 263 real runs + 375 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-07T03:38:52+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 73 | 139 | 0 | 42 | 12 | 40 | 2 |
+| SC | 308 | 77 | 139 | 0 | 38 | 12 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 259 | 375 | 0 | 44 | 18 | 103 | 5 |
+| **All** | 804 | 263 | 375 | 0 | 40 | 18 | 103 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -720,10 +720,10 @@ Generated 2026-12-07T03:38:52+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | RN | 60715 | Rejected due to Purchase in Default validity period is expired (60 days). | SIMULATED | RN260000000004918 |
 | RN | 62603 | Request Note Approved | SIMULATED | RN260000000004918 |
 | SE | 63550 | Pending Specification Preparation | OPEN_NO_FLOW |  |
-| SE | 63551 | Pending Specification Endorsement | OPEN_NO_FLOW |  |
-| SE | 63552 | Pending Specification Sign Off | OPEN_NO_FLOW |  |
-| SE | 63553 | Pending Specification Preparation (Revision) | OPEN_NO_FLOW |  |
-| SE | 63554 | Completed | OPEN_NO_FLOW |  |
+| SE | 63551 | Pending Specification Endorsement | RUN | QT260000000004712 |
+| SE | 63552 | Pending Specification Sign Off | RUN | QT260000000004712 |
+| SE | 63553 | Pending Specification Preparation (Revision) | RUN | QT260000000004712 |
+| SE | 63554 | Completed | RUN | QT260000000004712 |
 | SE | 63556 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | OPEN_SYSTEM |  |
 | SF | 62200 | Pending Confirmation Finalization Committee | RUN | QT260000000004539 |
 | SF | 62201 | Pending Supplier Finalization Decision | RUN | QT260000000004539 |

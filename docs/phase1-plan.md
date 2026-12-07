@@ -128,6 +128,28 @@ Architecture decisions (Claude, within the approved plan):
   `pickOne` moves the item + hidden _target option. Expenditure row: GL dialog Belanja 02 → B0221000.
   Plans: PP260000000000305, PE260000000000010 (25010101, approved), PP260000000000306, PE260000000000011 (42040101,
   cancelled). Not yet in registry/workflows (tool-driven); TODO register flows pp-plan / pe-plan.
+- **PD = Purchase In Default** (SC_PID, sc_workflow_status 'PD', 60800-60815; still used on SIT, last 2026-11-20).
+  Requisitioner (KAT-057 account, roles REQUISITIONER + DESK_OFFICER; our PTJ staff have no REQUISITIONER and no
+  Contract List / Catalogue contract tabs) → Catalogue Search → tab Ministry Contract → search Contract No → row
+  split-button **"Purchase in Default"** (menu: Add to Contract Request). Task screen /web/epapp/review-purchase-in-default
+  (title, justification e.g. "Cheaper price", method Simple Quote | Request Note, validity days, approver group +
+  approver). BPM: Start Purchase In Default → Submit Purchase (60800) → Verify PID (60801, group of 8 users) → Approve PID
+  (60802) → 60806 SQ creation / 60803 RN creation → 60804; approved PID makes an SQ (sc_quote.pid_id).
+  **Blocker:** the button is DISABLED on all our contracts (2301, 2315, 2328 — Quotation 185 and Direct Nego 187);
+  enabled on CT260000000002258 (another team's, Direct Nego As And When, supplier "…Delete 1"), so the enabling rule is
+  unknown (deleted/suspended supplier?). Tool: tests/tools/pid.tool.spec.ts (read-only catalogue + row menus).
+  **User 2026-12-07: skip PD.**
+- **SE (specification maintenance) 63551-63554 RUN** on QT260000000004712 (2026-12-07) → coverage **638/804**. Recipe
+  (QT after spec sign-off, e.g. 60005): SC secretary 810626015517 → /web/epapp/specification-maintenance → search QT →
+  pencil → Submit (63551, tasks "Endorse Scoring" ×3) → members 770614135921/…925 Endorsement → chair 711105085487
+  task "SignOff Scoring": Revise (63553; remark box is on tab "Specification Endorsement Status", else ERR-100022) →
+  secretary task "Revise Scoring" Submit (63551) → endorse ×2 → chair Sign Off (63554 Completed). The DO does not see
+  the QT in Specification Maintenance. Tools: tests/tools/qt-maint.tool.spec.ts (QA_URL, QA_QT, QA_OPEN, QA_OPTION,
+  QA_PRESS) + pp-plan QA_STEP=task (planTask, now with QA_TAB). **Open:** SE 63550 (creators are mostly DOs without SC
+  roles; maybe Quotation/Tender Maintenance → Update → Committee Appointment change → "re-endorse on reassignment").
+  **QC (cancel QT):** SIT QT260000000000185: DO 63450 → task "Approve Cancelation" → 63452 + QT 60015. NOT the Cancel
+  button of Quotation/Tender Maintenance → Update (that only discards the form; tried on QT4711, nothing changed).
+  QT260000000004711 is really at QT 60011 / SF 62201 (not BPK).
 
 ## Handoff 2026-11-25 (moving to another PC) — continue from here
 **Proven so far: 347/804 active statuses (43%)** = 44 by real flows + 303 by simulation (CT 25, SM 33, FL 105, SC 130;
