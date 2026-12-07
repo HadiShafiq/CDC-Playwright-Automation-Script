@@ -253,6 +253,9 @@ Architecture decisions (Claude, within the approved plan):
   PK 7 change — to confirm with the BA). **User 2026-12-07: simulate.** PCB 60250 / 60251 / 60253 SIMULATED on our
   QT260000000004735 (QA_SIM_FIRST=1: first PCB row of a document that never entered the workflow; support/core/
   simulate.ts) and restored at once in reverse order (QT4735 has no PCB rows again).
+- **NEXT (2026-12-07 night):** coverage **665/804** (290 run + 375 simulated, confirmed 2026-12-07 22:00). Earlier note: (recount
+  commit docs/status-proven.md + .data/SIT/status-proven.json). Only PD 13 left in scope — **wait for the user to say
+  whether to run PD**. QT260000000004735 (Tender, 60002, Open) is a spare draft.
 - **CN 45600 requirement (SIT 2026-12-07):** FL_ADJUSTMENT doc_type CN is written when the supplier's invoice is
   BELOW the ordered amount (CN260000000005208: ordered 2,476, invoiced 45, ADJUSTED_AMT 2,431; supplier pressprinting,
   PO7401 / CO6857). iGFMAS works again (PR 40110 → 40300 daily since 2026-11-27); our PR5075/5076 stay stuck at 40110.

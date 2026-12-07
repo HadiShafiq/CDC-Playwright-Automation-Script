@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-07T20:43:08+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 159 of our documents, 437 simulations. Do not edit by hand.
+Generated 2026-12-07T21:33:58+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 160 of our documents, 440 simulations. Do not edit by hand.
 
-**Proven: 662/804 (82.3%)** = 290 real runs + 372 simulated.
+**Proven: 665/804 (82.7%)** = 290 real runs + 375 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-07T20:43:08+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 43 | 96 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 101 | 137 | 0 | 18 | 12 | 40 | 0 |
+| SC | 308 | 101 | 140 | 0 | 15 | 12 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 290 | 372 | 0 | 18 | 18 | 103 | 3 |
+| **All** | 804 | 290 | 375 | 0 | 15 | 18 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -600,10 +600,10 @@ Generated 2026-12-07T20:43:08+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | OC | 62005 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | OC | 62007 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
 | OC | 62008 | Pending Compliance Verification (Revision) | SIMULATED | QT260000000004524 |
-| PCB | 60250 | Pending Procurement Board Approval | OPEN_NO_FLOW |  |
-| PCB | 60251 | Procurement Board Approval Approved | OPEN_NO_FLOW |  |
+| PCB | 60250 | Pending Procurement Board Approval | SIMULATED | QT260000000004735 |
+| PCB | 60251 | Procurement Board Approval Approved | SIMULATED | QT260000000004735 |
 | PCB | 60252 | Procurement Board Approval Rejected | CANNOT_NEVER_USED |  |
-| PCB | 60253 | Pending Procurement Board Revision | OPEN_NO_FLOW |  |
+| PCB | 60253 | Pending Procurement Board Revision | SIMULATED | QT260000000004735 |
 | PCB | 60254 | Pending Supplier Acceptance | CANNOT_NEVER_USED |  |
 | PCB | 60255 | Pending Procurement Board Revision Approval | CANNOT_NEVER_USED |  |
 | PCB | 60256 | Accepted | CANNOT_NEVER_USED |  |
