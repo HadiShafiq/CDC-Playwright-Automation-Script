@@ -144,7 +144,7 @@ function parsePairs(list, what) {
   return out;
 }
 const DOC_RE = (t) =>
-  t === 'DO' ? /^\d{5}[A-Z]\d{3}[A-Z]\d{7}$/ : t === 'AP' ? /^[A-Z]{2}-\d{8}-\d{4}$/ : t === 'AA' ? /^AP\d{15}$/ : t === 'PL' ? /^P[PE]\d{15}$/ : t === 'TC' ? /^(CQ|PQ|PM)\d{13,15}$/ : t === 'RC' ? /^RN[CE]\d{6}-\d{4}$/ : t === 'CN' ? /^(CN\d{12,15}|C\d{16})$/ : new RegExp(`^${t}\\d{12,15}$`);
+  t === 'DO' ? /^\d{5}[A-Z]\d{3}[A-Z]\d{7}$/ : t === 'IN' ? /^(IN\d{12,15}|\d{5}[A-Z]\d{3}[A-Z]\d{7})$/ : t === 'AP' ? /^[A-Z]{2}-\d{8}-\d{4}$/ : t === 'AA' ? /^AP\d{15}$/ : t === 'PL' ? /^P[PE]\d{15}$/ : t === 'TC' ? /^(CQ|PQ|PM)\d{13,15}$/ : t === 'RC' ? /^RN[CE]\d{6}-\d{4}$/ : t === 'CN' ? /^(CN\d{12,15}|C\d{16})$/ : new RegExp(`^${t}\\d{12,15}$`);
 function checkDocs(pairs) {
   for (const [k, v] of Object.entries(pairs)) {
     if (!DOC_TYPES.includes(k)) die(`Unknown document type ${k} (${DOC_TYPES.join(', ')})`);

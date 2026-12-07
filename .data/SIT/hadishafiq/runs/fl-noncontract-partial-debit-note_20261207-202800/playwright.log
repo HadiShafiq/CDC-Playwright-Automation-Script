@@ -1,0 +1,117 @@
+
+Running 10 tests using 1 worker
+
+[20:28:08] fl-noncontract-partial-debit-note/01_KAT-049: KAT-049 Supplier submits delivery (Pending Delivery List) — role Supplier, login: account of KAT-048
+[20:28:08] fl-noncontract-partial-debit-note/01_KAT-049: Test data corrected (support/katalon/data-overrides.json): Purchase_Number, dateValue, DeliveryQuantity, DeliveryAmount: Deliver against our services PO260000000007002 (acknowledged by KAT-048 2026-11-16, same supplier account); quantity 2 = OrderQuantity of KAT-028; amount RM1,500 ABOVE the ordered RM1,000 so the invoice creates a debit note for KAT-056 (as DN260000000002801: invoiced 4,000 against 1,500 ordered); default date 2026-10-09 is in the past, use today
+[20:28:08] fl-noncontract-partial-debit-note/01_KAT-049: Live dates: dateValue=2026-12-07
+[20:28:08] fl-noncontract-partial-debit-note/01_KAT-049: Flow inputs: DeliveryAmount=100, Purchase_Number=PO260000000007601
+[20:28:08] fl-noncontract-partial-debit-note/01_KAT-049: Flow login: the account of KAT-048
+[20:28:10] fl-noncontract-partial-debit-note/01_KAT-049: Closed the TERKINI announcement
+[20:28:13] fl-noncontract-partial-debit-note/01_KAT-049: Closed the TERKINI announcement
+[20:28:33] fl-noncontract-partial-debit-note/01_KAT-049: Purchase Order No = PO260000000007601
+[20:28:48] fl-noncontract-partial-debit-note/01_KAT-049: Message: Delivery Order DO-PO260000000007601 is successfully submitted for acknowledgment. View Delivery Order
+[20:28:48] fl-noncontract-partial-debit-note/01_KAT-049: ✅ Captured PO No: DO-PO260000000007601
+[20:28:48] fl-noncontract-partial-debit-note/01_KAT-049: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_Pending_Delivery.xlsx
+[20:28:48] fl-noncontract-partial-debit-note/01_KAT-049: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_Pending_Delivery.xlsx
+[20:28:49] fl-noncontract-partial-debit-note/01_KAT-049: Closed the TERKINI announcement
+[20:28:49] fl-noncontract-partial-debit-note/01_KAT-049: closeBrowser (the fixture closes the browser at the end of the test)
+[20:28:50] fl-noncontract-partial-debit-note/01_KAT-049: Signed out (SSO logout)
+  ✓   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 01 KAT-049 Supplier submits delivery (Pending Delivery List) @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/01_KAT-049 @KAT-049 (42.7s)
+[20:28:50] fl-noncontract-partial-debit-note/02_DO_LOOKUP: Gate DO_LOOKUP: found in the SIT database: DO 01309H005M2600507
+[20:28:50] fl-noncontract-partial-debit-note/02_DO_LOOKUP: Gate DO_LOOKUP done by SIT database (automatic lookup) at 2026-12-07T20:28:50+08:00 (DO=01309H005M2600507)
+  ✓   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 02 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/02_DO_LOOKUP @gate-DO_LOOKUP (815ms)
+[20:28:51] fl-noncontract-partial-debit-note/03_KAT-050: KAT-050 Receiving Officer acknowledges the Delivery Order (creates FRN) — role Receiving Officer, login: Katalon default account of the step
+[20:28:51] fl-noncontract-partial-debit-note/03_KAT-050: Test data corrected (support/katalon/data-overrides.json): Document_Number: Acknowledge our delivery: KAT-049 (2026-11-16) submitted DO-PO260000000007002 (services, RM1,500 against RM1,000 ordered, debit note chain), which is Delivery Order 01309H005M2600503 in this receiving officer's Group Task
+[20:28:51] fl-noncontract-partial-debit-note/03_KAT-050: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[20:28:51] fl-noncontract-partial-debit-note/03_KAT-050: Flow inputs: Document_Number=01309H005M2600507
+[20:28:54] fl-noncontract-partial-debit-note/03_KAT-050: Closed the TERKINI announcement
+[20:28:57] fl-noncontract-partial-debit-note/03_KAT-050: Closed the TERKINI announcement
+[20:29:14] fl-noncontract-partial-debit-note/03_KAT-050: Claimed group task 01309H005M2600507 (moved to My Task)
+[20:29:15] fl-noncontract-partial-debit-note/03_KAT-050: 01309H005M2600507 is already in My Task (no claim needed)
+[20:29:34] fl-noncontract-partial-debit-note/03_KAT-050: Message: Fulfilment Received Note for Products / Services FN260000000006201 is successfully submitted for approval.
+[20:29:34] fl-noncontract-partial-debit-note/03_KAT-050: ✅ Captured FN No: FN260000000006201
+[20:29:34] fl-noncontract-partial-debit-note/03_KAT-050: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_Fulfillment_Received_Note.xlsx
+[20:29:34] fl-noncontract-partial-debit-note/03_KAT-050: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_Fulfillment_Received_Note.xlsx
+[20:29:36] fl-noncontract-partial-debit-note/03_KAT-050: Closed the TERKINI announcement
+[20:29:36] fl-noncontract-partial-debit-note/03_KAT-050: closeBrowser (the fixture closes the browser at the end of the test)
+[20:29:36] fl-noncontract-partial-debit-note/03_KAT-050: DB status FN FN260000000006201: 43002 Pending Approval / Menunggu Kelulusan (expected 43002, OK)
+[20:29:37] fl-noncontract-partial-debit-note/03_KAT-050: Signed out (SSO logout)
+  ✓   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 03 KAT-050 Receiving Officer acknowledges the Delivery Order (creates FRN) @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/03_KAT-050 @KAT-050 (46.3s)
+[20:29:38] fl-noncontract-partial-debit-note/04_KAT-051: KAT-051 Acknowledge Officer approves the FRN — role Acknowledge Officer, login: officer 180220145443: BPM task "Approve FRN" of FN260000000006201 is ASSIGNED to 180220145443 (SIT WFTASK)
+[20:29:38] fl-noncontract-partial-debit-note/04_KAT-051: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our FRN FN260000000005402 (KAT-050 2026-11-16, DO 01309H005M2600503, services PO260000000007002, debit note chain); Task Status Search shows Approve FRN ASSIGNED to officer 180220145443
+[20:29:38] fl-noncontract-partial-debit-note/04_KAT-051: Using officer 180220145443 with the shared officer password (support/katalon/data-overrides.json)
+[20:29:38] fl-noncontract-partial-debit-note/04_KAT-051: Flow inputs: Document_Number=FN260000000006201
+[20:29:38] fl-noncontract-partial-debit-note/04_KAT-051: Flow login: officer 180220145443 (shared officer password)
+[20:29:40] fl-noncontract-partial-debit-note/04_KAT-051: Closed the TERKINI announcement
+[20:29:44] fl-noncontract-partial-debit-note/04_KAT-051: Closed the TERKINI announcement
+[20:30:00] fl-noncontract-partial-debit-note/04_KAT-051: FN260000000006201 is already in My Task (no claim needed)
+[20:30:00] fl-noncontract-partial-debit-note/04_KAT-051: FN260000000006201 is already in My Task (no claim needed)
+[20:30:09] fl-noncontract-partial-debit-note/04_KAT-051: Message: Fulfilment Received Note for Products / Services FN260000000006201 is acknowledged and has been sent for posting at iGFMAS.
+     Please click Alert/Notification to print the Fulfilment Received Note/Service and CoGSTR (if any).
+[20:30:09] fl-noncontract-partial-debit-note/04_KAT-051: ✅ Captured FN No: FN260000000006201
+[20:30:09] fl-noncontract-partial-debit-note/04_KAT-051: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Approve_Fulfillment_Received_Note.xlsx
+[20:30:09] fl-noncontract-partial-debit-note/04_KAT-051: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Approve_Fulfillment_Received_Note.xlsx
+[20:30:10] fl-noncontract-partial-debit-note/04_KAT-051: Closed the TERKINI announcement
+[20:30:10] fl-noncontract-partial-debit-note/04_KAT-051: closeBrowser (the fixture closes the browser at the end of the test)
+[20:30:11] fl-noncontract-partial-debit-note/04_KAT-051: DB status FN FN260000000006201: 43010 Approved / Diluluskan (expected 43010, OK)
+[20:30:12] fl-noncontract-partial-debit-note/04_KAT-051: Signed out (SSO logout)
+  ✓   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 04 KAT-051 Acknowledge Officer approves the FRN @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/04_KAT-051 @KAT-051 (35.1s)
+[20:30:13] fl-noncontract-partial-debit-note/05_KAT-052: KAT-052 Supplier submits Stop Delivery Instruction for the undelivered balance — role Supplier, login: account of KAT-048
+[20:30:13] fl-noncontract-partial-debit-note/05_KAT-052: Test data corrected (support/katalon/data-overrides.json): PO_Number: Stop the undelivered balance of our services PO260000000007002 (debit note chain 2026-11-16: 2 of the ordered units delivered at RM1,500, FRN FN260000000005402 approved) so the Create Invoice task is released, as it was for PO260000000007001 after SD260000000002401; the PO supplier AINHALIM is the Katalon default account
+[20:30:13] fl-noncontract-partial-debit-note/05_KAT-052: Flow inputs: PO_Number=PO260000000007601
+[20:30:13] fl-noncontract-partial-debit-note/05_KAT-052: Flow login: the account of KAT-048
+[20:30:15] fl-noncontract-partial-debit-note/05_KAT-052: Closed the TERKINI announcement
+[20:30:18] fl-noncontract-partial-debit-note/05_KAT-052: Closed the TERKINI announcement
+[20:30:51] fl-noncontract-partial-debit-note/05_KAT-052: Message: Stop Delivery Instruction SD260000000003201 is successfully submitted.
+[20:30:51] fl-noncontract-partial-debit-note/05_KAT-052: ✅ Captured SD No: SD260000000003201
+[20:30:51] fl-noncontract-partial-debit-note/05_KAT-052: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Stop_Delivery_Instruction.xlsx
+[20:30:51] fl-noncontract-partial-debit-note/05_KAT-052: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Stop_Delivery_Instruction.xlsx
+[20:30:53] fl-noncontract-partial-debit-note/05_KAT-052: Closed the TERKINI announcement
+[20:30:53] fl-noncontract-partial-debit-note/05_KAT-052: closeBrowser (the fixture closes the browser at the end of the test)
+[20:30:53] fl-noncontract-partial-debit-note/05_KAT-052: DB status SD SD260000000003201: 47005 Pending Approval / Menunggu Kelulusan (expected 47005, OK)
+[20:30:54] fl-noncontract-partial-debit-note/05_KAT-052: Signed out (SSO logout)
+  ✓   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 05 KAT-052 Supplier submits Stop Delivery Instruction for the undelivered balance @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/05_KAT-052 @KAT-052 (42.0s)
+[20:30:55] fl-noncontract-partial-debit-note/06_KAT-053: KAT-053 Approve Stop Delivery Instruction — role Approver, login: officer 690127065209: BPM task "Review SD" of SD260000000003201 is ASSIGNED to 690127065209 (SIT WFTASK)
+[20:30:55] fl-noncontract-partial-debit-note/06_KAT-053: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our Stop Delivery Instruction SD260000000002402 (KAT-052 2026-11-16 on services PO260000000007002, debit note chain); Review SD goes to officer 690127065209 (as SD260000000002401 this morning)
+[20:30:55] fl-noncontract-partial-debit-note/06_KAT-053: Using officer 690127065209 with the shared officer password (support/katalon/data-overrides.json)
+[20:30:55] fl-noncontract-partial-debit-note/06_KAT-053: Flow inputs: Document_Number=SD260000000003201
+[20:30:55] fl-noncontract-partial-debit-note/06_KAT-053: Flow login: officer 690127065209 (shared officer password)
+[20:30:58] fl-noncontract-partial-debit-note/06_KAT-053: Closed the TERKINI announcement
+[20:31:01] fl-noncontract-partial-debit-note/06_KAT-053: Closed the TERKINI announcement
+[20:31:15] fl-noncontract-partial-debit-note/06_KAT-053: SD260000000003201 is already in My Task (no claim needed)
+[20:31:16] fl-noncontract-partial-debit-note/06_KAT-053: SD260000000003201 is already in My Task (no claim needed)
+[20:31:27] fl-noncontract-partial-debit-note/06_KAT-053: Message: Stop Delivery Instruction SD260000000003201 is approved and has been sent to iGFMAS for acknowledgement.
+     Tax Invoice must be issued by Supplier within thirty (30) days after the Stop Delivery Instruction is approved by the Government and acknowledged at iGFMAS.
+[20:31:27] fl-noncontract-partial-debit-note/06_KAT-053: ✅ Captured SD No: SD260000000003201
+[20:31:27] fl-noncontract-partial-debit-note/06_KAT-053: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Approve_Stop_Delivery_Instruction.xlsx
+[20:31:27] fl-noncontract-partial-debit-note/06_KAT-053: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Approve_Stop_Delivery_Instruction.xlsx
+[20:31:28] fl-noncontract-partial-debit-note/06_KAT-053: Closed the TERKINI announcement
+[20:31:28] fl-noncontract-partial-debit-note/06_KAT-053: closeBrowser (the fixture closes the browser at the end of the test)
+[20:31:29] fl-noncontract-partial-debit-note/06_KAT-053: DB status SD SD260000000003201: 47800 Approved / Diluluskan (expected 47800, OK)
+[20:31:29] fl-noncontract-partial-debit-note/06_KAT-053: Signed out (SSO logout)
+  ✓   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 06 KAT-053 Approve Stop Delivery Instruction @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/06_KAT-053 @KAT-053 (35.6s)
+[20:31:30] fl-noncontract-partial-debit-note/07_KAT-054: KAT-054 Supplier creates the invoice — role Supplier, login: account of KAT-035 (nurulainmof) — self-heal: the open BPM task "Create Invoice" is assigned to nurulainmof, 880801029878, not to NURULAINMOF
+[20:31:30] fl-noncontract-partial-debit-note/07_KAT-054: Test data corrected (support/katalon/data-overrides.json): Document_Number: Invoice our services PO260000000007002 (debit note chain 2026-11-16: delivered RM1,500 against RM1,000 ordered, FRN FN260000000005402 approved, balance stopped by SD260000000002402); the invoice is raised by the PO supplier AINHALIM, the KAT-048 account; the invoice form showed RM1,500, so submitting it should create the debit note for KAT-056
+[20:31:30] fl-noncontract-partial-debit-note/07_KAT-054: Using the login of KAT-048 (support/katalon/data-overrides.json)
+[20:31:30] fl-noncontract-partial-debit-note/07_KAT-054: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[20:31:30] fl-noncontract-partial-debit-note/07_KAT-054: Flow inputs: Document_Number=PO260000000007601
+[20:31:30] fl-noncontract-partial-debit-note/07_KAT-054: Flow login: the account of KAT-035
+[20:31:34] fl-noncontract-partial-debit-note/07_KAT-054: Closed the TERKINI announcement
+[20:31:37] fl-noncontract-partial-debit-note/07_KAT-054: Closed the TERKINI announcement
+[20:31:53] fl-noncontract-partial-debit-note/07_KAT-054: Claimed group task PO260000000007601 (moved to My Task)
+[20:31:54] fl-noncontract-partial-debit-note/07_KAT-054: PO260000000007601 is already in My Task (no claim needed)
+[20:31:58] fl-noncontract-partial-debit-note/07_KAT-054: Purchase Order No = PO260000000007601
+[20:32:06] fl-noncontract-partial-debit-note/07_KAT-054: Message: Invoice IN-PO260000000007601 is successfully submitted.
+[20:32:06] fl-noncontract-partial-debit-note/07_KAT-054: ✅ Captured PO No: PO260000000007601
+[20:32:06] fl-noncontract-partial-debit-note/07_KAT-054: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Create_Invoice_Supplier.xlsx
+[20:32:06] fl-noncontract-partial-debit-note/07_KAT-054: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Create_Invoice_Supplier.xlsx
+[20:32:07] fl-noncontract-partial-debit-note/07_KAT-054: Closed the TERKINI announcement
+[20:32:07] fl-noncontract-partial-debit-note/07_KAT-054: closeBrowser (the fixture closes the browser at the end of the test)
+[20:32:07] fl-noncontract-partial-debit-note/07_KAT-054: Signed out (SSO logout)
+  ✓   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 07 KAT-054 Supplier creates the invoice @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/07_KAT-054 @KAT-054 (38.1s)
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 08 GATE DN_LOOKUP Debit Note created by SIT for an invoice above the order @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/08_DN_LOOKUP @gate-DN_LOOKUP
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 09 KAT-056 Approve Debit Note @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/09_KAT-056 @KAT-056
+  -  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-partial-debit-note [EN] Non-contract, partial delivery above the order: stop delivery, invoice, debit note approval › 10 KAT-055 Payment match (non-contract) @flow-fl-noncontract-partial-debit-note @module-fl @lang-en @FLOW @fl-noncontract-partial-debit-note/10_KAT-055 @KAT-055
+
+  3 skipped
+  7 passed (4.1m)

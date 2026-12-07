@@ -236,6 +236,25 @@ Architecture decisions (Claude, within the approved plan):
   QA_SPEC_ITEM=Product QA_SPEC_PICK=1 QA_SPEC_SAVE=1.
 - **Left after BSA 63500 + SE 63550: 18 of 678** = PD 13 (skipped by the user), PCB 3, CN 2.
   Coverage tool 2026-12-07 20:00: **660/804** (287 run + 373 simulated).
+- **PCB 60250/60251/60253 = retired feature (2026-12-07):** the 37 SIT QTs with approval category 340 "Procurement Board"
+  all have **SC_QT.QT_TYPE = 'R' (Restricted tender)** and IS_BPK_FINALIZATION_REQ=1 (our QTs: 'O'); the path was QT
+  60026 → 60028 → 60004 → DO submit → 60029 + PCB 60250 (categories 340/335/336 added by the system) → 60251 → BPK.
+  SIT has 266 'R' QTs, the last on 2022-09-06 (= the last PCB); the create form now shows Quotation / Tender Type as a
+  fixed "Open" (qtTypeTxt). → out of scope like the never-used statuses: **scope 675, left 15** (PD 13 skipped, CN 2).
+- **CN 45600 requirement (SIT 2026-12-07):** FL_ADJUSTMENT doc_type CN is written when the supplier's invoice is
+  BELOW the ordered amount (CN260000000005208: ordered 2,476, invoiced 45, ADJUSTED_AMT 2,431; supplier pressprinting,
+  PO7401 / CO6857). iGFMAS works again (PR 40110 → 40300 daily since 2026-11-27); our PR5075/5076 stay stuck at 40110.
+  Plan: fresh services chain dp-add-to-cart (RN260000000005103, 2026-12-07 20:15) → PO → KAT-048 →
+  fl-noncontract-partial-debit-note with `--var KAT-049.DeliveryAmount=<below the order>` → stop delivery → invoice →
+  CN 45600. **45900 Cancelled** = the invoice is cancelled (SIT CN260000000004406: IN 44900 by the officer 2026-10-15
+  15:15:48 → CN 45900 15:15:50, PO back to 41100/41400) → Fulfilment Maintenance invoice cancel (FL-113/FL-114).
+- **CN 45600 + 45900 RUN** (2026-12-07 20:32 / 20:34): dp-add-to-cart RN260000000005103 → PR260000000005459 → iGFMAS
+  in 1 min → PO260000000007601 (supplier nurulainmof = KAT-035 account) → fl-noncontract --from KAT-048 --to KAT-048 →
+  fl-noncontract-partial-debit-note `--var KAT-049.DeliveryAmount=100 --to KAT-054` (DO 01309H005M2600507, FN…6201,
+  SD260000000003201, invoice 01309H005M2600434 1,000 → 100) = **CN260000000005401 45600** → fl-noncontract-inv-maint
+  `--from FL-113 --to FL-114 --input IN=01309H005M2600434 --officer FL-113=account:KAT-035` = IN 44900 + **CN 45900**.
+  CLI: `--input IN=` now accepts the DO-style invoice number. **Left: PD 13 only (skipped by the user)** if PCB is
+  accepted as retired. Coverage tool 2026-12-07 20:45: **662/804** (290 run + 372 simulated).
 - **DAR 63557-63561 RUN** on QT260000000004712 (2026-12-07; made a BSV QT: Publication Approver Revise → 60006 → DO
   880229035077 `reviseWithBriefing` → 60005 → Approve → Publish → 60008).
   **Requirement found:** request type 1527 "Desk Officer Assistant Appointment Request" must go **together with a

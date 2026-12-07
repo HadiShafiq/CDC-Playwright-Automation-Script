@@ -1,0 +1,32 @@
+
+Running 13 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 01 KAT-046 Submit Purchase Request from an approved Request Note @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/01_KAT-046 @KAT-046
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 02 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/02_KAT-047 @KAT-047
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 03 GATE PO_LOOKUP Purchase Order number after iGFMAS verification @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/03_PO_LOOKUP @gate-PO_LOOKUP
+  -   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 04 KAT-048 Supplier acknowledges the Purchase Order @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/04_KAT-048 @KAT-048
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 05 KAT-049 Supplier submits delivery (Pending Delivery List) @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/05_KAT-049 @KAT-049
+  -   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 06 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/06_DO_LOOKUP @gate-DO_LOOKUP
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 07 KAT-050 Receiving Officer acknowledges the Delivery Order (creates FRN) @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/07_KAT-050 @KAT-050
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 08 KAT-051 Acknowledge Officer approves the FRN @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/08_KAT-051 @KAT-051
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 09 KAT-054 Supplier creates the invoice @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/09_KAT-054 @KAT-054
+  -  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 10 FL-111 Supplier updates the invoice (Fulfilment Maintenance) @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/10_FL-111 @FL-111
+  -  11 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 11 FL-112 FL Approver approves the invoice modification @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/11_FL-112 @FL-112
+[20:34:12] fl-noncontract-inv-maint/12_FL-113: FL-113 Supplier cancels the invoice — role Supplier, login: account of KAT-035 (given for this run)
+[20:34:12] fl-noncontract-inv-maint/12_FL-113: FL-113: login nurulainmof (account of KAT-035)
+[20:34:14] fl-noncontract-inv-maint/12_FL-113: FL-113: Logged in as nurulainmof
+[20:34:20] fl-noncontract-inv-maint/12_FL-113: FL-113: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[20:34:29] fl-noncontract-inv-maint/12_FL-113: Closed the TERKINI announcement
+[20:34:30] fl-noncontract-inv-maint/12_FL-113: DB status IN 01309H005M2600434: 44010 Pending Cancellation Approval / Menunggu Kelulusan Pembatalan (expected 44010, OK)
+[20:34:31] fl-noncontract-inv-maint/12_FL-113: Signed out (SSO logout)
+  ✓  12 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 12 FL-113 Supplier cancels the invoice @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/12_FL-113 @FL-113 (19.6s)
+[20:34:32] fl-noncontract-inv-maint/13_FL-114: FL-114 FL Approver approves the invoice cancellation — role FL Approver, login: officer 690127065209: BPM task "Review Cancel Invoice" of 01309H005M2600434 is ASSIGNED to 690127065209 (SIT WFTASK)
+[20:34:32] fl-noncontract-inv-maint/13_FL-114: FL-114: login 690127065209 (BPM assignee)
+[20:34:45] fl-noncontract-inv-maint/13_FL-114: FL-114: Logged in as 690127065209
+[20:34:50] fl-noncontract-inv-maint/13_FL-114: FL-114: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[20:34:55] fl-noncontract-inv-maint/13_FL-114: DB status IN 01309H005M2600434: 44900 Cancelled / Dibatalkan (expected 44900, OK)
+[20:34:56] fl-noncontract-inv-maint/13_FL-114: Signed out (SSO logout)
+  ✓  13 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract-inv-maint [EN] Non-contract: invoice update and cancel (Fulfilment Maintenance) › 13 FL-114 FL Approver approves the invoice cancellation @flow-fl-noncontract-inv-maint @module-fl @lang-en @FLOW @fl-noncontract-inv-maint/13_FL-114 @FL-114 (25.4s)
+
+  11 skipped
+  2 passed (55.0s)

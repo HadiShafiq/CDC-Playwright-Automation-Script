@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-07T19:50:57+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 149 of our documents, 437 simulations. Do not edit by hand.
+Generated 2026-12-07T20:43:08+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 159 of our documents, 437 simulations. Do not edit by hand.
 
-**Proven: 660/804 (82.1%)** = 287 real runs + 373 simulated.
+**Proven: 662/804 (82.3%)** = 290 real runs + 372 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 10 | 6 | 0 | 0 | 1 | 11 | 0 |
 | CT | 210 | 113 | 91 | 0 | 0 | 0 | 6 | 0 |
-| FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
+| FL | 165 | 43 | 96 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
 | SC | 308 | 101 | 137 | 0 | 18 | 12 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 287 | 373 | 0 | 20 | 18 | 103 | 3 |
+| **All** | 804 | 290 | 372 | 0 | 18 | 18 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -287,8 +287,8 @@ Generated 2026-12-07T19:50:57+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | A59 | 49000 | Pending AP59 Decision | OPEN_SYSTEM |  |
 | A59 | 49010 | Normal Payment | CANNOT_NEVER_USED |  |
 | A59 | 49020 | Payment Via AP59 | OPEN_SYSTEM |  |
-| CN | 45600 | Generated | OPEN_NO_FLOW |  |
-| CN | 45900 | Cancelled | OPEN_NO_FLOW |  |
+| CN | 45600 | Generated | RUN | CN260000000005401 |
+| CN | 45900 | Cancelled | RUN | CN260000000005401 |
 | CN | 45910 | Cancelled by Year End Process | OPEN_SYSTEM |  |
 | CO | 41441 | Carry Forward | SIMULATED | CO260000000006653 |
 | CO | 41500 | Pending Supplier Acknowledgement | RUN | CO260000000006664 |
@@ -335,7 +335,7 @@ Generated 2026-12-07T19:50:57+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | DN | 45300 | Approved | RUN | DN260000000004802 |
 | DN | 45400 | Cancelled | SIMULATED | DN260000000004802 |
 | DN | 45410 | Cancelled by Year End Process | SIMULATED | DN260000000004802 |
-| DO | 42000 | Pending Acknowledgement | RUN | 01309H005M2600504 |
+| DO | 42000 | Pending Acknowledgement | RUN | 01309H005M2600507 |
 | DO | 42005 | Acknowledged | RUN | 01400K003S2600004 |
 | DO | 42010 | Pending Modification Approval | RUN | 60000730212600002 |
 | DO | 42015 | Pending Cancellation Approval | RUN | 60000730212600002 |
@@ -363,12 +363,12 @@ Generated 2026-12-07T19:50:57+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FN | 43912 | Cancelled Due To Ministry Restructuring | SIMULATED | FN260000000005812 |
 | IN | 44000 | Pending Invoice Creation | SIMULATED | 01400K003S2600003 |
 | IN | 44005 | Submitted | RUN | 01400K003S2600003 |
-| IN | 44010 | Pending Cancellation Approval | RUN | 01400K003S2600003 |
+| IN | 44010 | Pending Cancellation Approval | RUN | 01309H005M2600434 |
 | IN | 44015 | Pending Modification Approval | RUN | 01400K003S2600003 |
 | IN | 44017 | Pending Revision (Invoice Cancellation) | SIMULATED | 01400K003S2600003 |
 | IN | 44100 | Awaiting iGFMAS Response | SIMULATED | 01400K003S2600003 |
 | IN | 44130 | Pending Cancellation Submission | SIMULATED | 01400K003S2600003 |
-| IN | 44900 | Cancelled | RUN | 01400K003S2600003 |
+| IN | 44900 | Cancelled | RUN | 01309H005M2600434 |
 | IN | 44910 | Closed Due To AP59 | SIMULATED | 01400K003S2600003 |
 | IN | 44911 | Cancelled by Year End Process | SIMULATED | 01400K003S2600003 |
 | PA | 46000 | Pending Payment Match | SIMULATED | PA260000000006421 |
@@ -380,14 +380,14 @@ Generated 2026-12-07T19:50:57+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | PA | 46900 | Cancelled | SIMULATED | PA260000000006414 |
 | PA | 46910 | Cancelled by Year End Process | SIMULATED | PA260000000006414 |
 | PA | 46913 | Closed with manual payment at iGFMAS | SIMULATED | PA260000000006414 |
-| PO | 41000 | Pending Supplier Acknowledgement | RUN | PO260000000007216 |
+| PO | 41000 | Pending Supplier Acknowledgement | RUN | PO260000000007601 |
 | PO | 41002 | Pending Rejection Acknowledgement | SIMULATED | PO260000000007218 |
 | PO | 41005 | Pending Fulfilment | RUN | PO260000000007217 |
-| PO | 41010 | Pending Partial Fulfilment | RUN | PO260000000007216 |
-| PO | 41015 | Pending Invoice | RUN | PO260000000007216 |
+| PO | 41010 | Pending Partial Fulfilment | RUN | PO260000000007601 |
+| PO | 41015 | Pending Invoice | RUN | PO260000000007601 |
 | PO | 41017 | Pending Revision (Invoice Cancellation) | SIMULATED | PO260000000007218 |
 | PO | 41020 | Pending Debit Note Approval | SIMULATED | PO260000000007218 |
-| PO | 41025 | Pending Payment Match | RUN | PO260000000007216 |
+| PO | 41025 | Pending Payment Match | RUN | PO260000000007601 |
 | PO | 41026 | Pending Payment Instruction Query from iGFMAS | RUN | PO260000000007216 |
 | PO | 41027 | Pending Payment Instruction Query Verification | SIMULATED | PO260000000007218 |
 | PO | 41030 | Pending Payment | RUN | PO260000000007216 |
@@ -435,7 +435,7 @@ Generated 2026-12-07T19:50:57+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | RS | 49221 | Closed Due To AP59 | OPEN_SYSTEM |  |
 | SD | 47000 | Pending Submission | SIMULATED | SD260000000002802 |
 | SD | 47005 | Pending Approval | RUN | SD260000000002802 |
-| SD | 47100 | Awaiting iGFMAS Response | SIMULATED | SD260000000002802 |
+| SD | 47100 | Awaiting iGFMAS Response | RUN | SD260000000003201 |
 | SD | 47800 | Approved | RUN | SD260000000002802 |
 | SD | 47810 | Rejected | SIMULATED | SD260000000002802 |
 | SD | 47900 | Cancelled | SIMULATED | SD260000000002802 |
@@ -552,11 +552,11 @@ Generated 2026-12-07T19:50:57+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FEC | 62155 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | FEC | 62157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
 | FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | SIMULATED | QT260000000004524 |
-| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004275 |
+| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004240 |
 | LA | 62501 | Pending Letter Of Acceptance Approval | SIMULATED | LA260000000004238 |
 | LA | 62502 | Pending Letter of Acceptance Revision | SIMULATED | LA260000000004238 |
 | LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
-| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
+| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004227 |
 | LA | 62506 | Letter of Acceptance Completed | RUN | LA260000000004226 |
 | LA | 62507 | Letter of Acceptance Rejected | SIMULATED | LA260000000004238 |
 | LA | 62508 | Pending Letter of Acceptance Revision Approval | SIMULATED | LA260000000004238 |
@@ -758,7 +758,7 @@ Generated 2026-12-07T19:50:57+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | SIMULATED | SQ260000000002371 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |

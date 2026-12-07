@@ -1,0 +1,31 @@
+
+Running 10 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 01 KAT-046 Submit Purchase Request from an approved Request Note @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/01_KAT-046 @KAT-046
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 02 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/02_KAT-047 @KAT-047
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 03 GATE PO_LOOKUP Purchase Order number after iGFMAS verification @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/03_PO_LOOKUP @gate-PO_LOOKUP
+[20:26:13] fl-noncontract/04_KAT-048: KAT-048 Supplier acknowledges the Purchase Order — role Supplier, login: account of KAT-035 (nurulainmof) — self-heal: the open BPM task "Acknowledge PO" is assigned to nurulainmof, 880801029878, not to NURULAINMOF
+[20:26:13] fl-noncontract/04_KAT-048: Test data corrected (support/katalon/data-overrides.json): Document_Number: PO260000000007002 was created from our services PR260000000004860 (debit note chain 2026-11-16, RN260000000004722, supplier AINHALIM ENTERPRISE = this test account); PO number from the user (DBeaver). Earlier today: PO260000000007001 from PR260000000004859
+[20:26:13] fl-noncontract/04_KAT-048: Flow inputs: Document_Number=PO260000000007601
+[20:26:13] fl-noncontract/04_KAT-048: Flow login: the account of KAT-035
+[20:26:16] fl-noncontract/04_KAT-048: Closed the TERKINI announcement
+[20:26:20] fl-noncontract/04_KAT-048: Closed the TERKINI announcement
+[20:26:59] fl-noncontract/04_KAT-048: Claimed group task PO260000000007601 (moved to My Task)
+[20:26:59] fl-noncontract/04_KAT-048: PO260000000007601 is already in My Task (no claim needed)
+[20:27:09] fl-noncontract/04_KAT-048: Message: Purchase Order PO260000000007601 is acknowledged.
+[20:27:09] fl-noncontract/04_KAT-048: ✅ Captured PO No: PO260000000007601
+[20:27:09] fl-noncontract/04_KAT-048: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/ACKNOWLEDGE_PURCHASE_REQUEST_2026.xlsx
+[20:27:09] fl-noncontract/04_KAT-048: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/ACKNOWLEDGE_PURCHASE_REQUEST_2026.xlsx
+[20:27:10] fl-noncontract/04_KAT-048: Closed the TERKINI announcement
+[20:27:10] fl-noncontract/04_KAT-048: closeBrowser (the fixture closes the browser at the end of the test)
+[20:27:10] fl-noncontract/04_KAT-048: Signed out (SSO logout)
+  ✓   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 04 KAT-048 Supplier acknowledges the Purchase Order @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/04_KAT-048 @KAT-048 (58.1s)
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 05 KAT-049 Supplier submits delivery (Pending Delivery List) @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/05_KAT-049 @KAT-049
+  -   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 06 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/06_DO_LOOKUP @gate-DO_LOOKUP
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 07 KAT-050 Receiving Officer acknowledges the Delivery Order (creates FRN) @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/07_KAT-050 @KAT-050
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 08 KAT-051 Acknowledge Officer approves the FRN @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/08_KAT-051 @KAT-051
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 09 KAT-054 Supplier creates the invoice @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/09_KAT-054 @KAT-054
+  -  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 10 KAT-055 Payment match (non-contract) @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/10_KAT-055 @KAT-055
+
+  9 skipped
+  1 passed (1.1m)

@@ -1,0 +1,81 @@
+
+Running 5 tests using 1 worker
+
+[20:15:22] dp-add-to-cart/01_KAT-028: KAT-028 Add to Cart (Services) and submit Request Note — role Requisitioner, login: Katalon default account of the step
+[20:15:22] dp-add-to-cart/01_KAT-028: Flow inputs: (none)
+[20:15:24] dp-add-to-cart/01_KAT-028: Closed the TERKINI announcement
+[20:15:27] dp-add-to-cart/01_KAT-028: Closed the TERKINI announcement
+[20:16:55] dp-add-to-cart/01_KAT-028: Message: Request Note RN260000000005103 is successfully submitted.
+[20:16:55] dp-add-to-cart/01_KAT-028: ✅ Captured RN No: RN260000000005103
+[20:16:55] dp-add-to-cart/01_KAT-028: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[20:16:55] dp-add-to-cart/01_KAT-028: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[20:16:57] dp-add-to-cart/01_KAT-028: Closed the TERKINI announcement
+[20:16:57] dp-add-to-cart/01_KAT-028: closeBrowser (the fixture closes the browser at the end of the test)
+[20:16:57] dp-add-to-cart/01_KAT-028: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/01_KAT-028 @KAT-028 (1.6m)
+[20:16:58] dp-add-to-cart/02_KAT-032: KAT-032 Approve Request Note (Compare / Add to Cart) — role Approver, login: officer 690127065209: BPM task "Review Direct Purchase" of RN260000000005103 is ASSIGNED to 690127065209 (SIT WFTASK)
+[20:16:58] dp-add-to-cart/02_KAT-032: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our services RN260000000004722 (KAT-028 2026-11-16, AINHALIM ENTERPRISE services item 701216070000000000, for the debit note chain); Review Direct Purchase ASSIGNED to officer 690127065209. Earlier today it approved RN260000000004719
+[20:16:58] dp-add-to-cart/02_KAT-032: Using officer 690127065209 with the shared officer password (support/katalon/data-overrides.json)
+[20:16:58] dp-add-to-cart/02_KAT-032: Flow inputs: Document_Number=RN260000000005103
+[20:16:58] dp-add-to-cart/02_KAT-032: Flow login: officer 690127065209 (shared officer password)
+[20:17:00] dp-add-to-cart/02_KAT-032: Closed the TERKINI announcement
+[20:17:03] dp-add-to-cart/02_KAT-032: Closed the TERKINI announcement
+[20:17:18] dp-add-to-cart/02_KAT-032: RN260000000005103 is already in My Task (no claim needed)
+[20:17:40] dp-add-to-cart/02_KAT-032: Message: Request Note RN260000000005103 is approved.
+[20:17:40] dp-add-to-cart/02_KAT-032: ✅ Captured RN No: RN260000000005103
+[20:17:40] dp-add-to-cart/02_KAT-032: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[20:17:40] dp-add-to-cart/02_KAT-032: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[20:17:44] dp-add-to-cart/02_KAT-032: Closed the TERKINI announcement
+[20:17:45] dp-add-to-cart/02_KAT-032: closeBrowser (the fixture closes the browser at the end of the test)
+[20:17:45] dp-add-to-cart/02_KAT-032: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 02 KAT-032 Approve Request Note (Compare / Add to Cart) @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/02_KAT-032 @KAT-032 (48.3s)
+[20:17:46] dp-add-to-cart/03_KAT-046: No open BPM task for RN260000000005103 yet: waiting up to 10 min
+[20:22:45] dp-add-to-cart/03_KAT-046: KAT-046 Submit Purchase Request from an approved Request Note — role Requisitioner (PR officer), login: officer 710527085562: BPM task "Submit PR" of RN260000000005103 is ASSIGNED to 710527085562 (SIT WFTASK)
+[20:22:45] dp-add-to-cart/03_KAT-046: Test data corrected (support/katalon/data-overrides.json): Document_Number: Submit the PR of our approved services RN260000000004722 (KAT-028 2026-11-16, debit note chain, supplier AINHALIM ENTERPRISE); Submit PR ASSIGNED to officer 710527085562. Earlier today it submitted PR260000000004859 from RN260000000004719
+[20:22:45] dp-add-to-cart/03_KAT-046: Using officer 710527085562 with the shared officer password (support/katalon/data-overrides.json)
+[20:22:45] dp-add-to-cart/03_KAT-046: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[20:22:45] dp-add-to-cart/03_KAT-046: Flow inputs: Document_Number=RN260000000005103
+[20:22:45] dp-add-to-cart/03_KAT-046: Flow login: officer 710527085562 (shared officer password)
+[20:22:49] dp-add-to-cart/03_KAT-046: Closed the TERKINI announcement
+[20:22:55] dp-add-to-cart/03_KAT-046: Closed the TERKINI announcement
+[20:23:18] dp-add-to-cart/03_KAT-046: RN260000000005103 is already in My Task (no claim needed)
+[20:23:18] dp-add-to-cart/03_KAT-046: RN260000000005103 is already in My Task (no claim needed)
+[20:23:29] dp-add-to-cart/03_KAT-046: Fill Ordered Quantity row #1
+[20:23:34] dp-add-to-cart/03_KAT-046: Tick row #1
+[20:23:51] dp-add-to-cart/03_KAT-046: Final Description Search = B0
+[20:24:10] dp-add-to-cart/03_KAT-046: Message: Purchase Request PR260000000005459 is successfully submitted.
+[20:24:10] dp-add-to-cart/03_KAT-046: ✅ Captured PR No: PR260000000005459
+[20:24:10] dp-add-to-cart/03_KAT-046: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_PURCHASE_REQUEST_2026.xlsx
+[20:24:10] dp-add-to-cart/03_KAT-046: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_PURCHASE_REQUEST_2026.xlsx
+[20:24:11] dp-add-to-cart/03_KAT-046: Closed the TERKINI announcement
+[20:24:11] dp-add-to-cart/03_KAT-046: closeBrowser (the fixture closes the browser at the end of the test)
+[20:24:12] dp-add-to-cart/03_KAT-046: DB status PR PR260000000005459: 40010 Pending Approval / Menunggu Kelulusan (expected 40010, OK)
+[20:24:12] dp-add-to-cart/03_KAT-046: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 03 KAT-046 Submit Purchase Request from an approved Request Note @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/03_KAT-046 @KAT-046 (6.4m)
+[20:24:14] dp-add-to-cart/04_KAT-047: KAT-047 Approve Purchase Request (sent to iGFMAS) — role Approver, login: officer 690127065209: BPM task "Review PR" of PR260000000005459 is ASSIGNED to 690127065209 (SIT WFTASK)
+[20:24:14] dp-add-to-cart/04_KAT-047: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our services PR260000000004860 (KAT-046 2026-11-16 from RN260000000004722, debit note chain); Review PR ASSIGNED to officer 690127065209. Earlier today it approved PR260000000004859
+[20:24:14] dp-add-to-cart/04_KAT-047: Using officer 690127065209 with the shared officer password (support/katalon/data-overrides.json)
+[20:24:14] dp-add-to-cart/04_KAT-047: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[20:24:14] dp-add-to-cart/04_KAT-047: Flow inputs: Document_Number=PR260000000005459
+[20:24:14] dp-add-to-cart/04_KAT-047: Flow login: officer 690127065209 (shared officer password)
+[20:24:17] dp-add-to-cart/04_KAT-047: Closed the TERKINI announcement
+[20:24:20] dp-add-to-cart/04_KAT-047: Closed the TERKINI announcement
+[20:24:43] dp-add-to-cart/04_KAT-047: PR260000000005459 is already in My Task (no claim needed)
+[20:24:43] dp-add-to-cart/04_KAT-047: PR260000000005459 is already in My Task (no claim needed)
+[20:25:05] dp-add-to-cart/04_KAT-047: Message: Purchase Request PR260000000005459 is approved and has been sent to iGFMAS for verification.
+Please click Alert/Notification to review the status and print the Purchase Order document.
+[20:25:05] dp-add-to-cart/04_KAT-047: ✅ Captured PR No: PR260000000005459
+[20:25:05] dp-add-to-cart/04_KAT-047: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_APPROVE_PURCHASE_REQUEST_2026.xlsx
+[20:25:05] dp-add-to-cart/04_KAT-047: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_APPROVE_PURCHASE_REQUEST_2026.xlsx
+[20:25:06] dp-add-to-cart/04_KAT-047: Closed the TERKINI announcement
+[20:25:06] dp-add-to-cart/04_KAT-047: closeBrowser (the fixture closes the browser at the end of the test)
+[20:25:45] dp-add-to-cart/04_KAT-047: DB status PR PR260000000005459: 40300 Purchase Request Approved / Permintaan Pembelian Diluluskan (expected 40300, OK)
+[20:25:46] dp-add-to-cart/04_KAT-047: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 04 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/04_KAT-047 @KAT-047 (1.6m)
+[20:25:47] dp-add-to-cart/05_PO_LOOKUP: Gate PO_LOOKUP: found in the SIT database: PO PO260000000007601
+[20:25:47] dp-add-to-cart/05_PO_LOOKUP: Gate PO_LOOKUP done by SIT database (automatic lookup) at 2026-12-07T20:25:47+08:00 (PO=PO260000000007601)
+  ✓  5 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 05 GATE PO_LOOKUP Purchase Order number after iGFMAS verification @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/05_PO_LOOKUP @gate-PO_LOOKUP (827ms)
+
+  Slow test file: [flows] › tests\flows\en\dp.flow.spec.ts (10.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  5 passed (10.5m)

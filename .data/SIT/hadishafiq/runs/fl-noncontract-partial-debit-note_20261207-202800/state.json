@@ -1,0 +1,223 @@
+{
+  "flowRunId": "fl-noncontract-partial-debit-note_20261207-202800",
+  "flowId": "fl-noncontract-partial-debit-note",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-07T20:28:00+08:00",
+  "updatedAt": "2026-12-07T20:32:07+08:00",
+  "from": null,
+  "to": "KAT-054",
+  "docs": {
+    "PO": "PO260000000007601",
+    "DO": "01309H005M2600507",
+    "FN": "FN260000000006201",
+    "SD": "SD260000000003201"
+  },
+  "officers": {},
+  "gates": {
+    "DO_LOOKUP": {
+      "done": true,
+      "by": "SIT database (automatic lookup)",
+      "at": "2026-12-07T20:28:50+08:00",
+      "values": {
+        "DO": "01309H005M2600507"
+      }
+    }
+  },
+  "steps": {
+    "KAT-049": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_202800",
+          "startedAt": "2026-12-07T20:28:08+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-noncontract-partial-debit-note\\01_KAT-049\\2026-12-07_202800",
+          "endedAt": "2026-12-07T20:28:49+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Delivery Order DO-PO260000000007601 is successfully submitted for acknowledgment. View Delivery Order"
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-048",
+      "checkpoint": "DELIVERY_SUBMITTED"
+    },
+    "KAT-050": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_202800",
+          "startedAt": "2026-12-07T20:28:51+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-noncontract-partial-debit-note\\03_KAT-050\\2026-12-07_202800",
+          "endedAt": "2026-12-07T20:29:36+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Received Note for Products / Services FN260000000006201 is successfully submitted for approval."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "FN": "FN260000000006201"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "FRN_CREATED",
+      "db": {
+        "kind": "FN",
+        "docNo": "FN260000000006201",
+        "expected": 43002,
+        "statusId": 43002,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-07 20:29:29",
+        "ok": true,
+        "checkedAt": "2026-12-07T20:29:36+08:00"
+      }
+    },
+    "KAT-051": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_202800",
+          "startedAt": "2026-12-07T20:29:38+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-noncontract-partial-debit-note\\04_KAT-051\\2026-12-07_202800",
+          "dbBefore": {
+            "kind": "FN",
+            "docNo": "FN260000000006201",
+            "statusId": 43002
+          },
+          "endedAt": "2026-12-07T20:30:11+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Received Note for Products / Services FN260000000006201 is acknowledged and has been sent for posting at iGFMAS. Please click Alert/Notification to print the Fulfilment Received Note/Service and CoGSTR (if any)."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 180220145443: BPM task \"Approve FRN\" of FN260000000006201 is ASSIGNED to 180220145443 (SIT WFTASK)",
+      "checkpoint": "FRN_APPROVED",
+      "db": {
+        "kind": "FN",
+        "docNo": "FN260000000006201",
+        "expected": 43010,
+        "statusId": 43010,
+        "en": "Approved",
+        "bm": "Diluluskan",
+        "at": "2026-12-07 20:30:06",
+        "ok": true,
+        "checkedAt": "2026-12-07T20:30:11+08:00"
+      }
+    },
+    "KAT-052": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_202800",
+          "startedAt": "2026-12-07T20:30:13+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-noncontract-partial-debit-note\\05_KAT-052\\2026-12-07_202800",
+          "endedAt": "2026-12-07T20:30:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Stop Delivery Instruction SD260000000003201 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "SD": "SD260000000003201"
+      },
+      "login": "account of KAT-048",
+      "checkpoint": "SD_SUBMITTED",
+      "db": {
+        "kind": "SD",
+        "docNo": "SD260000000003201",
+        "expected": 47005,
+        "statusId": 47005,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-07 20:30:47",
+        "ok": true,
+        "checkedAt": "2026-12-07T20:30:53+08:00"
+      }
+    },
+    "KAT-053": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_202800",
+          "startedAt": "2026-12-07T20:30:55+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-noncontract-partial-debit-note\\06_KAT-053\\2026-12-07_202800",
+          "dbBefore": {
+            "kind": "SD",
+            "docNo": "SD260000000003201",
+            "statusId": 47005
+          },
+          "endedAt": "2026-12-07T20:31:29+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Stop Delivery Instruction SD260000000003201 is approved and has been sent to iGFMAS for acknowledgement. Tax Invoice must be issued by Supplier within thirty (30) days after the Stop Delivery Instruction is approved by the Government and acknowledged at iGFMAS."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review SD\" of SD260000000003201 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "SD_APPROVED",
+      "db": {
+        "kind": "SD",
+        "docNo": "SD260000000003201",
+        "expected": 47800,
+        "statusId": 47800,
+        "en": "Approved",
+        "bm": "Diluluskan",
+        "at": "2026-12-07 20:31:23",
+        "ok": true,
+        "checkedAt": "2026-12-07T20:31:29+08:00"
+      }
+    },
+    "KAT-054": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_202800",
+          "startedAt": "2026-12-07T20:31:30+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-noncontract-partial-debit-note\\07_KAT-054\\2026-12-07_202800",
+          "endedAt": "2026-12-07T20:32:07+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Invoice IN-PO260000000007601 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-035 (nurulainmof) — self-heal: the open BPM task \"Create Invoice\" is assigned to nurulainmof, 880801029878, not to NURULAINMOF",
+      "checkpoint": "INVOICE_CREATED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-049": {
+      "DeliveryAmount": "100"
+    }
+  },
+  "status": "completed"
+}

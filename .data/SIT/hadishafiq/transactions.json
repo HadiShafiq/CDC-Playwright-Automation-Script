@@ -3206,5 +3206,191 @@
     "reuse": "available",
     "cr": null,
     "notes": []
+  },
+  {
+    "ref": "RN260000000005103",
+    "docType": "RN",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "dp",
+    "checkpoint": "PR_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dp-add-to-cart_20261207-201516",
+      "stepId": "KAT-028"
+    },
+    "lastStep": {
+      "flowRunId": "dp-add-to-cart_20261207-201516",
+      "stepId": "KAT-046"
+    },
+    "createdAt": "2026-12-07T20:16:57+08:00",
+    "lastVerifiedAt": "2026-12-07T20:24:12+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "PR260000000005459",
+    "docType": "PR",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "PR_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dp-add-to-cart_20261207-201516",
+      "stepId": "KAT-046"
+    },
+    "lastStep": {
+      "flowRunId": "dp-add-to-cart_20261207-201516",
+      "stepId": "KAT-047"
+    },
+    "createdAt": "2026-12-07T20:24:12+08:00",
+    "lastVerifiedAt": "2026-12-07T20:25:45+08:00",
+    "parents": [
+      "RN260000000005103"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "PO260000000007601",
+    "docType": "PO",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "INVOICE_CREATED",
+    "verification": "completed-unverified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "fl-noncontract-partial-debit-note_20261207-202800",
+      "stepId": "KAT-054"
+    },
+    "createdAt": "2026-12-07T20:27:10+08:00",
+    "lastVerifiedAt": "2026-12-07T20:32:07+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "FN260000000006201",
+    "docType": "FN",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "FRN_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "fl-noncontract-partial-debit-note_20261207-202800",
+      "stepId": "KAT-050"
+    },
+    "lastStep": {
+      "flowRunId": "fl-noncontract-partial-debit-note_20261207-202800",
+      "stepId": "KAT-051"
+    },
+    "createdAt": "2026-12-07T20:29:36+08:00",
+    "lastVerifiedAt": "2026-12-07T20:30:11+08:00",
+    "parents": [
+      "01309H005M2600507"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "01309H005M2600507",
+    "docType": "DO",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "FRN_CREATED",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "fl-noncontract-partial-debit-note_20261207-202800",
+      "stepId": "KAT-050"
+    },
+    "createdAt": "2026-12-07T20:29:36+08:00",
+    "lastVerifiedAt": "2026-12-07T20:29:36+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "SD260000000003201",
+    "docType": "SD",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "SD_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "fl-noncontract-partial-debit-note_20261207-202800",
+      "stepId": "KAT-052"
+    },
+    "lastStep": {
+      "flowRunId": "fl-noncontract-partial-debit-note_20261207-202800",
+      "stepId": "KAT-053"
+    },
+    "createdAt": "2026-12-07T20:30:53+08:00",
+    "lastVerifiedAt": "2026-12-07T20:31:29+08:00",
+    "parents": [
+      "PO260000000007601"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "01309H005M2600434",
+    "docType": "IN",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "INVOICE_CANCELLED",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "fl-noncontract-inv-maint_20261207-203401",
+      "stepId": "FL-114"
+    },
+    "createdAt": "2026-12-07T20:34:30+08:00",
+    "lastVerifiedAt": "2026-12-07T20:34:55+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "PO260000000007601",
+    "docType": "PO",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "INVOICE_CANCELLED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dp-add-to-cart_20261207-201516",
+      "stepId": "KAT-047"
+    },
+    "lastStep": {
+      "flowRunId": "fl-noncontract-inv-maint",
+      "stepId": "FL-114"
+    },
+    "createdAt": "2026-12-07T20:25:47+08:00",
+    "lastVerifiedAt": "2026-12-07T20:35:00+08:00",
+    "parents": [
+      "PR260000000005459",
+      "RN260000000005103"
+    ],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "2026-12-07: services PO (supplier nurulainmof) delivered RM100 of RM1,000, SD260000000003201, invoice 01309H005M2600434 below the order → CN260000000005401 45600; invoice cancelled (FL-113/114) → CN 45900"
+    ]
   }
 ]

@@ -1,0 +1,46 @@
+{
+  "flowRunId": "fl-noncontract_20261207-202604",
+  "flowId": "fl-noncontract",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-07T20:26:04+08:00",
+  "updatedAt": "2026-12-07T20:27:10+08:00",
+  "from": "KAT-048",
+  "to": "KAT-048",
+  "docs": {
+    "PO": "PO260000000007601"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "KAT-048": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_202605",
+          "startedAt": "2026-12-07T20:26:13+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-noncontract\\04_KAT-048\\2026-12-07_202605",
+          "endedAt": "2026-12-07T20:27:10+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Purchase Order PO260000000007601 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "PO": "PO260000000007601"
+      },
+      "login": "account of KAT-035 (nurulainmof) — self-heal: the open BPM task \"Acknowledge PO\" is assigned to nurulainmof, 880801029878, not to NURULAINMOF",
+      "checkpoint": "PO_ACKNOWLEDGED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

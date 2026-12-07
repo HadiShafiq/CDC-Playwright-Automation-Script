@@ -1,0 +1,101 @@
+{
+  "flowRunId": "fl-noncontract-inv-maint_20261207-203401",
+  "flowId": "fl-noncontract-inv-maint",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-07T20:34:01+08:00",
+  "updatedAt": "2026-12-07T20:34:55+08:00",
+  "from": "FL-113",
+  "to": "FL-114",
+  "docs": {
+    "PO": "PO260000000007601",
+    "IN": "01309H005M2600434",
+    "RN": "RN260000000005103"
+  },
+  "officers": {
+    "FL-113": "account:KAT-035"
+  },
+  "gates": {},
+  "steps": {
+    "FL-113": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_203401",
+          "startedAt": "2026-12-07T20:34:11+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-noncontract-inv-maint\\12_FL-113\\2026-12-07_203401",
+          "dbBefore": {
+            "kind": "IN",
+            "docNo": "01309H005M2600434",
+            "statusId": 44005
+          },
+          "endedAt": "2026-12-07T20:34:30+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Invoice Cancellation IN-PO260000000007601 has been sent for approval."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-035 (given for this run)",
+      "checkpoint": "INVOICE_CANCEL_REQUESTED",
+      "db": {
+        "kind": "IN",
+        "docNo": "01309H005M2600434",
+        "expected": 44010,
+        "statusId": 44010,
+        "en": "Pending Cancellation Approval",
+        "bm": "Menunggu Kelulusan Pembatalan",
+        "at": "2026-12-07 20:34:25",
+        "ok": true,
+        "checkedAt": "2026-12-07T20:34:30+08:00"
+      }
+    },
+    "FL-114": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_203401",
+          "startedAt": "2026-12-07T20:34:32+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-noncontract-inv-maint\\13_FL-114\\2026-12-07_203401",
+          "dbBefore": {
+            "kind": "IN",
+            "docNo": "01309H005M2600434",
+            "statusId": 44010
+          },
+          "endedAt": "2026-12-07T20:34:55+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Invoice IN-PO260000000007601 has been cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Review Cancel Invoice\" of 01309H005M2600434 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "INVOICE_CANCELLED",
+      "db": {
+        "kind": "IN",
+        "docNo": "01309H005M2600434",
+        "expected": 44900,
+        "statusId": 44900,
+        "en": "Cancelled",
+        "bm": "Dibatalkan",
+        "at": "2026-12-07 20:34:51",
+        "ok": true,
+        "checkedAt": "2026-12-07T20:34:55+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}
