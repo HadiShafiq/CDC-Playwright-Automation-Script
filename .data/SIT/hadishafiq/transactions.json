@@ -3071,5 +3071,105 @@
     "reuse": "available",
     "cr": null,
     "notes": []
+  },
+  {
+    "ref": "PP260000000000305",
+    "docType": "PL",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "pp",
+    "checkpoint": "PP_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "tool": "tests/tools/pp-plan.tool.spec.ts",
+      "stepId": "PP create"
+    },
+    "lastStep": {
+      "tool": "tests/tools/pp-plan.tool.spec.ts",
+      "stepId": "PP task"
+    },
+    "createdAt": "2026-12-07T03:08:00+08:00",
+    "lastVerifiedAt": "2026-12-07T03:30:00+08:00",
+    "parents": [],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "PTJ 25010101: 30001 → 30002 → 30003 → 30004 → 30010 → 30011 → 30005 (user 2026-12-07, 804 coverage)"
+    ]
+  },
+  {
+    "ref": "PE260000000000010",
+    "docType": "PL",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "pp",
+    "checkpoint": "PE_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "tool": "tests/tools/pp-plan.tool.spec.ts",
+      "stepId": "PP create"
+    },
+    "lastStep": {
+      "tool": "tests/tools/pp-plan.tool.spec.ts",
+      "stepId": "PP task"
+    },
+    "createdAt": "2026-12-07T03:08:00+08:00",
+    "lastVerifiedAt": "2026-12-07T03:30:00+08:00",
+    "parents": [],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "PTJ 25010101: 30006 → 30007 → 30008 → 30012 → 30009"
+    ]
+  },
+  {
+    "ref": "PP260000000000306",
+    "docType": "PL",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "pp",
+    "checkpoint": "PP_CANCELLED",
+    "verification": "verified",
+    "createdBy": {
+      "tool": "tests/tools/pp-plan.tool.spec.ts",
+      "stepId": "PP create"
+    },
+    "lastStep": {
+      "tool": "tests/tools/pp-plan.tool.spec.ts",
+      "stepId": "PP task"
+    },
+    "createdAt": "2026-12-07T03:08:00+08:00",
+    "lastVerifiedAt": "2026-12-07T03:30:00+08:00",
+    "parents": [],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "PTJ 42040101: 30001 → 30002 → 30004 → 30013 Cancelled"
+    ]
+  },
+  {
+    "ref": "PE260000000000011",
+    "docType": "PL",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "pp",
+    "checkpoint": "PE_CANCELLED",
+    "verification": "verified",
+    "createdBy": {
+      "tool": "tests/tools/pp-plan.tool.spec.ts",
+      "stepId": "PP create"
+    },
+    "lastStep": {
+      "tool": "tests/tools/pp-plan.tool.spec.ts",
+      "stepId": "PP task"
+    },
+    "createdAt": "2026-12-07T03:08:00+08:00",
+    "lastVerifiedAt": "2026-12-07T03:30:00+08:00",
+    "parents": [],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "PTJ 42040101: 30006 → 30007 → 30008 → 30014 Cancelled"
+    ]
   }
 ]

@@ -118,6 +118,16 @@ Architecture decisions (Claude, within the approved plan):
 - **PCB (60250/60251/60253) is a document-preparation step** (QT 60004 → 60029 Pending Procurement Board Approval →
   PCB → BPK) on QTs with SC_QT_APPROVAL category 340 "Procurement Board": 28 QTs, last 2022-09-06; no QT since. Likely
   retired on SIT → ask the user/BA before spending more time; not reachable by our current flows.
+- **PP/PE procurement plans: 14/14 RUN** (2026-12-07) → coverage **634/804 (78.9%)** = 259 run + 375 simulated.
+  Module `support/modules/pp/plan.ts` (createPlan, planTask), tool `tests/tools/pp-plan.tool.spec.ts`
+  (QA_STEP=create | task; default read-only dump). Excel PPLAN staff: Plan Officer …036, Plan Verification …037, Plan
+  Approval …038 of the PTJ. Procurement: Save → task Submit Plan (30001→30002) → Verify (→30003) → Approve | Revise
+  (→30004) → Submit (→30010) → Verify (→30011) → Approve (→30005); Cancel on the officer's revise task → 30013.
+  Expenditure (no verifier): 30006 → Submit 30007 → Revise 30008 → Submit 30012 → Approve 30009; Cancel → 30014 (first
+  time on SIT). One plan per type, year and PTJ (25010101 has 2027 used). Old PrimeFaces picklist: the click only hovers;
+  `pickOne` moves the item + hidden _target option. Expenditure row: GL dialog Belanja 02 → B0221000.
+  Plans: PP260000000000305, PE260000000000010 (25010101, approved), PP260000000000306, PE260000000000011 (42040101,
+  cancelled). Not yet in registry/workflows (tool-driven); TODO register flows pp-plan / pe-plan.
 
 ## Handoff 2026-11-25 (moving to another PC) — continue from here
 **Proven so far: 347/804 active statuses (43%)** = 44 by real flows + 303 by simulation (CT 25, SM 33, FL 105, SC 130;

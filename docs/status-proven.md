@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-07T00:46:48+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 144 of our documents, 435 simulations. Do not edit by hand.
+Generated 2026-12-07T03:38:52+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 148 of our documents, 437 simulations. Do not edit by hand.
 
-**Proven: 618/804 (76.9%)** = 245 real runs + 373 simulated.
+**Proven: 634/804 (78.9%)** = 259 real runs + 375 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -11,10 +11,10 @@ Generated 2026-12-07T00:46:48+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CT | 210 | 113 | 91 | 0 | 0 | 0 | 6 | 0 |
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| PP | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
-| SC | 308 | 73 | 137 | 0 | 43 | 13 | 40 | 2 |
+| PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SC | 308 | 73 | 139 | 0 | 42 | 12 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 245 | 373 | 0 | 59 | 19 | 103 | 5 |
+| **All** | 804 | 259 | 375 | 0 | 44 | 18 | 103 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -461,20 +461,20 @@ Generated 2026-12-07T00:46:48+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 
 | Doc type | Status | EN | State | Evidence |
 |---|---|---|---|---|
-| PE | 30006 | Pending Submission | OPEN_NO_FLOW |  |
-| PE | 30007 | Pending Approval | OPEN_NO_FLOW |  |
-| PE | 30008 | Pending Revision | OPEN_NO_FLOW |  |
-| PE | 30009 | Approved | OPEN_NO_FLOW |  |
-| PE | 30012 | Pending Revision Approval | OPEN_NO_FLOW |  |
-| PE | 30014 | Cancelled | OPEN_NO_FLOW |  |
-| PP | 30001 | Pending Submission | OPEN_NO_FLOW |  |
-| PP | 30002 | Pending Verification | OPEN_NO_FLOW |  |
-| PP | 30003 | Pending Approval | OPEN_NO_FLOW |  |
-| PP | 30004 | Pending Revision | OPEN_NO_FLOW |  |
-| PP | 30005 | Approved | OPEN_NO_FLOW |  |
-| PP | 30010 | Pending Revision Verification | OPEN_NO_FLOW |  |
-| PP | 30011 | Pending Revision Approval | OPEN_NO_FLOW |  |
-| PP | 30013 | Cancelled | OPEN_NO_FLOW |  |
+| PE | 30006 | Pending Submission | RUN | PE260000000000010 |
+| PE | 30007 | Pending Approval | RUN | PE260000000000010 |
+| PE | 30008 | Pending Revision | RUN | PE260000000000010 |
+| PE | 30009 | Approved | RUN | PE260000000000010 |
+| PE | 30012 | Pending Revision Approval | RUN | PE260000000000010 |
+| PE | 30014 | Cancelled | RUN | PE260000000000011 |
+| PP | 30001 | Pending Submission | RUN | PP260000000000305 |
+| PP | 30002 | Pending Verification | RUN | PP260000000000305 |
+| PP | 30003 | Pending Approval | RUN | PP260000000000305 |
+| PP | 30004 | Pending Revision | RUN | PP260000000000305 |
+| PP | 30005 | Approved | RUN | PP260000000000305 |
+| PP | 30010 | Pending Revision Verification | RUN | PP260000000000305 |
+| PP | 30011 | Pending Revision Approval | RUN | PP260000000000305 |
+| PP | 30013 | Cancelled | RUN | PP260000000000306 |
 
 ## SC
 
@@ -534,8 +534,8 @@ Generated 2026-12-07T00:46:48+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | EC | 62053 | Pending Proposal Evaluation Endorsement | RUN | QT260000000004699 |
 | EC | 62054 | Pending Proposal Evaluation Sign Off | RUN | QT260000000004699 |
 | EC | 62055 | Proposal Evaluation Completed | RUN | QT260000000004699 |
-| EC | 62058 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | OPEN_SYSTEM |  |
-| EC | 62059 | Pending Document Compliance and Proposal Evaluation (Revision) | OPEN_NO_FLOW |  |
+| EC | 62058 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004709 |
+| EC | 62059 | Pending Document Compliance and Proposal Evaluation (Revision) | SIMULATED | QT260000000004709 |
 | EPV | 60350 | Pending Approval | OPEN_NO_FLOW |  |
 | EPV | 60351 | Approved | OPEN_NO_FLOW |  |
 | EPV | 60352 | Rejected | OPEN_NO_FLOW |  |
