@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-07T12:47:53+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 148 of our documents, 437 simulations. Do not edit by hand.
+Generated 2026-12-07T15:11:11+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 149 of our documents, 437 simulations. Do not edit by hand.
 
-**Proven: 644/804 (80.1%)** = 270 real runs + 374 simulated.
+**Proven: 649/804 (80.7%)** = 275 real runs + 374 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-07T12:47:53+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 84 | 138 | 0 | 32 | 12 | 40 | 2 |
+| SC | 308 | 89 | 138 | 0 | 27 | 12 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 270 | 374 | 0 | 34 | 18 | 103 | 5 |
+| **All** | 804 | 275 | 374 | 0 | 29 | 18 | 103 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -536,11 +536,11 @@ Generated 2026-12-07T12:47:53+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | EC | 62055 | Proposal Evaluation Completed | RUN | QT260000000004699 |
 | EC | 62058 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004709 |
 | EC | 62059 | Pending Document Compliance and Proposal Evaluation (Revision) | SIMULATED | QT260000000004709 |
-| EPV | 60350 | Pending Approval | OPEN_NO_FLOW |  |
-| EPV | 60351 | Approved | OPEN_NO_FLOW |  |
-| EPV | 60352 | Rejected | OPEN_NO_FLOW |  |
-| EPV | 60353 | Pending Supplier Acceptance | OPEN_NO_FLOW |  |
-| EPV | 60354 | Accepted | OPEN_NO_FLOW |  |
+| EPV | 60350 | Pending Approval | RUN | QT260000000004708 |
+| EPV | 60351 | Approved | RUN | QT260000000004708 |
+| EPV | 60352 | Rejected | RUN | QT260000000004708 |
+| EPV | 60353 | Pending Supplier Acceptance | RUN | QT260000000004708 |
+| EPV | 60354 | Accepted | RUN | QT260000000004708 |
 | EPV | 60355 | Cancel Due To Ministry Restructuring | OPEN_SYSTEM |  |
 | EPV | 60356 | Proceed Manual Due To Ministry Restructuring | OPEN_SYSTEM |  |
 | EPV | 60357 | Revised | CANNOT_NEVER_USED |  |

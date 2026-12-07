@@ -166,6 +166,6 @@ export async function planTask(page: Page, baseURL: string, log: Log, planNo: st
   }), `${button} (QA automation)`);
   const msgs = await pressAndConfirm(page, button, log);
   log(`${button}: ${msgs.join(' | ') || 'no message'}`);
-  if (!msgs.some((m) => /success|submitted|verified|approved|rejected|revis|endors|sign|cancel/i.test(m))) throw new Error(`Plan ${button} (${planNo}) not confirmed: ${msgs.join(' | ') || 'no message'}`);
+  if (!msgs.some((m) => /success|submitted|verified|approved|rejected|revis|endors|sign|cancel|agree|accept|respon/i.test(m))) throw new Error(`Plan ${button} (${planNo}) not confirmed: ${msgs.join(' | ') || 'no message'}`);
   return msgs;
 }

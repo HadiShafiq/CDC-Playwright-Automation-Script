@@ -102,6 +102,47 @@ test('qt-maint @tool', async ({ page }) => {
       await pfIdle(page);
       await dumpScreen(page, `${tag} tab ${t}`);
     }
+    // QA_CLICKS="Ptj;Quotation Committee/Procurement Board Approval": click visible elements by their exact text (sub-tabs,
+    // checkbox labels) and dump after each — UI only, nothing is saved without Submit
+    for (const t of (process.env.QA_CLICKS ?? '').split(';').map((s) => s.trim()).filter(Boolean)) {
+      await page.locator('a:visible, label:visible, span:visible, li:visible').filter({ hasText: new RegExp(`^\\s*${t.replace(/[/()]/g, '\\$&')}\\s*$`) }).last().click();
+      await pfIdle(page);
+      await dumpScreen(page, `${tag} click ${t}`);
+    }
+    // QA_TICK="Quotation Committee/Procurement Board Approval": tick that Type of Approval checkbox on tab Approval
+    // (UI only until Submit), then report which Details / Publishing fields became editable
+    for (const t of (process.env.QA_TICK ?? '').split(';').map((s) => s.trim()).filter(Boolean)) {
+      await openTab(page, 'Approval');
+      await pfIdle(page);
+      const box = page.locator(`xpath=//label[normalize-space()="${t}"]/preceding::div[contains(@class,"ui-chkbox-box")][1]`).first();
+      await box.click();
+      await pfIdle(page);
+      await dumpScreen(page, `${tag} tick ${t}`);
+      for (const tab of ['Quotation / Tender Details', 'Publishing Detail']) {
+        await openTab(page, tab);
+        await pfIdle(page);
+        const open = await page.evaluate(() => [...document.querySelectorAll('input[type=text], input:not([type]), textarea, select')].filter((e) => (e as HTMLElement).offsetParent && !(e as HTMLInputElement).disabled && !(e as HTMLInputElement).readOnly && !e.closest('.ui-dialog') && !/date(from|to)|frm2|to2_input|From2|To2/i.test(e.id)).map((e) => e.id.split(':').pop()));
+        console.log(`after tick "${t}" → ${tab} editable: ${open.join(', ')}`);
+      }
+    }
+    if (process.env.QA_VALIDITY) {
+      // EPV (extend proposal validity, QT at 60010+): Publishing Detail → Proposal Validity (Days) = QA_VALIDITY (saved
+      // only by the Submit that follows)
+      // the editable box is on the first tab (Quotation / Tender Details); Publishing Detail only shows it
+      await openTab(page, 'Quotation / Tender Details');
+      await pfIdle(page);
+      const box = page.locator('input[id$="proposalvalidity"]').first();
+      const state = await box.evaluate((e) => `id=${e.id} disabled=${(e as HTMLInputElement).disabled} readOnly=${(e as HTMLInputElement).readOnly} visible=${!!(e as HTMLElement).offsetParent}`);
+      console.log(`proposal validity box: ${state}`);
+      if (/disabled=true|readOnly=true/.test(state)) throw new Error('Proposal Validity is not editable here (nothing changed)');
+      await box.click();
+      await box.press('Control+A');
+      await box.pressSequentially(process.env.QA_VALIDITY);
+      await box.press('Tab');
+      await pfIdle(page);
+      console.log(`proposal validity ${await box.inputValue()} → expiry ${await page.locator('[id$=":proposalvalidityid_input"], [id$=":proposalvalidityid"]').first().inputValue().catch(() => '?')}`);
+      await dumpScreen(page, `${tag} validity`);
+    }
     if (process.env.QA_PRESS) {
       // STATE-CHANGING (QA_PRESS=Submit): press that button and answer its confirmation
       const msgs = await pressAndConfirm(page, process.env.QA_PRESS, (m) => console.log(m));

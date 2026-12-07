@@ -161,6 +161,26 @@ Architecture decisions (Claude, within the approved plan):
   **DAR 63557-63561 open:** tied to Briefing / Site Visit (SIT QT260000000003278 at 60008 Pending BSV Registration,
   tasks "Publication Approve BSV Change" / "Approve Approval Request"); our QTs have IS_BSV_REQ=0 → needs a QT with BSV.
   **SE 63550 open.** QC 12341/12342 "Test Only" (2019) not reachable.
+- **Approval requests (QT Maintenance → Update → tab Approval)** = the hub of QC / PTJ / EPV (2026-12-07, QT4715 at 60010,
+  run qt-to-recommendation_20261207-132022). Type of Approval checkboxes (Government Procurement Division, Ptj,
+  Committee Appointment, Others, Quotation Committee/Procurement Board Approval, Procurement Board, eGPA), sub-tabs with
+  REQUEST DETAILS (Type of Request | From | To), approver picklist, remarks, history. SC_QT_APPROVAL_REQUEST types: 347
+  Cancellation Qtn/Tender (QC), 348 Extension of Validity Proposal (EPV; SIT QT3356 at 60010: 90 → 190 days, response
+  period 1 day, then "FC Approve QT Change" → "Supplier Accept QT Change"), 346 Application For Reduce Proposal Validity.
+  A request row appears only after the DO changes a value; on QT4715 (60010) Proposal Validity is DISABLED on the Update
+  form, and Submit with no change only says "successfully submitted" (no status). **Open:** where the DO extends the
+  validity (EPV 60350-60354) and what change raises a Ptj request (PTJ 60300-60302; SIT QT3278 did it with the
+  Briefing/Site Visit change → DAR). Tool qt-maint now: QA_CLICKS (sub-tabs/labels), QA_VALIDITY (refuses a disabled box).
+- **EPV 60350-60354 RUN** on QT260000000004708 (2026-12-07) → coverage **649/804** (275 run + 374 simulated).
+  **Requirement found:** EPV needs a **TENDER** QT (SIT: 444 of 445 EPV QTs are mode 186; on Quotation QT4715 the box is
+  disabled) after closing (60010-60013). The Type of Approval checkboxes are read-only (system-ticked).
+  Recipe: DO 511205010001 → Quotation/Tender Maintenance → Update → tab Quotation / Tender Details → **Proposal Validity
+  (Days)** 90 → 120 → Submit (EPV 60350, task "FC Approve QT Change" → FC/PB secretary 511205010033,
+  /web/epapp/appl-proposal-valid-period-extension) → Decision Date by SF Committee Chairperson (calendar, today) → the
+  request row appears → Decision Approve | Reject | Revise + Attach File(s) (mandatory) + remark → Submit: Reject = 60352;
+  Approve = 60351 → 60353 (task "Supplier Accept QT Change", /web/epapp/qt-supplier-acceptance) → supplier
+  firstallied123 **Agree** = 60354 (Disagree untried). Tools: qt-maint QA_VALIDITY=120 QA_PRESS=Submit; tests/tools/
+  epv.tool.spec.ts (QA_DECISION, QA_PRESS); pp-plan QA_STEP=task QA_BUTTON=Agree.
 
 ## Handoff 2026-11-25 (moving to another PC) — continue from here
 **Proven so far: 347/804 active statuses (43%)** = 44 by real flows + 303 by simulation (CT 25, SM 33, FL 105, SC 130;
