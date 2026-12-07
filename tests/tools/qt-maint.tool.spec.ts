@@ -108,8 +108,90 @@ test('qt-maint @tool', async ({ page }) => {
     // checkbox labels) and dump after each — UI only, nothing is saved without Submit
     for (const t of (process.env.QA_CLICKS ?? '').split(';').map((s) => s.trim()).filter(Boolean)) {
       await page.locator('a:visible, label:visible, span:visible, li:visible').filter({ hasText: new RegExp(`^\\s*${t.replace(/[/()]/g, '\\$&')}\\s*$`) }).last().click();
+      await page.waitForLoadState('networkidle').catch(() => {});
+      if (process.env.QA_LATE_ADD) await page.getByText('Supplier Attendance Record').waitFor({ timeout: 60_000 });
+      await page.waitForLoadState('networkidle').catch(() => {});
       await pfIdle(page);
       await dumpScreen(page, `${tag} click ${t}`);
+    }
+    // QA_SPEC_ITEM="<Item Type>" (SE 63550): in the open "Create Specification" dialog (QA_CLICKS="Create Specification")
+    // pick the Item Type, Search, list the templates. QA_SPEC_PICK=1 (STATE-CHANGING) presses the first row's Action.
+    if (process.env.QA_SPEC_ITEM) {
+      const dlg = page.locator('.ui-dialog:visible').last();
+      const sels = await dlg.locator('select').evaluateAll((ss) => ss.map((s) => ({ id: s.id.replace(/_input$/, ''), opts: [...(s as HTMLSelectElement).options].map((o) => o.text.trim()) })));
+      console.log(`spec selects: ${JSON.stringify(sels)}`);
+      const item = sels.find((s) => s.opts.some((o) => o.toLowerCase() === process.env.QA_SPEC_ITEM!.toLowerCase()));
+      if (!item) throw new Error(`Item Type ${process.env.QA_SPEC_ITEM} not offered (nothing changed)`);
+      await pfSelect(page, item.id, process.env.QA_SPEC_ITEM);
+      await pfIdle(page);
+      await dlg.getByRole('button', { name: 'Search', exact: true }).click();
+      await pfIdle(page);
+      const rows = await dlg.locator('tr[data-ri]').allInnerTexts();
+      console.log(`templates (${rows.length}):\n  ${rows.slice(0, 15).map((r) => r.replace(/\s+/g, ' ')).join('\n  ')}`);
+      await dumpScreen(page, `${tag} spec templates`);
+      if (process.env.QA_SPEC_PICK === '1' && rows.length) {
+        await dlg.locator('tr[data-ri]').first().locator('td').last().locator('a, button, img').first().click();
+        await pfIdle(page);
+        await page.waitForLoadState('networkidle').catch(() => {});
+        console.log(`after pick: ${(await pageMessages(page)).join(' | ')}`);
+        await dumpScreen(page, `${tag} spec picked`);
+        if (process.env.QA_SPEC_SAVE === '1') {
+          // STATE-CHANGING: title + Save on the template editor (writes SC_QT_DOC → SE 63550 expected)
+          await page.locator('textarea:visible:not([readonly]):not([disabled])').first().fill('QA SE 63550 spec');
+          console.log(`spec Save: ${(await pressAndConfirm(page, 'Save', (m) => console.log(m))).join(' | ')} ${(await pageMessages(page)).join(' | ')}`);
+          await dumpScreen(page, `${tag} spec saved`);
+        }
+      }
+      return;
+    }
+    // QA_LATE_ADD="<company name>" (BSA 63500, after the briefing attendance is finalized, BSV 60551): on the briefing's
+    // additional-supplier page (opened with QA_CLICKS="<briefing description>") Add that supplier, tick the first
+    // attendee, remark + supporting document. UI only unless QA_SAVE=1 (Save); QA_PRESS=Submit then Back → Submit.
+    if (process.env.QA_LATE_ADD) {
+      const name = process.env.QA_LATE_ADD;
+      await page.getByRole('button', { name: 'Add', exact: true }).click();
+      await pfIdle(page);
+      const dlg = page.locator('.ui-dialog:visible').last();
+      const selId = (await dlg.locator('select').first().getAttribute('id'))!.replace(/_input$/, '');
+      await pfSelect(page, selId, 'Business / Company Name');
+      await pfIdle(page);
+      await dlg.locator('input[type=text]:not([id$="_focus"])').first().fill(name);
+      await dlg.getByRole('button', { name: 'Search', exact: true }).click();
+      await pfIdle(page);
+      await dlg.locator('tr[data-ri]').filter({ hasText: name }).first().locator('.ui-chkbox-box').click();
+      await pfIdle(page);
+      await dlg.getByRole('button', { name: 'Select', exact: true }).click();
+      await pfIdle(page);
+      const att = page.locator('table:has(th:has-text("Attendance")) tbody tr[data-ri]:visible').first();
+      await att.locator('td').last().locator('div.ui-chkbox-box').first().click();
+      await pfIdle(page);
+      await page.locator('textarea:visible').first().fill('QA automation: additional supplier after the briefing (BSA 63500)');
+      await page.getByRole('button', { name: 'Attach File(s)' }).click();
+      await pfIdle(page);
+      const input = page.locator('.ui-dialog:not([aria-hidden="true"]) input[type=file]').first();
+      await input.waitFor({ state: 'attached', timeout: 15_000 });
+      const path = await import('path');
+      await input.setInputFiles(path.resolve(__dirname, '..', '..', 'fixtures', 'files', 'File_pdf_for_testing.pdf'));
+      await page.locator('.ui-dialog:not([aria-hidden="true"]) table.files td.start button').first().click().catch(() => {});
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await pfIdle(page);
+      await page.locator('.ui-dialog:not([aria-hidden="true"])').filter({ has: page.locator('input[type=file]') }).getByRole('button', { name: 'Close', exact: true }).click().catch(() => {});
+      await pfIdle(page);
+      await dumpScreen(page, `${tag} late add ${name}`);
+      if (process.env.QA_SAVE !== '1') { console.log('READ-ONLY: not saved'); return; }
+      // STATE-CHANGING
+      console.log(`Save: ${(await pressAndConfirm(page, 'Save', (m) => console.log(m))).join(' | ')}`);
+      await dumpScreen(page, `${tag} late saved`);
+      if (process.env.QA_PRESS === 'Submit') {
+        await page.getByRole('button', { name: '<< Back' }).click();
+        await pfIdle(page);
+        await page.waitForLoadState('networkidle').catch(() => {});
+        const msgs = await pressAndConfirm(page, 'Submit', (m) => console.log(m));
+        await pfIdle(page).catch(() => {});
+        console.log(`Submit: ${[...msgs, ...(await pageMessages(page))].join(' | ')}`);
+        await dumpScreen(page, `${tag} late submitted`);
+      }
+      return;
     }
     // QA_TICK="Quotation Committee/Procurement Board Approval": tick that Type of Approval checkbox on tab Approval
     // (UI only until Submit), then report which Details / Publishing fields became editable

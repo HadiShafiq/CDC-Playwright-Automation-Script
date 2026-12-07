@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-07T16:27:38+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 149 of our documents, 437 simulations. Do not edit by hand.
+Generated 2026-12-07T19:50:57+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 149 of our documents, 437 simulations. Do not edit by hand.
 
-**Proven: 657/804 (81.7%)** = 284 real runs + 373 simulated.
+**Proven: 660/804 (82.1%)** = 287 real runs + 373 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-07T16:27:38+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 98 | 137 | 0 | 19 | 12 | 40 | 2 |
+| SC | 308 | 101 | 137 | 0 | 18 | 12 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 284 | 373 | 0 | 21 | 18 | 103 | 5 |
+| **All** | 804 | 287 | 373 | 0 | 20 | 18 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -499,10 +499,10 @@ Generated 2026-12-07T16:27:38+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | BPK | 60153 | Pending Document Revision (BPK) | RUN | QT260000000004537 |
 | BPK | 60154 | Pending BPK Revision Approval | SIMULATED | QT260000000004524 |
 | BPK | 60157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
-| BSA | 63500 | Pending Additional BSV Attendance Approval | CANNOT_UNMAPPED |  |
+| BSA | 63500 | Pending Additional BSV Attendance Approval | RUN | QT260000000004538 |
 | BSA | 63501 | Additional BSV Attendance Approved | CANNOT_NEVER_USED |  |
 | BSA | 63502 | Additional BSV Attendance Rejected | CANNOT_NEVER_USED |  |
-| BSA | 63503 | Pending Briefing/Site Visit Update Approval | CANNOT_UNMAPPED |  |
+| BSA | 63503 | Pending Briefing/Site Visit Update Approval | RUN | QT260000000004712 |
 | BSV | 60550 | Pending | CANNOT_NEVER_USED |  |
 | BSV | 60551 | Completed | CANNOT_NEVER_USED |  |
 | BSV | 60552 | Cancel | CANNOT_NEVER_USED |  |
@@ -719,7 +719,7 @@ Generated 2026-12-07T16:27:38+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | RN | 60711 | Rejected due to Simple Quote validity period is expired (60 days). | SIMULATED | RN260000000004918 |
 | RN | 60715 | Rejected due to Purchase in Default validity period is expired (60 days). | SIMULATED | RN260000000004918 |
 | RN | 62603 | Request Note Approved | SIMULATED | RN260000000004918 |
-| SE | 63550 | Pending Specification Preparation | OPEN_NO_FLOW |  |
+| SE | 63550 | Pending Specification Preparation | RUN | QT260000000004713 |
 | SE | 63551 | Pending Specification Endorsement | RUN | QT260000000004712 |
 | SE | 63552 | Pending Specification Sign Off | RUN | QT260000000004712 |
 | SE | 63553 | Pending Specification Preparation (Revision) | RUN | QT260000000004712 |

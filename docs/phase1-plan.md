@@ -197,6 +197,45 @@ Architecture decisions (Claude, within the approved plan):
   "Publication Approve QT Change" → 580401035583 (/web/epapp/qtapprovals: Approve | Reject) → Reject 60302; again →
   Approve 60301 (closing 17/12 → 24/12). Tool: qt-maint QA_PERIOD=14 QA_PRESS=Submit; pp-plan QA_STEP=task QA_BUTTON.
 - Coverage after PTJ + DAR + QT 60008: **657/804** (284 run + 373 simulated), 2026-12-07 16:30.
+- **Scope (user question 2026-12-07):** 804 − 103 never used on SIT − 18 backend/system (Ministry Restructuring, AP59,
+  expiry / year end) − 2 QC "Test Only" (2019) − 3 FC factoring (no table) = **678 in scope**; 658 reached (657 + BSA
+  63503 on QT4712) → **20 left**: PD 13 (skipped by the user), PCB 3, CN 2, BSA 63500, SE 63550.
+- **BSA mapped** (registry/db-schema.json `subIds.BSA`): 63503 on the QT id; 63500 on SC_QT_APPROVAL_REQUEST id of type
+  356 "Bsv Additional Suppliers". **BSA 63500 requirement:** a supplier registered AFTER the briefing/site visit date
+  (SC_QT_BSV_REGISTRATION is_post_registered=1, is_attended=1; SIT QT3141: BSV 29/07, request 12/08 by DO 881204115188).
+  Our BSV QTs brief on **10/12/2026 10:00** (QT4538 DO 881204115188, QT4712 DO 880229035077): from then, the DO task
+  "Finalize Attendance" (/web/epapp/sitevisit-attendance, Action column empty before the date — do NOT press Submit, it
+  closes the attendance) should allow the late registration. Moving SC_QT_BSV_DTL.BSV_DATE is not on the SQL allow-list.
+  Coverage with BSA mapped: **658/804** (285 run + 373 simulated); the tool still labels 63500 CANNOT_UNMAPPED (its
+  SIT-wide rows hang on request ids, not QTs) — count it as in scope.
+- **BSA 63500 RUN** on QT260000000004538 (2026-12-07 19:31, request 144661). User allowed moving the BSV date
+  ("benarkan sambung"): allow-list entry `UPDATE NGEP_SIT.SC_QT_BSV_DTL SET BSV_DATE … WHERE QT_BSV_DTL_ID = n`, QT4538
+  dtl 40154 10/12 10:00 → 07/12 09:00 (audited). Recipe: after the date the DO task Finalize Attendance shows an Action
+  icon → attendance page (Add supplier, tick Attendance, Save → registration is_post_registered=0, normal) → Complete →
+  task **Submit** (BSV dtl 60550 → 60551). Then DO → QT Maintenance → Update → Briefing / Site Visit → the briefing
+  **description link** → additional-supplier page → Add (search Business / Company Name) → tick Attendance → remark +
+  Attach File(s) → Save → << Back → Submit = request type 356 + BSA **63500** (registration is_post_registered=1,
+  record_status 5) + task "Approve Supplier Add" (/web/epapp/additional-supplier-add, 580401035583: Approve | Reject,
+  remark mandatory ERR-100022). **Reject writes no status** (63500 stays current, registration record_status 4) —
+  so 63501/63502 are really never written by the application (they stay NEVER_USED). Tools: qt-task QA_LATE /
+  QA_LATE_SUPPLIER / QA_TASK_PRESS (+ QA_REMARK); qt-maint QA_CLICKS="Taklimat QA automation" QA_LATE_ADD=<company>
+  QA_SAVE=1 QA_PRESS=Submit. Supplier added: TESTING KT1 (the one SIT QT3141 used).
+- **SE 63550 (open, findings 2026-12-07):** it is the FIRST status of most SE cycles (482 of 623 rows; 133 after 63554,
+  8 repeated) — on SIT it comes 30 s – 3 min before 63551 (QT4607 secretary, QT4605 chair 711105085487 while the QT was
+  at 60005, no BPM task at that moment) and sometimes alone (QT4554, QT3321: a started, never submitted maintenance).
+  Our QT4712 maintenance (Submit with no change) went straight to 63551. Opening the pencil form or the "Create
+  Specification" dialog (template clone) writes nothing (QT4713 checked). Next guess: a change saved by ajax on the
+  spec tabs (Technical Checklist Add / Standard Checklist, General Information title) before Submit; secretary
+  810626015517 sees QT4713 / QT4536 (60030) in Specification Maintenance, the chair sees no rows.
+- **SE 63550 RUN** on QT260000000004713 (2026-12-07 19:44). Evidence that led there: SIT QT4607's 63550 came 1 s after a
+  new SC_QT_DOC (SPEC_MASTER_ID) + checklist row. Recipe: secretary 810626015517 → Specification Maintenance → search →
+  pencil → tab Technical Checklist → **Create Specification** → Standard / Blank Template, Item Type Product → Search →
+  "Blank Template" Create → template editor (Document Title) → **Save** ("Template Specification is successfully
+  saved", SC_QT_DOC 87034 / spec master 108616) = SE 63550. QT4713 is left with that draft spec and SE 63550 current
+  (maintenance not submitted). Tool: qt-maint QA_TABS="Technical Checklist" QA_CLICKS="Create Specification"
+  QA_SPEC_ITEM=Product QA_SPEC_PICK=1 QA_SPEC_SAVE=1.
+- **Left after BSA 63500 + SE 63550: 18 of 678** = PD 13 (skipped by the user), PCB 3, CN 2.
+  Coverage tool 2026-12-07 20:00: **660/804** (287 run + 373 simulated).
 - **DAR 63557-63561 RUN** on QT260000000004712 (2026-12-07; made a BSV QT: Publication Approver Revise → 60006 → DO
   880229035077 `reviseWithBriefing` → 60005 → Approve → Publish → 60008).
   **Requirement found:** request type 1527 "Desk Officer Assistant Appointment Request" must go **together with a

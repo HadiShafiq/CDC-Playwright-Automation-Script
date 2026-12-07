@@ -39,6 +39,14 @@ test('qt-task @tool', async ({ page }) => {
   console.log(`url ${page.url().replace(env.baseURL, '')}`);
   console.log(`tabs: ${(await page.locator('li.ui-tabmenuitem:visible').allInnerTexts()).map((t) => t.trim()).join(' | ')}`);
   await dumpScreen(page, `qt-task ${qt} task ${process.env.QA_TASK_STATUS ?? ''}`);
+  if (process.env.QA_TASK_PRESS) {
+    // STATE-CHANGING: press QA_TASK_PRESS (e.g. Submit on Finalize Attendance) and confirm
+    const { pressAndConfirm } = await import('../../support/modules/qt/pf');
+    if (process.env.QA_REMARK) await page.locator('textarea:visible:not([readonly]):not([disabled])').last().fill(process.env.QA_REMARK);
+    console.log(`press ${process.env.QA_TASK_PRESS}:${JSON.stringify(await pressAndConfirm(page, process.env.QA_TASK_PRESS))}`);
+    await dumpScreen(page, `qt-task ${qt} after ${process.env.QA_TASK_PRESS}`);
+    return;
+  }
   for (const t of (process.env.QA_TABS ?? '').split(',').map((s) => s.trim()).filter(Boolean)) {
     await openTab(page, t);
     await pfIdle(page);
@@ -57,6 +65,55 @@ test('qt-task @tool', async ({ page }) => {
     await dumpScreen(page, `qt-task ${qt} add`);
     const dlg = page.locator('.ui-dialog:visible').last();
     console.log(`dialog fields: ${JSON.stringify(await dlg.evaluate((d) => [...d.querySelectorAll('label, input, select, textarea, button')].filter((e) => (e as HTMLElement).offsetParent).map((e) => e.tagName === 'LABEL' ? `L:${(e as HTMLElement).innerText.trim()}` : `${e.tagName.toLowerCase()}#${e.id.split(':').pop()}${e.tagName === 'SELECT' ? ` [${[...(e as HTMLSelectElement).options].map((o) => o.text.trim()).join('/')}]` : ''}${(e as HTMLElement).innerText?.trim() ? ` "${(e as HTMLElement).innerText.trim().slice(0, 30)}"` : ''}`)).catch(() => 'no dialog'))}`);
+  }
+  // QA_LATE=1 (Finalize Attendance, after the briefing date): press the briefing row's Action icon and dump the dialog
+  // (BSA 63500 late registration; nothing saved here)
+  if (process.env.QA_LATE) {
+    const row = page.locator('tr[data-ri]:visible').filter({ hasText: 'Taklimat QA automation' }).first();
+    await row.locator('a, button, img').last().click();
+    await pfIdle(page);
+    await dumpScreen(page, `qt-task ${qt} late registration`);
+    console.log(`messages: ${(await pageMessages(page)).join(' | ')}`);
+    if (!process.env.QA_LATE_SUPPLIER && process.env.QA_PRESS) {
+      // STATE-CHANGING: press QA_PRESS (Complete) on the saved late registration page
+      const { pressAndConfirm } = await import('../../support/modules/qt/pf');
+      console.log(`press ${process.env.QA_PRESS}: ${JSON.stringify(await pressAndConfirm(page, process.env.QA_PRESS))}`);
+      await dumpScreen(page, `qt-task ${qt} late after ${process.env.QA_PRESS}`);
+      return;
+    }
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    await pfIdle(page);
+    const dlg = page.locator('.ui-dialog:visible').last();
+    console.log(`add dialog: ${(await dlg.innerText().catch(() => 'none')).replace(/\s+/g, ' ').slice(0, 600)}`);
+    console.log(`add selects: ${JSON.stringify(await dlg.locator('select').evaluateAll((ss) => ss.map((s) => [...(s as HTMLSelectElement).options].map((o) => o.text.trim()))).catch(() => []))}`);
+    await dumpScreen(page, `qt-task ${qt} late add`);
+    // QA_LATE_SUPPLIER: search by company name and Select it (UI only); QA_PRESS=Save|Complete then presses that button
+    if (process.env.QA_LATE_SUPPLIER) {
+      const { pfSelect } = await import('../../support/modules/qt/pf');
+      const selId = (await dlg.locator('select').first().getAttribute('id'))!.replace(/_input$/, '');
+      await pfSelect(page, selId, 'Business / Company Name');
+      await pfIdle(page);
+      await dlg.locator('input[type=text]:not([id$="_focus"])').first().fill(process.env.QA_LATE_SUPPLIER);
+      await dlg.getByRole('button', { name: 'Search', exact: true }).click();
+      await pfIdle(page);
+      await dlg.locator('tr[data-ri]').filter({ hasText: process.env.QA_LATE_SUPPLIER }).first().locator('.ui-chkbox-box').click();
+      await pfIdle(page);
+      await dlg.getByRole('button', { name: 'Select', exact: true }).click();
+      await pfIdle(page);
+      await dumpScreen(page, `qt-task ${qt} late selected`);
+      console.log(`messages: ${(await pageMessages(page)).join(' | ')}`);
+      if (process.env.QA_PRESS) {
+        // STATE-CHANGING: tick Attendance for the first authorized personnel, then press QA_PRESS
+        const att = page.locator('table:has(th:has-text("Attendance")) tbody tr[data-ri]:visible').first();
+        await att.locator('td').last().locator('div.ui-chkbox-box').first().click();
+        await pfIdle(page);
+        const { pressAndConfirm } = await import('../../support/modules/qt/pf');
+        const msgs = await pressAndConfirm(page, process.env.QA_PRESS);
+        console.log(`press ${process.env.QA_PRESS}: ${JSON.stringify(msgs)}`);
+        await dumpScreen(page, `qt-task ${qt} late after ${process.env.QA_PRESS}`);
+        return;
+      }
+    }
   }
   console.log('READ-ONLY: nothing saved');
 });

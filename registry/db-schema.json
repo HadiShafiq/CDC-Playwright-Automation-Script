@@ -25,10 +25,11 @@
         "QC",
         "PTJ",
         "QDR",
-        "EPV"
+        "EPV",
+        "BSA"
       ],
       "verified": true,
-      "evidence": "SIT QT260000000004342 (ngep-runner, 2026-11-04): QT, CMT, BPK, OC, TEC, FEC rows share doc_id = qt_id; read 2026-11-23. EC/LI/SF share it by assumption (not yet seen). 2026-11-24: SE 681/681, PCB 28/28, DAR 152/152, QC 345/345, PTJ 222/222 doc ids are QTs that reached the matching stage first; QDR 203/208, EPV 757/768 (≈98%). BSA (127/361) NOT mapped",
+      "evidence": "SIT QT260000000004342 (ngep-runner, 2026-11-04): QT, CMT, BPK, OC, TEC, FEC rows share doc_id = qt_id; read 2026-11-23. EC/LI/SF share it by assumption (not yet seen). 2026-11-24: SE 681/681, PCB 28/28, DAR 152/152, QC 345/345, PTJ 222/222 doc ids are QTs that reached the matching stage first; QDR 203/208, EPV 757/768 (≈98%). BSA (127/361) NOT mapped 2026-12-07: BSA rows of our QT260000000004712 (63503, BSV change sent with a DAR request) have doc_id = qt_id → BSA mapped for our QTs (other SIT BSA rows may use another id).",
       "wfNames": {
         "SE": "Specification (committee)",
         "PCB": "Procurement Board approval",
@@ -36,12 +37,14 @@
         "QC": "QT clone/test (QC)",
         "PTJ": "PTJ special approval",
         "QDR": "Desk Officer maintenance",
-        "EPV": "EPV approval"
+        "EPV": "EPV approval",
+        "BSA": "Briefing / Site Visit update (BSV)"
       },
       "subIds": {
-        "LI": "select l.loi_id from ngep_sit.sc_loi l join ngep_sit.sc_loi_loa x on x.loi_loa_id = l.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where q.qt_no = '{NO}' and l.loi_id = (select max(l2.loi_id) keep (dense_rank last order by l2.created_date) from ngep_sit.sc_loi l2 where l2.loi_loa_id = x.loi_loa_id)"
+        "LI": "select l.loi_id from ngep_sit.sc_loi l join ngep_sit.sc_loi_loa x on x.loi_loa_id = l.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where q.qt_no = '{NO}' and l.loi_id = (select max(l2.loi_id) keep (dense_rank last order by l2.created_date) from ngep_sit.sc_loi l2 where l2.loi_loa_id = x.loi_loa_id)",
+        "BSA": "select q.qt_id from ngep_sit.sc_qt q where q.qt_no = '{NO}' union select r.qt_approval_request_id from ngep_sit.sc_qt_approval_request r join ngep_sit.sc_qt_approval a on a.qt_approval_id = r.qt_approval_id join ngep_sit.sc_qt q on q.qt_id = a.qt_id where q.qt_no = '{NO}' and r.approval_request_type_id = 356"
       },
-      "subIdsNote": "LI = the newest LOI of the QT (SC_LOI → SC_LOI_LOA.DOC_ID = SC_QT.QT_ID); every other QT workflow type uses the QT id. Added 2026-11-28 (LI rows of LI260000000000781 were not found through the QT id)."
+      "subIdsNote": "LI = the newest LOI of the QT (SC_LOI → SC_LOI_LOA.DOC_ID = SC_QT.QT_ID); every other QT workflow type uses the QT id. Added 2026-11-28 (LI rows of LI260000000000781 were not found through the QT id). BSA (2026-12-07): 63503 rows hang on the QT id (QT260000000004712); 63500 rows on SC_QT_APPROVAL_REQUEST.QT_APPROVAL_REQUEST_ID of request type 356 'Bsv Additional Suppliers' (SIT 139711, 139710, 139556, created by the DO)."
     },
     "SQ": {
       "name": "Simple Quote",
@@ -410,9 +413,7 @@
   },
   "catalogOnly": {
     "_about": "Workflow types listed in the status catalogue only (no document lookup mapped yet).",
-    "sc_workflow_status": [
-      "BSA"
-    ],
+    "sc_workflow_status": [],
     "ct_workflow_status": [],
     "fl_workflow_status": [
       "FC"
