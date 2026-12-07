@@ -181,6 +181,35 @@ Architecture decisions (Claude, within the approved plan):
   Approve = 60351 → 60353 (task "Supplier Accept QT Change", /web/epapp/qt-supplier-acceptance) → supplier
   firstallied123 **Agree** = 60354 (Disagree untried). Tools: qt-maint QA_VALIDITY=120 QA_PRESS=Submit; tests/tools/
   epv.tool.spec.ts (QA_DECISION, QA_PRESS); pp-plan QA_STEP=task QA_BUTTON=Agree.
+- **PTJ / DAR requirement (SIT evidence 2026-12-07):** every SIT QT with PTJ 60300 or DAR 63557 has `is_bsv_req=1`.
+  PTJ: a published QT changed through Maintenance → BPM "Publication Approve QT Change" (QT3181: 60300 → 60301 in 1 min).
+  DAR: QT3278 at 60008 → DAR 63557 + BSA 63503 together, tasks "Publication Approve BSV Change" / "Approve Approval
+  Request" → DAR 63558 + PTJ 60301. **BSV QT built:** QT260000000004538 (was 60006) → Revise QT Schedule with a Briefing
+  (`reviseWithBriefing` / `addBriefing` in support/modules/qt/docprep.ts: Briefing / Site Visit → Add → Description,
+  date live+3d 10:00, Location, State SELANGOR (SIT's first state "Audit Test 020426" has no district), District, City,
+  Address 1, Post Code, Coordinating Officer, Max Attendance → OK; publish date re-picked) → 60005 (is_bsv_req=1) →
+  Publication Approver 580401035583 Approve → 60007. Tool tests/tools/qt-task.tool.spec.ts (QA_TABS, QA_BRIEF dry fill,
+  QA_STEP=revise-bsv | tech QA_ACTION=Publish).
+  Then Technical Support 830830112233 Publish → **QT 60008 RUN** (was simulated; task Finalize Attendance → DO).
+- **PTJ 60300-60302 RUN** on QT260000000004538 (2026-12-07). Requirement: published BSV QT at 60008; DO → QT Maintenance
+  → Option Update → tab Quotation / Tender Details → **Publishing Period (Days)** (`…:publishperiod`, 7 → 14; the
+  Publishing Detail copy is read-only) → Submit = request type 350 "Extension Validity Of Publication" → PTJ 60300, task
+  "Publication Approve QT Change" → 580401035583 (/web/epapp/qtapprovals: Approve | Reject) → Reject 60302; again →
+  Approve 60301 (closing 17/12 → 24/12). Tool: qt-maint QA_PERIOD=14 QA_PRESS=Submit; pp-plan QA_STEP=task QA_BUTTON.
+- Coverage after PTJ + DAR + QT 60008: **657/804** (284 run + 373 simulated), 2026-12-07 16:30.
+- **DAR 63557-63561 RUN** on QT260000000004712 (2026-12-07; made a BSV QT: Publication Approver Revise → 60006 → DO
+  880229035077 `reviseWithBriefing` → 60005 → Approve → Publish → 60008).
+  **Requirement found:** request type 1527 "Desk Officer Assistant Appointment Request" must go **together with a
+  Briefing/Site Visit change** (request 358), as SIT QT3278 did. A Desk Officer Assistant alone → ERR-100048 "Record
+  has already been updated by other user" every time (QT4538 x3, QT4712 x1; nothing saved; empty Submit works) —
+  suspected application defect. Recipe: DO → QT Maintenance → Update → Briefing / Site Visit → row pencil → Maximum
+  Attendance 10 → 20 → OK; Publishing Detail → DESK OFFICER ASSISTANT → Add → name (Masri Bin Jeman = 770614135921, as
+  QT3278) → Submit = DAR 63557 + tasks "Approve Approval Request" (/web/epapp/approve-approval-request: Approve | Revise
+  | Reject) and "Publication Approve BSV Change" (/web/epapp/briefing-site-visit-update: Approve | Reject), both
+  580401035583. Revise → 63560 (DO task "Revise Approval Request", Submit) → 63561 → Reject → 63559; approve the BSV
+  task, new request (max 30) → 63557 → Approve → 63558 (+ "Update Attendance" for the assistant). Tool: qt-maint
+  QA_BSV_MAX=20 QA_DOA="Masri Bin Jeman" QA_PRESS=Submit; pp-plan QA_STEP=task QA_TASK_STATUS="Desk Officer" |
+  "Revision" | "Briefing". BSA 63503 was not written on our QT (QT3278 had it).
 
 ## Handoff 2026-11-25 (moving to another PC) — continue from here
 **Proven so far: 347/804 active statuses (43%)** = 44 by real flows + 303 by simulation (CT 25, SM 33, FL 105, SC 130;

@@ -7,7 +7,7 @@ import { test } from '@playwright/test';
 import { getEnv } from '../../config/environments';
 import { loadPasswordFor, loadSharedOfficerPassword } from '../../support/credentials';
 import { ssoLogin, ssoLogout } from '../../support/mof/sso';
-import { openTab, pageMessages, pfIdle, pressAndConfirm } from '../../support/modules/qt/pf';
+import { openTab, pageMessages, pfIdle, pfSelect, pressAndConfirm } from '../../support/modules/qt/pf';
 import { dumpScreen } from '../../support/modules/screen-dump';
 
 test.afterEach(async ({ page }) => { await ssoLogout(page, getEnv()).catch(() => {}); });
@@ -101,6 +101,8 @@ test('qt-maint @tool', async ({ page }) => {
       await openTab(page, t);
       await pfIdle(page);
       await dumpScreen(page, `${tag} tab ${t}`);
+      const open = await page.evaluate(() => [...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select, button')].filter((e) => (e as HTMLElement).offsetParent && !(e as HTMLInputElement).disabled && !(e as HTMLInputElement).readOnly && !e.closest('.ui-dialog')).map((e) => `${e.tagName.toLowerCase()}:${e.id.split(':').pop()}${e.tagName === 'BUTTON' ? `"${(e as HTMLElement).innerText.trim()}"` : ''}`));
+      console.log(`editable on ${t}: ${open.join(', ')}`);
     }
     // QA_CLICKS="Ptj;Quotation Committee/Procurement Board Approval": click visible elements by their exact text (sub-tabs,
     // checkbox labels) and dump after each — UI only, nothing is saved without Submit
@@ -124,6 +126,65 @@ test('qt-maint @tool', async ({ page }) => {
         const open = await page.evaluate(() => [...document.querySelectorAll('input[type=text], input:not([type]), textarea, select')].filter((e) => (e as HTMLElement).offsetParent && !(e as HTMLInputElement).disabled && !(e as HTMLInputElement).readOnly && !e.closest('.ui-dialog') && !/date(from|to)|frm2|to2_input|From2|To2/i.test(e.id)).map((e) => e.id.split(':').pop()));
         console.log(`after tick "${t}" → ${tab} editable: ${open.join(', ')}`);
       }
+    }
+    if (process.env.QA_BSV_MAX) {
+      // BSV update (request 358, BSA 63503; SIT QT3278 sent it with the DAR request): Briefing / Site Visit → the
+      // briefing row's pencil → Maximum Attendance = QA_BSV_MAX → OK (UI until Submit)
+      await openTab(page, 'Briefing / Site Visit');
+      await pfIdle(page);
+      const row = page.locator('tr[data-ri]:visible').filter({ hasText: 'Taklimat QA automation' }).first();
+      const ctrls = await row.evaluate((r) => [...r.querySelectorAll('a, img, button')].map((e) => `${e.tagName}:${e.getAttribute('title') ?? ''}:${e.id.split(':').pop()}`));
+      console.log(`bsv row controls: ${ctrls.join(' | ')}`);
+      await row.locator('a, img, button').last().click();
+      await pfIdle(page);
+      const dlg = page.locator('.ui-dialog:visible').last();
+      await dumpScreen(page, `${tag} bsv edit`);
+      const max = dlg.locator('xpath=.//*[normalize-space(text())="Maximum Attendance"]/following::input[@type="text"][1]').first();
+      console.log(`bsv dialog: max attendance ${await max.inputValue().catch(() => '?')} editable=${await max.isEditable().catch(() => false)}`);
+      await max.fill(process.env.QA_BSV_MAX);
+      await dlg.getByRole('button', { name: 'OK', exact: true }).click();
+      await pfIdle(page);
+      console.log(`bsv edit: ${(await pageMessages(page)).join(' | ')} dialog open=${await dlg.isVisible().catch(() => false)}`);
+      await dumpScreen(page, `${tag} bsv edited`);
+    }
+    if (process.env.QA_DOA) {
+      // DAR (request 1527 Desk Officer Assistant Appointment, published BSV QT): Publishing Detail → DESK OFFICER
+      // ASSISTANT → Add → dialog. QA_DOA=1 dumps the dialog; QA_DOA=<login> searches and selects that officer (UI until Submit)
+      await openTab(page, 'Publishing Detail');
+      await pfIdle(page);
+      // the only enabled Add on this tab (the header is upper-cased by CSS)
+      await page.locator('button:visible:not([disabled])').filter({ hasText: /^\s*Add\s*$/ }).last().click();
+      await pfIdle(page);
+      // Add puts a row with a "- Select One -" name menu into the table (no dialog)
+      const sel = await page.evaluate(() => [...document.querySelectorAll('select')].filter((s) => (s.closest('.ui-selectonemenu') as HTMLElement | null)?.offsetParent && /^\s*Name\s*$/.test((s.closest('table') as HTMLTableElement | null)?.tHead?.innerText ?? '')).map((s) => ({ id: s.id.replace(/_input$/, ''), opts: [...s.options].map((o) => o.text.trim()).filter((t) => t && !/Select One/i.test(t)) })).pop());
+      if (!sel) throw new Error('no Desk Officer Assistant name menu after Add (nothing changed)');
+      console.log(`doa options: ${sel.opts.join(' | ')}`);
+      if (process.env.QA_DOA !== '1') {
+        const want = sel.opts.find((o) => o.toLowerCase().includes(process.env.QA_DOA!.toLowerCase()));
+        if (!want) throw new Error(`"${process.env.QA_DOA}" is not offered (nothing changed)`);
+        await pfSelect(page, sel.id, want);
+        await pfIdle(page);
+        console.log(`doa picked: ${want} ${(await pageMessages(page)).join(' | ')}`);
+      }
+      await dumpScreen(page, `${tag} doa`);
+    }
+    if (process.env.QA_PERIOD) {
+      // PTJ (request type 350 Extension Validity Of Publication, published QT): Publishing Detail → Publishing Period
+      // (Days) = QA_PERIOD (saved only by the Submit that follows)
+      // the editable box is on Quotation / Tender Details (id …:publishperiod); Publishing Detail only shows it
+      await openTab(page, 'Quotation / Tender Details');
+      await pfIdle(page);
+      const box = page.locator('input[id$=":publishperiod"]').first();
+      const state = await box.evaluate((e) => `id=${e.id} value=${(e as HTMLInputElement).value} disabled=${(e as HTMLInputElement).disabled} readOnly=${(e as HTMLInputElement).readOnly}`);
+      console.log(`publishing period box: ${state}`);
+      if (/disabled=true|readOnly=true/.test(state)) throw new Error('Publishing Period is not editable here (nothing changed)');
+      await box.click();
+      await box.press('Control+A');
+      await box.pressSequentially(process.env.QA_PERIOD);
+      await box.press('Tab');
+      await pfIdle(page);
+      console.log(`publishing period ${await box.inputValue()} | ${(await pageMessages(page)).join(' | ')}`);
+      await dumpScreen(page, `${tag} period`);
     }
     if (process.env.QA_VALIDITY) {
       // EPV (extend proposal validity, QT at 60010+): Publishing Detail → Proposal Validity (Days) = QA_VALIDITY (saved

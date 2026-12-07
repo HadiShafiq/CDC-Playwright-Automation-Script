@@ -214,3 +214,109 @@ export async function bpkApprove(ctx: StageCtx, qt: string, decision: RegExp = /
   if (!msgs.some((m) => /success|approved|submitted|revis/i.test(m))) throw new Error(`BPK submit: ${msgs.join(' | ') || 'no message'}`);
   return { messages: msgs };
 }
+
+/** Pick a date in an open PrimeFaces calendar (#ui-datepicker-div): the first selectable day on or after the target. */
+async function pickCalendarDay(page: Page, target: Date) {
+  const picker = page.locator('#ui-datepicker-div');
+  await picker.waitFor({ state: 'visible' });
+  for (let i = 0; i < 12; i++) {
+    const [mon, yr] = (await picker.locator('.ui-datepicker-title').innerText()).trim().split(/\s+/);
+    const shown = new Date(`${mon} 1, ${yr}`);
+    if (shown.getFullYear() > target.getFullYear() || (shown.getFullYear() === target.getFullYear() && shown.getMonth() >= target.getMonth())) break;
+    await picker.locator('.ui-datepicker-next').click();
+  }
+  const days = picker.locator('td:not(.ui-datepicker-other-month):not(.ui-datepicker-unselectable):not(.ui-state-disabled) a');
+  for (let i = 0; i < (await days.count()); i++) {
+    if (Number((await days.nth(i).innerText()).trim()) >= target.getDate()) {
+      await days.nth(i).click();
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await pfIdle(page);
+      return;
+    }
+  }
+  throw new Error(`No selectable day on or after ${target.toDateString()}`);
+}
+
+/**
+ * Briefing / Site Visit tab (BSV → QT 60008 Pending Briefing / Site Visit Registration after publishing; DAR/PTJ updates
+ * on a published BSV QT). Briefing Details → Add → dialog (SIT 2026-12-07, QT260000000004538): Description, Date (live
+ * date + inDays, first hour offered), Location, State / District / City (first options, cascading), Address 1, Post Code,
+ * Coordinating Officer, Maximum Attendance → OK. Saved by the page Save / Submit that follows.
+ */
+export async function addBriefing(page: Page, inDays = 3) {
+  await openTab(page, 'Briefing / Site Visit');
+  await pfIdle(page);
+  const rows = await page.evaluate(() => [...document.querySelectorAll('table')].filter((t) => (t as HTMLElement).offsetWidth && /Coordinating Officer/.test(t.tHead?.innerText || '')).map((t) => [...t.tBodies[0].rows].filter((r) => !/No records/.test(r.innerText)).length));
+  if ((rows[0] ?? 0) > 0) return `briefing already has ${rows[0]} row(s)`;
+
+  await page.getByRole('button', { name: 'Add', exact: true }).first().click();
+  await pfIdle(page);
+  const dlg = page.locator('.ui-dialog:visible').filter({ has: page.locator('[id$="briefdesc"]') }).last();
+  await dlg.locator('[id$="briefdesc"]').fill('Taklimat QA automation');
+  await dlg.locator('[id$="calDate_input"]').locator('xpath=following-sibling::button[contains(@class,"ui-datepicker-trigger")]').click();
+  await pickCalendarDay(page, new Date(Date.now() + inDays * 86400000));
+  const pickFirst = async (suffix: string, prefer?: RegExp) => {
+    // calHour / calMin are plain <select>s; State / District / City are PrimeFaces selectOneMenus (<id>_input)
+    const plain = dlg.locator(`select[id$=":${suffix}"]`);
+    if (await plain.count()) {
+      const opts = (await plain.locator('option').allInnerTexts()).map((t) => t.trim()).filter((t) => t && !/Select One/i.test(t));
+      if (!opts.length) throw new Error(`briefing dialog: ${suffix} offers no option`);
+      const pick = opts.find((o) => prefer?.test(o)) ?? opts[0];
+      await plain.selectOption({ label: pick });
+      await pfIdle(page);
+      return pick;
+    }
+    const id = await dlg.evaluate((d, s) => (d.querySelector(`[id$="${s}_input"]`) as HTMLElement | null)?.id.replace(/_input$/, '') ?? '', suffix);
+    if (!id) throw new Error(`briefing dialog: no ${suffix}`);
+    for (let i = 0; i < 10; i++) {
+      const opts = await page.evaluate((x) => [...(document.getElementById(`${x}_input`) as HTMLSelectElement).options].map((o) => o.text.trim()).filter((t) => t && !/Select One/i.test(t)), id);
+      // SIT has test states ("Audit Test 020426") without districts: prefer a real one
+      const pick = opts.find((o) => prefer?.test(o)) ?? opts.find((o) => !/test/i.test(o));
+      if (pick) { await pfSelect(page, id, pick); await pfIdle(page); return pick; }
+      await page.waitForTimeout(500);
+    }
+    throw new Error(`briefing dialog: ${suffix} offers no option`);
+  };
+  const hour = await pickFirst('calHour', /^10$/);
+  const min = await pickFirst('calMin', /^00$/);
+  await dlg.locator('[id$="brieflocation"]').fill('Bilik Mesyuarat QA');
+  const state = await pickFirst('briefstate', /^Selangor$/i);
+  const district = await pickFirst('briefdistrict');
+  const city = await pickFirst('briefcity');
+  await dlg.locator('[id$="add1"]').fill('Jalan QA Automation');
+  await dlg.locator('[id$="briefpost"]').fill('62000');
+  await dlg.locator('[id$="briefofficer"]').fill('Pegawai QA');
+  await dlg.locator('xpath=.//*[normalize-space(text())="Maximum Attendance"]/following::input[@type="text"][1]').fill('10').catch(() => {});
+  const date = await dlg.locator('[id$="calDate_input"]').inputValue();
+  await dlg.getByRole('button', { name: 'OK', exact: true }).click();
+  await pfIdle(page);
+  const msgs = await pageMessages(page);
+  if (await dlg.isVisible().catch(() => false)) throw new Error(`briefing dialog stayed open: ${msgs.join(' | ') || 'no message'}`);
+  return `briefing ${date} ${hour}:${min}, ${state}/${district}/${city}${msgs.length ? ` (${msgs.join(' | ')})` : ''}`;
+}
+
+/**
+ * Revise QT Schedule (QT at 60006, DO): add a Briefing (BSV), re-pick the publish date (the old one has passed), Save,
+ * Submit → 60005 Pending Document Approval for Publication. Used for the BSV / DAR / PTJ statuses (2026-12-07).
+ */
+export async function reviseWithBriefing(ctx: StageCtx, qt: string): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  await openTask(page, ctx.baseURL, qt, log);
+  await pfIdle(page);
+  await openTab(page, 'Publishing Detail');
+  const input = page.locator('[id$=":noticePublish_input"]');
+  const old = (await input.inputValue()).trim();
+  const [d, m, y] = old.split(/[/ ]/).map(Number);
+  if (!old || new Date(y, m - 1, d) <= new Date()) {
+    await input.locator('xpath=following-sibling::button[contains(@class, "ui-datepicker-trigger")]').click();
+    await pickCalendarDay(page, new Date(Date.now() + 86400000));
+  }
+  log(`publish ${await input.inputValue()} (was ${old}), closing ${await page.locator('[id$=":closingDate"]').inputValue()}`);
+  log(await addBriefing(page, 3));
+  await clickButton(page, 'Save');
+  await page.waitForTimeout(1000);
+  log(`save: ${(await pageMessages(page)).join(' | ')}`);
+  const msgs = await pressAndConfirm(page, 'Submit', log);
+  if (!msgs.some((m) => /success|submitted/i.test(m))) throw new Error(`Revision submit not confirmed: ${msgs.join(' | ') || 'no message'}`);
+  return { messages: msgs };
+}

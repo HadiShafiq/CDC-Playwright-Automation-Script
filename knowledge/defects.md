@@ -76,3 +76,10 @@ Mark each defect **Confirmed** (reproduced, evidence attached) or **Suspected** 
 - Expected: after a rejected cancellation the circular stays effective and can be maintained / cancelled again (CQ260000000000487: 58090 → 58070 on the same approved version 7705)
 - Actual: CQ687 is no longer found in Maintenance (search by number) nor offered in the cancellation dialog (runs ct-circular-cq-cancel_20261130-181216, ct-circular-cq-update_20261130-181412; nothing saved)
 - Needs: SIT team to confirm whether cancelling an update draft should move the current version back to the approved one (8025)
+
+## (suspected) Desk Officer Assistant appointment alone fails with ERR-100048 — 2026-12-07
+- Where: Quotation/Tender Maintenance → Option → Update → Publishing Detail → DESK OFFICER ASSISTANT → Add → name → Submit (DO, SIT), QT at 60008 Pending Briefing / Site Visit Registration
+- Data: QT260000000004538 (3 tries, after a PTJ approval), QT260000000004712 (1 try, no PTJ); names DOATESTER2 and Masri Bin Jeman
+- Expected: the appointment request (type 1527) is submitted → DAR 63557
+- Actual: "Record has already been updated by other user. Please retrieve the information again (ERR-100048)" every time; nothing saved; an empty Submit of the same form works. The same appointment submitted TOGETHER with a Briefing change (Maximum Attendance) succeeds → DAR 63557 (QT4712 16:06), as SIT QT260000000003278 did (requests 1527 + 358)
+- Needs: SIT team to confirm whether a Desk Officer Assistant change on its own must be possible

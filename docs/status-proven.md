@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-07T15:11:11+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 149 of our documents, 437 simulations. Do not edit by hand.
+Generated 2026-12-07T16:27:38+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 149 of our documents, 437 simulations. Do not edit by hand.
 
-**Proven: 649/804 (80.7%)** = 275 real runs + 374 simulated.
+**Proven: 657/804 (81.7%)** = 284 real runs + 373 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-07T15:11:11+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 89 | 138 | 0 | 27 | 12 | 40 | 2 |
+| SC | 308 | 98 | 137 | 0 | 19 | 12 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 275 | 374 | 0 | 29 | 18 | 103 | 5 |
+| **All** | 804 | 284 | 373 | 0 | 21 | 18 | 103 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -523,11 +523,11 @@ Generated 2026-12-07T15:11:11+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CMT | 60212 | Pending Committee Formation Update Approval | SIMULATED | QT260000000004524 |
 | CMT | 60213 | Pending Committee Formation Update (Revision) | SIMULATED | QT260000000004524 |
 | CMT | 60214 | Pending Committee Formation Update Approval (Revision) | SIMULATED | QT260000000004524 |
-| DAR | 63557 | Pending Desk Officer Assistant Update Approval | OPEN_NO_FLOW |  |
-| DAR | 63558 | Desk Officer Assistant Update Approval Completed | OPEN_NO_FLOW |  |
-| DAR | 63559 | Desk Officer Assistant Update Rejected | OPEN_NO_FLOW |  |
-| DAR | 63560 | Pending Desk Officer Assistant Update (Revision) | OPEN_NO_FLOW |  |
-| DAR | 63561 | Pending Desk Officer Assistant Update Approval (Revision) | OPEN_NO_FLOW |  |
+| DAR | 63557 | Pending Desk Officer Assistant Update Approval | RUN | QT260000000004712 |
+| DAR | 63558 | Desk Officer Assistant Update Approval Completed | RUN | QT260000000004712 |
+| DAR | 63559 | Desk Officer Assistant Update Rejected | RUN | QT260000000004712 |
+| DAR | 63560 | Pending Desk Officer Assistant Update (Revision) | RUN | QT260000000004712 |
+| DAR | 63561 | Pending Desk Officer Assistant Update Approval (Revision) | RUN | QT260000000004712 |
 | DAR | 63562 | Desk Officer Assistant's update is cancelled. | CANNOT_NEVER_USED |  |
 | EC | 62050 | Pending Confirmation Evaluation Committee | RUN | QT260000000004699 |
 | EC | 62051 | Pending Document Compliance and Proposal Evaluation | RUN | QT260000000004699 |
@@ -552,11 +552,11 @@ Generated 2026-12-07T15:11:11+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FEC | 62155 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | FEC | 62157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
 | FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | SIMULATED | QT260000000004524 |
-| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004240 |
+| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004275 |
 | LA | 62501 | Pending Letter Of Acceptance Approval | SIMULATED | LA260000000004238 |
 | LA | 62502 | Pending Letter of Acceptance Revision | SIMULATED | LA260000000004238 |
 | LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
-| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004227 |
+| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
 | LA | 62506 | Letter of Acceptance Completed | RUN | LA260000000004226 |
 | LA | 62507 | Letter of Acceptance Rejected | SIMULATED | LA260000000004238 |
 | LA | 62508 | Pending Letter of Acceptance Revision Approval | SIMULATED | LA260000000004238 |
@@ -632,9 +632,9 @@ Generated 2026-12-07T15:11:11+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | PI | 60756 | Cancel Due To Ministry Restructuring | SIMULATED | PI260000000000804 |
 | PR | 61600 | Pending | CANNOT_NEVER_USED |  |
 | PR | 61601 | Completed | CANNOT_NEVER_USED |  |
-| PTJ | 60300 | Pending Approval | OPEN_NO_FLOW |  |
-| PTJ | 60301 | Approved | OPEN_NO_FLOW |  |
-| PTJ | 60302 | Rejected | OPEN_NO_FLOW |  |
+| PTJ | 60300 | Pending Approval | RUN | QT260000000004538 |
+| PTJ | 60301 | Approved | RUN | QT260000000004538 |
+| PTJ | 60302 | Rejected | RUN | QT260000000004538 |
 | PTJ | 60303 | Pending Revision | CANNOT_NEVER_USED |  |
 | PTJ | 60304 | Cancel Due To Ministry Restructuring | OPEN_SYSTEM |  |
 | QC | 12340 | Rejected: Test Only | CANNOT_NEVER_USED |  |
@@ -656,7 +656,7 @@ Generated 2026-12-07T15:11:11+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QT | 60005 | Pending Document Approval for Publication | RUN | QT260000000004524 |
 | QT | 60006 | Pending Document Revision | RUN | QT260000000004538 |
 | QT | 60007 | Pending Notice Publishing | RUN | QT260000000004524 |
-| QT | 60008 | Pending Briefing / Site Visit Registration | SIMULATED | QT260000000004524 |
+| QT | 60008 | Pending Briefing / Site Visit Registration | RUN | QT260000000004538 |
 | QT | 60009 | Pending Proposal Preparation | RUN | QT260000000004524 |
 | QT | 60010 | Pending Proposal Evaluation | RUN | QT260000000004524 |
 | QT | 60011 | Pending Supplier Finalization | RUN | QT260000000004539 |
@@ -758,7 +758,7 @@ Generated 2026-12-07T15:11:11+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | SIMULATED | SQ260000000002371 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |
