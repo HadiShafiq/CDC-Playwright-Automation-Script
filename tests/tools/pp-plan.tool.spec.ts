@@ -31,7 +31,7 @@ test('pp-plan @tool', async ({ page }) => {
   }
   if (process.env.QA_STEP === 'task') {
     // STATE-CHANGING: QA_USER opens the task of QA_PLAN and presses QA_BUTTON (Submit / Verify / Approve / Revise …)
-    await planTask(page, env.baseURL, (m) => console.log(m), process.env.QA_PLAN!, process.env.QA_BUTTON ?? 'Submit', process.env.QA_TAB);
+    await planTask(page, env.baseURL, (m) => console.log(m), process.env.QA_PLAN!, process.env.QA_BUTTON ?? 'Submit', process.env.QA_TAB, process.env.QA_TASK_STATUS ? new RegExp(process.env.QA_TASK_STATUS, 'i') : undefined);
     return;
   }
   await page.goto(`${env.baseURL}/web/epapp/create-procurement-plan`);

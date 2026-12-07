@@ -7,7 +7,7 @@ import { test } from '@playwright/test';
 import { getEnv } from '../../config/environments';
 import { loadPasswordFor, loadSharedOfficerPassword } from '../../support/credentials';
 import { ssoLogin, ssoLogout } from '../../support/mof/sso';
-import { pageMessages, pfIdle, pressAndConfirm } from '../../support/modules/qt/pf';
+import { openTab, pageMessages, pfIdle, pressAndConfirm } from '../../support/modules/qt/pf';
 import { dumpScreen } from '../../support/modules/screen-dump';
 
 test.afterEach(async ({ page }) => { await ssoLogout(page, getEnv()).catch(() => {}); });
@@ -48,22 +48,76 @@ test('qt-maint @tool', async ({ page }) => {
       await page.keyboard.press('Escape');
     }
   }
+  if (process.env.QA_ASSIGN && n) {
+    // Desk Officer Maintenance: tick the row, "Assign To" opens the officer list (read-only unless QA_ASSIGN is a login
+    // and QA_PRESS=Submit: then that officer is selected and the reassignment submitted → QDR 63460)
+    await rows.first().locator('.ui-chkbox-box').first().click();
+    await pfIdle(page);
+    await page.getByRole('button', { name: 'Assign To' }).click();
+    await pfIdle(page);
+    await dumpScreen(page, `${tag} assign`);
+    if (/^\d{9,}$/.test(process.env.QA_ASSIGN)) {
+      const dlg = page.locator('.ui-dialog:visible').last();
+      // the list is paged (15 pages on SIT): search the Identification No. first
+      await dlg.locator('xpath=.//*[contains(normalize-space(text()),"Identification No.")]/following::input[@type="text"][1]').first().fill(process.env.QA_ASSIGN);
+      await dlg.getByRole('button', { name: 'Search', exact: true }).click();
+      await pfIdle(page);
+      const pick = dlg.locator('tr').filter({ hasText: process.env.QA_ASSIGN }).first();
+      if (!(await pick.count())) throw new Error(`${process.env.QA_ASSIGN} is not offered in Assign To (nothing changed)`);
+      await pick.locator('td').first().click();
+      await pfIdle(page);
+      for (const b of ['Select', 'OK', 'Assign']) {
+        const btn = dlg.getByRole('button', { name: b, exact: true });
+        if (await btn.isVisible().catch(() => false)) { await btn.click(); break; }
+      }
+      await pfIdle(page);
+      await dumpScreen(page, `${tag} assigned`);
+      if (process.env.QA_PRESS) {
+        const msgs = await pressAndConfirm(page, process.env.QA_PRESS, (m) => console.log(m));
+        await pfIdle(page).catch(() => {});
+        console.log(`${process.env.QA_PRESS}: ${[...msgs, ...(await pageMessages(page))].join(' | ')}`);
+      }
+    }
+    return;
+  }
   if (process.env.QA_OPEN === '1' && n) {
     // the row's pencil ("Click … to update"), or with QA_OPTION its "Option" menu item (Quotation/Tender Maintenance:
     // View | Update | Clone): opens the maintenance form, saves nothing
     if (process.env.QA_OPTION) {
       await rows.first().getByRole('button', { name: 'Option' }).click();
       await page.locator('.ui-menu:visible li').filter({ hasText: new RegExp(`^\\s*${process.env.QA_OPTION}\\s*$`) }).first().click();
-    } else await rows.first().locator('img[title*="update" i], img[title*="pencil" i]').first().click();
+    } else {
+      // pencil (Specification Maintenance) or the document-number link (Desk Officer Maintenance)
+      const pencil = rows.first().locator('img[title*="update" i], img[title*="pencil" i]');
+      if (await pencil.count()) await pencil.first().click();
+      else await rows.first().getByRole('link', { name: qt }).click();
+    }
     await pfIdle(page);
     await page.waitForLoadState('networkidle').catch(() => {});
     await dumpScreen(page, `${tag} opened`);
     console.log(`tabs: ${(await page.locator('li.ui-tabmenuitem:visible, ul.ui-tabs-nav li:visible').allInnerTexts()).map((t) => t.trim()).join(' | ')}`);
+    // QA_TABS="Committee Appointment,…": open each side tab and dump it (read-only)
+    for (const t of (process.env.QA_TABS ?? '').split(',').map((s) => s.trim()).filter(Boolean)) {
+      await openTab(page, t);
+      await pfIdle(page);
+      await dumpScreen(page, `${tag} tab ${t}`);
+    }
     if (process.env.QA_PRESS) {
       // STATE-CHANGING (QA_PRESS=Submit): press that button and answer its confirmation
       const msgs = await pressAndConfirm(page, process.env.QA_PRESS, (m) => console.log(m));
       await pfIdle(page).catch(() => {});
       console.log(`${process.env.QA_PRESS}: ${[...msgs, ...(await pageMessages(page))].join(' | ')}`);
+      await dumpScreen(page, `${tag} after ${process.env.QA_PRESS}`);
+      if (process.env.QA_THEN) {
+        // STATE-CHANGING second press (QT cancellation: Cancel opens "Request Details" → remark + QA_THEN=Submit → QC 63450)
+        await page.evaluate((r) => document.querySelectorAll('textarea').forEach((t) => {
+          const ta = t as HTMLTextAreaElement;
+          if (ta.offsetWidth && !ta.disabled && !ta.readOnly && !ta.value && !ta.closest('.ui-dialog')) { ta.value = r; ta.dispatchEvent(new Event('change', { bubbles: true })); }
+        }), process.env.QA_REMARK ?? 'Cancellation for QA automation (SIT test document)');
+        const m2 = await pressAndConfirm(page, process.env.QA_THEN, (m) => console.log(m));
+        await pfIdle(page).catch(() => {});
+        console.log(`${process.env.QA_THEN}: ${[...m2, ...(await pageMessages(page))].join(' | ')}`);
+      }
       return;
     }
   }

@@ -152,8 +152,9 @@ export async function createPlan(page: Page, baseURL: string, log: Log, o: { typ
  * A plan task from the Task List (Submit Plan / Verify Plan / Review Plan / Revise Plan): open it, fill an empty
  * remark, press the button (Submit, Verify, Approve, Reject, Revise …) and confirm. Logs the buttons offered.
  */
-export async function planTask(page: Page, baseURL: string, log: Log, planNo: string, button: string, tab?: string) {
-  await openTask(page, baseURL, planNo, log);
+export async function planTask(page: Page, baseURL: string, log: Log, planNo: string, button: string, tab?: string, status?: RegExp) {
+  // status: pick the task-list row by its status when the user holds several tasks of the document
+  await openTask(page, baseURL, planNo, log, 8, status);
   await pfIdle(page);
   // the remark box can sit on a side tab (e.g. QT "Specification Endorsement Status": ERR-100022 without it)
   if (tab) { await openTab(page, tab); await pfIdle(page); }

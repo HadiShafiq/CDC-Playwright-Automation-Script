@@ -147,9 +147,20 @@ Architecture decisions (Claude, within the approved plan):
   the QT in Specification Maintenance. Tools: tests/tools/qt-maint.tool.spec.ts (QA_URL, QA_QT, QA_OPEN, QA_OPTION,
   QA_PRESS) + pp-plan QA_STEP=task (planTask, now with QA_TAB). **Open:** SE 63550 (creators are mostly DOs without SC
   roles; maybe Quotation/Tender Maintenance → Update → Committee Appointment change → "re-endorse on reassignment").
-  **QC (cancel QT):** SIT QT260000000000185: DO 63450 → task "Approve Cancelation" → 63452 + QT 60015. NOT the Cancel
-  button of Quotation/Tender Maintenance → Update (that only discards the form; tried on QT4711, nothing changed).
-  QT260000000004711 is really at QT 60011 / SF 62201 (not BPK).
+- **QC 63450-63452 RUN** (QT260000000004711, now QT 60015 Cancelled) and **QDR 63460-63462 RUN** (QT260000000004712)
+  → coverage **644/804** (270 run + 374 simulated), 2026-12-07.
+  QC: DO → Quotation/Tender Maintenance → search → Option → Update → **Cancel** (opens "Request Details: Cancellation
+  Qtn/Tender", approver = the Finalization Committee / Procurement Board secretary) → Remarks → **Submit** (63450, task
+  "Approve Cancelation") → approver Reject (63451) | Approve (63452 + QT 60015). Tool: qt-maint QA_OPTION=Update
+  QA_PRESS=Cancel QA_THEN=Submit; approver: pp-plan QA_STEP=task QA_TASK_STATUS=Cancel (the approver also holds other
+  tasks of the QT: pick the row by status).
+  QDR: DO → Desk Officer Maintenance → search → tick the row → **Assign To** (search Identification No.) → Assign →
+  Submit (63460, task "Approve DO Reassignment" → Committee Appointment Approver 580401035583) → Reject (63462) |
+  Approve (63461). Tool: qt-maint QA_ASSIGN=<new DO login> QA_PRESS=Submit. **QT4712's DO is now 880229035077**: handing
+  it back failed (the new DO's search has no "Original Desk Officer", so no row) — the runner logs in as the BPM assignee.
+  **DAR 63557-63561 open:** tied to Briefing / Site Visit (SIT QT260000000003278 at 60008 Pending BSV Registration,
+  tasks "Publication Approve BSV Change" / "Approve Approval Request"); our QTs have IS_BSV_REQ=0 → needs a QT with BSV.
+  **SE 63550 open.** QC 12341/12342 "Test Only" (2019) not reachable.
 
 ## Handoff 2026-11-25 (moving to another PC) — continue from here
 **Proven so far: 347/804 active statuses (43%)** = 44 by real flows + 303 by simulation (CT 25, SM 33, FL 105, SC 130;

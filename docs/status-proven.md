@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-07T12:05:41+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 148 of our documents, 437 simulations. Do not edit by hand.
+Generated 2026-12-07T12:47:53+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 148 of our documents, 437 simulations. Do not edit by hand.
 
-**Proven: 638/804 (79.4%)** = 263 real runs + 375 simulated.
+**Proven: 644/804 (80.1%)** = 270 real runs + 374 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-07T12:05:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 40 | 97 | 0 | 2 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 77 | 139 | 0 | 38 | 12 | 40 | 2 |
+| SC | 308 | 84 | 138 | 0 | 32 | 12 | 40 | 2 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 263 | 375 | 0 | 40 | 18 | 103 | 5 |
+| **All** | 804 | 270 | 374 | 0 | 34 | 18 | 103 | 5 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -552,11 +552,11 @@ Generated 2026-12-07T12:05:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FEC | 62155 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | FEC | 62157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
 | FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | SIMULATED | QT260000000004524 |
-| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004275 |
+| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004240 |
 | LA | 62501 | Pending Letter Of Acceptance Approval | SIMULATED | LA260000000004238 |
 | LA | 62502 | Pending Letter of Acceptance Revision | SIMULATED | LA260000000004238 |
 | LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
-| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
+| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004227 |
 | LA | 62506 | Letter of Acceptance Completed | RUN | LA260000000004226 |
 | LA | 62507 | Letter of Acceptance Rejected | SIMULATED | LA260000000004238 |
 | LA | 62508 | Pending Letter of Acceptance Revision Approval | SIMULATED | LA260000000004238 |
@@ -640,14 +640,14 @@ Generated 2026-12-07T12:05:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QC | 12340 | Rejected: Test Only | CANNOT_NEVER_USED |  |
 | QC | 12341 | Approved: Test Only | OPEN_NO_FLOW |  |
 | QC | 12342 | Pending: Test Only | OPEN_NO_FLOW |  |
-| QC | 63450 | Pending Cancellation | OPEN_NO_FLOW |  |
-| QC | 63451 | Cancelation Rejected | OPEN_NO_FLOW |  |
-| QC | 63452 | Cancellation Approved | OPEN_NO_FLOW |  |
+| QC | 63450 | Pending Cancellation | RUN | QT260000000004711 |
+| QC | 63451 | Cancelation Rejected | RUN | QT260000000004711 |
+| QC | 63452 | Cancellation Approved | RUN | QT260000000004711 |
 | QC | 63453 | Cancel Due To Ministry Restructuring | OPEN_SYSTEM |  |
 | QC | 63454 | Proceed Manual Due To Ministry Restructuring | OPEN_SYSTEM |  |
-| QDR | 63460 | Pending Desk Officer Maintenance Approval | OPEN_NO_FLOW |  |
-| QDR | 63461 | Desk Officer Maintenance Approved | OPEN_NO_FLOW |  |
-| QDR | 63462 | Desk Officer Maintenance Rejected | OPEN_NO_FLOW |  |
+| QDR | 63460 | Pending Desk Officer Maintenance Approval | RUN | QT260000000004712 |
+| QDR | 63461 | Desk Officer Maintenance Approved | RUN | QT260000000004712 |
+| QDR | 63462 | Desk Officer Maintenance Rejected | RUN | QT260000000004712 |
 | QDR | 63463 | Cancel Due To Ministry Restructuring | OPEN_SYSTEM |  |
 | QDR | 63464 | Proceed Manual Due To Ministry Restructuring | OPEN_SYSTEM |  |
 | QT | 60002 | Pending Quotation / Tender Submission | RUN | QT260000000004524 |
@@ -663,7 +663,7 @@ Generated 2026-12-07T12:05:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QT | 60012 | Pending Letter of Intent Preparation | RUN | QT260000000004539 |
 | QT | 60013 | Pending Letter of Acceptance Preparation | RUN | QT260000000004539 |
 | QT | 60014 | Awarded | RUN | QT260000000004539 |
-| QT | 60015 | Cancelled | SIMULATED | QT260000000004524 |
+| QT | 60015 | Cancelled | RUN | QT260000000004711 |
 | QT | 60016 | Pending Proposal Re-Evaluation | SIMULATED | QT260000000004524 |
 | QT | 60017 | Re-Finalization | SIMULATED | QT260000000004524 |
 | QT | 60018 | Cancelled Due To Migration | SIMULATED | QT260000000004524 |
@@ -758,7 +758,7 @@ Generated 2026-12-07T12:05:41+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | SIMULATED | SQ260000000002371 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |
