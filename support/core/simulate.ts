@@ -74,7 +74,14 @@ export function planSimulation(no: string, target: number, wfType?: string, outD
   if (ids.length !== 1) throw new Error(`simulate: ${no} ${wf}: expected exactly one document id, found ${ids.length}`);
   const docId = Number(ids[0]);
   const cur = sitQuery(`select workflow_status_id, status_id, created_by from ngep_sit.${src.workflow} where doc_type = '${wf}' and doc_id = ${docId} and is_current = 1 order by created_date desc`);
-  if (!cur.length) throw new Error(`simulate: ${no} has no current ${wf} status row (it never entered this workflow)`);
+  // QA_SIM_FIRST=1 (2026-12-07, PCB: the workflow can no longer be entered on SIT): the document gets its FIRST row of
+  // this workflow type (the UPDATE then changes 0 rows); rollback = DELETE that row only. The user is the document's creator.
+  if (!cur.length && process.env.QA_SIM_FIRST === '1') {
+    const by = sitQuery(`select created_by from ngep_sit.${src.table} where ${src.id} = ${docId}`)[0]?.[0];
+    if (!by) throw new Error(`simulate: ${no} has no created_by`);
+    cur.push(['', 'none', by]);
+  }
+  if (!cur.length) throw new Error(`simulate: ${no} has no current ${wf} status row (it never entered this workflow; QA_SIM_FIRST=1 adds a first row)`);
   const [curRowId, curStatus, userId] = cur[0];
   const T = `ngep_sit.${src.workflow}`;
   const SEQ = `ngep_sit.${src.workflow.toUpperCase()}_SEQ`;
@@ -91,7 +98,7 @@ export function planSimulation(no: string, target: number, wfType?: string, outD
     '',
     `-- ROLLBACK (back to ${curStatus}):`,
     `-- DELETE FROM ${T} WHERE doc_type = '${wf}' AND doc_id = ${docId} AND is_current = 1 AND status_id = ${target};`,
-    `-- UPDATE ${T} SET is_current = 1 WHERE workflow_status_id = ${curRowId};`,
+    ...(curRowId ? [`-- UPDATE ${T} SET is_current = 1 WHERE workflow_status_id = ${curRowId};`] : []),
     ...(sm ? [`-- UPDATE ngep_sit.sm_appl SET status_id = ${curStatus} WHERE appl_id = ${docId};`] : []),
     '-- COMMIT;',
   ].join('\n');

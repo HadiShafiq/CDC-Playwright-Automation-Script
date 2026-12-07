@@ -1502,26 +1502,8 @@
     },
     {
       "wf": "PCB",
-      "status": 60250,
-      "en": "Pending Procurement Board Approval",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
-      "status": 60251,
-      "en": "Procurement Board Approval Approved",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
       "status": 60252,
       "en": "Procurement Board Approval Rejected",
-      "result": "no sandbox QT with a PCB workflow row"
-    },
-    {
-      "wf": "PCB",
-      "status": 60253,
-      "en": "Pending Procurement Board Revision",
       "result": "no sandbox QT with a PCB workflow row"
     },
     {
@@ -1835,6 +1817,27 @@
       "status": 60451,
       "en": "Completed",
       "result": "no document type mapped"
+    },
+    {
+      "wf": "PCB",
+      "status": 60250,
+      "en": "Pending Procurement Board Approval",
+      "doc": "QT260000000004735",
+      "result": "OK; restored (2026-12-07 qa simulate --run QA_SIM_FIRST=1; PCB rows removed again)"
+    },
+    {
+      "wf": "PCB",
+      "status": 60251,
+      "en": "Procurement Board Approval Approved",
+      "doc": "QT260000000004735",
+      "result": "OK; restored (2026-12-07 qa simulate --run QA_SIM_FIRST=1; PCB rows removed again)"
+    },
+    {
+      "wf": "PCB",
+      "status": 60253,
+      "en": "Pending Procurement Board Revision",
+      "doc": "QT260000000004735",
+      "result": "OK; restored (2026-12-07 qa simulate --run QA_SIM_FIRST=1; PCB rows removed again)"
     }
   ]
 }

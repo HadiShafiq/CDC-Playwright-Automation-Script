@@ -96,6 +96,8 @@ const WRITE_ALLOWED: RegExp[] = [
   /^DELETE FROM ngep_sit\.(sc|ct|fl|sm|cm|pm|pp)_workflow_status WHERE doc_type = '[A-Z0-9]{1,4}' AND doc_id = \d+ AND is_current = 1 AND status_id = \d+$/i,
   /^UPDATE ngep_sit\.(sc|ct|fl|sm|cm|pm|pp)_workflow_status SET is_current = 1 WHERE workflow_status_id = \d+$/i,
   // user permission 2026-12-07 ("benarkan sambung"): move OUR QT's Briefing/Site Visit date (BSA 63500 late registration)
+  // user permission 2026-12-07 (PCB, "SQL QT_TYPE='R' + real flow"): make OUR fresh Tender draft a Restricted tender
+  /^UPDATE NGEP_SIT\.SC_QT SET QT_TYPE = '[OR]' WHERE QT_NO = 'QT\d{15}'$/i,
   /^UPDATE NGEP_SIT\.SC_QT_BSV_DTL SET BSV_DATE = TO_DATE\('\d{4}-\d\d-\d\d \d\d:\d\d:\d\d', 'YYYY-MM-DD HH24:MI:SS'\) WHERE QT_BSV_DTL_ID = \d+$/i,
 ];
 

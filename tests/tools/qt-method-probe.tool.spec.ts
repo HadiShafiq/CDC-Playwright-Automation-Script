@@ -51,5 +51,13 @@ test('qt-method-probe @tool', async ({ page }) => {
   await pfSelect(page, `${NS}fulfilId`, process.env.QA_FULFIL ?? QT_SIT.fulfilment);
   await method(page, 'fulfilment');
   console.log(`price field: "${await price.inputValue()}"`);
+  // PCB (2026-12-07): every SIT Procurement Board approval QT is QT_TYPE 'R' (Restricted). Where can the type be chosen?
+  const typeInfo = await page.evaluate(() => {
+    const el = document.querySelector('[id$=":qtTypeTxt"]') as HTMLInputElement | null;
+    const restricted = [...document.querySelectorAll('select option, label, span, td, input[type=radio]')].filter((e) => /restrict|terhad/i.test((e as HTMLElement).textContent || (e as HTMLInputElement).value || '')).map((e) => `${e.tagName}#${(e.closest('[id]') as HTMLElement)?.id?.split(':').pop()}: ${(e.textContent || '').trim().slice(0, 60)}`);
+    const radios = [...document.querySelectorAll('input[type=radio]')].map((r) => `${(r as HTMLInputElement).name.split(':').pop()}=${(r as HTMLInputElement).value}${(r as HTMLInputElement).checked ? '*' : ''}${(r as HTMLInputElement).disabled ? '(disabled)' : ''}`);
+    return { qtTypeTxt: el ? `${el.value} readonly=${el.readOnly} disabled=${el.disabled} tag=${el.tagName}` : 'none', restricted, radios };
+  });
+  console.log(`Quotation / Tender Type: ${JSON.stringify(typeInfo)}`);
   // leave without Save
 });

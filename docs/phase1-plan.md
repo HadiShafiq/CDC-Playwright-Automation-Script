@@ -241,6 +241,18 @@ Architecture decisions (Claude, within the approved plan):
   60026 → 60028 → 60004 → DO submit → 60029 + PCB 60250 (categories 340/335/336 added by the system) → 60251 → BPK.
   SIT has 266 'R' QTs, the last on 2022-09-06 (= the last PCB); the create form now shows Quotation / Tender Type as a
   fixed "Open" (qtTypeTxt). → out of scope like the never-used statuses: **scope 675, left 15** (PD 13 skipped, CN 2).
+  **User 2026-12-07: keep PCB in scope; try SQL QT_TYPE=R + real flow.** Create form (probe as 881204115188, Tender
+  RM2,000,000): radio tenderType offers only O. Our Tender draft QT260000000004735 (PTJ 51120501, 600k, 1 tier) set to R
+  by SQL (allow-list entry, audited) → QT-002 failed twice with ERR-000001 and the Submit task tab **Supplier
+  Qualification Criteria fails with ERR-000001**; rolled back to O → the tab opens again. The 2022 R QTs have no extra
+  data (SC_QT_SUPPLIER_INVITE empty, no R-only table) → the application code no longer supports Restricted tenders:
+  PCB is NOT reachable by a real flow. Left options: simulation (qa simulate, allow-listed) or ask the BA.
+  System check (user question): parameter 190 QTT/R "Restricted Tender", categories 340/341 and PCB 60250-60257 are
+  still ACTIVE; SC_LOA still uses qt_type 190 (22 LOAs since 2023, last 2026-09-29) — only the QT module dropped it
+  (create form radio tenderType = O only; no R QT since 2022; TMP_PM_PK7_MAPPING + new types Selective/Limited suggest a
+  PK 7 change — to confirm with the BA). **User 2026-12-07: simulate.** PCB 60250 / 60251 / 60253 SIMULATED on our
+  QT260000000004735 (QA_SIM_FIRST=1: first PCB row of a document that never entered the workflow; support/core/
+  simulate.ts) and restored at once in reverse order (QT4735 has no PCB rows again).
 - **CN 45600 requirement (SIT 2026-12-07):** FL_ADJUSTMENT doc_type CN is written when the supplier's invoice is
   BELOW the ordered amount (CN260000000005208: ordered 2,476, invoiced 45, ADJUSTED_AMT 2,431; supplier pressprinting,
   PO7401 / CO6857). iGFMAS works again (PR 40110 → 40300 daily since 2026-11-27); our PR5075/5076 stay stuck at 40110.
