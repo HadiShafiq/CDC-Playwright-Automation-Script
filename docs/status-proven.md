@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-07T21:33:58+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 160 of our documents, 440 simulations. Do not edit by hand.
+Generated 2026-12-08T00:53:15+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 172 of our documents, 443 simulations. Do not edit by hand.
 
-**Proven: 665/804 (82.7%)** = 290 real runs + 375 simulated.
+**Proven: 680/804 (84.6%)** = 303 real runs + 377 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-07T21:33:58+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 43 | 96 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 101 | 140 | 0 | 15 | 12 | 40 | 0 |
+| SC | 308 | 114 | 142 | 0 | 2 | 10 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 290 | 375 | 0 | 15 | 18 | 103 | 3 |
+| **All** | 804 | 303 | 377 | 0 | 2 | 16 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -556,7 +556,7 @@ Generated 2026-12-07T21:33:58+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | LA | 62501 | Pending Letter Of Acceptance Approval | SIMULATED | LA260000000004238 |
 | LA | 62502 | Pending Letter of Acceptance Revision | SIMULATED | LA260000000004238 |
 | LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
-| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004227 |
+| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
 | LA | 62506 | Letter of Acceptance Completed | RUN | LA260000000004226 |
 | LA | 62507 | Letter of Acceptance Rejected | SIMULATED | LA260000000004238 |
 | LA | 62508 | Pending Letter of Acceptance Revision Approval | SIMULATED | LA260000000004238 |
@@ -608,21 +608,21 @@ Generated 2026-12-07T21:33:58+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | PCB | 60255 | Pending Procurement Board Revision Approval | CANNOT_NEVER_USED |  |
 | PCB | 60256 | Accepted | CANNOT_NEVER_USED |  |
 | PCB | 60257 | Cancel Due To Ministry Restructuring | OPEN_SYSTEM |  |
-| PD | 60800 | Pending Submission | OPEN_NO_FLOW |  |
-| PD | 60801 | Pending Verification | OPEN_NO_FLOW |  |
-| PD | 60802 | Pending Approval | OPEN_NO_FLOW |  |
-| PD | 60803 | Pending Request Note Creation | OPEN_NO_FLOW |  |
-| PD | 60804 | Completed | OPEN_NO_FLOW |  |
-| PD | 60805 | Rejected | OPEN_NO_FLOW |  |
-| PD | 60806 | Pending Simple Quote Creation | OPEN_NO_FLOW |  |
-| PD | 60807 | Purchase in Default Validity Period Expired | OPEN_SYSTEM |  |
-| PD | 60808 | Cancel Due To Ministry Restructuring | OPEN_SYSTEM |  |
-| PD | 60810 | Pending Supplier Response for Request to Reduce Minimum Order Quantity | OPEN_NO_FLOW |  |
-| PD | 60811 | Pending Verification of Supplier Response | OPEN_NO_FLOW |  |
-| PD | 60812 | Pending Revision | OPEN_NO_FLOW |  |
-| PD | 60813 | Pending Revision Verification | OPEN_NO_FLOW |  |
-| PD | 60814 | Pending Revision Approval | OPEN_NO_FLOW |  |
-| PD | 60815 | Cancelled | OPEN_NO_FLOW |  |
+| PD | 60800 | Pending Submission | RUN | PD260000000000502 |
+| PD | 60801 | Pending Verification | RUN | PD260000000000503 |
+| PD | 60802 | Pending Approval | RUN | PD260000000000505 |
+| PD | 60803 | Pending Request Note Creation | SIMULATED | PD260000000000502 |
+| PD | 60804 | Completed | RUN | PD260000000000503 |
+| PD | 60805 | Rejected | RUN | PD260000000000505 |
+| PD | 60806 | Pending Simple Quote Creation | RUN | PD260000000000503 |
+| PD | 60807 | Purchase in Default Validity Period Expired | SIMULATED | PD260000000000502 |
+| PD | 60808 | Cancel Due To Ministry Restructuring | SIMULATED | PD260000000000502 |
+| PD | 60810 | Pending Supplier Response for Request to Reduce Minimum Order Quantity | RUN | PD260000000000509 |
+| PD | 60811 | Pending Verification of Supplier Response | RUN | PD260000000000509 |
+| PD | 60812 | Pending Revision | RUN | PD260000000000503 |
+| PD | 60813 | Pending Revision Verification | RUN | PD260000000000503 |
+| PD | 60814 | Pending Revision Approval | RUN | PD260000000000503 |
+| PD | 60815 | Cancelled | RUN | PD260000000000502 |
 | PI | 60750 | Pending Submission | SIMULATED | PI260000000000804 |
 | PI | 60751 | Pending Supplier Response | RUN | PI260000000000804 |
 | PI | 60752 | Pending Request Note Creation | SIMULATED | PI260000000000804 |
@@ -757,8 +757,8 @@ Generated 2026-12-07T21:33:58+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62230 | Pending Supplier Finalization After Bidding (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
-| SQ | 60850 | Pending Submission | SIMULATED | SQ260000000002371 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
+| SQ | 60850 | Pending Submission | RUN | SQ260000000002402 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |

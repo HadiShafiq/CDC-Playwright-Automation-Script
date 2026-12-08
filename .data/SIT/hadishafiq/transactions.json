@@ -3415,5 +3415,307 @@
     "reuse": "available",
     "cr": null,
     "notes": []
+  },
+  {
+    "ref": "LA260000000004286",
+    "docType": "LA",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "direct-loa",
+    "checkpoint": "AGREEMENT_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dloa-open-schedule-services_20261207-224735",
+      "stepId": "KAT-015"
+    },
+    "lastStep": {
+      "flowRunId": "ct-fd-agreement_20261207-230220",
+      "stepId": "KAT-042"
+    },
+    "createdAt": "2026-12-07T22:50:39+08:00",
+    "lastVerifiedAt": "2026-12-07T23:04:01+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CT260000000002351",
+    "docType": "CT",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "AGREEMENT_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-fd-agreement_20261207-225430",
+      "stepId": "KAT-040"
+    },
+    "lastStep": {
+      "flowRunId": "ct-fd-agreement_20261207-230220",
+      "stepId": "KAT-043"
+    },
+    "createdAt": "2026-12-07T22:56:54+08:00",
+    "lastVerifiedAt": "2026-12-07T23:04:53+08:00",
+    "parents": [
+      "LA260000000004286"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "LA260000000004287",
+    "docType": "LA",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "direct-loa",
+    "checkpoint": "AGREEMENT_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dloa-open-schedule-services_20261207-231534",
+      "stepId": "KAT-015"
+    },
+    "lastStep": {
+      "flowRunId": "ct-fd-agreement_20261207-233312",
+      "stepId": "KAT-042"
+    },
+    "createdAt": "2026-12-07T23:18:41+08:00",
+    "lastVerifiedAt": "2026-12-07T23:36:54+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CT260000000002352",
+    "docType": "CT",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "AGREEMENT_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-fd-agreement_20261207-233312",
+      "stepId": "KAT-040"
+    },
+    "lastStep": {
+      "flowRunId": "ct-fd-agreement_20261207-233312",
+      "stepId": "KAT-043"
+    },
+    "createdAt": "2026-12-07T23:34:56+08:00",
+    "lastVerifiedAt": "2026-12-07T23:37:48+08:00",
+    "parents": [
+      "LA260000000004287"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "PD260000000000502",
+    "docType": "PD",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "sc",
+    "checkpoint": "PD_60815",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "tool:pid",
+      "stepId": "PD"
+    },
+    "lastStep": {
+      "flowRunId": "tool:pid-task",
+      "stepId": "PD"
+    },
+    "createdAt": "2026-12-08T00:20:00+08:00",
+    "lastVerifiedAt": "2026-12-08T00:20:00+08:00",
+    "parents": [
+      "CT260000000002352"
+    ],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "2026-12-07 PD coverage: Purchase in Default on CT260000000002352 (IS_PID set at FD Save, tests/tools/fd-pid): Save 60800 → Cancel 60815"
+    ]
+  },
+  {
+    "ref": "PD260000000000503",
+    "docType": "PD",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "sc",
+    "checkpoint": "PD_60804",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "tool:pid",
+      "stepId": "PD"
+    },
+    "lastStep": {
+      "flowRunId": "tool:pid-task",
+      "stepId": "PD"
+    },
+    "createdAt": "2026-12-08T00:20:00+08:00",
+    "lastVerifiedAt": "2026-12-08T00:20:00+08:00",
+    "parents": [
+      "CT260000000002352"
+    ],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "2026-12-07 PD coverage: Submit 60801 → verifier 821019115288 Revise 60812 → resubmit 60813 → Verify 60814 → approver 690127065209 Approve 60806 (auto SQ260000000002402) → SQ submitted → 60804"
+    ]
+  },
+  {
+    "ref": "PD260000000000505",
+    "docType": "PD",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "sc",
+    "checkpoint": "PD_60805",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "tool:pid",
+      "stepId": "PD"
+    },
+    "lastStep": {
+      "flowRunId": "tool:pid-task",
+      "stepId": "PD"
+    },
+    "createdAt": "2026-12-08T00:20:00+08:00",
+    "lastVerifiedAt": "2026-12-08T00:20:00+08:00",
+    "parents": [
+      "CT260000000002352"
+    ],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "2026-12-08 PD coverage: Submit 60801 → Verify 60802 → approver Reject 60805"
+    ]
+  },
+  {
+    "ref": "SQ260000000002402",
+    "docType": "SQ",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "sc",
+    "checkpoint": "SQ_60851",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "tool:pid",
+      "stepId": "PD"
+    },
+    "lastStep": {
+      "flowRunId": "tool:pid-task",
+      "stepId": "PD"
+    },
+    "createdAt": "2026-12-08T00:20:00+08:00",
+    "lastVerifiedAt": "2026-12-08T00:20:00+08:00",
+    "parents": [
+      "PD260000000000503"
+    ],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "2026-12-08 SQ created by the approval of PD260000000000503 (sc_quote.pid_id); submitted with tests/tools/sq-pid (3 suppliers, end before PID expiry) → PD 60804"
+    ]
+  },
+  {
+    "ref": "LA260000000004288",
+    "docType": "LA",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "direct-loa",
+    "checkpoint": "LA_VERIFIED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dloa-open-schedule-services_20261208-001905",
+      "stepId": "KAT-015"
+    },
+    "lastStep": {
+      "flowRunId": "dloa-open-schedule-services_20261208-001905",
+      "stepId": "KAT-010"
+    },
+    "createdAt": "2026-12-08T00:21:35+08:00",
+    "lastVerifiedAt": "2026-12-08T00:24:31+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "LA260000000004289",
+    "docType": "LA",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "direct-loa",
+    "checkpoint": "AGREEMENT_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dloa-open-schedule-services_20261208-002831",
+      "stepId": "KAT-015"
+    },
+    "lastStep": {
+      "flowRunId": "ct-fd-agreement_20261208-003512",
+      "stepId": "KAT-042"
+    },
+    "createdAt": "2026-12-08T00:30:58+08:00",
+    "lastVerifiedAt": "2026-12-08T00:38:50+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CT260000000002354",
+    "docType": "CT",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "ct",
+    "checkpoint": "AGREEMENT_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "ct-fd-agreement_20261208-003512",
+      "stepId": "KAT-040"
+    },
+    "lastStep": {
+      "flowRunId": "ct-fd-agreement_20261208-003512",
+      "stepId": "KAT-043"
+    },
+    "createdAt": "2026-12-08T00:36:56+08:00",
+    "lastVerifiedAt": "2026-12-08T00:39:37+08:00",
+    "parents": [
+      "LA260000000004289"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "PD260000000000509",
+    "docType": "PD",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "sc",
+    "checkpoint": "PD_60811",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "tool:pid",
+      "stepId": "PD"
+    },
+    "lastStep": {
+      "flowRunId": "tool:pid-task",
+      "stepId": "PD"
+    },
+    "createdAt": "2026-12-08T00:42:00+08:00",
+    "lastVerifiedAt": "2026-12-08T00:42:00+08:00",
+    "parents": [
+      "CT260000000002354"
+    ],
+    "reuse": "used",
+    "cr": null,
+    "notes": [
+      "2026-12-08 PD coverage: CT260000000002354 (FD: PID ticked + MOQ 2, LOA ServiceQty 2) → PID justification \"Quantity required less than contracted minimum order\", method Contract Request, order qty 1 → 60810 → supplier MOFFLROS_6 (KAT-008) Accept → 60811"
+    ]
   }
 ]

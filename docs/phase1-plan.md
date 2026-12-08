@@ -138,7 +138,32 @@ Architecture decisions (Claude, within the approved plan):
   **Blocker:** the button is DISABLED on all our contracts (2301, 2315, 2328 — Quotation 185 and Direct Nego 187);
   enabled on CT260000000002258 (another team's, Direct Nego As And When, supplier "…Delete 1"), so the enabling rule is
   unknown (deleted/suspended supplier?). Tool: tests/tools/pid.tool.spec.ts (read-only catalogue + row menus).
-  **User 2026-12-07: skip PD.**
+  **User 2026-12-07: skip PD.** → user 2026-12-07 night: "run pd 13" → **DONE 2026-12-08: 12 RUN + 3 SIMULATED.**
+  - **Enabling rule (found):** the button is enabled only when the contract version has **CT_CONTRACT_VALUE.IS_PID = 1**
+    (+ CT_PID_REASON rows). It is the FD checkbox **"Permission to Request Purchase in Default"** (FD screen, editable
+    only on the FD task; read-only on the Agreement), which adds a PURCHASE IN DEFAULT table (Justification rows: Cheaper
+    price / Quantity required less than contracted minimum order / … / Others needs Other Description). KAT-040 leaves it
+    unticked. Tool `tests/tools/fd-pid.tool.spec.ts` (QA_STATUS=Fulfilment QA_PID=1 QA_SAVE=1; QA_ITEM_TAB=1 QA_MOQ=n
+    sets the item Minimum Order Quantity, separate run; MOQ ≤ LOA quantity, ERR-100034), then ct-fd-agreement to KAT-043.
+  - Contracts: CT260000000002352 (LA…4287, PID), CT260000000002354 (LA…4289 with `--var KAT-015.ServiceQty=2
+    --var "KAT-015.LOAOfferedPrice=9,600,000"`, PID + MOQ 2). CT260000000002351/2353 are spare (no PID / FD draft).
+  - PID form (Catalogue Search → Ministry Contract → row "Purchase in Default"; requisitioner 710527085562 = KAT-057):
+    `tests/tools/pid.tool.spec.ts` QA_OPEN=1 QA_FILL=1 QA_ACTION=Save|Submit [QA_JUST, QA_METHOD, QA_ORDER_QTY].
+    Justification LOV (ctJustLovIdlovLink) re-renders the form (fill Title last); attachment mandatory (upload button in
+    the dialog row); Validity Period (Days) is read-only 1; verifier group "EJB for RN Approver" → 821019115288; approver
+    fixed 690127065209. Tasks: `tests/tools/pid-task.tool.spec.ts` (QA_PRESS, QA_REMARK; confirm in the dialog with
+    aria-hidden=false — a hidden confirm also matches :visible).
+  - RUN: PD260000000000502 Save 60800 → Cancel 60815. PD…503 Submit 60801 → verifier Revise 60812 → resubmit 60813 →
+    Verify 60814 → approver Approve 60806 (approval creates SQ260000000002402 itself, task "Submit Simple Quote") →
+    SQ submitted (`tests/tools/sq-pid.tool.spec.ts`: category, end before the PID expiry ERR-760387, ≥3 suppliers
+    ERR-760030, item specification ERR-700119) → **60804**. PD…505 Verify 60802 → approver Reject 60805. PD…509 (CT2354,
+    "Quantity required less than contracted minimum order", method Contract Request, order qty 1 < MOQ 2) → 60810 →
+    supplier MOFFLROS_6 (KAT-008) Accept → 60811.
+  - SIMULATED on PD…502 (restored to 60815): 60803 (method Request Note refused: ERR-760389 "Minimum number of Suppliers
+    in Catalogue is not met" for our service code 721210040000000000), 60807 (validity expiry, scheduler), 60808
+    (ministry restructuring, backend).
+  - **Coverage after PD: 680/804** (303 run + 377 simulated; 2026-12-08 00:55). Left: OPEN_NO_FLOW 2, OPEN_SYSTEM 16,
+    never used 103, unmapped 3.
 - **SE (specification maintenance) 63551-63554 RUN** on QT260000000004712 (2026-12-07) → coverage **638/804**. Recipe
   (QT after spec sign-off, e.g. 60005): SC secretary 810626015517 → /web/epapp/specification-maintenance → search QT →
   pencil → Submit (63551, tasks "Endorse Scoring" ×3) → members 770614135921/…925 Endorsement → chair 711105085487

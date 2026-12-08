@@ -6,7 +6,7 @@ export const DOC_TYPES = ['AA', 'AP', 'PD', 'PL', 'TC', 'CX', 'RC', 'QT', 'SQ', 
 export type DocType = (typeof DOC_TYPES)[number];
 
 const DOC_NAMES: Record<DocType, string> = {
-  AA: 'Access application (PM)', PD: 'PID (price indication document)', PL: 'Procurement plan', TC: 'Treasury circular (PP)', CX: 'Treasury circular cancellation request', RC: 'Code request (item / extension code)', AP: 'Supplier application (SM)', CN: 'Credit Note', QT: 'Quotation / Tender', SQ: 'Simple Quote', PI: 'Item Inquiry (Compare)', RN: 'Request Note', PR: 'Purchase Request', PO: 'Purchase Order',
+  AA: 'Access application (PM)', PD: 'Purchase In Default (PID)', PL: 'Procurement plan', TC: 'Treasury circular (PP)', CX: 'Treasury circular cancellation request', RC: 'Code request (item / extension code)', AP: 'Supplier application (SM)', CN: 'Credit Note', QT: 'Quotation / Tender', SQ: 'Simple Quote', PI: 'Item Inquiry (Compare)', RN: 'Request Note', PR: 'Purchase Request', PO: 'Purchase Order',
   LA: 'Letter of Acceptance', CT: 'Contract', CR: 'Contract Request', CO: 'Contract Order', DO: 'Delivery Order',
   FN: 'Fulfilment Received Note', SD: 'Stop Delivery', IN: 'Invoice', DN: 'Debit Note', PA: 'Payment',
 };

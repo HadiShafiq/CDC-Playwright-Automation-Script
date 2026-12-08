@@ -1,0 +1,64 @@
+
+Running 6 tests using 1 worker
+
+[22:54:47] ct-fd-agreement/01_LA_LOOKUP: Gate LA_LOOKUP done by hadishafiq (--input) at 2026-12-07T22:54:47+08:00 (LA=LA260000000004286)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 01 GATE LA_LOOKUP Letter of Acceptance to build on @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/01_LA_LOOKUP @gate-LA_LOOKUP (608ms)
+[22:54:51] ct-fd-agreement/02_KAT-040: KAT-040 Submit Fulfilment Details (FD) for a verified LOA — role Contract Administrator, login: Katalon default account of the step
+[22:54:51] ct-fd-agreement/02_KAT-040: Test data corrected (support/katalon/data-overrides.json): dateValue, tickPerformanceBond: Performance Bond dates 2026-06-15 are in the past (datepicker does not offer them); use 180 days from the run date; tickPerformanceBond 2: with 1 the script ticks Performance Bond Deferment but adds no deferment history, so Approve FD fails (ERR-750071)
+[22:54:51] ct-fd-agreement/02_KAT-040: Data file "2. DLOA.xlsx" (Data Files/Akta_882_RU/2- DLOA) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[22:54:51] ct-fd-agreement/02_KAT-040: Live dates: dateValue=2027-06-05
+[22:54:51] ct-fd-agreement/02_KAT-040: Flow inputs: Document_Number=LA260000000004286
+[22:54:58] ct-fd-agreement/02_KAT-040: Closed the TERKINI announcement
+[22:55:06] ct-fd-agreement/02_KAT-040: Closed the TERKINI announcement
+[22:55:35] ct-fd-agreement/02_KAT-040: Claimed group task LA260000000004286 (moved to My Task)
+[22:55:38] ct-fd-agreement/02_KAT-040: LA260000000004286 is already in My Task (no claim needed)
+[22:55:44] ct-fd-agreement/02_KAT-040: Contract No = CT260000000002351
+[22:55:44] ct-fd-agreement/02_KAT-040: Physical Contract No field = textarea
+[22:55:45] ct-fd-agreement/02_KAT-040: Using dperiod field
+[22:56:04] ct-fd-agreement/02_KAT-040: Loop 1 Final PTJ Code = 42240201
+[22:56:10] ct-fd-agreement/02_KAT-040: Total Agency checkbox found = 5
+[22:56:10] ct-fd-agreement/02_KAT-040: Checkbox row 0 | isSelected = false | checked = null | aria-checked = null
+[22:56:10] ct-fd-agreement/02_KAT-040: Checkbox row 1 | isSelected = false | checked = null | aria-checked = null
+[22:56:10] ct-fd-agreement/02_KAT-040: Checkbox row 2 | isSelected = false | checked = null | aria-checked = null
+[22:56:10] ct-fd-agreement/02_KAT-040: Checkbox row 3 | isSelected = false | checked = null | aria-checked = null
+[22:56:10] ct-fd-agreement/02_KAT-040: Checkbox row 4 | isSelected = true | checked = checked | aria-checked = null
+[22:56:10] ct-fd-agreement/02_KAT-040: Ticked checkbox found at row 4
+[22:56:10] ct-fd-agreement/02_KAT-040: Agency checkbox ticked = true
+[22:56:10] ct-fd-agreement/02_KAT-040: File Ref Agency = File Ref CT260000000002351
+[22:56:19] ct-fd-agreement/02_KAT-040: Amount No = 96,000.00
+[22:56:19] ct-fd-agreement/02_KAT-040: 96,000.00
+[22:56:41] ct-fd-agreement/02_KAT-040: Skip: menu not available -> Object Repository/FD and Agreement/Side Menu/FD Application/Schedule Side Menu
+[22:56:44] ct-fd-agreement/02_KAT-040: Approver successfully selected: Shamsul Azri Bin Abu Bakar
+[22:56:50] ct-fd-agreement/02_KAT-040: Message: Fulfilment Details Creation CT260000000002351 is successfully submitted to Contract Approver.
+[22:56:50] ct-fd-agreement/02_KAT-040: ✅ Captured CT No: CT260000000002351
+[22:56:51] ct-fd-agreement/02_KAT-040: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FD_Submission__DLOA_AP_201_2026.xlsx
+[22:56:51] ct-fd-agreement/02_KAT-040: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FD_Submission__DLOA_AP_201_2026.xlsx
+[22:56:53] ct-fd-agreement/02_KAT-040: Closed the TERKINI announcement
+[22:56:53] ct-fd-agreement/02_KAT-040: closeBrowser (the fixture closes the browser at the end of the test)
+[22:56:54] ct-fd-agreement/02_KAT-040: DB status CT:FD CT260000000002351: 50150 Pending Fulfilment Details Approval / Menunggu Kelulusan Maklumat Pemenuhan (expected 50150, OK)
+[22:56:55] ct-fd-agreement/02_KAT-040: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 02 KAT-040 Submit Fulfilment Details (FD) for a verified LOA @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/02_KAT-040 @KAT-040 (2.1m)
+[22:56:57] ct-fd-agreement/03_KAT-041: BPM task "Review FD" of CT260000000002351 is open (assigned to 690127065209)
+[22:56:59] ct-fd-agreement/03_KAT-041: KAT-041 Approve Fulfilment Details — role Contract Approver, login: officer 690127065209: BPM task "Review FD" of CT260000000002351 is ASSIGNED to 690127065209 (SIT WFTASK)
+[22:56:59] ct-fd-agreement/03_KAT-041: Data file "Approve_FD.xlsx" (Data Files/Fulfillment - FD/Approval_FD) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[22:56:59] ct-fd-agreement/03_KAT-041: Flow inputs: Document_Number=CT260000000002351
+[22:56:59] ct-fd-agreement/03_KAT-041: Flow login: officer 690127065209 (shared officer password)
+[22:57:14] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[22:57:23] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[22:57:43] ct-fd-agreement/03_KAT-041: CT260000000002351 is already in My Task (no claim needed)
+[22:57:46] ct-fd-agreement/03_KAT-041: CT260000000002351 is already in My Task (no claim needed)
+[22:57:58] ct-fd-agreement/03_KAT-041: Message: Fulfilment Details Creation CT260000000002351 is approved.
+[22:57:59] ct-fd-agreement/03_KAT-041: ✅ Captured CT No: CT260000000002351
+[22:57:59] ct-fd-agreement/03_KAT-041: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FD_Approver_201_2026.xlsx
+[22:57:59] ct-fd-agreement/03_KAT-041: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FD_Approver_201_2026.xlsx
+[22:58:00] ct-fd-agreement/03_KAT-041: Closed the TERKINI announcement
+[22:58:00] ct-fd-agreement/03_KAT-041: closeBrowser (the fixture closes the browser at the end of the test)
+[22:58:02] ct-fd-agreement/03_KAT-041: DB status CT:FD CT260000000002351: 50300 Fulfilment Details Approved / Maklumat Pemenuhan Diluluskan (expected 50300, OK)
+[22:58:02] ct-fd-agreement/03_KAT-041: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 03 KAT-041 Approve Fulfilment Details @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/03_KAT-041 @KAT-041 (1.1m)
+  -  4 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 04 KAT-042 Submit Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/04_KAT-042 @KAT-042
+  -  5 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 05 KAT-043 Approve Agreement @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/05_KAT-043 @KAT-043
+  -  6 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fd-agreement [EN] Contract from a verified LOA: FD submit/approve, Agreement submit/approve, Amendment › 06 KAT-045 Contract Amendment with Supplement: fill the form (the Katalon script never submits) @flow-ct-fd-agreement @module-ct @lang-en @FLOW @ct-fd-agreement/06_KAT-045 @KAT-045
+
+  3 skipped
+  3 passed (3.5m)

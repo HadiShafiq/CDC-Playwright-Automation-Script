@@ -1550,12 +1550,6 @@
     },
     {
       "wf": "PD",
-      "status": 60803,
-      "en": "Pending Request Note Creation",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
       "status": 60804,
       "en": "Completed",
       "result": "no sandbox PD with a PD workflow row"
@@ -1570,18 +1564,6 @@
       "wf": "PD",
       "status": 60806,
       "en": "Pending Simple Quote Creation",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60807,
-      "en": "Purchase in Default Validity Period Expired",
-      "result": "no sandbox PD with a PD workflow row"
-    },
-    {
-      "wf": "PD",
-      "status": 60808,
-      "en": "Cancel Due To Ministry Restructuring",
       "result": "no sandbox PD with a PD workflow row"
     },
     {
@@ -1838,6 +1820,27 @@
       "en": "Pending Procurement Board Revision",
       "doc": "QT260000000004735",
       "result": "OK; restored (2026-12-07 qa simulate --run QA_SIM_FIRST=1; PCB rows removed again)"
+    },
+    {
+      "wf": "PD",
+      "status": 60803,
+      "en": "Pending Request Note Creation",
+      "doc": "PD260000000000502",
+      "result": "OK; restored to 60815 (2026-12-08 qa simulate --run)"
+    },
+    {
+      "wf": "PD",
+      "status": 60807,
+      "en": "Purchase in Default Validity Period Expired",
+      "doc": "PD260000000000502",
+      "result": "OK; restored to 60815 (2026-12-08 qa simulate --run)"
+    },
+    {
+      "wf": "PD",
+      "status": 60808,
+      "en": "Cancel Due To Ministry Restructuring",
+      "doc": "PD260000000000502",
+      "result": "OK; restored to 60815 (2026-12-08 qa simulate --run)"
     }
   ]
 }

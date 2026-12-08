@@ -1,0 +1,129 @@
+{
+  "flowRunId": "dloa-open-schedule-services_20261208-002831",
+  "flowId": "dloa-open-schedule-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-08T00:28:31+08:00",
+  "updatedAt": "2026-12-08T00:33:54+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004289"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "KAT-015": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-08_002831",
+          "startedAt": "2026-12-08T00:28:39+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-services\\01_KAT-015\\2026-12-08_002831",
+          "endedAt": "2026-12-08T00:30:58+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004289 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004289"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "LA_SUBMITTED"
+    },
+    "KAT-008": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-08_002831",
+          "startedAt": "2026-12-08T00:31:02+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-services\\03_KAT-008\\2026-12-08_002831",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004289",
+            "statusId": 62504
+          },
+          "endedAt": "2026-12-08T00:32:00+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004289 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004289"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "LA_ACKNOWLEDGED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004289",
+        "expected": 62505,
+        "statusId": 62505,
+        "en": "Pending Verification of Acknowledgement Receipt's Letter Of Acceptance",
+        "bm": "Menunggu Pengesahan Pengakuan Penerimaan Surat Setuju Terima",
+        "at": "2026-12-08 00:31:56",
+        "ok": true,
+        "checkedAt": "2026-12-08T00:32:00+08:00"
+      }
+    },
+    "KAT-010": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-08_002831",
+          "startedAt": "2026-12-08T00:32:03+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-services\\04_KAT-010\\2026-12-08_002831",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004289",
+            "statusId": 62505
+          },
+          "endedAt": "2026-12-08T00:33:54+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004289 is completed."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004289"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "LA_VERIFIED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004289",
+        "expected": 62506,
+        "statusId": 62506,
+        "en": "Letter of Acceptance Completed",
+        "bm": "Surat Setuju Terima Telah Selesai",
+        "at": "2026-12-08 00:33:53",
+        "ok": true,
+        "checkedAt": "2026-12-08T00:33:54+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-015": {
+      "ServiceQty": "2",
+      "LOAOfferedPrice": "9,600,000"
+    }
+  },
+  "status": "completed"
+}

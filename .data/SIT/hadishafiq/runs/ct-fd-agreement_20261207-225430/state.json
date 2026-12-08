@@ -1,0 +1,111 @@
+{
+  "flowRunId": "ct-fd-agreement_20261207-225430",
+  "flowId": "ct-fd-agreement",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-07T22:54:30+08:00",
+  "updatedAt": "2026-12-07T22:58:02+08:00",
+  "from": null,
+  "to": "KAT-041",
+  "docs": {
+    "LA": "LA260000000004286",
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {
+    "LA_LOOKUP": {
+      "done": true,
+      "by": "hadishafiq (--input)",
+      "at": "2026-12-07T22:54:47+08:00",
+      "values": {
+        "LA": "LA260000000004286"
+      }
+    }
+  },
+  "steps": {
+    "KAT-040": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_225432",
+          "startedAt": "2026-12-07T22:54:48+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\02_KAT-040\\2026-12-07_225432",
+          "dbBefore": {
+            "kind": "CT:FD",
+            "docNo": "CT260000000002351",
+            "statusId": 50050
+          },
+          "endedAt": "2026-12-07T22:56:54+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Creation CT260000000002351 is successfully submitted to Contract Approver."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CT": "CT260000000002351"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "FD_SUBMITTED",
+      "db": {
+        "kind": "CT:FD",
+        "docNo": "CT260000000002351",
+        "expected": 50150,
+        "statusId": 50150,
+        "en": "Pending Fulfilment Details Approval",
+        "bm": "Menunggu Kelulusan Maklumat Pemenuhan",
+        "at": "2026-12-07 22:56:46",
+        "ok": true,
+        "checkedAt": "2026-12-07T22:56:54+08:00"
+      }
+    },
+    "KAT-041": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-07_225432",
+          "startedAt": "2026-12-07T22:56:58+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fd-agreement\\03_KAT-041\\2026-12-07_225432",
+          "dbBefore": {
+            "kind": "CT:FD",
+            "docNo": "CT260000000002351",
+            "statusId": 50150
+          },
+          "endedAt": "2026-12-07T22:58:02+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Details Creation CT260000000002351 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CT": "CT260000000002351"
+      },
+      "login": "officer 690127065209: BPM task \"Review FD\" of CT260000000002351 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "FD_APPROVED",
+      "db": {
+        "kind": "CT:FD",
+        "docNo": "CT260000000002351",
+        "expected": 50300,
+        "statusId": 50300,
+        "en": "Fulfilment Details Approved",
+        "bm": "Maklumat Pemenuhan Diluluskan",
+        "at": "2026-12-07 22:57:56",
+        "ok": true,
+        "checkedAt": "2026-12-07T22:58:02+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}
