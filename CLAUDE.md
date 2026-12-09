@@ -31,7 +31,7 @@ Read `docs/phase1-plan.md` first: it is the live plan (stage, done, open, blocke
 | Path | What |
 |---|---|
 | `original-scripts/` | Frozen copies of the original specs by module + `manifest.json`. Never edit or run |
-| `tests/katalon/**` | Original runner: thin generated specs (KAT-001..064). **Generated — change `scripts/katalon/convert.mjs`** |
+| `tests/katalon/**` | Original runner: thin generated specs (KAT-001..064). **Generated — change `scripts/katalon/convert.mjs`**. File names are shortened (`scripts/katalon/short-names.mjs`): keep every path ≤ 125 chars (`npm run paths:check`), Windows breaks above 260 with the clone folder |
 | `support/katalon/steps/KAT-0xx.ts` | The converted Katalon scripts as step functions (generated, shared by KAT specs and flows) |
 | `support/katalon/runtime.ts` | Katalon API on Playwright + flow hooks (`setFlowInputs`, `observedTexts`) |
 | `support/katalon/data-overrides.json` | Per-step data corrections for the KAT specs (flows pass documents themselves) |

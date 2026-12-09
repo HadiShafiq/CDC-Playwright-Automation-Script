@@ -14,6 +14,7 @@
 // generated specs, so a re-run keeps them.
 import fs from 'node:fs';
 import path from 'node:path';
+import { shortPath } from './short-names.mjs';
 
 const root = path.resolve(import.meta.dirname, '..', '..');
 const katalonRoot = process.env.KATALON_DIR ?? path.resolve(root, '..', 'CDC-Katalon-Automation');
@@ -21,6 +22,9 @@ const outDir = path.join(root, 'tests', 'katalon');
 // Step functions: the converted scripts, run by the Katalon specs and by the Phase 1 flows (tests/flows).
 const stepsDir = path.join(root, 'support', 'katalon', 'steps');
 const SKIP = new Set(['Update MOF Profile']); // already converted by hand: tests/sm/update-profile/update-mof-profile.spec.ts
+// Spec file paths are shortened (2026-12-09): the Katalon names made paths up to 206 characters, which broke checkouts
+// and zip downloads on Windows (260-character limit). Only the file/folder names change; the header keeps the
+// original Katalon test case path. Rules in scripts/katalon/short-names.mjs (also used by scripts/shorten-paths.mjs for original-scripts).
 
 const read = (f) => fs.readFileSync(f, 'utf8');
 const walk = (d, ext) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
@@ -729,7 +733,7 @@ for (const tc of testCases) {
   notes.push(...repaired.map((n) => `REPAIRED: ${n}`));
   const parts = tc.rel.split('/');
   const name = parts.at(-1);
-  const specFile = path.join(outDir, ...parts.slice(0, -1), `${name}.spec.ts`);
+  const specFile = path.join(outDir, ...shortPath(tc.rel).split('/').slice(0, -1), `${shortPath(tc.rel).split('/').at(-1)}.spec.ts`);
   const up = path.relative(path.dirname(specFile), root).split(path.sep).join('/') || '.';
   const binding = bindings[tc.rel]?.[0];
   const otherBindings = (bindings[tc.rel] ?? []).slice(1);
