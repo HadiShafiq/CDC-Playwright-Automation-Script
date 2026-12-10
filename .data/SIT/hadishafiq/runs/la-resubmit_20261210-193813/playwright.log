@@ -1,0 +1,15 @@
+
+Running 1 test using 1 worker
+
+[19:38:18] la-resubmit/01_LA-RESUBMIT: BPM task "Revise Manual LOA" of LA260000000004355 is open (assigned to 881204115188)
+[19:38:20] la-resubmit/01_LA-RESUBMIT: LA-RESUBMIT Submit the revised Direct LOA again — role Requisitioner, login: officer 881204115188: BPM task "Revise Manual LOA" of LA260000000004355 is ASSIGNED to 881204115188 (SIT WFTASK)
+[19:38:20] la-resubmit/01_LA-RESUBMIT: LA-RESUBMIT: login 881204115188 (BPM assignee)
+[19:38:22] la-resubmit/01_LA-RESUBMIT: LA-RESUBMIT: Logged in as 881204115188
+[19:38:27] la-resubmit/01_LA-RESUBMIT: LA-RESUBMIT: LA260000000004355 task form: buttons [Save | Submit | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[19:38:27] la-resubmit/01_LA-RESUBMIT: LA-RESUBMIT: LA260000000004355: remark filled in 1 box(es) on tab Verification And Approval
+[19:38:35] la-resubmit/01_LA-RESUBMIT: Closed the TERKINI announcement
+[19:38:36] la-resubmit/01_LA-RESUBMIT: DB status LA LA260000000004355: 62508 Pending Letter of Acceptance Revision Approval / Menunggu Kelulusan Kaji Semula Surat Setuju Terima (expected 62508, OK)
+[19:38:39] la-resubmit/01_LA-RESUBMIT: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-resubmit [EN] Direct LOA at 62502 → revision submitted (62508) › 01 LA-RESUBMIT Submit the revised Direct LOA again @flow-la-resubmit @module-direct-loa @lang-en @FLOW @la-resubmit/01_LA-RESUBMIT @LA-RESUBMIT (23.1s)
+
+  1 passed (25.6s)

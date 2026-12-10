@@ -1,0 +1,70 @@
+{
+  "flowRunId": "dloa-open-schedule-services_20261210-202227",
+  "flowId": "dloa-open-schedule-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T20:22:27+08:00",
+  "updatedAt": "2026-12-10T20:25:10+08:00",
+  "from": null,
+  "to": "KAT-015",
+  "docs": {
+    "LA": "LA260000000004368"
+  },
+  "officers": {
+    "KAT-015": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-015": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-10_202227",
+          "startedAt": "2026-12-10T20:22:32+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-services\\01_KAT-015\\2026-12-10_202227",
+          "endedAt": "2026-12-10T20:25:10+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "No. is mandatory."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004368 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004368"
+      },
+      "login": "officer 881204115188 (given for this run)",
+      "checkpoint": "LA_SUBMITTED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-015": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _26_DLOA _AINHALIM",
+      "ContractType": "1",
+      "ProcurementTypeCategory": "2",
+      "ProcurementMethod": "2",
+      "QuotationTenderType": "5",
+      "FulfilmentType": "2",
+      "ContractPeriod": "24",
+      "LOAOfferedPrice": "300000",
+      "PerformanceBond": "1",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "2",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1"
+    }
+  },
+  "status": "completed"
+}

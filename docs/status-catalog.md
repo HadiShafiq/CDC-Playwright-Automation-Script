@@ -38,6 +38,7 @@ database status it shows, and how to prepare a transaction there for **manual te
 | direct-loa | open | `dloa-open-oneoff-product` (4), `dloa-open-oneoff-services` (4), `dloa-open-oneoff-product-services` (4), `dloa-open-schedule-product` (4), `dloa-open-schedule-services` (4), `dloa-open-schedule-product-services` (4) |
 | direct-loa | zonal | `dloa-zonal-oneoff-product` (4), `dloa-zonal-oneoff-services` (4), `dloa-zonal-schedule-product` (4), `dloa-zonal-schedule-services` (4) |
 | direct-loa | from-dp | `dloa-from-dp-rn` (8) |
+| direct-loa | maintenance | `la-revise` (1), `la-resubmit` (1), `la-supplier-reject` (1), `la-cancel` (1) |
 | ct | fd-agreement | `ct-fd-agreement` (5), `ct-fd-agreement-central` (4) |
 | ct | group-task | `ct-claim-group-task` (1) |
 | ct | amendment | `ct-amendment-supplement` (11), `ct-amendment-extension` (13), `ct-fu-revise` (4), `ct-fu-reject` (2), `ct-fu-draft-cancel` (2) |
@@ -197,6 +198,10 @@ Letter of Acceptance created directly (PK7 quotation/tender: one-off, schedule, 
 | **LA_SUBMITTED** | LOA submitted to the supplier | KAT-025 Prepare LOA from an approved Request Note (DP-LOA route) (Requisitioner (LOA officer)) | LA **62504** Pending Acknowledgement Receipt's Letter Of Acceptance / Menunggu Pengakuan Penerimaan Surat Setuju Terima | execution | from-dp / `dloa-from-dp-rn` (7 items; SQ_START_SQL, SQ_END_SQL) |
 | **LA_ACKNOWLEDGED** | LOA accepted by the supplier | KAT-026 Supplier accepts the LOA (DP-LOA route) (Supplier) | LA **62505** Pending Verification of Acknowledgement Receipt's Letter Of Acceptance / Menunggu Pengesahan Pengakuan Penerimaan Surat Setuju Terima | execution | from-dp / `dloa-from-dp-rn` (9 items; SQ_START_SQL, SQ_END_SQL) |
 | **LA_VERIFIED** | LOA verified | KAT-027 Desk Officer verifies the LOA (DP-LOA route) (Desk Officer) | LA **62506** Letter of Acceptance Completed / Surat Setuju Terima Telah Selesai | execution | from-dp / `dloa-from-dp-rn` (10 items; SQ_START_SQL, SQ_END_SQL) |
+| **LA_REVISION** | LOA returned to the requisitioner for revision | LA-REVISE LOA approver sends the Direct LOA back for revision (LOA Approver) | LA **62502** Pending Letter of Acceptance Revision / Menunggu Kaji Semula Surat Setuju Terima | execution | maintenance / `la-revise` (1 items) |
+| **LA_REVISION_SUBMITTED** | Revised LOA submitted; approver to approve the revision | LA-RESUBMIT Submit the revised Direct LOA again (Requisitioner) | LA **62508** Pending Letter of Acceptance Revision Approval / Menunggu Kelulusan Kaji Semula Surat Setuju Terima | execution | maintenance / `la-resubmit` (1 items) |
+| **LA_REJECTED** | LOA rejected by the supplier | LA-SUPPLIER-REJECT Supplier rejects the Direct LOA (Supplier) | LA **62507** Letter of Acceptance Rejected / Surat Setuju Terima Telah Ditolak | execution | maintenance / `la-supplier-reject` (1 items) |
+| **LA_CANCELLED** | Saved LOA draft cancelled | LA-CANCEL Requisitioner cancels the saved Direct LOA draft (Requisitioner) | LA **62509** Cancelled / Dibatalkan | execution | maintenance / `la-cancel` (1 items) |
 
 ## ct — Contract (FD, Agreement, Amendment)
 

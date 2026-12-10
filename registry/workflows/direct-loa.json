@@ -707,6 +707,153 @@
           "evidence": "SIT DB 2026-11-24: LA260000000004238 62501 → 62504 after LA-APPROVE (run dloa-zonal-schedule-services_20261124-035953)"
         }
       }
+    },
+    "LA-REVISE": {
+      "title": "LOA approver sends the Direct LOA back for revision",
+      "role": "LOA Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "bpmTask": "Approve Manual LOA",
+      "onlyIfStatus": {
+        "kind": "LA",
+        "statusId": 62501
+      },
+      "source": "WIP DLOA data prep 2026-12-09 (CR #28370): support/modules/la/actions.ts; transition from the SIT history of other LOAs",
+      "inputs": [
+        {
+          "var": "laNo",
+          "doc": "LA"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "LA_REVISION",
+        "description": "LOA returned to the requisitioner for revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run la-revise_20261210-200438 2026-12-10: LA260000000004363 62501 > 62502 (button Revise, remark on tab Verification And Approval); 14 WIP DLOA LOAs",
+        "db": {
+          "kind": "LA",
+          "statusId": 62502,
+          "en": "Pending Letter of Acceptance Revision",
+          "bm": "Menunggu Kaji Semula Surat Setuju Terima",
+          "evidence": "SIT run la-revise_20261210-200438 2026-12-10: LA260000000004363 62501 > 62502 (button Revise, remark on tab Verification And Approval); 14 WIP DLOA LOAs"
+        }
+      }
+    },
+    "LA-RESUBMIT": {
+      "title": "Submit the revised Direct LOA again",
+      "role": "Requisitioner",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "bpmTask": "Revise Manual LOA",
+      "onlyIfStatus": {
+        "kind": "LA",
+        "statusId": 62502
+      },
+      "source": "WIP DLOA data prep 2026-12-09 (CR #28370): support/modules/la/actions.ts; transition from the SIT history of other LOAs",
+      "inputs": [
+        {
+          "var": "laNo",
+          "doc": "LA"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "LA_REVISION_SUBMITTED",
+        "description": "Revised LOA submitted; approver to approve the revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run la-resubmit_20261210-200458 2026-12-10: LA260000000004363 62502 > 62508 (button Submit); 7 WIP DLOA LOAs",
+        "db": {
+          "kind": "LA",
+          "statusId": 62508,
+          "en": "Pending Letter of Acceptance Revision Approval",
+          "bm": "Menunggu Kelulusan Kaji Semula Surat Setuju Terima",
+          "evidence": "SIT run la-resubmit_20261210-200458 2026-12-10: LA260000000004363 62502 > 62508 (button Submit); 7 WIP DLOA LOAs"
+        }
+      }
+    },
+    "LA-SUPPLIER-REJECT": {
+      "title": "Supplier rejects the Direct LOA",
+      "role": "Supplier",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "bpmTask": "Accept Manual LOA",
+      "onlyIfStatus": {
+        "kind": "LA",
+        "statusId": 62504
+      },
+      "source": "WIP DLOA data prep 2026-12-09 (CR #28370): support/modules/la/actions.ts; transition from the SIT history of other LOAs",
+      "inputs": [
+        {
+          "var": "laNo",
+          "doc": "LA"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "LA_REJECTED",
+        "description": "LOA rejected by the supplier",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run la-supplier-reject_20261210-205455 2026-12-10: LA260000000004371 62504 > 62507 (supplier nurulainmof, button Reject); 7 WIP DLOA LOAs",
+        "db": {
+          "kind": "LA",
+          "statusId": 62507,
+          "en": "Letter of Acceptance Rejected",
+          "bm": "Surat Setuju Terima Telah Ditolak",
+          "evidence": "SIT run la-supplier-reject_20261210-205455 2026-12-10: LA260000000004371 62504 > 62507 (supplier nurulainmof, button Reject); 7 WIP DLOA LOAs"
+        }
+      }
+    },
+    "LA-CANCEL": {
+      "title": "Requisitioner cancels the saved Direct LOA draft",
+      "role": "Requisitioner",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "onlyIfStatus": {
+        "kind": "LA",
+        "statusId": 62500
+      },
+      "source": "WIP DLOA data prep 2026-12-09 (CR #28370): support/modules/la/actions.ts; transition from the SIT history of other LOAs",
+      "inputs": [
+        {
+          "var": "laNo",
+          "doc": "LA"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "LA_CANCELLED",
+        "description": "Saved LOA draft cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run la-cancel_20261210-205044 2026-12-10: LA260000000004374 62500 > 62509 (button Cancel on the draft); 3 WIP DLOA LOAs",
+        "db": {
+          "kind": "LA",
+          "statusId": 62509,
+          "en": "Cancelled",
+          "bm": "Dibatalkan",
+          "evidence": "SIT run la-cancel_20261210-205044 2026-12-10: LA260000000004374 62500 > 62509 (button Cancel on the draft); 3 WIP DLOA LOAs"
+        }
+      }
     }
   },
   "flows": [
@@ -945,6 +1092,46 @@
         }
       },
       "submodule": "from-dp"
+    },
+    {
+      "id": "la-revise",
+      "title": "Direct LOA at 62501 → approver sends it back (62502)",
+      "verification": "execution",
+      "notes": "Starts from an existing LOA: --input LA=LA26… (WIP DLOA data prep, scripts/wip-dloa.mjs).",
+      "steps": [
+        "LA-REVISE"
+      ],
+      "submodule": "maintenance"
+    },
+    {
+      "id": "la-resubmit",
+      "title": "Direct LOA at 62502 → revision submitted (62508)",
+      "verification": "execution",
+      "notes": "Starts from an existing LOA: --input LA=LA26… (WIP DLOA data prep, scripts/wip-dloa.mjs).",
+      "steps": [
+        "LA-RESUBMIT"
+      ],
+      "submodule": "maintenance"
+    },
+    {
+      "id": "la-supplier-reject",
+      "title": "Direct LOA at 62504 → supplier rejects (62507)",
+      "verification": "execution",
+      "notes": "Starts from an existing LOA: --input LA=LA26… (WIP DLOA data prep, scripts/wip-dloa.mjs).",
+      "steps": [
+        "LA-SUPPLIER-REJECT"
+      ],
+      "submodule": "maintenance"
+    },
+    {
+      "id": "la-cancel",
+      "title": "Saved Direct LOA draft (62500) → cancelled (62509)",
+      "verification": "execution",
+      "notes": "Starts from an existing LOA: --input LA=LA26… (WIP DLOA data prep, scripts/wip-dloa.mjs).",
+      "steps": [
+        "LA-CANCEL"
+      ],
+      "submodule": "maintenance"
     }
   ]
 }

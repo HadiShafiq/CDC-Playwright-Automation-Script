@@ -1,0 +1,68 @@
+{
+  "flowRunId": "dloa-open-oneoff-product-services_20261209-152350",
+  "flowId": "dloa-open-oneoff-product-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-09T15:23:50+08:00",
+  "updatedAt": "2026-12-09T15:26:49+08:00",
+  "from": null,
+  "to": "KAT-013",
+  "docs": {
+    "LA": "LA260000000004309"
+  },
+  "officers": {
+    "KAT-013": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-013": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-09_152351",
+          "startedAt": "2026-12-09T15:23:57+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-oneoff-product-services\\01_KAT-013\\2026-12-09_152351",
+          "endedAt": "2026-12-09T15:26:49+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004309 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004309"
+      },
+      "login": "officer 881204115188 (given for this run)",
+      "checkpoint": "LA_SUBMITTED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-013": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _21_DLOA _AINHALIM",
+      "ContractType": "1",
+      "ProcurementTypeCategory": "1",
+      "ProcurementMethod": "2",
+      "QuotationTenderType": "6",
+      "FulfilmentType": "1",
+      "ContractPeriod": "12",
+      "LOAOfferedPrice": "100000",
+      "PerformanceBond": "2",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "2",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1"
+    }
+  },
+  "status": "completed"
+}

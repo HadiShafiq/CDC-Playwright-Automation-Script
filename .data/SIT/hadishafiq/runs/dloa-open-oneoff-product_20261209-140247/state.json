@@ -1,0 +1,54 @@
+{
+  "flowRunId": "dloa-open-oneoff-product_20261209-140247",
+  "flowId": "dloa-open-oneoff-product",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-09T14:02:47+08:00",
+  "updatedAt": "2026-12-09T14:06:08+08:00",
+  "from": null,
+  "to": "KAT-011",
+  "docs": {},
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "KAT-011": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-09_140248",
+          "startedAt": "2026-12-09T14:02:51+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-oneoff-product\\01_KAT-011\\2026-12-09_140248",
+          "endedAt": "2026-12-09T14:04:59+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "PROBE: stopped before Save/Submit (SubmitAction=Probe); nothing saved"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-011": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _01_DLOA _AINHALIM",
+      "ProcurementMethod": "1",
+      "ProcurementTypeCategory": "1",
+      "QuotationTenderType": "1",
+      "FulfilmentType": "1",
+      "ContractType": "1",
+      "Agreement": "1",
+      "ContractPeriod": "12",
+      "ProductUnitPrice": "5000",
+      "LOAOfferedPrice": "100000",
+      "SubmitAction": "Probe"
+    }
+  },
+  "status": "blocked",
+  "blockedReason": "KAT-011 failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-open-oneoff-product_20261209-140247 --step KAT-011"
+}

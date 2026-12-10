@@ -1,0 +1,84 @@
+{
+  "flowRunId": "dloa-open-schedule-product-services_20261210-191237",
+  "flowId": "dloa-open-schedule-product-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T19:12:37+08:00",
+  "updatedAt": "2026-12-10T19:15:55+08:00",
+  "from": null,
+  "to": "KAT-016",
+  "docs": {
+    "LA": "LA260000000004352"
+  },
+  "officers": {
+    "KAT-016": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-016": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-10_191238",
+          "startedAt": "2026-12-10T19:12:40+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product-services\\01_KAT-016\\2026-12-10_191238",
+          "endedAt": "2026-12-10T19:15:55+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "No. is mandatory."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004352 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004352"
+      },
+      "login": "officer 881204115188 (given for this run)",
+      "checkpoint": "LA_SUBMITTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004352",
+        "expected": 62501,
+        "statusId": 62501,
+        "en": "Pending Letter Of Acceptance Approval",
+        "bm": "Menunggu Kelulusan Surat Setuju Terima",
+        "at": "2026-12-10 19:15:54",
+        "ok": true,
+        "checkedAt": "2026-12-10T19:15:55+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-016": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _14_DLOA _AINHALIM",
+      "ContractType": "1",
+      "ProcurementTypeCategory": "2",
+      "ProcurementMethod": "1",
+      "QuotationTenderType": "6",
+      "FulfilmentType": "2",
+      "ContractPeriod": "24",
+      "LOAOfferedPrice": "300000",
+      "PerformanceBond": "1",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "1",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1",
+      "CheckpointStatus": "62501"
+    }
+  },
+  "status": "completed"
+}

@@ -1,0 +1,58 @@
+{
+  "flowRunId": "dloa-open-oneoff-product_20261209-143455",
+  "flowId": "dloa-open-oneoff-product",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-09T14:34:55+08:00",
+  "updatedAt": "2026-12-09T14:38:48+08:00",
+  "from": null,
+  "to": "KAT-011",
+  "docs": {},
+  "officers": {
+    "KAT-011": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-011": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-09_143456",
+          "startedAt": "2026-12-09T14:35:31+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-oneoff-product\\01_KAT-011\\2026-12-09_143456",
+          "endedAt": "2026-12-09T14:37:42+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "PROBE: stopped before Save/Submit (SubmitAction=Probe); nothing saved"
+        }
+      ],
+      "outputs": {},
+      "login": "officer 881204115188 (given for this run)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-011": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _01_DLOA _AINHALIM",
+      "ProcurementMethod": "1",
+      "ProcurementTypeCategory": "1",
+      "QuotationTenderType": "1",
+      "FulfilmentType": "1",
+      "ContractType": "1",
+      "Agreement": "1",
+      "ContractPeriod": "12",
+      "ProductUnitPrice": "5000",
+      "LOAOfferedPrice": "100000",
+      "PerformanceBond": "2",
+      "RequiredOnlineVerification": "2",
+      "SubmitAction": "Probe"
+    }
+  },
+  "status": "blocked",
+  "blockedReason": "KAT-011 failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-open-oneoff-product_20261209-143455 --step KAT-011"
+}

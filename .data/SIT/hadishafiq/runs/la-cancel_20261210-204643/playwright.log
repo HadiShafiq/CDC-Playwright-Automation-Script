@@ -1,0 +1,15 @@
+
+Running 1 test using 1 worker
+
+[20:46:51] la-cancel/01_LA-CANCEL: LA-CANCEL Requisitioner cancels the saved Direct LOA draft — role Requisitioner, login: officer 881204115188 (given for this run)
+[20:46:51] la-cancel/01_LA-CANCEL: LA-CANCEL: login 881204115188 (BPM assignee)
+[20:46:53] la-cancel/01_LA-CANCEL: LA-CANCEL: Logged in as 881204115188
+[20:46:58] la-cancel/01_LA-CANCEL: LA-CANCEL: LA260000000004373 task form: buttons [Save | Submit | Cancel | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[20:47:43] la-cancel/01_LA-CANCEL: LA-CANCEL: LA260000000004373: tab Verification And Approval not opened (Error: Tab "Verification And Approval" did not open), continuing
+[20:47:43] la-cancel/01_LA-CANCEL: LA-CANCEL: LA260000000004373: remark filled in 0 box(es)
+[20:47:48] la-cancel/01_LA-CANCEL: Closed the TERKINI announcement
+[20:47:49] la-cancel/01_LA-CANCEL: DB status LA LA260000000004373: 62509 Cancelled / Dibatalkan (expected 62509, OK)
+[20:47:49] la-cancel/01_LA-CANCEL: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL (1.0m)
+
+  1 passed (1.1m)

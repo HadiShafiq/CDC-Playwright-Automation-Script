@@ -1,0 +1,77 @@
+
+Running 1 test using 1 worker
+
+[20:35:21] la-cancel/01_LA-CANCEL: LA-CANCEL Requisitioner cancels the saved Direct LOA draft — role Requisitioner, login: officer 881204115188 (given for this run)
+[20:35:21] la-cancel/01_LA-CANCEL: LA-CANCEL: login 881204115188 (BPM assignee)
+[20:35:23] la-cancel/01_LA-CANCEL: LA-CANCEL: Logged in as 881204115188
+[20:35:27] la-cancel/01_LA-CANCEL: LA-CANCEL: LA260000000004372 task form: buttons [Save | Submit | Cancel | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[20:35:31] la-cancel/01_LA-CANCEL: Closed the TERKINI announcement
+[20:35:33] la-cancel/01_LA-CANCEL: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL (14.7s)
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL 
+
+    Error: PROBE (QA_LA_PROBE=1): nothing pressed on LA260000000004372; would press Cancel
+
+       at ..\support\modules\la\actions.ts:21
+
+      19 |   log(`${la} task form: buttons [${visible.join(' | ')}] tabs [${tabs.join(' | ')}]`);
+      20 |   const button = candidates.find((c) => visible.some((v) => v.toLowerCase() === c.toLowerCase()));
+    > 21 |   if (process.env.QA_LA_PROBE === '1') throw new Error(`PROBE (QA_LA_PROBE=1): nothing pressed on ${la}; would press ${button ?? 'none'}`);
+         |                                              ^
+      22 |   if (!button) throw new Error(`None of [${candidates.join(', ')}] on the ${la} task (nothing pressed). Buttons: ${visible.join(' | ')}`);
+      23 |   // the remark box is on the "Verification And Approval" tab (Revise without it: ERR-100022 Remark is mandatory, LA…4350)
+      24 |   const vaTab = tabs.find((t) => /^Verification And Approval$|^Pengesahan Dan Kelulusan$/i.test(t));
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:21:46)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-10_203516\flows-en-direct-loa.flow-l-37102--the-saved-Direct-LOA-draft-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-10_203516\flows-en-direct-loa.flow-l-37102--the-saved-Direct-LOA-draft-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL 
+
+Running 1 test using 1 worker
+
+[20:36:38] la-cancel/01_LA-CANCEL: SELF-HEAL LA-CANCEL: retry once — the SIT DB still shows LA260000000004372 at 62500 Pending Letter Of Acceptance Submission, as before the attempt
+[20:36:39] la-cancel/01_LA-CANCEL: LA-CANCEL Requisitioner cancels the saved Direct LOA draft — role Requisitioner, login: officer 881204115188 (given for this run)
+[20:36:39] la-cancel/01_LA-CANCEL: LA-CANCEL: login 881204115188 (BPM assignee)
+[20:36:46] la-cancel/01_LA-CANCEL: LA-CANCEL: Logged in as 881204115188
+[20:36:50] la-cancel/01_LA-CANCEL: LA-CANCEL: LA260000000004372 task form: buttons [Save | Submit | Cancel | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[20:36:54] la-cancel/01_LA-CANCEL: Closed the TERKINI announcement
+[20:36:57] la-cancel/01_LA-CANCEL: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL (19.7s)
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL 
+
+    Error: PROBE (QA_LA_PROBE=1): nothing pressed on LA260000000004372; would press Cancel
+
+       at ..\support\modules\la\actions.ts:21
+
+      19 |   log(`${la} task form: buttons [${visible.join(' | ')}] tabs [${tabs.join(' | ')}]`);
+      20 |   const button = candidates.find((c) => visible.some((v) => v.toLowerCase() === c.toLowerCase()));
+    > 21 |   if (process.env.QA_LA_PROBE === '1') throw new Error(`PROBE (QA_LA_PROBE=1): nothing pressed on ${la}; would press ${button ?? 'none'}`);
+         |                                              ^
+      22 |   if (!button) throw new Error(`None of [${candidates.join(', ')}] on the ${la} task (nothing pressed). Buttons: ${visible.join(' | ')}`);
+      23 |   // the remark box is on the "Verification And Approval" tab (Revise without it: ERR-100022 Remark is mandatory, LA…4350)
+      24 |   const vaTab = tabs.find((t) => /^Verification And Approval$|^Pengesahan Dan Kelulusan$/i.test(t));
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:21:46)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-10_203635\flows-en-direct-loa.flow-l-37102--the-saved-Direct-LOA-draft-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-10_203635\flows-en-direct-loa.flow-l-37102--the-saved-Direct-LOA-draft-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL 

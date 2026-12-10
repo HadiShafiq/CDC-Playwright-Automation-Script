@@ -16,6 +16,7 @@ import { mofFinalization } from './qt/mof';
 import { acceptLoi, approveLoi, loiNotRequired, negotiateLoi, prepareLoi } from './qt/loi';
 import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
+import { laCancel, laResubmit, laRevise, laSupplierReject } from './la/actions';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { cancelCircular, cancelRequestNo, circularMaintenance, circularTask, createCircular, createPanelCircular } from './ct/circular';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
@@ -102,6 +103,11 @@ function circularSteps(wf: 'CQ' | 'PQ', base: 300 | 400): Record<string, ModuleS
 export const MODULE_STEPS: Record<string, ModuleStep> = {
   // Direct LOA approval (62501) when SIT asks for it — generic approve by the BPM assignee
   'LA-APPROVE': { run: async (ctx) => approveTask(ctx, need(ctx, 'LA')) },
+  // WIP DLOA data prep (CR #28370, 2026-12-09): revision, supplier rejection and cancel of a Direct LOA
+  'LA-REVISE': { run: async (ctx) => laRevise(ctx, need(ctx, 'LA')) },
+  'LA-RESUBMIT': { run: async (ctx) => laResubmit(ctx, need(ctx, 'LA')) },
+  'LA-SUPPLIER-REJECT': { run: async (ctx) => laSupplierReject(ctx, need(ctx, 'LA')) },
+  'LA-CANCEL': { run: async (ctx) => laCancel(ctx, need(ctx, 'LA')) },
   // FL Fulfilment Maintenance (fl-data steps.py, DEV-verified): supplier update/cancel, FL Approver approves
   'FL-101': { run: async (ctx) => maintain(ctx, 'DO', need(ctx, 'DO'), !!ctx.inputs.CO, 'Update') },
   'FL-102': { run: async (ctx) => approveMaintenance(ctx, 'DO', need(ctx, 'DO')) },

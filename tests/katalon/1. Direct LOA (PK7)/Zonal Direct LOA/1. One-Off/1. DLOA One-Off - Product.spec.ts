@@ -11,6 +11,8 @@ import { run } from '../../../../../support/katalon/steps/KAT-017';
  * DATA-CHANGING on SIT/UAT unless the script only reads.
  * Katalon step repaired: Supplier popup: the double-click on the supplier row already selects it and closes the popup, so "Select" is clicked only if the popup is still visible after up to 10 s, and never forced (2026-11-23 KAT-005: popup closed after the 3 s check, the forced click waited 30 s and failed).
  * Katalon step repaired: ENHANCEMENT: before Submit, open Verification And Approval and pick the first approver when the LOA asks for one ("Approver is required", ERR-760315); the Katalon script never fills it.
+ * Katalon step repaired: Agreement = No: popup answered / approval letter uploaded only when SIT shows them; otherwise the No choice is checked.
+ * Katalon step repaired: Last action from the run: --var KAT-0xx.SubmitAction=Submit (default) | Save (62500, WIP DLOA data prep) | Probe (read-only, logs the Verification And Approval tab).
  */
 test.describe('KAT-017 1. Direct LOA One-Off - Product', () => {
   test(

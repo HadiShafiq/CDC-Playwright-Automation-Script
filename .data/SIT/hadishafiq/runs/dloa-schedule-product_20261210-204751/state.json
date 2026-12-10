@@ -1,0 +1,82 @@
+{
+  "flowRunId": "dloa-schedule-product_20261210-204751",
+  "flowId": "dloa-schedule-product",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T20:47:51+08:00",
+  "updatedAt": "2026-12-10T20:50:41+08:00",
+  "from": null,
+  "to": "KAT-004",
+  "docs": {
+    "LA": "LA260000000004374"
+  },
+  "officers": {
+    "KAT-004": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-004": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-10_204751",
+          "startedAt": "2026-12-10T20:47:56+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-schedule-product\\01_KAT-004\\2026-12-10_204751",
+          "endedAt": "2026-12-10T20:50:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Agency are fully responsibility in procurement for items which is only subject to PK 7/WP Item (exceptional from government procurement procedures)."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004374 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004374"
+      },
+      "login": "officer 881204115188 (given for this run)",
+      "checkpoint": "LA_SUBMITTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004374",
+        "expected": 62500,
+        "statusId": 62500,
+        "en": "Pending Letter Of Acceptance Submission",
+        "bm": "Menunggu Penyerahan Surat Setuju Terima",
+        "at": "2026-12-10 20:50:40",
+        "ok": true,
+        "checkedAt": "2026-12-10T20:50:41+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-004": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _41_DLOA _AINHALIM",
+      "ContractType": "2",
+      "ProcurementTypeCategory": "1",
+      "ProcurementMethod": "2",
+      "QuotationTenderType": "7",
+      "FulfilmentType": "3",
+      "ContractPeriod": "12",
+      "LOAOfferedPrice": "600000",
+      "PerformanceBond": "1",
+      "Agreement": "2",
+      "RequiredOnlineVerification": "2",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "SubmitAction": "Save",
+      "CheckpointStatus": "62500"
+    }
+  },
+  "status": "completed"
+}

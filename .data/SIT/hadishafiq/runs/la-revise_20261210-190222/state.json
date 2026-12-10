@@ -1,0 +1,61 @@
+{
+  "flowRunId": "la-revise_20261210-190222",
+  "flowId": "la-revise",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T19:02:22+08:00",
+  "updatedAt": "2026-12-10T19:04:04+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004350"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "LA-REVISE": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-10_190223",
+          "startedAt": "2026-12-10T19:02:28+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\la-revise\\01_LA-REVISE\\2026-12-10_190223",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004350",
+            "statusId": 62501
+          },
+          "endedAt": "2026-12-10T19:02:41+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "PROBE (QA_LA_PROBE=1): nothing pressed on LA260000000004350; would press Revise"
+        },
+        {
+          "runId": "2026-12-10_190344",
+          "startedAt": "2026-12-10T19:03:49+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\la-revise\\01_LA-REVISE\\2026-12-10_190344",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004350",
+            "statusId": 62501
+          },
+          "selfHeal": "the SIT DB still shows LA260000000004350 at 62501 Pending Letter Of Acceptance Approval, as before the attempt",
+          "endedAt": "2026-12-10T19:04:04+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "PROBE (QA_LA_PROBE=1): nothing pressed on LA260000000004350; would press Revise"
+        }
+      ],
+      "outputs": {},
+      "login": "officer 770912129890: BPM task \"Approve Manual LOA\" of LA260000000004350 is ASSIGNED to 770912129890 (SIT WFTASK)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

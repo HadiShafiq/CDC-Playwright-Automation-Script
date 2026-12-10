@@ -123,3 +123,18 @@ One entry per failure investigated. Never change an expected result just to make
 - **OPEN** CU temp code (15015): typed segment refused ("14000000 Code is existing record") → lookups added, not yet run.
 - Background chain killed by Claude Code for low memory at 19:20 during CM-018 (RNE021226-0021 at 15004, task claimed by 910824105677). Not restarted.
 - Proven: CU 15011, 15012, 15014, 15017; CE 15001, 15004, 15008, 15009.
+
+## 2026-12-09/10 — WIP DLOA data prep (56 scenarios, PTJ 24010101, creator 881204115188, scripts/wip-dloa.mjs)
+- **SCRIPT** Periodic LOA Performance Bond: no radio/dropdown, read-only `form:bondReqTxt` → `setLoaBond` checks the fixed value against the scenario.
+- **SCRIPT** Open scripts, Agreement = No: only the upload icon handled; SIT shows a confirmation popup → `loaAgreementNoNeedsUpload` (WIP-DLOA-017, run dloa-open-oneoff-product_20261209-151151).
+- **SCRIPT** Non-Open PK7 `clickAgreementReq`: Agreement = No on PK7 periodic services shows neither popup nor icon → same helper, accepts the dropdown "No" (WIP-DLOA-055, run dloa-schedule-services_20261210-185658; no LOA created).
+- **SCRIPT** KAT-004 had `clickRequiredOnlineVerification` commented out → LOA went to 62504 instead of 62501 (WIP-DLOA-034, LA…4312 superseded) → uncommented by convert.mjs.
+- **RUNNER** `CheckpointStatus` override was skipped when a step has no `checkpoint.db` → the override is always checked (kind from the step output).
+- **SCRIPT** Supplier ack (KAT-007/008/009): `MyTask_Tasklist_Dropdown` is a toggle; the first attempt closed the search panel → click it only when "Input Document Number" is hidden.
+- **SCRIPT** wip-dloa.mjs: `shell:true` split the title (LA…4302 superseded); LOA regex cut the number; failed decided on the first Result line instead of the last.
+- **ENV** Batches killed by Claude Code for low memory twice (017, 023: no LOA created). SIT unreachable from home 2026-12-10 18:47 (ORA-12545, web timeout) until VPN.
+- New module steps LA-REVISE / LA-RESUBMIT / LA-SUPPLIER-REJECT / LA-CANCEL (`support/modules/la/actions.ts`). Probe on LA…4350: Approve Manual LOA task buttons [Save | Approve | Revise].
+- **MODULE** LA-REVISE: ERR-100022 Remark is mandatory → remark filled on tab Verification And Approval (LA…4350). LA-CANCEL: the draft lists that tab but does not open it → continue without it (LA…4372).
+- **SCRIPT** Agreement = No popup on PK7 (KAT-006, WIP-DLOA-020): several copies of `qtChangeAgreementReqDlg`; the pointer click was intercepted → scope to the shown dialog and DOM click (as the Katalon original). No LOA was created by the 3 failed attempts.
+- **SCRIPT** wip-dloa.mjs recorded 62507 targets as reached after create (createdAt = target) → the reject never ran; caught by wipverify (DB 62504) → createdAt 62504, rerun.
+- Result 2026-12-10: 56/56 WIP DLOA scenarios on SIT, wipverify 0 differences; LA-REVISE/RESUBMIT/SUPPLIER-REJECT/CANCEL raised to execution.

@@ -1,0 +1,41 @@
+
+Running 4 tests using 1 worker
+
+[19:34:30] dloa-schedule-product-services/01_KAT-006: KAT-006 Create Direct LOA: Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service — role Requisitioner, login: officer 881204115188 (given for this run)
+[19:34:30] dloa-schedule-product-services/01_KAT-006: Test data corrected (support/katalon/data-overrides.json): FileReference1, StartMonth, StartYear, EndMonth, EndYear, StartMonth2, StartYear2, EndMonth2, EndYear2: File Reference No. unique (ERR-700027) (supplier BUMI = KAT-009 account bumiwarisanmaju); Fulfilment Schedule from the live date (user rule 2026-11-23; ERR-760348 "End date should be in contract validity period" with the fixed Katalon months): row 1 = this month, row 2 = next month; month index = month number, year index 1 = current year (list seen on SIT 2026-11-23)
+[19:34:30] dloa-schedule-product-services/01_KAT-006: Live dates: FileReference1=Test1210193430, StartMonth=12, StartYear=1, EndMonth=12, EndYear=1, StartMonth2=1, StartYear2=2, EndMonth2=1, EndYear2=2
+[19:34:30] dloa-schedule-product-services/01_KAT-006: Flow inputs: SupplierName=AINHALIM ENTERPRISE, TitleLetterofAcceptance=WIP_JGNUSIK_28370 _20_DLOA _AINHALIM, ContractType=1, ProcurementTypeCategory=1, ProcurementMethod=2, QuotationTenderType=7, FulfilmentType=2, ContractPeriod=24, LOAOfferedPrice=300000, PerformanceBond=1, Agreement=2, RequiredOnlineVerification=1, ProductQuaty=10, ProductUnitPrice=1000, ServiceQty=10, ServiceUnitPrice=100, FreqperUOM=1, CheckpointStatus=62501
+[19:34:30] dloa-schedule-product-services/01_KAT-006: Flow login: officer 881204115188 (shared officer password)
+[19:34:33] dloa-schedule-product-services/01_KAT-006: Closed the TERKINI announcement
+[19:34:36] dloa-schedule-product-services/01_KAT-006: Closed the TERKINI announcement
+[19:35:24] dloa-schedule-product-services/01_KAT-006: Final File Reference No_1 = Test1210193430
+[19:35:33] dloa-schedule-product-services/01_KAT-006: Final LOA Offered Price = 300,000.00
+[19:35:37] dloa-schedule-product-services/01_KAT-006: Final Sales Tax / Service Tax (RM) = 0.00
+[19:35:51] dloa-schedule-product-services/01_KAT-006: Final Month Period / Duration = 24
+[19:35:54] dloa-schedule-product-services/01_KAT-006: DEBUG Agreement = [2]
+[19:35:54] dloa-schedule-product-services/01_KAT-006: DEBUG QuotationTenderType = [7]
+[19:35:54] dloa-schedule-product-services/01_KAT-006: Required Agreement: Dropdown
+[19:35:55] dloa-schedule-product-services/01_KAT-006: Agreement No: confirmation popup answered Yes
+[19:35:55] dloa-schedule-product-services/01_KAT-006: SUCCESS Required Agreement selection = No
+[19:36:07] dloa-schedule-product-services/01_KAT-006: Zone Location = No. Skip zonal coverage and zone locality section.
+[19:36:08] dloa-schedule-product-services/01_KAT-006: Loop #1 of 2
+[19:36:25] dloa-schedule-product-services/01_KAT-006: Loop #2 of 2
+[19:36:43] dloa-schedule-product-services/01_KAT-006: Loop #1 of 2
+[19:36:59] dloa-schedule-product-services/01_KAT-006: Loop #2 of 2
+[19:37:37] dloa-schedule-product-services/01_KAT-006: Fulfilment Schedule completed successfully
+[19:37:48] dloa-schedule-product-services/01_KAT-006: Message: Letter of Acceptance (LOA) LA260000000004355 is successfully submitted.
+[19:37:48] dloa-schedule-product-services/01_KAT-006: ✅ Captured LOA No: LA260000000004355
+[19:37:48] dloa-schedule-product-services/01_KAT-006: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Non-Zonal_Periodic_(Schedule)_PK7_ProductPlusService_AP_201_2026.xlsx
+[19:37:48] dloa-schedule-product-services/01_KAT-006: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Non-Zonal_Periodic_(Schedule)_PK7_ProductPlusService_AP_201_2026.xlsx
+[19:37:50] dloa-schedule-product-services/01_KAT-006: Closed the TERKINI announcement
+[19:37:50] dloa-schedule-product-services/01_KAT-006: closeBrowser (the fixture closes the browser at the end of the test)
+[19:37:50] dloa-schedule-product-services/01_KAT-006: KAT-006: checkpoint status for this run is 62501 (--var KAT-006.CheckpointStatus), registry 62504
+[19:37:51] dloa-schedule-product-services/01_KAT-006: DB status LA LA260000000004355: 62501 Pending Letter Of Acceptance Approval / Menunggu Kelulusan Surat Setuju Terima (expected 62501, OK)
+[19:37:51] dloa-schedule-product-services/01_KAT-006: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-006 Create Direct LOA: Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/01_KAT-006 @KAT-006 (3.4m)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/03_KAT-009 @KAT-009
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/04_KAT-010 @KAT-010
+
+  3 skipped
+  1 passed (3.5m)

@@ -106,6 +106,13 @@ Architecture decisions (Claude, within the approved plan):
   (the mask dropped the "0"); `docprep.ts setProposalValidity` now checks and retypes. Quotation prices are encrypted
   (SC_QT_ENCRYPT_DATA), so the BUMT part is proven by our QTs and the experiment only.
 
+### 2026-12-10 — WIP DLOA data prep (CR #28370) DONE
+- 56/56 scenarios of WIP_DLOA_56_Claude_Data_Prep.xlsx prepared on SIT through the UI (creator = PTJ 24010101 Desk
+  Officer 881204115188, supplier AINHALIM ENTERPRISE), DB-checked 0 differences: `scripts/wip-dloa.mjs`, list in
+  `.data/SIT/wip-dloa/WIP-DLOA-56.md`. New flows la-revise / la-resubmit / la-supplier-reject / la-cancel (execution).
+  The 7 LOAs at 62506 made contracts CT…2360-2366 (AC 56750) and CT…2381 (FD 50050, Agreement = No). Repairs in
+  `knowledge/repair-log.md`.
+
 ### 2026-12-07 — 804 statuses, continued
 - Coverage recount **618/804** (245 run + 373 simulated); + EC 62058/62059 simulated on QT260000000004709 (restored)
   → **620/804**. SC dry run: no sandbox yet for DAR, EPV, PCB, PD, PTJ, QC, QDR, SE (no QT of ours has those rows).

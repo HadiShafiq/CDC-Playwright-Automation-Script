@@ -1,0 +1,77 @@
+
+Running 1 test using 1 worker
+
+[20:37:16] la-cancel/01_LA-CANCEL: LA-CANCEL Requisitioner cancels the saved Direct LOA draft — role Requisitioner, login: officer 881204115188 (given for this run)
+[20:37:16] la-cancel/01_LA-CANCEL: LA-CANCEL: login 881204115188 (BPM assignee)
+[20:37:21] la-cancel/01_LA-CANCEL: LA-CANCEL: Logged in as 881204115188
+[20:37:25] la-cancel/01_LA-CANCEL: LA-CANCEL: LA260000000004372 task form: buttons [Save | Submit | Cancel | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[20:38:16] la-cancel/01_LA-CANCEL: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL (1.0m)
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL 
+
+    Error: Tab "Verification And Approval" did not open
+
+       at ..\support\modules\qt\pf.ts:201
+
+      199 |         return openTab(page, label, false);
+      200 |       }
+    > 201 |       throw new Error(`Tab "${label}" did not open${(await pageMessages(page)).length ? `: ${(await pageMessages(page)).join(' | ')}` : ''}`);
+          |             ^
+      202 |     }
+      203 |   }
+      204 | }
+        at openTab (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:201:13)
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:25:14)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-10_203711\flows-en-direct-loa.flow-l-37102--the-saved-Direct-LOA-draft-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-10_203711\flows-en-direct-loa.flow-l-37102--the-saved-Direct-LOA-draft-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL 
+
+Running 1 test using 1 worker
+
+[20:39:23] la-cancel/01_LA-CANCEL: SELF-HEAL LA-CANCEL: retry once — the SIT DB still shows LA260000000004372 at 62500 Pending Letter Of Acceptance Submission, as before the attempt
+[20:39:24] la-cancel/01_LA-CANCEL: LA-CANCEL Requisitioner cancels the saved Direct LOA draft — role Requisitioner, login: officer 881204115188 (given for this run)
+[20:39:24] la-cancel/01_LA-CANCEL: LA-CANCEL: login 881204115188 (BPM assignee)
+[20:39:28] la-cancel/01_LA-CANCEL: LA-CANCEL: Logged in as 881204115188
+[20:39:32] la-cancel/01_LA-CANCEL: LA-CANCEL: LA260000000004372 task form: buttons [Save | Submit | Cancel | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[20:40:23] la-cancel/01_LA-CANCEL: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL (1.0m)
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL 
+
+    Error: Tab "Verification And Approval" did not open
+
+       at ..\support\modules\qt\pf.ts:201
+
+      199 |         return openTab(page, label, false);
+      200 |       }
+    > 201 |       throw new Error(`Tab "${label}" did not open${(await pageMessages(page)).length ? `: ${(await pageMessages(page)).join(' | ')}` : ''}`);
+          |             ^
+      202 |     }
+      203 |   }
+      204 | }
+        at openTab (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:201:13)
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:25:14)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-10_203917\flows-en-direct-loa.flow-l-37102--the-saved-Direct-LOA-draft-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-10_203917\flows-en-direct-loa.flow-l-37102--the-saved-Direct-LOA-draft-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-cancel [EN] Saved Direct LOA draft (62500) → cancelled (62509) › 01 LA-CANCEL Requisitioner cancels the saved Direct LOA draft @flow-la-cancel @module-direct-loa @lang-en @FLOW @la-cancel/01_LA-CANCEL @LA-CANCEL 

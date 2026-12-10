@@ -10,6 +10,7 @@ import { waitBlockUI, wVisible, c, t, up, selectDropdownByIndex } from '../helpe
  * DATA-CHANGING on SIT/UAT unless the script only reads.
  * Katalon step repaired: Zone / Item: an LOA over RM500,000 a year shows a GST registration notice (OK) that blocks the Assign buttons; click OK if it appears.
  * Katalon step repaired: ENHANCEMENT: Task List search is clicked again when no result appears within 10 s (the first click sometimes renders no My Task table).
+ * Katalon step repaired: Task list search panel is a toggle: re-open it when the Document No input is hidden (first ack attempt failed every time).
  */
 export const meta = {"id":"KAT-008","name":"Supplier Direct LOA - Services","katalonPath":"1. Direct LOA Script (PK7) - QT/4. Supplier/Supplier Direct LOA - Services","folder":"1. Direct LOA Script (PK7) - QT / 4. Supplier","role":"Supplier"} as const;
 
@@ -157,6 +158,7 @@ export async function run(): Promise<void> {
   await c(findTestObject('Object Repository/Direct LOA/2. Direct LOA Supplier/TaskList Supplier/MyTask_Tasklist_Dropdown'))
 
   //Input Document Number
+  if (!await WebUI.waitForElementVisible(findTestObject('Object Repository/Direct LOA/2. Direct LOA Supplier/TaskList Supplier/Input Document Number'), 3, FailureHandling.OPTIONAL)) await c(findTestObject('Object Repository/Direct LOA/2. Direct LOA Supplier/TaskList Supplier/MyTask_Tasklist_Dropdown'))
   await t(findTestObject('Object Repository/Direct LOA/2. Direct LOA Supplier/TaskList Supplier/Input Document Number'),
       Document_Number)
 

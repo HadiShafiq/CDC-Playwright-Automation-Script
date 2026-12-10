@@ -1,0 +1,37 @@
+
+Running 4 tests using 1 worker
+
+[19:55:38] dloa-open-schedule-services/01_KAT-015: KAT-015 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Service — role Requisitioner, login: officer 881204115188 (given for this run)
+[19:55:38] dloa-open-schedule-services/01_KAT-015: Test data corrected (support/katalon/data-overrides.json): FileReference1, SupplierName, StartMonth, StartYear, EndMonth, EndYear, StartMonth2, StartYear2, EndMonth2, EndYear2: File Reference No. unique (ERR-700027); supplier = company of KAT-008 account MOFFLROS_6; Fulfilment Schedule from the live date (user rule 2026-11-23; ERR-760348 "End date should be in contract validity period" with the fixed Katalon months): row 1 = this month, row 2 = next month; month index = month number, year index 1 = current year (list seen on SIT 2026-11-23)
+[19:55:38] dloa-open-schedule-services/01_KAT-015: Data file "LOA_Variables_Open_Service_AP_201_As_n_When.xlsx" (Data Files/Direct LOA Open/Open_Direct_LOA_As and When_Service) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[19:55:38] dloa-open-schedule-services/01_KAT-015: Live dates: FileReference1=Test1210195538, StartMonth=12, StartYear=1, EndMonth=12, EndYear=1, StartMonth2=1, StartYear2=2, EndMonth2=1, EndYear2=2
+[19:55:38] dloa-open-schedule-services/01_KAT-015: Flow inputs: SupplierName=AINHALIM ENTERPRISE, TitleLetterofAcceptance=WIP_JGNUSIK_28370 _47_DLOA _AINHALIM, ContractType=2, ProcurementTypeCategory=2, ProcurementMethod=1, QuotationTenderType=5, FulfilmentType=3, ContractPeriod=12, LOAOfferedPrice=100000, PerformanceBond=2, Agreement=1, RequiredOnlineVerification=1, ServiceQty=10, ServiceUnitPrice=100, FreqperUOM=1, CheckpointStatus=62501
+[19:55:38] dloa-open-schedule-services/01_KAT-015: Flow login: officer 881204115188 (shared officer password)
+[19:55:40] dloa-open-schedule-services/01_KAT-015: Closed the TERKINI announcement
+[19:55:44] dloa-open-schedule-services/01_KAT-015: Closed the TERKINI announcement
+[19:56:31] dloa-open-schedule-services/01_KAT-015: Final File Reference No_1 = Test1210195538
+[19:56:40] dloa-open-schedule-services/01_KAT-015: Final LOA Offered Price = 100,000.00
+[19:56:44] dloa-open-schedule-services/01_KAT-015: Final Sales Tax / Service Tax (RM) = 0.00
+[19:56:47] dloa-open-schedule-services/01_KAT-015: Performance Bond set to No (radio 0=false 1=true)
+[19:56:55] dloa-open-schedule-services/01_KAT-015: Final Month Period / Duration = 12
+[19:56:57] dloa-open-schedule-services/01_KAT-015: Agreement = No, skip upload button.
+[19:57:09] dloa-open-schedule-services/01_KAT-015: Zone Location = No. Skip zonal coverage and zone locality section.
+[19:57:10] dloa-open-schedule-services/01_KAT-015: Loop #1 of 2
+[19:57:25] dloa-open-schedule-services/01_KAT-015: Loop #2 of 2
+[19:57:41] dloa-open-schedule-services/01_KAT-015: FulfilmentType is not 2, skipping Fulfilment Schedule
+[19:57:53] dloa-open-schedule-services/01_KAT-015: Message: Letter of Acceptance (LOA) LA260000000004361 is successfully submitted.
+[19:57:53] dloa-open-schedule-services/01_KAT-015: ✅ Captured LOA No: LA260000000004361
+[19:57:53] dloa-open-schedule-services/01_KAT-015: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Non-Zonal_Periodic_Open_Service_AP_201_2026.xlsx
+[19:57:53] dloa-open-schedule-services/01_KAT-015: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Non-Zonal_Periodic_Open_Service_AP_201_2026.xlsx
+[19:57:54] dloa-open-schedule-services/01_KAT-015: Closed the TERKINI announcement
+[19:57:54] dloa-open-schedule-services/01_KAT-015: closeBrowser (the fixture closes the browser at the end of the test)
+[19:57:54] dloa-open-schedule-services/01_KAT-015: KAT-015: checkpoint status for this run is 62501 (--var KAT-015.CheckpointStatus), registry -
+[19:57:55] dloa-open-schedule-services/01_KAT-015: DB status LA LA260000000004361: 62501 Pending Letter Of Acceptance Approval / Menunggu Kelulusan Surat Setuju Terima (expected 62501, OK)
+[19:57:56] dloa-open-schedule-services/01_KAT-015: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Service → supplier → DO verify › 01 KAT-015 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Service @flow-dloa-open-schedule-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-services/01_KAT-015 @KAT-015 (2.3m)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Service → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-open-schedule-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-services/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Service → supplier → DO verify › 03 KAT-008 Supplier acknowledges Direct LOA - Services @flow-dloa-open-schedule-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-services/03_KAT-008 @KAT-008
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Service → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-open-schedule-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-services/04_KAT-010 @KAT-010
+
+  3 skipped
+  1 passed (2.4m)

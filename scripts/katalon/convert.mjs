@@ -128,9 +128,9 @@ for (const f of walk(path.join(katalonRoot, 'Test Suites'), '.ts')) {
 const RUNTIME_EXPORTS = ['WebUI', 'findTestObject', 'TestObject', 'ConditionType', 'FailureHandling', 'Keys', 'WebUiCommonHelper',
   'WebElement', 'By', 'DriverFactory', 'KeywordUtil', 'println', 'gAssert', 'groovyMatcher', 'groovyFullMatch', 'Arrays', 'System',
   'Thread', 'SimpleDateFormat', 'LocalDate', 'DateTimeFormatter', 'File', 'Paths', 'Files', 'FileInputStream', 'FileOutputStream',
-  'XSSFWorkbook', 'katalonMissing', 'binding', 'claimGroupTaskIfAny', 'selectScheduleMonth', 'scheduleRowCount', 'deleteEmptyScheduleRows', 'flowVar'];
+  'XSSFWorkbook', 'katalonMissing', 'binding', 'claimGroupTaskIfAny', 'selectScheduleMonth', 'scheduleRowCount', 'deleteEmptyScheduleRows', 'flowVar', 'loaSubmitAction', 'setLoaBond', 'loaAgreementNoNeedsUpload'];
 /** Runtime functions that REPAIRS call from Groovy; they are async, so calls get `await`. */
-const RUNTIME_ASYNC = ['claimGroupTaskIfAny', 'selectScheduleMonth', 'scheduleRowCount', 'deleteEmptyScheduleRows'];
+const RUNTIME_ASYNC = ['claimGroupTaskIfAny', 'selectScheduleMonth', 'scheduleRowCount', 'deleteEmptyScheduleRows', 'loaSubmitAction', 'setLoaBond', 'loaAgreementNoNeedsUpload'];
 const WEB_HELPER_SRC = path.join(katalonRoot, 'Keywords', 'common', 'WebHelper.groovy');
 const WEB_HELPER_NAMES = [...read(WEB_HELPER_SRC).matchAll(/^\s*static\s+\S+\s+(\w+)\s*\(/gm)].map((m) => m[1]);
 /**
@@ -381,6 +381,57 @@ $1}
 $1WebUI.waitForElementVisible(supplierRow, 20)
 `,
     note: 'Simple Quote Supplier List: the loop adds the first search result twice; a supplier already added no longer appears in the search, so with one exact company name the second round found "No records found" and failed; the second round now closes the search and stops when nobody else is found',
+  },
+  {
+    // Open Direct LOA scripts never set Performance Bond (KAT-011 has the line commented out, KAT-014..016 declare it unused); the WIP DLOA
+    // scenarios need Yes/No (2026-12-09): --var KAT-011.PerformanceBond=1 (Yes) | 2 (No); not given = form default.
+    when: (tc) => tc.rel.includes('/6. Open/'),
+    find: /^(selectDropdownByIndex\(findTestObject\('Object Repository\/Direct LOA\/1\. Direct LOA Requistioner\/General infomation Tab\/Dropdown Fullfilment Type'\), FulfilmentType\))$/m,
+    replace: `$1
+if (flowVar('PerformanceBond', 0) > 0) setLoaBond(flowVar('PerformanceBond', 0))`,
+    note: 'Performance Bond from the run (--var KAT-0xx.PerformanceBond=1 Yes | 2 No): the Open one-off scripts never set it (WIP DLOA data prep)',
+  },
+  {
+    // Supplier task list: "MyTask_Tasklist_Dropdown" toggles the search panel; when SIT already shows it open the click
+    // closes it and "Input Document Number" is hidden (first attempt of KAT-008/009 failed every time on 2026-12-09, the
+    // retry passed: run dloa-schedule-product-services_20261209-155513). Open it again only when the input is hidden.
+    when: (tc) => tc.rel.startsWith('1. Direct LOA Script (PK7) - QT/4. Supplier/'),
+    find: /^(t\(findTestObject\('Object Repository\/Direct LOA\/2\. Direct LOA Supplier\/TaskList Supplier\/Input Document Number'\),)$/m,
+    replace: `if (!WebUI.waitForElementVisible(findTestObject('Object Repository/Direct LOA/2. Direct LOA Supplier/TaskList Supplier/Input Document Number'), 3, FailureHandling.OPTIONAL)) c(findTestObject('Object Repository/Direct LOA/2. Direct LOA Supplier/TaskList Supplier/MyTask_Tasklist_Dropdown'))
+$1`,
+    note: 'Task list search panel is a toggle: re-open it when the Document No input is hidden (first ack attempt failed every time)',
+  },
+  {
+    // KAT-004 (PK7 periodic product) has the Required Online Verification call commented out: the LOA always went
+    // straight to 62504 (WIP-DLOA-034, run dloa-schedule-product_20261209-153141). Same call as KAT-001..003/005/006.
+    when: (tc) => tc.rel.startsWith('1. Direct LOA Script (PK7) - QT/3. Schedule/'),
+    find: /^\/\/clickRequiredOnlineVerification\(RequiredOnlineVerification\)$/m,
+    replace: 'clickRequiredOnlineVerification(RequiredOnlineVerification)',
+    note: 'Required Online Verification set from the data like the other PK7 scripts (the call was commented out)',
+  },
+  {
+    // Agreement = No: SIT shows a confirmation popup OR the Upload Approval Letter icon (PK7 scripts handle both, the Open
+    // scripts only the icon: timeout on run dloa-open-oneoff-product_20261209-151151, WIP-DLOA-017)
+    when: (tc) => tc.rel.includes('/6. Open/'),
+    find: /^if \(agreementValue == 2\) \{$/m,
+    replace: 'if (agreementValue == 2 && loaAgreementNoNeedsUpload()) {',
+    note: 'Agreement = No: answer the confirmation popup when SIT shows it; upload the approval letter only when the icon is shown',
+  },
+  {
+    // Same for the non-Open PK7 scripts (clickAgreementReq): on a PK7 periodic services LOA the No option of the dropdown
+    // shows neither the popup nor the icon, and the script asserted (WIP-DLOA-055, run dloa-schedule-services_20261210-185658)
+    when: (tc) => tc.rel.startsWith('1. Direct LOA Script (PK7) - QT/') && !tc.rel.includes('/6. Open/'),
+    find: /^(\s*)if \(intValue == 2\) \{$/m,
+    replace: '$1if (intValue == 2 && loaAgreementNoNeedsUpload()) {',
+    note: 'Agreement = No: popup answered / approval letter uploaded only when SIT shows them; otherwise the No choice is checked',
+  },
+  {
+    // (kept last: runs after the approver repair above, which keeps the Submit click line) Direct LOA requisitioner scripts: the last action is chosen per run (WIP DLOA CR #28370, 2026-12-09):
+    // --var KAT-0xx.SubmitAction=Save stops at 62500 Pending Letter Of Acceptance Submission, Probe is read-only.
+    when: (tc) => tc.rel.startsWith('1. Direct LOA Script (PK7) - QT/') && !/Supplier|Verify/.test(tc.rel),
+    find: /^WebUI\.click\(findTestObject\('Object Repository\/Direct LOA\/1\. Direct LOA Requistioner\/Submit and Save Button\/Submit LOA Application'\)\)$/m,
+    replace: 'if (loaSubmitAction()) return',
+    note: 'Last action from the run: --var KAT-0xx.SubmitAction=Submit (default) | Save (62500, WIP DLOA data prep) | Probe (read-only, logs the Verification And Approval tab)',
   },
 ];
 

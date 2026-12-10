@@ -1,0 +1,71 @@
+{
+  "flowRunId": "la-revise_20261210-190556",
+  "flowId": "la-revise",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T19:05:56+08:00",
+  "updatedAt": "2026-12-10T19:07:42+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004350"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "LA-REVISE": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-10_190556",
+          "startedAt": "2026-12-10T19:06:04+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\la-revise\\01_LA-REVISE\\2026-12-10_190556",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004350",
+            "statusId": 62501
+          },
+          "endedAt": "2026-12-10T19:06:18+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Remark is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Remark is mandatory. (ERR-100022)",
+          "error": "Revise on LA260000000004350 not confirmed: Remark is mandatory. (ERR-100022)"
+        },
+        {
+          "runId": "2026-12-10_190721",
+          "startedAt": "2026-12-10T19:07:29+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\la-revise\\01_LA-REVISE\\2026-12-10_190721",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004350",
+            "statusId": 62501
+          },
+          "selfHeal": "the SIT DB still shows LA260000000004350 at 62501 Pending Letter Of Acceptance Approval, as before the attempt",
+          "endedAt": "2026-12-10T19:07:42+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Remark is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Remark is mandatory. (ERR-100022)",
+          "error": "Revise on LA260000000004350 not confirmed: Remark is mandatory. (ERR-100022)"
+        }
+      ],
+      "outputs": {},
+      "login": "officer 770912129890: BPM task \"Approve Manual LOA\" of LA260000000004350 is ASSIGNED to 770912129890 (SIT WFTASK)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

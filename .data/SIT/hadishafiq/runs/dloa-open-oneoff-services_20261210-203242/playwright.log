@@ -1,0 +1,32 @@
+
+Running 4 tests using 1 worker
+
+[20:32:47] dloa-open-oneoff-services/01_KAT-012: KAT-012 Create Direct LOA: Open Open Direct LOA One-Off - Services — role Requisitioner, login: officer 881204115188 (given for this run)
+[20:32:47] dloa-open-oneoff-services/01_KAT-012: Test data corrected (support/katalon/data-overrides.json): FileReference1, SupplierName: File Reference No. unique (ERR-700027); supplier = company of KAT-008 account MOFFLROS_6
+[20:32:47] dloa-open-oneoff-services/01_KAT-012: Data file "LOA_Variables_Open_Service_AP_201_One_Off.xlsx" (Data Files/Direct LOA Open/Open_Direct_LOA_One-Off_Service) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[20:32:47] dloa-open-oneoff-services/01_KAT-012: Live dates: FileReference1=Test1210203247
+[20:32:47] dloa-open-oneoff-services/01_KAT-012: Flow inputs: SupplierName=AINHALIM ENTERPRISE, TitleLetterofAcceptance=WIP_JGNUSIK_28370 _09_DLOA _AINHALIM, ContractType=1, ProcurementTypeCategory=2, ProcurementMethod=1, QuotationTenderType=2, FulfilmentType=1, ContractPeriod=12, LOAOfferedPrice=100000, PerformanceBond=2, Agreement=2, RequiredOnlineVerification=2, ServiceQty=10, ServiceUnitPrice=100, FreqperUOM=1, SubmitAction=Save, CheckpointStatus=62500
+[20:32:47] dloa-open-oneoff-services/01_KAT-012: Flow login: officer 881204115188 (shared officer password)
+[20:32:50] dloa-open-oneoff-services/01_KAT-012: Closed the TERKINI announcement
+[20:32:53] dloa-open-oneoff-services/01_KAT-012: Closed the TERKINI announcement
+[20:33:39] dloa-open-oneoff-services/01_KAT-012: Final File Reference No_1 = Test1210203247
+[20:33:48] dloa-open-oneoff-services/01_KAT-012: Final LOA Offered Price = 100,000.00
+[20:33:53] dloa-open-oneoff-services/01_KAT-012: Final Sales Tax / Service Tax (RM) = 0.00
+[20:33:56] dloa-open-oneoff-services/01_KAT-012: Performance Bond set to No (radio 0=false 1=true)
+[20:34:04] dloa-open-oneoff-services/01_KAT-012: Final Month Period / Duration = 12
+[20:34:18] dloa-open-oneoff-services/01_KAT-012: Agreement No: radio selected, no popup and no upload icon (nothing more needed)
+[20:34:18] dloa-open-oneoff-services/01_KAT-012: Agreement = No, skip upload button.
+[20:34:31] dloa-open-oneoff-services/01_KAT-012: Zone Location = No. Skip zonal coverage and zone locality section.
+[20:34:32] dloa-open-oneoff-services/01_KAT-012: Loop #1 of 2
+[20:34:47] dloa-open-oneoff-services/01_KAT-012: Loop #2 of 2
+[20:35:13] dloa-open-oneoff-services/01_KAT-012: ✅ Captured LOA No: LA260000000004372 (saved, not submitted: Letter of Acceptance (LOA) LA260000000004372 is saved.)
+[20:35:13] dloa-open-oneoff-services/01_KAT-012: KAT-012: checkpoint status for this run is 62500 (--var KAT-012.CheckpointStatus), registry 62504
+[20:35:13] dloa-open-oneoff-services/01_KAT-012: DB status LA LA260000000004372: 62500 Pending Letter Of Acceptance Submission / Menunggu Penyerahan Surat Setuju Terima (expected 62500, OK)
+[20:35:14] dloa-open-oneoff-services/01_KAT-012: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-oneoff-services [EN] Direct LOA Open Open Direct LOA One-Off - Services → supplier → DO verify › 01 KAT-012 Create Direct LOA: Open Open Direct LOA One-Off - Services @flow-dloa-open-oneoff-services @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-services/01_KAT-012 @KAT-012 (2.5m)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-oneoff-services [EN] Direct LOA Open Open Direct LOA One-Off - Services → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-open-oneoff-services @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-services/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-oneoff-services [EN] Direct LOA Open Open Direct LOA One-Off - Services → supplier → DO verify › 03 KAT-008 Supplier acknowledges Direct LOA - Services @flow-dloa-open-oneoff-services @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-services/03_KAT-008 @KAT-008
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-oneoff-services [EN] Direct LOA Open Open Direct LOA One-Off - Services → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-open-oneoff-services @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-services/04_KAT-010 @KAT-010
+
+  3 skipped
+  1 passed (2.5m)

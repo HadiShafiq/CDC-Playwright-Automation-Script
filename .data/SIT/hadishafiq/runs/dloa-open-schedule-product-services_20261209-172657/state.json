@@ -1,0 +1,164 @@
+{
+  "flowRunId": "dloa-open-schedule-product-services_20261209-172657",
+  "flowId": "dloa-open-schedule-product-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-09T17:26:57+08:00",
+  "updatedAt": "2026-12-09T17:36:29+08:00",
+  "from": null,
+  "to": "KAT-010",
+  "docs": {
+    "LA": "LA260000000004332"
+  },
+  "officers": {
+    "KAT-016": "881204115188",
+    "KAT-009": "account:KAT-030",
+    "KAT-010": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-016": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-09_172658",
+          "startedAt": "2026-12-09T17:27:03+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product-services\\01_KAT-016\\2026-12-09_172658",
+          "endedAt": "2026-12-09T17:30:01+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004332 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004332"
+      },
+      "login": "officer 881204115188 (given for this run)",
+      "checkpoint": "LA_SUBMITTED"
+    },
+    "KAT-009": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-09_172658",
+          "startedAt": "2026-12-09T17:30:03+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product-services\\03_KAT-009\\2026-12-09_172658",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004332",
+            "statusId": 62504
+          },
+          "endedAt": "2026-12-09T17:30:57+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.fill: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-09_173200",
+          "startedAt": "2026-12-09T17:32:07+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product-services\\03_KAT-009\\2026-12-09_173200",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004332",
+            "statusId": 62504
+          },
+          "selfHeal": "the SIT DB still shows LA260000000004332 at 62504 Pending Acknowledgement Receipt's Letter Of Acceptance, as before the attempt",
+          "endedAt": "2026-12-09T17:34:49+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004332 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004332"
+      },
+      "login": "account of KAT-030 (given for this run)",
+      "checkpoint": "LA_ACKNOWLEDGED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004332",
+        "expected": 62505,
+        "statusId": 62505,
+        "en": "Pending Verification of Acknowledgement Receipt's Letter Of Acceptance",
+        "bm": "Menunggu Pengesahan Pengakuan Penerimaan Surat Setuju Terima",
+        "at": "2026-12-09 17:34:44",
+        "ok": true,
+        "checkedAt": "2026-12-09T17:34:49+08:00"
+      }
+    },
+    "KAT-010": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-09_173200",
+          "startedAt": "2026-12-09T17:34:50+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product-services\\04_KAT-010\\2026-12-09_173200",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004332",
+            "statusId": 62505
+          },
+          "endedAt": "2026-12-09T17:36:29+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004332 is completed."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004332"
+      },
+      "login": "officer 881204115188 (given for this run)",
+      "checkpoint": "LA_VERIFIED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004332",
+        "expected": 62506,
+        "statusId": 62506,
+        "en": "Letter of Acceptance Completed",
+        "bm": "Surat Setuju Terima Telah Selesai",
+        "at": "2026-12-09 17:36:25",
+        "ok": true,
+        "checkedAt": "2026-12-09T17:36:29+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-016": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _43_DLOA _AINHALIM",
+      "ContractType": "2",
+      "ProcurementTypeCategory": "2",
+      "ProcurementMethod": "1",
+      "QuotationTenderType": "1",
+      "FulfilmentType": "3",
+      "ContractPeriod": "12",
+      "LOAOfferedPrice": "100000",
+      "PerformanceBond": "2",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "2",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1"
+    }
+  },
+  "status": "completed"
+}

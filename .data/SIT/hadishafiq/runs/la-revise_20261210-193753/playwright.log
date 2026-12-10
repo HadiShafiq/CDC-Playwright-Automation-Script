@@ -1,0 +1,15 @@
+
+Running 1 test using 1 worker
+
+[19:37:57] la-revise/01_LA-REVISE: BPM task "Approve Manual LOA" of LA260000000004355 is open (assigned to 770912129890)
+[19:37:59] la-revise/01_LA-REVISE: LA-REVISE LOA approver sends the Direct LOA back for revision — role LOA Approver, login: officer 770912129890: BPM task "Approve Manual LOA" of LA260000000004355 is ASSIGNED to 770912129890 (SIT WFTASK)
+[19:37:59] la-revise/01_LA-REVISE: LA-REVISE: login 770912129890 (BPM assignee)
+[19:38:02] la-revise/01_LA-REVISE: LA-REVISE: Logged in as 770912129890
+[19:38:06] la-revise/01_LA-REVISE: LA-REVISE: LA260000000004355 task form: buttons [Save | Approve | Revise | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[19:38:07] la-revise/01_LA-REVISE: LA-REVISE: LA260000000004355: remark filled in 1 box(es) on tab Verification And Approval
+[19:38:11] la-revise/01_LA-REVISE: Closed the TERKINI announcement
+[19:38:12] la-revise/01_LA-REVISE: DB status LA LA260000000004355: 62502 Pending Letter of Acceptance Revision / Menunggu Kaji Semula Surat Setuju Terima (expected 62502, OK)
+[19:38:12] la-revise/01_LA-REVISE: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE (16.6s)
+
+  1 passed (19.1s)

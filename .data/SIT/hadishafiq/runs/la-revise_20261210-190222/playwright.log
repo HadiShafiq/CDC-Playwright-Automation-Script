@@ -1,0 +1,79 @@
+
+Running 1 test using 1 worker
+
+[19:02:27] la-revise/01_LA-REVISE: BPM task "Approve Manual LOA" of LA260000000004350 is open (assigned to 770912129890)
+[19:02:29] la-revise/01_LA-REVISE: LA-REVISE LOA approver sends the Direct LOA back for revision — role LOA Approver, login: officer 770912129890: BPM task "Approve Manual LOA" of LA260000000004350 is ASSIGNED to 770912129890 (SIT WFTASK)
+[19:02:29] la-revise/01_LA-REVISE: LA-REVISE: login 770912129890 (BPM assignee)
+[19:02:33] la-revise/01_LA-REVISE: LA-REVISE: Logged in as 770912129890
+[19:02:37] la-revise/01_LA-REVISE: LA-REVISE: LA260000000004350 task form: buttons [Save | Approve | Revise | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[19:02:41] la-revise/01_LA-REVISE: Closed the TERKINI announcement
+[19:02:43] la-revise/01_LA-REVISE: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE (17.8s)
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE 
+
+    Error: PROBE (QA_LA_PROBE=1): nothing pressed on LA260000000004350; would press Revise
+
+       at ..\support\modules\la\actions.ts:21
+
+      19 |   log(`${la} task form: buttons [${visible.join(' | ')}] tabs [${tabs.join(' | ')}]`);
+      20 |   const button = candidates.find((c) => visible.some((v) => v.toLowerCase() === c.toLowerCase()));
+    > 21 |   if (process.env.QA_LA_PROBE === '1') throw new Error(`PROBE (QA_LA_PROBE=1): nothing pressed on ${la}; would press ${button ?? 'none'}`);
+         |                                              ^
+      22 |   if (!button) throw new Error(`None of [${candidates.join(', ')}] on the ${la} task (nothing pressed). Buttons: ${visible.join(' | ')}`);
+      23 |   // remark / reason boxes: fill every empty visible editable textarea outside dialogs
+      24 |   await page.evaluate((remark) => {
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:21:46)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-10_190223\flows-en-direct-loa.flow-l-1b1ba-irect-LOA-back-for-revision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-10_190223\flows-en-direct-loa.flow-l-1b1ba-irect-LOA-back-for-revision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE 
+
+Running 1 test using 1 worker
+
+[19:03:48] la-revise/01_LA-REVISE: SELF-HEAL LA-REVISE: retry once — the SIT DB still shows LA260000000004350 at 62501 Pending Letter Of Acceptance Approval, as before the attempt
+[19:03:49] la-revise/01_LA-REVISE: BPM task "Approve Manual LOA" of LA260000000004350 is open (assigned to 770912129890)
+[19:03:50] la-revise/01_LA-REVISE: LA-REVISE LOA approver sends the Direct LOA back for revision — role LOA Approver, login: officer 770912129890: BPM task "Approve Manual LOA" of LA260000000004350 is ASSIGNED to 770912129890 (SIT WFTASK)
+[19:03:50] la-revise/01_LA-REVISE: LA-REVISE: login 770912129890 (BPM assignee)
+[19:03:56] la-revise/01_LA-REVISE: LA-REVISE: Logged in as 770912129890
+[19:04:00] la-revise/01_LA-REVISE: LA-REVISE: LA260000000004350 task form: buttons [Save | Approve | Revise | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[19:04:04] la-revise/01_LA-REVISE: Closed the TERKINI announcement
+[19:04:07] la-revise/01_LA-REVISE: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE (19.8s)
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE 
+
+    Error: PROBE (QA_LA_PROBE=1): nothing pressed on LA260000000004350; would press Revise
+
+       at ..\support\modules\la\actions.ts:21
+
+      19 |   log(`${la} task form: buttons [${visible.join(' | ')}] tabs [${tabs.join(' | ')}]`);
+      20 |   const button = candidates.find((c) => visible.some((v) => v.toLowerCase() === c.toLowerCase()));
+    > 21 |   if (process.env.QA_LA_PROBE === '1') throw new Error(`PROBE (QA_LA_PROBE=1): nothing pressed on ${la}; would press ${button ?? 'none'}`);
+         |                                              ^
+      22 |   if (!button) throw new Error(`None of [${candidates.join(', ')}] on the ${la} task (nothing pressed). Buttons: ${visible.join(' | ')}`);
+      23 |   // remark / reason boxes: fill every empty visible editable textarea outside dialogs
+      24 |   await page.evaluate((remark) => {
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:21:46)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-10_190344\flows-en-direct-loa.flow-l-1b1ba-irect-LOA-back-for-revision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-10_190344\flows-en-direct-loa.flow-l-1b1ba-irect-LOA-back-for-revision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE 

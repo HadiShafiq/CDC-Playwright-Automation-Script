@@ -12,6 +12,9 @@ import { run } from '../../../../../support/katalon/steps/KAT-012';
  * Katalon step repaired: Supplier popup: the double-click on the supplier row already selects it and closes the popup, so "Select" is clicked only if the popup is still visible after up to 10 s, and never forced (2026-11-23 KAT-005: popup closed after the 3 s check, the forced click waited 30 s and failed).
  * Katalon step repaired: "uploadFilePath" was declared only in the Agreement = No branch but used by the LOA signer upload in every run; declared once at the top.
  * Katalon step repaired: ENHANCEMENT: before Submit, open Verification And Approval and pick the first approver when the LOA asks for one ("Approver is required", ERR-760315); the Katalon script never fills it.
+ * Katalon step repaired: Performance Bond from the run (--var KAT-0xx.PerformanceBond=1 Yes | 2 No): the Open one-off scripts never set it (WIP DLOA data prep).
+ * Katalon step repaired: Agreement = No: answer the confirmation popup when SIT shows it; upload the approval letter only when the icon is shown.
+ * Katalon step repaired: Last action from the run: --var KAT-0xx.SubmitAction=Submit (default) | Save (62500, WIP DLOA data prep) | Probe (read-only, logs the Verification And Approval tab).
  */
 test.describe('KAT-012 2. Open Direct LOA One-Off - Services', () => {
   test(

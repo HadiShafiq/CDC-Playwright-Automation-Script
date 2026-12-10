@@ -811,8 +811,13 @@ async function runStep(ctx: ItemCtx, step: StepDef) {
   const outputs: Partial<Record<DocType, string>> = {};
   const problems: string[] = [];
   let allObserved = step.outputs.length > 0;
+  // --var <step>.CheckpointStatus=<status id>: this run stops the document at another status than the registry's
+  // (WIP DLOA data prep 2026-12-09, e.g. KAT-011 with SubmitAction=Save → 62500). The document number is still
+  // required, its message is not (a saved LOA shows a different message), and the DB check uses the given status.
+  const cpOverride = vars.CheckpointStatus != null && vars.CheckpointStatus !== '' ? Number(vars.CheckpointStatus) : undefined;
+  if (cpOverride != null) ctx.evidence.log(`${step.id}: checkpoint status for this run is ${cpOverride} (--var ${step.id}.CheckpointStatus), registry ${step.checkpoint.db?.statusId ?? '-'}`);
   for (const o of step.outputs) {
-    const re = o.message ? new RegExp(o.message, 'i') : null;
+    const re = o.message && cpOverride == null ? new RegExp(o.message, 'i') : null;
     const hit = texts.filter((t) => (!re || re.test(t)) && findDocs(t, o.doc).length).at(-1);
     if (!hit) {
       allObserved = false;
@@ -832,10 +837,16 @@ async function runStep(ctx: ItemCtx, step: StepDef) {
   }
   // The SIT database must show the checkpoint's status (registry checkpoint.db); a different status fails the step.
   let dbr: DbResult | undefined;
-  if (step.checkpoint.db) {
-    dbr = await checkDb(ctx, step.checkpoint.db, { ...s.docs, ...outputs });
-    if (dbr && !dbr.ok && !step.checkpoint.db.observeOnly) {
-      const text = `Expected outcome not in the database for ${step.id}: ${dbr.docNo} is at ${dbr.statusId ?? 'no status'} ${dbr.en}, expected ${dbr.expected} ${step.checkpoint.db.en ?? ''} (${step.checkpoint.id})`;
+  // a run's CheckpointStatus is always checked, also for steps without checkpoint.db (KAT-004, KAT-013..020: run
+  // dloa-schedule-product_20261209-153141 reached 62504 instead of 62501 and was not caught); the document kind comes
+  // from the step's outputs
+  const cpKind = step.checkpoint.db?.kind ?? step.outputs.find((o) => o.doc)?.doc;
+  if (cpOverride != null && !cpKind) throw new Error(`${step.id}: CheckpointStatus ${cpOverride} given but the step has no document to check it on`);
+  const cpDb = cpOverride != null ? { ...(step.checkpoint.db ?? {}), kind: cpKind!, statusId: cpOverride, en: undefined, bm: undefined, observeOnly: false } : step.checkpoint.db;
+  if (cpDb) {
+    dbr = await checkDb(ctx, cpDb as NonNullable<typeof step.checkpoint.db>, { ...s.docs, ...outputs });
+    if (dbr && !dbr.ok && !cpDb.observeOnly) {
+      const text = `Expected outcome not in the database for ${step.id}: ${dbr.docNo} is at ${dbr.statusId ?? 'no status'} ${dbr.en}, expected ${dbr.expected} ${step.checkpoint.db?.en ?? ''} (${step.checkpoint.id})`;
       await endStep(ctx, step, 'failed', outputs, messages, 'BUSINESS_ASSERTION (high): the step finished but the SIT database status is not the expected one', text);
       await updateRunState(ctx.flowRunId, (x) => {
         x.steps[step.id].db = dbr;

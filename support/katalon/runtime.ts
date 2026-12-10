@@ -681,6 +681,119 @@ export async function deleteEmptyScheduleRows() {
   return ticked;
 }
 
+/**
+ * Direct LOA Agreement = No (Open scripts; WIP DLOA 2026-12-09): SIT shows EITHER a confirmation popup
+ * (qtChangeAgreementReqDlg, answered Yes here) OR an "Upload Approval Letter" icon (the PK7 scripts handle both; the
+ * Open scripts expected only the icon and timed out, run dloa-open-oneoff-product_20261209-151151). Returns true when
+ * the upload icon is there, so the script's own upload branch runs.
+ */
+export async function loaAgreementNoNeedsUpload(): Promise<boolean> {
+  const page = cur().page;
+  // several copies of the dialog exist; only the shown one counts (a hidden Yes timed out: WIP-DLOA-020, 2026-12-10)
+  // and a Yes of another dialog behind it matched once (the click was intercepted): scope to the dialog itself
+  const yes = page.locator('[id$=":form:qtChangeAgreementReqDlg"][aria-hidden="false"] button:visible', { hasText: /^\s*(Yes|Ya)\s*$/ });
+  const upload = page.locator('button[onclick*="uploadApprovalLetterDlg.show()"]:visible');
+  for (let i = 0; i < 20; i++) {
+    if (await yes.count()) {
+      // DOM click like the Katalon original (arguments[0].click()): on PK7 the dialog's own text layer intercepts a
+      // pointer click (WIP-DLOA-020, run dloa-schedule-product-services_20261210-193038)
+      await yes.first().evaluate((b) => (b as HTMLElement).click());
+      await page.locator(".blockUI:visible, .ui-blockui:visible").first().waitFor({ state: "hidden", timeout: 20_000 }).catch(() => {});
+      await page.locator('[id$=":form:qtChangeAgreementReqDlg"][aria-hidden="false"]').first().waitFor({ state: 'hidden', timeout: 15_000 });
+      cur().log('Agreement No: confirmation popup answered Yes');
+      return false;
+    }
+    if (await upload.count()) {
+      cur().log('Agreement No: Upload Approval Letter icon shown, uploading');
+      return true;
+    }
+    await page.waitForTimeout(500);
+  }
+  const checked = await page.locator('[id$=":form:agreementReq:1"]').isChecked().catch(() => false);
+  // PK7 periodic: a dropdown (…agreementReqPk7Per) instead of the radio
+  const ddLabel = (await page.locator('[id$="agreementReqPk7Per_label"]').first().textContent({ timeout: 2_000 }).catch(() => '') ?? '').trim();
+  if (!checked && !/^(No|Tidak)\b/i.test(ddLabel)) throw new Error(`Agreement No: neither popup nor upload icon, and No is not selected (radio unchecked, dropdown "${ddLabel}")`);
+  cur().log(`Agreement No: ${checked ? 'radio' : `dropdown "${ddLabel}"`} selected, no popup and no upload icon (nothing more needed)`);
+  return false;
+}
+
+/**
+ * Direct LOA Performance Bond from the run (--var KAT-0xx.PerformanceBond=1 Yes | 2 No; WIP DLOA 2026-12-09).
+ * Quotation/Tender Type 1-6 show it as a Yes/No radio (form:bondReq:0 / :1, default No); PK7 as a dropdown.
+ */
+export async function setLoaBond(value: any) {
+  const page = cur().page;
+  const v = Number(value);
+  if (v !== 1 && v !== 2) return;
+  const radio = page.locator(`[id$=":form:bondReq:${v === 1 ? 0 : 1}"]`);
+  // periodic LOAs: the system fixes it (read-only text form:bondReqTxt, e.g. "Yes"); only check it matches the scenario
+  const fixed = page.locator('[id$=":form:bondReqTxt"]');
+  if (!(await radio.count()) && (await fixed.count())) {
+    const val = (await fixed.first().inputValue().catch(async () => fixed.first().innerText())).trim();
+    if (!(v === 1 ? /^yes$/i : /^no$/i).test(val)) throw new Error(`Performance Bond is fixed by the system to "${val}" on this LOA; the scenario wants ${v === 1 ? 'Yes' : 'No'}`);
+    cur().log(`Performance Bond fixed by the system: ${val} (scenario ${v === 1 ? 'Yes' : 'No'}, OK)`);
+    return;
+  }
+  if (await radio.count()) {
+    await radio.first().locator('xpath=ancestor::div[contains(@class,"ui-radiobutton")][1]/div[contains(@class,"ui-radiobutton-box")]').click();
+    await settle();
+  } else {
+    const sel = page.locator('select[id$=":form:performanceBondValId_input"]');
+    const opts = await sel.locator('option').allInnerTexts();
+    const want = opts.find((o) => (v === 1 ? /^\s*yes\s*$/i : /^\s*no\s*$/i).test(o));
+    if (!want) throw new Error(`Performance Bond: no ${v === 1 ? 'Yes' : 'No'} option (${opts.join(', ')})`);
+    await sel.selectOption({ label: want });
+    await settle();
+  }
+  const now = await page.evaluate(() => [...document.querySelectorAll('[id$=":form:bondReq:0"], [id$=":form:bondReq:1"]')].map((r) => `${(r as HTMLInputElement).id.split(':').pop()}=${(r as HTMLInputElement).checked}`).join(' '));
+  cur().log(`Performance Bond set to ${v === 1 ? 'Yes' : 'No'}${now ? ` (radio ${now})` : ''}`);
+}
+
+/**
+ * Direct LOA (Create LOA) last action, chosen per run with --var KAT-0xx.SubmitAction (WIP DLOA CR #28370, 2026-12-09):
+ *  - Submit (default): the Katalon Submit click; the script goes on to wait for "is successfully submitted".
+ *  - Save: the Save button instead (status 62500 Pending Letter Of Acceptance Submission); logs "✅ Captured LOA No: LA…"
+ *    for the flow runner and returns true, so the script stops before its submit-message wait.
+ *  - Probe: READ-ONLY, logs the Verification And Approval tab and the action buttons, then stops without saving.
+ * Returns true when the script must stop here.
+ */
+export async function loaSubmitAction() {
+  const page = cur().page;
+  const action = String(flowVar('SubmitAction', 'Submit'));
+  const dialogYes = page.locator("xpath=//div[contains(@class,'ui-dialog') and @aria-hidden='false']//button[.//span[normalize-space()='Yes' or normalize-space()='Ya' or normalize-space()='OK']]");
+  if (action === 'Probe') {
+    await settle();
+    await page.getByRole('link', { name: 'Verification And Approval', exact: true }).first().click().catch(() => {});
+    await settle();
+    const tab = await page.evaluate(() => {
+      const clean = (s: string | null | undefined) => (s ?? '').replace(/\s+/g, ' ').trim();
+      const form = document.querySelector('form') ?? document.body;
+      const labels = [...form.querySelectorAll('label, legend, h3, .ui-panel-title')].map((e) => clean((e as HTMLElement).innerText)).filter((t) => t && t.length < 120);
+      const selects = [...form.querySelectorAll('select')].map((s) => `${s.id.split(':').slice(-2).join(':')}=[${[...(s as HTMLSelectElement).options].map((o, i) => `${i}:${o.text.trim()}${o.selected ? '*' : ''}`).join(', ').slice(0, 300)}]`);
+      const radios = [...form.querySelectorAll('input[type=radio], input[type=checkbox]')].map((r) => `${(r as HTMLInputElement).id.split(':').slice(-2).join(':')}=${(r as HTMLInputElement).value}${(r as HTMLInputElement).checked ? '*' : ''}`);
+      const buttons = [...document.querySelectorAll('button')].filter((b) => (b as HTMLElement).offsetParent).map((b) => clean((b as HTMLElement).innerText)).filter(Boolean);
+      return { labels: [...new Set(labels)], selects, radios, buttons: [...new Set(buttons)] };
+    });
+    cur().log(`PROBE Verification And Approval: ${JSON.stringify(tab)}`);
+    await page.screenshot({ path: path.join(process.env.TEMP ?? '.', 'qa-probe', 'dloa-approval-tab.png'), fullPage: true }).catch(() => {});
+    throw new Error('PROBE: stopped before Save/Submit (SubmitAction=Probe); nothing saved');
+  }
+  if (action === 'Save') {
+    await page.locator('button', { hasText: /^\s*Save\s*$/ }).first().click();
+    await settle();
+    if (await dialogYes.first().isVisible().catch(() => false)) { await dialogYes.first().click(); await settle(); }
+    const msg = page.locator('.ui-messages-info-detail, .ui-growl-message', { hasText: /LA\d+/ }).first();
+    await msg.waitFor({ state: 'visible', timeout: 60_000 });
+    const text = (await msg.innerText()).replace(/\s+/g, ' ').trim();
+    const no = text.match(/LA\d+/)?.[0];
+    if (!no) throw new Error(`Save: no LOA number in "${text}"`);
+    cur().log(observe(`✅ Captured LOA No: ${no} (saved, not submitted: ${text})`));
+    return true;
+  }
+  await page.locator("xpath=//button[.//span[normalize-space()='Submit']]").first().click();
+  return false;
+}
+
 export const KeywordUtil = {
   logInfo: (m: any) => cur().log(String(m)),
   markWarning: (m: any) => {

@@ -11,6 +11,7 @@ import { run } from '../../../../support/katalon/steps/KAT-009';
  * DATA-CHANGING on SIT/UAT unless the script only reads.
  * Katalon step repaired: Zone / Item: an LOA over RM500,000 a year shows a GST registration notice (OK) that blocks the Assign buttons; click OK if it appears.
  * Katalon step repaired: ENHANCEMENT: Task List search is clicked again when no result appears within 10 s (the first click sometimes renders no My Task table).
+ * Katalon step repaired: Task list search panel is a toggle: re-open it when the Document No input is hidden (first ack attempt failed every time).
  */
 test.describe('KAT-009 Supplier Direct LOA -Global', () => {
   test(

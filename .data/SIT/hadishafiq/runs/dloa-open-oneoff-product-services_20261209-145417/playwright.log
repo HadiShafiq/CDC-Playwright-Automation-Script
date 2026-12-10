@@ -1,0 +1,36 @@
+
+Running 4 tests using 1 worker
+
+[14:54:24] dloa-open-oneoff-product-services/01_KAT-013: KAT-013 Create Direct LOA: Open Open Direct LOA One-Off - Product Plus Service — role Requisitioner, login: officer 881204115188 (given for this run)
+[14:54:24] dloa-open-oneoff-product-services/01_KAT-013: Test data corrected (support/katalon/data-overrides.json): FileReference1: File Reference No. unique (ERR-700027) (supplier BUMI = KAT-009 account bumiwarisanmaju)
+[14:54:24] dloa-open-oneoff-product-services/01_KAT-013: Data file "LOA_Variables_Open_Product+Service_AP_201_One_Off.xlsx" (Data Files/Direct LOA Open/Open_Direct_LOA_One-Off_Product Plus Service) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[14:54:24] dloa-open-oneoff-product-services/01_KAT-013: Live dates: FileReference1=Test1209145424
+[14:54:24] dloa-open-oneoff-product-services/01_KAT-013: Flow inputs: SupplierName=AINHALIM ENTERPRISE, TitleLetterofAcceptance=WIP_JGNUSIK_28370 _05_DLOA _AINHALIM, ContractType=1, ProcurementTypeCategory=1, ProcurementMethod=1, QuotationTenderType=5, FulfilmentType=1, ContractPeriod=12, LOAOfferedPrice=100000, PerformanceBond=2, Agreement=1, RequiredOnlineVerification=2, ProductQuaty=10, ProductUnitPrice=1000, ServiceQty=10, ServiceUnitPrice=100, FreqperUOM=1
+[14:54:24] dloa-open-oneoff-product-services/01_KAT-013: Flow login: officer 881204115188 (shared officer password)
+[14:54:26] dloa-open-oneoff-product-services/01_KAT-013: Closed the TERKINI announcement
+[14:54:29] dloa-open-oneoff-product-services/01_KAT-013: Closed the TERKINI announcement
+[14:55:16] dloa-open-oneoff-product-services/01_KAT-013: Final File Reference No_1 = Test1209145424
+[14:55:24] dloa-open-oneoff-product-services/01_KAT-013: Final LOA Offered Price = 100,000.00
+[14:55:29] dloa-open-oneoff-product-services/01_KAT-013: Final Sales Tax / Service Tax (RM) = 0.00
+[14:55:31] dloa-open-oneoff-product-services/01_KAT-013: Performance Bond set to No (radio 0=false 1=true)
+[14:55:39] dloa-open-oneoff-product-services/01_KAT-013: Final Month Period / Duration = 12
+[14:55:41] dloa-open-oneoff-product-services/01_KAT-013: Agreement = No, skip upload button.
+[14:55:53] dloa-open-oneoff-product-services/01_KAT-013: Zone Location = No. Skip zonal coverage and zone locality section.
+[14:55:55] dloa-open-oneoff-product-services/01_KAT-013: Loop #1 of 2
+[14:56:11] dloa-open-oneoff-product-services/01_KAT-013: Loop #2 of 2
+[14:56:28] dloa-open-oneoff-product-services/01_KAT-013: Loop #1 of 2
+[14:56:43] dloa-open-oneoff-product-services/01_KAT-013: Loop #2 of 2
+[14:57:11] dloa-open-oneoff-product-services/01_KAT-013: Message: Letter of Acceptance (LOA) LA260000000004304 is successfully submitted.
+[14:57:11] dloa-open-oneoff-product-services/01_KAT-013: ✅ Captured LOA No: LA260000000004304
+[14:57:11] dloa-open-oneoff-product-services/01_KAT-013: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Non-Zonal_One-Off_Open_Product_AP_201_2026.xlsx
+[14:57:11] dloa-open-oneoff-product-services/01_KAT-013: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Non-Zonal_One-Off_Open_Product_AP_201_2026.xlsx
+[14:57:12] dloa-open-oneoff-product-services/01_KAT-013: Closed the TERKINI announcement
+[14:57:12] dloa-open-oneoff-product-services/01_KAT-013: closeBrowser (the fixture closes the browser at the end of the test)
+[14:57:13] dloa-open-oneoff-product-services/01_KAT-013: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-oneoff-product-services [EN] Direct LOA Open Open Direct LOA One-Off - Product Plus Service → supplier → DO verify › 01 KAT-013 Create Direct LOA: Open Open Direct LOA One-Off - Product Plus Service @flow-dloa-open-oneoff-product-services @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product-services/01_KAT-013 @KAT-013 (2.8m)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-oneoff-product-services [EN] Direct LOA Open Open Direct LOA One-Off - Product Plus Service → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-open-oneoff-product-services @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product-services/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-oneoff-product-services [EN] Direct LOA Open Open Direct LOA One-Off - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-open-oneoff-product-services @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product-services/03_KAT-009 @KAT-009
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-oneoff-product-services [EN] Direct LOA Open Open Direct LOA One-Off - Product Plus Service → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-open-oneoff-product-services @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product-services/04_KAT-010 @KAT-010
+
+  3 skipped
+  1 passed (2.9m)

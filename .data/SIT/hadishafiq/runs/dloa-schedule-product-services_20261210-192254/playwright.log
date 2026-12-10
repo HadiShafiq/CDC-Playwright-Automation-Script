@@ -1,0 +1,122 @@
+
+Running 4 tests using 1 worker
+
+[19:22:57] dloa-schedule-product-services/01_KAT-006: KAT-006 Create Direct LOA: Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service — role Requisitioner, login: officer 881204115188 (given for this run)
+[19:22:58] dloa-schedule-product-services/01_KAT-006: Test data corrected (support/katalon/data-overrides.json): FileReference1, StartMonth, StartYear, EndMonth, EndYear, StartMonth2, StartYear2, EndMonth2, EndYear2: File Reference No. unique (ERR-700027) (supplier BUMI = KAT-009 account bumiwarisanmaju); Fulfilment Schedule from the live date (user rule 2026-11-23; ERR-760348 "End date should be in contract validity period" with the fixed Katalon months): row 1 = this month, row 2 = next month; month index = month number, year index 1 = current year (list seen on SIT 2026-11-23)
+[19:22:58] dloa-schedule-product-services/01_KAT-006: Live dates: FileReference1=Test1210192258, StartMonth=12, StartYear=1, EndMonth=12, EndYear=1, StartMonth2=1, StartYear2=2, EndMonth2=1, EndYear2=2
+[19:22:58] dloa-schedule-product-services/01_KAT-006: Flow inputs: SupplierName=AINHALIM ENTERPRISE, TitleLetterofAcceptance=WIP_JGNUSIK_28370 _20_DLOA _AINHALIM, ContractType=1, ProcurementTypeCategory=1, ProcurementMethod=2, QuotationTenderType=7, FulfilmentType=2, ContractPeriod=24, LOAOfferedPrice=300000, PerformanceBond=1, Agreement=2, RequiredOnlineVerification=1, ProductQuaty=10, ProductUnitPrice=1000, ServiceQty=10, ServiceUnitPrice=100, FreqperUOM=1, CheckpointStatus=62501
+[19:22:58] dloa-schedule-product-services/01_KAT-006: Flow login: officer 881204115188 (shared officer password)
+[19:23:05] dloa-schedule-product-services/01_KAT-006: Closed the TERKINI announcement
+[19:23:12] dloa-schedule-product-services/01_KAT-006: Closed the TERKINI announcement
+[19:24:02] dloa-schedule-product-services/01_KAT-006: Final File Reference No_1 = Test1210192258
+[19:24:11] dloa-schedule-product-services/01_KAT-006: Final LOA Offered Price = 300,000.00
+[19:24:15] dloa-schedule-product-services/01_KAT-006: Final Sales Tax / Service Tax (RM) = 0.00
+[19:24:28] dloa-schedule-product-services/01_KAT-006: Final Month Period / Duration = 24
+[19:24:31] dloa-schedule-product-services/01_KAT-006: DEBUG Agreement = [2]
+[19:24:31] dloa-schedule-product-services/01_KAT-006: DEBUG QuotationTenderType = [7]
+[19:24:31] dloa-schedule-product-services/01_KAT-006: Required Agreement: Dropdown
+[19:25:02] dloa-schedule-product-services/01_KAT-006: Application message on failure: Are you sure that this procurement does not require the preparation of an agreement in accordance with the PP/PK7 currently in force?
+[19:25:02] dloa-schedule-product-services/01_KAT-006: Application message on failure: Are you sure that this procurement does not require the preparation of an agreement in accordance with the PP/PK7 currently in force?
+[19:25:02] dloa-schedule-product-services/01_KAT-006: Application message on failure: Are you sure that this procurement does not require the preparation of an agreement in accordance with the PP/PK7 currently in force?
+[19:25:02] dloa-schedule-product-services/01_KAT-006: Application message on failure: Are you sure that this procurement does not require the preparation of an agreement in accordance with the PP/PK7 currently in force?
+[19:25:02] dloa-schedule-product-services/01_KAT-006: Application message on failure: Are you sure that this procurement does not require the preparation of an agreement in accordance with the PP/PK7 currently in force?
+[19:25:02] dloa-schedule-product-services/01_KAT-006: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-006 Create Direct LOA: Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/01_KAT-006 @KAT-006 (2.1m)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/03_KAT-009 @KAT-009
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/04_KAT-010 @KAT-010
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-006 Create Direct LOA: Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/01_KAT-006 @KAT-006 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.ui-dialog:visible button[onclick*="qtChangeAgreementReqDlg.hide"]').filter({ hasText: 'Yes' }).first()
+        - locator resolved to <button type="submit" role="button" aria-disabled="false" id="_scCreateManualSourcing_WAR_NGePportlet_:form:j_idt580" name="_scCreateManualSourcing_WAR_NGePportlet_:form:j_idt580" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only ui-state-focus" onclick="PrimeFaces.ab({source:'_scCreateManualSourcing_WAR_NGePportlet_:form:j_idt580',process:'_scCreateManualSourcing_WAR_NGePportlet_:form:j_idt580',update:'_scCreateManualSourcing_WAR_NGePportlet_:form:agreementReqPG',partialSu…>…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="ui-button-text ui-c">Yes</span> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg" aria-labelledby="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg" aria-labelledby="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        14 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg" aria-labelledby="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="ui-button-text ui-c">Yes</span> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg" aria-labelledby="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg" aria-labelledby="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg" aria-labelledby="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="ppRightBtn">…</div> from <div role="dialog" aria-live="polite" aria-hidden="false" id="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg" aria-labelledby="_scCreateManualSourcing_WAR_NGePportlet_:form:qtChangeAgreementReqDlg_title" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-overlay-visible">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+       at ..\support\katalon\runtime.ts:696
+
+      694 |   for (let i = 0; i < 20; i++) {
+      695 |     if (await yes.count()) {
+    > 696 |       await yes.first().click();
+          |                         ^
+      697 |       await page.locator(".blockUI:visible, .ui-blockui:visible").first().waitFor({ state: "hidden", timeout: 20_000 }).catch(() => {});
+      698 |       cur().log('Agreement No: confirmation popup answered Yes');
+      699 |       return false;
+        at loaAgreementNoNeedsUpload (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:696:25)
+        at clickAgreementReq (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-006.ts:533:27)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-006.ts:614:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-10_192255\flows-en-direct-loa.flow-d-b277a-dule---Product-Plus-Service-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-10_192255\flows-en-direct-loa.flow-d-b277a-dule---Product-Plus-Service-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-006 Create Direct LOA: Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/01_KAT-006 @KAT-006 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[19:26:07] dloa-schedule-product-services/01_KAT-006: BLOCKED: KAT-006 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-schedule-product-services_20261210-192254 --step KAT-006
+  -  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-006 Create Direct LOA: Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/01_KAT-006 @KAT-006
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/03_KAT-009 @KAT-009
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-schedule-product-services [EN] Direct LOA Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-schedule-product-services/04_KAT-010 @KAT-010
+
+  4 skipped

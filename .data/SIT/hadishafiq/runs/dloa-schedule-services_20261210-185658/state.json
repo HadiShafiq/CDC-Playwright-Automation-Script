@@ -1,0 +1,66 @@
+{
+  "flowRunId": "dloa-schedule-services_20261210-185658",
+  "flowId": "dloa-schedule-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T18:56:58+08:00",
+  "updatedAt": "2026-12-10T18:59:55+08:00",
+  "from": null,
+  "to": "KAT-010",
+  "docs": {},
+  "officers": {
+    "KAT-005": "881204115188",
+    "KAT-008": "account:KAT-030",
+    "KAT-010": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-005": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-10_185659",
+          "startedAt": "2026-12-10T18:57:01+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-schedule-services\\01_KAT-005\\2026-12-10_185659",
+          "endedAt": "2026-12-10T18:58:47+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Agency are fully responsibility in procurement for items which is only subject to PK 7/WP Item (exceptional from government procurement procedures)."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Agreement No: Neither popup nor upload icon available"
+        }
+      ],
+      "outputs": {},
+      "login": "officer 881204115188 (given for this run)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-005": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _55_DLOA _AINHALIM",
+      "ContractType": "2",
+      "ProcurementTypeCategory": "2",
+      "ProcurementMethod": "2",
+      "QuotationTenderType": "7",
+      "FulfilmentType": "3",
+      "ContractPeriod": "12",
+      "LOAOfferedPrice": "100000",
+      "PerformanceBond": "2",
+      "Agreement": "2",
+      "RequiredOnlineVerification": "2",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1"
+    }
+  },
+  "status": "blocked",
+  "blockedReason": "KAT-005 failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-schedule-services_20261210-185658 --step KAT-005"
+}

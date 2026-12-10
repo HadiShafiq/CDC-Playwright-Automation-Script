@@ -1,0 +1,77 @@
+{
+  "flowRunId": "dloa-open-schedule-product_20261210-194223",
+  "flowId": "dloa-open-schedule-product",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T19:42:23+08:00",
+  "updatedAt": "2026-12-10T19:44:46+08:00",
+  "from": null,
+  "to": "KAT-014",
+  "docs": {
+    "LA": "LA260000000004357"
+  },
+  "officers": {
+    "KAT-014": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-014": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-10_194223",
+          "startedAt": "2026-12-10T19:42:26+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product\\01_KAT-014\\2026-12-10_194223",
+          "endedAt": "2026-12-10T19:44:46+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004357 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004357"
+      },
+      "login": "officer 881204115188 (given for this run)",
+      "checkpoint": "LA_SUBMITTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004357",
+        "expected": 62501,
+        "statusId": 62501,
+        "en": "Pending Letter Of Acceptance Approval",
+        "bm": "Menunggu Kelulusan Surat Setuju Terima",
+        "at": "2026-12-10 19:44:45",
+        "ok": true,
+        "checkedAt": "2026-12-10T19:44:46+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-014": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _31_DLOA _AINHALIM",
+      "ContractType": "2",
+      "ProcurementTypeCategory": "1",
+      "ProcurementMethod": "1",
+      "QuotationTenderType": "3",
+      "FulfilmentType": "3",
+      "ContractPeriod": "12",
+      "LOAOfferedPrice": "100000",
+      "PerformanceBond": "2",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "1",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "CheckpointStatus": "62501"
+    }
+  },
+  "status": "completed"
+}

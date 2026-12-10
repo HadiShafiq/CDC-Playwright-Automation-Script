@@ -1,0 +1,144 @@
+
+Running 4 tests using 1 worker
+
+[16:04:11] dloa-open-schedule-product-services/01_KAT-016: KAT-016 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service — role Requisitioner, login: officer 881204115188 (given for this run)
+[16:04:11] dloa-open-schedule-product-services/01_KAT-016: Test data corrected (support/katalon/data-overrides.json): FileReference1, StartMonth, StartYear, EndMonth, EndYear, StartMonth2, StartYear2, EndMonth2, EndYear2: File Reference No. unique (ERR-700027) (supplier BUMI = KAT-009 account bumiwarisanmaju); Fulfilment Schedule from the live date (user rule 2026-11-23; ERR-760348 "End date should be in contract validity period" with the fixed Katalon months): row 1 = this month, row 2 = next month; month index = month number, year index 1 = current year (list seen on SIT 2026-11-23)
+[16:04:11] dloa-open-schedule-product-services/01_KAT-016: Data file "LOA_Variables_Open_Product+Service_AP_201_As_n_When.xlsx" (Data Files/Direct LOA Open/Open_Direct_LOA_As and When_Product Plus Service) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[16:04:11] dloa-open-schedule-product-services/01_KAT-016: Live dates: FileReference1=Test1209160411, StartMonth=12, StartYear=1, EndMonth=12, EndYear=1, StartMonth2=1, StartYear2=2, EndMonth2=1, EndYear2=2
+[16:04:11] dloa-open-schedule-product-services/01_KAT-016: Flow inputs: SupplierName=AINHALIM ENTERPRISE, TitleLetterofAcceptance=WIP_JGNUSIK_28370 _07_DLOA _AINHALIM, ContractType=1, ProcurementTypeCategory=1, ProcurementMethod=1, QuotationTenderType=6, FulfilmentType=3, ContractPeriod=12, LOAOfferedPrice=600000, PerformanceBond=1, Agreement=1, RequiredOnlineVerification=2, ProductQuaty=10, ProductUnitPrice=1000, ServiceQty=10, ServiceUnitPrice=100, FreqperUOM=1
+[16:04:11] dloa-open-schedule-product-services/01_KAT-016: Flow login: officer 881204115188 (shared officer password)
+[16:04:14] dloa-open-schedule-product-services/01_KAT-016: Closed the TERKINI announcement
+[16:04:18] dloa-open-schedule-product-services/01_KAT-016: Closed the TERKINI announcement
+[16:05:04] dloa-open-schedule-product-services/01_KAT-016: Final File Reference No_1 = Test1209160411
+[16:05:13] dloa-open-schedule-product-services/01_KAT-016: Final LOA Offered Price = 600,000.00
+[16:05:17] dloa-open-schedule-product-services/01_KAT-016: Final Sales Tax / Service Tax (RM) = 0.00
+[16:05:19] dloa-open-schedule-product-services/01_KAT-016: Performance Bond fixed by the system: Yes (scenario Yes, OK)
+[16:05:27] dloa-open-schedule-product-services/01_KAT-016: Final Month Period / Duration = 12
+[16:05:29] dloa-open-schedule-product-services/01_KAT-016: Agreement = No, skip upload button.
+[16:05:41] dloa-open-schedule-product-services/01_KAT-016: Zone Location = No. Skip zonal coverage and zone locality section.
+[16:05:42] dloa-open-schedule-product-services/01_KAT-016: Loop #1 of 2
+[16:05:59] dloa-open-schedule-product-services/01_KAT-016: Loop #2 of 2
+[16:06:15] dloa-open-schedule-product-services/01_KAT-016: Loop #1 of 2
+[16:06:31] dloa-open-schedule-product-services/01_KAT-016: Loop #2 of 2
+[16:06:46] dloa-open-schedule-product-services/01_KAT-016: FulfilmentType is not 2, skipping Fulfilment Schedule
+[16:06:59] dloa-open-schedule-product-services/01_KAT-016: Message: Letter of Acceptance (LOA) LA260000000004322 is successfully submitted.
+[16:06:59] dloa-open-schedule-product-services/01_KAT-016: ✅ Captured LOA No: LA260000000004322
+[16:06:59] dloa-open-schedule-product-services/01_KAT-016: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Non-Zonal_Periodic_Open_ProductPlusService_AP_201_2026.xlsx
+[16:06:59] dloa-open-schedule-product-services/01_KAT-016: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Non-Zonal_Periodic_Open_ProductPlusService_AP_201_2026.xlsx
+[16:07:00] dloa-open-schedule-product-services/01_KAT-016: Closed the TERKINI announcement
+[16:07:00] dloa-open-schedule-product-services/01_KAT-016: closeBrowser (the fixture closes the browser at the end of the test)
+[16:07:00] dloa-open-schedule-product-services/01_KAT-016: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-016 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/01_KAT-016 @KAT-016 (2.8m)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/02_LA-APPROVE @LA-APPROVE
+[16:07:02] dloa-open-schedule-product-services/03_KAT-009: BPM task "Accept Manual LOA" of LA260000000004322 is open (assigned to 880801029878, nurulainmof)
+[16:07:04] dloa-open-schedule-product-services/03_KAT-009: KAT-009 Supplier acknowledges Direct LOA - Global (product + services) — role Supplier, login: account of KAT-030 (given for this run)
+[16:07:04] dloa-open-schedule-product-services/03_KAT-009: Flow inputs: Document_Number=LA260000000004322
+[16:07:04] dloa-open-schedule-product-services/03_KAT-009: Flow login: the account of KAT-030
+[16:07:06] dloa-open-schedule-product-services/03_KAT-009: Closed the TERKINI announcement
+[16:07:10] dloa-open-schedule-product-services/03_KAT-009: Closed the TERKINI announcement
+[16:07:29] dloa-open-schedule-product-services/03_KAT-009: Claimed group task LA260000000004322 (moved to My Task)
+[16:08:01] dloa-open-schedule-product-services/03_KAT-009: Signed out (SSO logout)
+  ✘  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/03_KAT-009 @KAT-009 (1.0m)
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/04_KAT-010 @KAT-010
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/03_KAT-009 @KAT-009 
+
+    TimeoutError: locator.fill: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('xpath=(//*[starts-with(normalize-space(text()),\'Document No\') and contains(text(),\':\')]/following::input[@type=\'text\'][1])[last()]').first()
+        - locator resolved to <input value="" size="60" type="text" role="textbox" autocomplete="off" aria-disabled="false" aria-readonly="false" aria-multiline="false" id="_BpmTaskList_WAR_NGePportlet_:form:j_idt135" name="_BpmTaskList_WAR_NGePportlet_:form:j_idt135" class="ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all"/>
+        - fill("")
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+          - waiting 100ms
+        59 × waiting for element to be visible, enabled and editable
+           - element is not visible
+         - retrying fill action
+           - waiting 500ms
+
+
+       at ..\support\katalon\runtime.ts:443
+
+      441 |       }
+      442 |       const l = loc(obj);
+    > 443 |       await l.fill('', { timeout: DEFAULT_TIMEOUT * 1000 });
+          |               ^
+      444 |       await l.pressSequentially(text == null ? '' : String(text));
+      445 |     });
+      446 |   },
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:443:15
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at t (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\helpers.ts:65:2)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-009.ts:159:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-09_160405\flows-en-direct-loa.flow-d-9898d----Global-product-services--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-09_160405\flows-en-direct-loa.flow-d-9898d----Global-product-services--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/03_KAT-009 @KAT-009 
+  1 skipped
+  1 did not run
+  1 passed (3.9m)
+
+Running 4 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-016 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/01_KAT-016 @KAT-016
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/02_LA-APPROVE @LA-APPROVE
+[16:09:08] dloa-open-schedule-product-services/03_KAT-009: SELF-HEAL KAT-009: retry once — the SIT DB still shows LA260000000004322 at 62504 Pending Acknowledgement Receipt's Letter Of Acceptance, as before the attempt
+[16:09:08] dloa-open-schedule-product-services/03_KAT-009: BPM task "Accept Manual LOA" of LA260000000004322 is open (assigned to 880801029878, nurulainmof)
+[16:09:09] dloa-open-schedule-product-services/03_KAT-009: KAT-009 Supplier acknowledges Direct LOA - Global (product + services) — role Supplier, login: account of KAT-030 (given for this run)
+[16:09:09] dloa-open-schedule-product-services/03_KAT-009: Flow inputs: Document_Number=LA260000000004322
+[16:09:09] dloa-open-schedule-product-services/03_KAT-009: Flow login: the account of KAT-030
+[16:09:12] dloa-open-schedule-product-services/03_KAT-009: Closed the TERKINI announcement
+[16:09:16] dloa-open-schedule-product-services/03_KAT-009: Closed the TERKINI announcement
+[16:09:31] dloa-open-schedule-product-services/03_KAT-009: LA260000000004322 is already in My Task (no claim needed)
+[16:09:47] dloa-open-schedule-product-services/03_KAT-009: Total Product Assign buttons found: 4
+[16:09:47] dloa-open-schedule-product-services/03_KAT-009: Total loop to execute: 2
+[16:09:47] dloa-open-schedule-product-services/03_KAT-009: Processing Assign button 1 of 2
+[16:10:35] dloa-open-schedule-product-services/03_KAT-009: Processing Assign button 2 of 2
+[16:11:23] dloa-open-schedule-product-services/03_KAT-009: Total Service Assign buttons found: 2
+[16:11:23] dloa-open-schedule-product-services/03_KAT-009: Total Service loop to execute: 2
+[16:11:23] dloa-open-schedule-product-services/03_KAT-009: Processing Service Assign button 1 of 2
+[16:11:28] dloa-open-schedule-product-services/03_KAT-009: Processing Service Assign button 2 of 2
+[16:11:39] dloa-open-schedule-product-services/03_KAT-009: Message: Letter of Acceptance (LOA) LA260000000004322 is acknowledged.
+[16:11:39] dloa-open-schedule-product-services/03_KAT-009: ✅ Captured LOA No: LA260000000004322
+[16:11:39] dloa-open-schedule-product-services/03_KAT-009: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Supplier_ProductPLusService_AP_201_2026.xlsx
+[16:11:39] dloa-open-schedule-product-services/03_KAT-009: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_Supplier_ProductPLusService_AP_201_2026.xlsx
+[16:11:40] dloa-open-schedule-product-services/03_KAT-009: Closed the TERKINI announcement
+[16:11:40] dloa-open-schedule-product-services/03_KAT-009: closeBrowser (the fixture closes the browser at the end of the test)
+[16:11:40] dloa-open-schedule-product-services/03_KAT-009: DB status LA LA260000000004322: 62505 Pending Verification of Acknowledgement Receipt's Letter Of Acceptance / Menunggu Pengesahan Pengakuan Penerimaan Surat Setuju Terima (expected 62505, OK)
+[16:11:41] dloa-open-schedule-product-services/03_KAT-009: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/03_KAT-009 @KAT-009 (2.6m)
+[16:11:42] dloa-open-schedule-product-services/04_KAT-010: BPM task "Verify Manual LOA" of LA260000000004322 is open (assigned to 881204115188)
+[16:11:42] dloa-open-schedule-product-services/04_KAT-010: KAT-010 Desk Officer verifies the LOA — role Desk Officer, login: officer 881204115188 (given for this run)
+[16:11:42] dloa-open-schedule-product-services/04_KAT-010: Data file "2. DLOA.xlsx" (Data Files/Akta_882_RU/2- DLOA) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[16:11:42] dloa-open-schedule-product-services/04_KAT-010: Flow inputs: Document_Number=LA260000000004322
+[16:11:42] dloa-open-schedule-product-services/04_KAT-010: Flow login: officer 881204115188 (shared officer password)
+[16:11:44] dloa-open-schedule-product-services/04_KAT-010: Closed the TERKINI announcement
+[16:11:48] dloa-open-schedule-product-services/04_KAT-010: Closed the TERKINI announcement
+[16:12:02] dloa-open-schedule-product-services/04_KAT-010: LA260000000004322 is already in My Task (no claim needed)
+[16:13:09] dloa-open-schedule-product-services/04_KAT-010: Message: Letter of Acceptance (LOA) LA260000000004322 is completed.
+[16:13:09] dloa-open-schedule-product-services/04_KAT-010: ✅ Captured LOA No: LA260000000004322
+[16:13:09] dloa-open-schedule-product-services/04_KAT-010: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_DO_Verify_AP_201_2026.xlsx
+[16:13:09] dloa-open-schedule-product-services/04_KAT-010: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Direct_LOA_DO_Verify_AP_201_2026.xlsx
+[16:13:10] dloa-open-schedule-product-services/04_KAT-010: Closed the TERKINI announcement
+[16:13:10] dloa-open-schedule-product-services/04_KAT-010: closeBrowser (the fixture closes the browser at the end of the test)
+[16:13:22] dloa-open-schedule-product-services/04_KAT-010: DB status LA LA260000000004322: 62506 Letter of Acceptance Completed / Surat Setuju Terima Telah Selesai (expected 62506, OK)
+[16:13:22] dloa-open-schedule-product-services/04_KAT-010: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/04_KAT-010 @KAT-010 (1.7m)
+
+  2 skipped
+  2 passed (4.3m)

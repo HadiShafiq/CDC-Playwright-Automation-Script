@@ -1,0 +1,67 @@
+{
+  "flowRunId": "dloa-schedule-product-services_20261210-192652",
+  "flowId": "dloa-schedule-product-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T19:26:52+08:00",
+  "updatedAt": "2026-12-10T19:29:55+08:00",
+  "from": null,
+  "to": "KAT-006",
+  "docs": {},
+  "officers": {
+    "KAT-006": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-006": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-10_192652",
+          "startedAt": "2026-12-10T19:26:58+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-schedule-product-services\\01_KAT-006\\2026-12-10_192652",
+          "endedAt": "2026-12-10T19:28:50+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Agency are fully responsibility in procurement for items which is only subject to PK 7/WP Item (exceptional from government procurement procedures)."
+            }
+          ],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "officer 881204115188 (given for this run)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-006": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _20_DLOA _AINHALIM",
+      "ContractType": "1",
+      "ProcurementTypeCategory": "1",
+      "ProcurementMethod": "2",
+      "QuotationTenderType": "7",
+      "FulfilmentType": "2",
+      "ContractPeriod": "24",
+      "LOAOfferedPrice": "300000",
+      "PerformanceBond": "1",
+      "Agreement": "2",
+      "RequiredOnlineVerification": "1",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1",
+      "CheckpointStatus": "62501"
+    }
+  },
+  "status": "blocked",
+  "blockedReason": "KAT-006 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-schedule-product-services_20261210-192652 --step KAT-006"
+}

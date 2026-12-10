@@ -1,0 +1,17 @@
+
+Running 1 test using 1 worker
+
+[20:52:23] la-supplier-reject/01_LA-SUPPLIER-REJECT: BPM task "Accept Manual LOA" of LA260000000004366 is open (assigned to 880801029878, nurulainmof)
+[20:52:25] la-supplier-reject/01_LA-SUPPLIER-REJECT: LA-SUPPLIER-REJECT Supplier rejects the Direct LOA — role Supplier, login: account of KAT-030 (given for this run)
+[20:52:25] la-supplier-reject/01_LA-SUPPLIER-REJECT: LA-SUPPLIER-REJECT: login NURULAINMOF (account of KAT-030)
+[20:52:28] la-supplier-reject/01_LA-SUPPLIER-REJECT: LA-SUPPLIER-REJECT: Logged in as NURULAINMOF
+[20:52:34] la-supplier-reject/01_LA-SUPPLIER-REJECT: LA-SUPPLIER-REJECT: claimed LA260000000004366: now in My Task
+[20:52:35] la-supplier-reject/01_LA-SUPPLIER-REJECT: LA-SUPPLIER-REJECT: LA260000000004366 task form: buttons [View LOA | Save | Accept | Reject | ui-button | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Fulfilment Schedule | Performance Bond]
+[20:52:36] la-supplier-reject/01_LA-SUPPLIER-REJECT: LA-SUPPLIER-REJECT: LA260000000004366: remark filled in 2 box(es)
+[20:52:36] la-supplier-reject/01_LA-SUPPLIER-REJECT: LA-SUPPLIER-REJECT: dialog: "Confirmation Are you sure to reject this Letter Of Acceptance? If proceed to reject, supplier is not qualified to be awa" -> Yes
+[20:52:40] la-supplier-reject/01_LA-SUPPLIER-REJECT: Closed the TERKINI announcement
+[20:52:41] la-supplier-reject/01_LA-SUPPLIER-REJECT: DB status LA LA260000000004366: 62507 Letter of Acceptance Rejected / Surat Setuju Terima Telah Ditolak (expected 62507, OK)
+[20:52:42] la-supplier-reject/01_LA-SUPPLIER-REJECT: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-supplier-reject [EN] Direct LOA at 62504 → supplier rejects (62507) › 01 LA-SUPPLIER-REJECT Supplier rejects the Direct LOA @flow-la-supplier-reject @module-direct-loa @lang-en @FLOW @la-supplier-reject/01_LA-SUPPLIER-REJECT @LA-SUPPLIER-REJECT (20.5s)
+
+  1 passed (25.6s)

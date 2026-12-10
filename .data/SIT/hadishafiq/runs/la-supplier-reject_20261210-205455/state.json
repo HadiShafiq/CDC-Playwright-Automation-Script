@@ -1,0 +1,62 @@
+{
+  "flowRunId": "la-supplier-reject_20261210-205455",
+  "flowId": "la-supplier-reject",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T20:54:55+08:00",
+  "updatedAt": "2026-12-10T20:55:24+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004371"
+  },
+  "officers": {
+    "LA-SUPPLIER-REJECT": "account:KAT-030"
+  },
+  "gates": {},
+  "steps": {
+    "LA-SUPPLIER-REJECT": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-10_205456",
+          "startedAt": "2026-12-10T20:55:03+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\la-supplier-reject\\01_LA-SUPPLIER-REJECT\\2026-12-10_205456",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004371",
+            "statusId": 62504
+          },
+          "endedAt": "2026-12-10T20:55:24+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004371 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-030 (given for this run)",
+      "checkpoint": "LA_REJECTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004371",
+        "expected": 62507,
+        "statusId": 62507,
+        "en": "Letter of Acceptance Rejected",
+        "bm": "Surat Setuju Terima Telah Ditolak",
+        "at": "2026-12-10 20:55:19",
+        "ok": true,
+        "checkedAt": "2026-12-10T20:55:24+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

@@ -14,6 +14,9 @@ import { run } from '../../../../../support/katalon/steps/KAT-014';
  * Katalon step repaired: "uploadFilePath" was declared only in the Agreement = No branch but used by the LOA signer upload in every run; declared once at the top.
  * Katalon step repaired: ENHANCEMENT: before Submit, open Verification And Approval and pick the first approver when the LOA asks for one ("Approver is required", ERR-760315); the Katalon script never fills it.
  * Katalon step repaired: Script reads variable "ZonalCoverage" but the test case defines "ZoneCoverage" (typo); reads ZoneCoverage.
+ * Katalon step repaired: Performance Bond from the run (--var KAT-0xx.PerformanceBond=1 Yes | 2 No): the Open one-off scripts never set it (WIP DLOA data prep).
+ * Katalon step repaired: Agreement = No: answer the confirmation popup when SIT shows it; upload the approval letter only when the icon is shown.
+ * Katalon step repaired: Last action from the run: --var KAT-0xx.SubmitAction=Submit (default) | Save (62500, WIP DLOA data prep) | Probe (read-only, logs the Verification And Approval tab).
  */
 test.describe('KAT-014 1. Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product', () => {
   test(

@@ -1,0 +1,63 @@
+{
+  "flowRunId": "la-cancel_20261210-203711",
+  "flowId": "la-cancel",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-10T20:37:11+08:00",
+  "updatedAt": "2026-12-10T20:40:20+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004372"
+  },
+  "officers": {
+    "LA-CANCEL": "881204115188"
+  },
+  "gates": {},
+  "steps": {
+    "LA-CANCEL": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-10_203711",
+          "startedAt": "2026-12-10T20:37:15+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\la-cancel\\01_LA-CANCEL\\2026-12-10_203711",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004372",
+            "statusId": 62500
+          },
+          "endedAt": "2026-12-10T20:38:12+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Tab \"Verification And Approval\" did not open"
+        },
+        {
+          "runId": "2026-12-10_203917",
+          "startedAt": "2026-12-10T20:39:23+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\la-cancel\\01_LA-CANCEL\\2026-12-10_203917",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004372",
+            "statusId": 62500
+          },
+          "selfHeal": "the SIT DB still shows LA260000000004372 at 62500 Pending Letter Of Acceptance Submission, as before the attempt",
+          "endedAt": "2026-12-10T20:40:20+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Tab \"Verification And Approval\" did not open"
+        }
+      ],
+      "outputs": {},
+      "login": "officer 881204115188 (given for this run)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

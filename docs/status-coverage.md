@@ -23,7 +23,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
-| SC | 308 | 26 | 0 | 165 | 53 | 64 |
+| SC | 308 | 30 | 0 | 161 | 53 | 64 |
 | SM | 74 | 7 | 10 | 11 | 11 | 35 |
 
 ## CD
@@ -501,10 +501,10 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | BPK | 60153 | Pending Document Revision (BPK) | Menunggu Kaji Semula Dokumen (BPK) | 115 (2026-11-11) | FLOW | [flow](../tests/data-prep/en/by-status/sc/BPK/60153-Pending-Document-Revision-BPK.spec.ts) |
 | BPK | 60154 | Pending BPK Revision Approval | Menunggu Kelulusan Kaji Semula BPK | 59 (2026-10-27) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/BPK/60154-Pending-BPK-Revision-Approval.spec.ts) |
 | BPK | 60157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | Sebutharga Telah Dibatalkan Disebabkan Tamat Tempoh Sahlaku. Kelulusan Daripada Mof Perlu Diperolehi Sekiranya Perlu Tindakan Selanjutnya | 0 | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/BPK/60157-Quotation-Has-Been-Cancelled-Due-To-Proposal-Validity-Expire.spec.ts) |
-| BSA | 63500 | Pending Additional BSV Attendance Approval | Menunggu Kelulusan Penambahan Kedatangan BSV | 258 (2026-08-12) | UI_NO_FLOW | [unmapped](../tests/data-prep/en/by-status/sc/BSA/63500-Pending-Additional-BSV-Attendance-Approval.spec.ts) |
-| BSA | 63501 | Additional BSV Attendance Approved | Penambahan Kedatangan BSV Telah Diluluskan | 0 | NEVER_USED | [unmapped](../tests/data-prep/en/by-status/sc/BSA/63501-Additional-BSV-Attendance-Approved.spec.ts) |
-| BSA | 63502 | Additional BSV Attendance Rejected | Penambahan Kedatangan BSV Telah Ditolak | 0 | NEVER_USED | [unmapped](../tests/data-prep/en/by-status/sc/BSA/63502-Additional-BSV-Attendance-Rejected.spec.ts) |
-| BSA | 63503 | Pending Briefing/Site Visit Update Approval | Menunggu Kelulusan Kemas Kini Taklimat/Lawatan Tapak | 452 (2026-11-13) | UI_NO_FLOW | [unmapped](../tests/data-prep/en/by-status/sc/BSA/63503-Pending-Briefing-Site-Visit-Update-Approval.spec.ts) |
+| BSA | 63500 | Pending Additional BSV Attendance Approval | Menunggu Kelulusan Penambahan Kedatangan BSV | 258 (2026-08-12) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/BSA/63500-Pending-Additional-BSV-Attendance-Approval.spec.ts) |
+| BSA | 63501 | Additional BSV Attendance Approved | Penambahan Kedatangan BSV Telah Diluluskan | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/sc/BSA/63501-Additional-BSV-Attendance-Approved.spec.ts) |
+| BSA | 63502 | Additional BSV Attendance Rejected | Penambahan Kedatangan BSV Telah Ditolak | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/sc/BSA/63502-Additional-BSV-Attendance-Rejected.spec.ts) |
+| BSA | 63503 | Pending Briefing/Site Visit Update Approval | Menunggu Kelulusan Kemas Kini Taklimat/Lawatan Tapak | 452 (2026-11-13) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/BSA/63503-Pending-Briefing-Site-Visit-Update-Approval.spec.ts) |
 | BSV | 60550 | Pending | Belum Selesai | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/sc/BSV/60550-Pending.spec.ts) |
 | BSV | 60551 | Completed | Selesai | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/sc/BSV/60551-Completed.spec.ts) |
 | BSV | 60552 | Cancel | Batal | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/sc/BSV/60552-Cancel.spec.ts) |
@@ -556,13 +556,13 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | Menunggu Penilaian Cadangan Kewangan (Kaji Semula) | 269 (2026-10-29) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/FEC/62158-Pending-Financial-Proposal-Evaluation-Revision.spec.ts) |
 | LA | 62500 | Pending Letter Of Acceptance Submission | Menunggu Penyerahan Surat Setuju Terima | 8825 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62500-Pending-Letter-Of-Acceptance-Submission.spec.ts) |
 | LA | 62501 | Pending Letter Of Acceptance Approval | Menunggu Kelulusan Surat Setuju Terima | 1943 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62501-Pending-Letter-Of-Acceptance-Approval.spec.ts) |
-| LA | 62502 | Pending Letter of Acceptance Revision | Menunggu Kaji Semula Surat Setuju Terima | 1018 (2026-11-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62502-Pending-Letter-of-Acceptance-Revision.spec.ts) |
+| LA | 62502 | Pending Letter of Acceptance Revision | Menunggu Kaji Semula Surat Setuju Terima | 1018 (2026-11-19) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62502-Pending-Letter-of-Acceptance-Revision.spec.ts) |
 | LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | Menunggu Pengakuan Penerimaan Surat Setuju Terima | 12140 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62504-Pending-Acknowledgement-Receipt-s-Letter-Of-Acceptance.spec.ts) |
 | LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | Menunggu Pengesahan Pengakuan Penerimaan Surat Setuju Terima | 10512 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62505-Pending-Verification-of-Acknowledgement-Receipt-s-Letter-Of-.spec.ts) |
 | LA | 62506 | Letter of Acceptance Completed | Surat Setuju Terima Telah Selesai | 96362 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62506-Letter-of-Acceptance-Completed.spec.ts) |
-| LA | 62507 | Letter of Acceptance Rejected | Surat Setuju Terima Telah Ditolak | 647 (2026-11-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62507-Letter-of-Acceptance-Rejected.spec.ts) |
-| LA | 62508 | Pending Letter of Acceptance Revision Approval | Menunggu Kelulusan Kaji Semula Surat Setuju Terima | 844 (2026-11-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62508-Pending-Letter-of-Acceptance-Revision-Approval.spec.ts) |
-| LA | 62509 | Cancelled | Dibatalkan | 1108 (2026-11-04) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62509-Cancelled.spec.ts) |
+| LA | 62507 | Letter of Acceptance Rejected | Surat Setuju Terima Telah Ditolak | 647 (2026-11-19) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62507-Letter-of-Acceptance-Rejected.spec.ts) |
+| LA | 62508 | Pending Letter of Acceptance Revision Approval | Menunggu Kelulusan Kaji Semula Surat Setuju Terima | 844 (2026-11-19) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62508-Pending-Letter-of-Acceptance-Revision-Approval.spec.ts) |
+| LA | 62509 | Cancelled | Dibatalkan | 1108 (2026-11-04) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62509-Cancelled.spec.ts) |
 | LA | 62510 | Cancel Due To Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 4 (2018-09-29) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/LA/62510-Cancel-Due-To-Ministry-Restructuring.spec.ts) |
 | LA | 62511 | Proceed Manual Due To Ministry Restructuring | Diteruskan Secara Manual Disebabkan Penyusunan Semula Kementerian | 107 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/LA/62511-Proceed-Manual-Due-To-Ministry-Restructuring.spec.ts) |
 | LA | 62514 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | Sebutharga Telah Dibatalkan Disebabkan Tamat Tempoh Sahlaku. Kelulusan Daripada Mof Perlu Diperolehi Sekiranya Perlu Tindakan Selanjutnya | 53 (2020-04-28) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/LA/62514-Quotation-Has-Been-Cancelled-Due-To-Proposal-Validity-Expire.spec.ts) |

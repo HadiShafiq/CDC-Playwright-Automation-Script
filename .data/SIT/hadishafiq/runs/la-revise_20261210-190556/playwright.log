@@ -1,0 +1,79 @@
+
+Running 1 test using 1 worker
+
+[19:06:03] la-revise/01_LA-REVISE: BPM task "Approve Manual LOA" of LA260000000004350 is open (assigned to 770912129890)
+[19:06:05] la-revise/01_LA-REVISE: LA-REVISE LOA approver sends the Direct LOA back for revision — role LOA Approver, login: officer 770912129890: BPM task "Approve Manual LOA" of LA260000000004350 is ASSIGNED to 770912129890 (SIT WFTASK)
+[19:06:05] la-revise/01_LA-REVISE: LA-REVISE: login 770912129890 (BPM assignee)
+[19:06:07] la-revise/01_LA-REVISE: LA-REVISE: Logged in as 770912129890
+[19:06:11] la-revise/01_LA-REVISE: LA-REVISE: LA260000000004350 task form: buttons [Save | Approve | Revise | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[19:06:18] la-revise/01_LA-REVISE: Closed the TERKINI announcement
+[19:06:20] la-revise/01_LA-REVISE: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE (18.2s)
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE 
+
+    Error: Revise on LA260000000004350 not confirmed: Remark is mandatory. (ERR-100022)
+
+       at ..\support\modules\la\actions.ts:44
+
+      42 |     msgs.push(...(await page.locator('.ui-messages-info-detail, .ui-growl-message, .ui-messages-error-detail').allInnerTexts()));
+      43 |   }
+    > 44 |   if (!msgs.some((m) => ok.test(m))) throw new Error(`${button} on ${la} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                            ^
+      45 |   return { messages: msgs };
+      46 | }
+      47 |
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:44:44)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-10_190556\flows-en-direct-loa.flow-l-1b1ba-irect-LOA-back-for-revision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-10_190556\flows-en-direct-loa.flow-l-1b1ba-irect-LOA-back-for-revision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE 
+
+Running 1 test using 1 worker
+
+[19:07:27] la-revise/01_LA-REVISE: SELF-HEAL LA-REVISE: retry once — the SIT DB still shows LA260000000004350 at 62501 Pending Letter Of Acceptance Approval, as before the attempt
+[19:07:28] la-revise/01_LA-REVISE: BPM task "Approve Manual LOA" of LA260000000004350 is open (assigned to 770912129890)
+[19:07:30] la-revise/01_LA-REVISE: LA-REVISE LOA approver sends the Direct LOA back for revision — role LOA Approver, login: officer 770912129890: BPM task "Approve Manual LOA" of LA260000000004350 is ASSIGNED to 770912129890 (SIT WFTASK)
+[19:07:30] la-revise/01_LA-REVISE: LA-REVISE: login 770912129890 (BPM assignee)
+[19:07:32] la-revise/01_LA-REVISE: LA-REVISE: Logged in as 770912129890
+[19:07:36] la-revise/01_LA-REVISE: LA-REVISE: LA260000000004350 task form: buttons [Save | Approve | Revise | ui-button] tabs [General Information | Category Code | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Performance Bond | Verification And Approval]
+[19:07:42] la-revise/01_LA-REVISE: Closed the TERKINI announcement
+[19:07:44] la-revise/01_LA-REVISE: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE (18.1s)
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE 
+
+    Error: Revise on LA260000000004350 not confirmed: Remark is mandatory. (ERR-100022)
+
+       at ..\support\modules\la\actions.ts:44
+
+      42 |     msgs.push(...(await page.locator('.ui-messages-info-detail, .ui-growl-message, .ui-messages-error-detail').allInnerTexts()));
+      43 |   }
+    > 44 |   if (!msgs.some((m) => ok.test(m))) throw new Error(`${button} on ${la} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                            ^
+      45 |   return { messages: msgs };
+      46 | }
+      47 |
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:44:44)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-10_190721\flows-en-direct-loa.flow-l-1b1ba-irect-LOA-back-for-revision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-10_190721\flows-en-direct-loa.flow-l-1b1ba-irect-LOA-back-for-revision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › la-revise [EN] Direct LOA at 62501 → approver sends it back (62502) › 01 LA-REVISE LOA approver sends the Direct LOA back for revision @flow-la-revise @module-direct-loa @lang-en @FLOW @la-revise/01_LA-REVISE @LA-REVISE 
