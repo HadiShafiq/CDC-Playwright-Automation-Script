@@ -1,0 +1,414 @@
+# UI backlog (generated)
+
+Statuses SIT reaches on screens that are proven only by simulation. Goal (user 2026-12-12): reach each through the UI
+with a registry flow, and record every condition (branch) met on the way. Edit `registry/ui-backlog.json` (state, flow,
+conditions, notes), then `node scripts/ui-backlog.mjs`. Recount first: `QA_TOOL=coverage` coverage tool.
+
+Source: 2026-12-12T15:06:45+08:00. **TODO** 207 (Not started) · **EXPLORING** 4 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 0 (Reached through the UI (run))
+
+
+## CM / CE
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 15002 | Extension Recommendation | FLOW | TODO |  | RNE021226-0021 |  |
+| 15005 | Item Code Request Completed | UI_NO_FLOW | TODO |  | RNE021226-0021 |  |
+| 15007 | Extension Code Acknowledgement | FLOW_MANUAL | TODO |  | RNE021226-0021 |  |
+
+## CM / CU
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 15006 | Item Code Acknowledgement | FLOW_MANUAL | TODO |  | RNC021226-0006 |  |
+| 15016 | Pending Item Code Creation (Revise) | UI_NO_FLOW | TODO |  | RNC021226-0006 |  |
+
+## CT / AC
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 56000 | Pending Draft Agreement Creation | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56050 | Pending Draft Agreement Approval | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56100 | Pending Draft Agreement Revision | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56150 | Pending Draft Agreement Revision Approval | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56250 | Pending Final Agreement Update | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56300 | Pending Final Agreement Approval | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56350 | Pending Final Agreement Revision | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56400 | Pending Final Agreement Revision Approval | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56850 | Pending Agreement Revision | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56900 | Pending Agreement Revision Approval | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56950 | Pending Draft Agreement Creation Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56955 | Pending Draft Agreement Approval Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56960 | Pending Draft Agreement Revision Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56965 | Pending Draft Agreement Revision Approval Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56970 | Pending Final Agreement Update Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56975 | Pending Final Agreement Approval Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56980 | Pending Final Agreement Revision Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 56985 | Pending Final Agreement Revision Approval Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+
+## CT / COM
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 59000 | Pending Contract Owner Submission | UI_NO_FLOW | TODO |  | CT260000000002293 |  |
+| 59250 | Contract Owner Management Cancelled | UI_NO_FLOW | TODO |  | CT260000000002293 |  |
+
+## CT / FA
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 51100 | Pending Amendment With Supplemental Revision | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51150 | Pending Amendment With Supplemental Revision Approval | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51210 | Pending Meeting Confirmation Revision | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51260 | Pending Decision by the Approving Authority at the Ministry / Jabatan Level Revision | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51405 | Pending Supplemental Contract Letter Approval | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51410 | Pending Supplemental Contract Letter Revision | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51420 | Pending Supplemental Contract Letter Revision Approval | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51600 | Amendment With Supplemental Contract Rejected | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51650 | Amendment With Supplemental Contract Cancelled | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51800 | Pending Decision by the Approving Authority at the Ministry of Finance Level | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51850 | Pending Cancellation Acknowledgement Amendment With Supplemental Contract | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51950 | Pending Rejection Acknowledgement of Supplemental Contract Letter | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51960 | Cancelled due to Disciplinary Action | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51961 | Cancelled due to Bumiputera Status has been Cancelled | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51970 | Rejected due to Disciplinary Action | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51971 | Rejected due to Bumiputera Status has been Cancelled | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51990 | Pending Cancellation Acknowledgement due to Disciplinary Action | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 51991 | Pending Cancellation Acknowledgement due to Bumiputera Status has been Cancelled | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+
+## CT / FD
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 50200 | Pending Fulfilment Details Revision | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 50250 | Pending Fulfilment Details Revision Approval | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+
+## CT / FS
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 53000 | Pending Suspension Submission | UI_NO_FLOW | TODO |  | CT260000000002308 |  |
+| 53300 | Contract Suspension Cancelled | UI_NO_FLOW | TODO |  | CT260000000002308 |  |
+
+## CT / FT
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 52000 | Pending Termination Submission | UI_NO_FLOW | TODO |  | CT260000000002293 |  |
+| 52350 | Contract Termination Cancelled | UI_NO_FLOW | TODO |  | CT260000000002293 |  |
+
+## CT / FW
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 54500 | Pending Amendment Without Supplemental Submission | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 54800 | Amendment Without Supplemental Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+
+## CT / NT
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 54850 | Pending Notification Setting Submission | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 54990 | Notification Setting Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+
+## CT / RA
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 59100 | Pending Designation of Contract Administrator Submission | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59301 | Contract Administrator Designation Application completed | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59400 | Contract Administrator Designation Application Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+
+## CT / SA
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 57000 | Pending Draft Supplemental Agreement Creation | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 57050 | Pending Draft Supplemental Agreement Approval | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 57250 | Pending Final Supplemental Agreement Update | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 57300 | Pending Final Supplemental Agreement Approval | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 57850 | Pending Supplemental Agreement Revision | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 57900 | Pending Supplemental Agreement Revision Approval | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 57950 | Pending Draft Supplemental Agreement Creation Cancelled | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 57955 | Pending Draft Supplemental Agreement Approval Cancelled | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+| 57970 | Pending Final Supplemental Agreement Update Cancelled | UI_NO_FLOW | TODO |  | CT260000000002328 |  |
+
+## CT / XA
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 59110 | Pending Remove Designation of Contract Administrator Submission | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59310 | Contract Administrator Designation Cancellation Application completed | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59410 | Remove Designation of Contract Administrator Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+
+## FL / CO
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 41510 | Pending Partial Fulfilment | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41517 | Pending Revision (Invoice Cancellation) | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41520 | Pending Debit Note Approval | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41527 | Pending Payment Instruction Query Verification | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41535 | Closed | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41540 | Complete for Payment Process | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41630 | Pending Cancellation Submission | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41900 | Cancelled | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41930 | Closed - Manual Action By User | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41931 | Closed/Manual Payment | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+
+## FL / CR
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 40500 | Pending Contract Request Creation | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
+| 40515 | Pending Revision | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
+| 40520 | Pending Revision Approval | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
+| 40620 | Pending Query Verification | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
+| 40810 | Rejected | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
+| 40900 | Cancelled | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
+
+## FL / DN
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 45000 | Pending Debit Note Approval | UI_NO_FLOW | TODO |  | DN260000000004802 |  |
+| 45100 | Awaiting iGFMAS Response | FLOW_MANUAL | TODO |  | DN260000000004802 |  |
+| 45400 | Cancelled | UI_NO_FLOW | TODO |  | DN260000000004802 |  |
+
+## FL / DO
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 42030 | Pending Cancellation Submission | UI_NO_FLOW | TODO |  | 01309H005M2600504 |  |
+| 42810 | Rejected | UI_NO_FLOW | TODO |  | 01309H005M2600504 |  |
+
+## FL / FN
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 43000 | Pending Acknowledgement | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
+| 43004 | Pending Revision | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
+| 43006 | Pending Revision Approval | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
+| 43030 | Pending Cancellation Submission | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
+| 43810 | Rejected | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
+| 43900 | Cancelled | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
+
+## FL / IN
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 44000 | Pending Invoice Creation | UI_NO_FLOW | TODO |  | 01400K003S2600003 |  |
+| 44017 | Pending Revision (Invoice Cancellation) | UI_NO_FLOW | TODO |  | 01400K003S2600003 |  |
+| 44130 | Pending Cancellation Submission | UI_NO_FLOW | TODO |  | 01400K003S2600003 |  |
+
+## FL / PA
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 46000 | Pending Payment Match | FLOW_MANUAL | TODO |  | PA260000000006421 |  |
+| 46002 | Pending Payment Instruction Query Verification | FLOW_MANUAL | TODO |  | PA260000000006421 |  |
+| 46003 | Pending Revision (Invoice Cancellation) | UI_NO_FLOW | TODO |  | PA260000000006414 |  |
+| 46900 | Cancelled | UI_NO_FLOW | TODO |  | PA260000000006414 |  |
+
+## FL / PO
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 41017 | Pending Revision (Invoice Cancellation) | UI_NO_FLOW | TODO |  | PO260000000007218 |  |
+| 41020 | Pending Debit Note Approval | UI_NO_FLOW | TODO |  | PO260000000007218 |  |
+| 41027 | Pending Payment Instruction Query Verification | UI_NO_FLOW | TODO |  | PO260000000007218 |  |
+| 41035 | Closed | UI_NO_FLOW | TODO |  | PO260000000007218 |  |
+| 41040 | Complete for Payment Process | UI_NO_FLOW | TODO |  | PO260000000007218 |  |
+| 41130 | Pending Cancellation Submission | UI_NO_FLOW | TODO |  | PO260000000007218 |  |
+| 41310 | Rejected | UI_NO_FLOW | TODO |  | PO260000000007218 |  |
+| 41400 | Cancelled | UI_NO_FLOW | TODO |  | PO260000000007218 |  |
+| 41421 | Closed/Manual Payment | UI_NO_FLOW | TODO |  | PO260000000007218 |  |
+
+## FL / PR
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 40015 | Pending Revision | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
+| 40020 | Pending Revision Approval | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
+| 40120 | Pending Query Verification | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
+| 40310 | Rejected | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
+| 40400 | Cancelled | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
+
+## FL / SD
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 47000 | Pending Submission | UI_NO_FLOW | TODO |  | SD260000000002802 |  |
+| 47810 | Rejected | UI_NO_FLOW | TODO |  | SD260000000002802 |  |
+| 47900 | Cancelled | UI_NO_FLOW | TODO |  | SD260000000002802 |  |
+
+## SC / BPK
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 60154 | Pending BPK Revision Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+
+## SC / CMT
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 60203 | Pending Committee Formation Revision | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60204 | Pending Committee Formation Revision Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60209 | Proceed Manual Due To PTJ Code Changed | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60212 | Pending Committee Formation Update Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60213 | Pending Committee Formation Update (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60214 | Pending Committee Formation Update Approval (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+
+## SC / EC
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 62059 | Pending Document Compliance and Proposal Evaluation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004709 |  |
+
+## SC / FEC
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 62158 | Pending Financial Proposal Evaluation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+
+## SC / LA
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 62520 | Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action) | UI_NO_FLOW | EXPLORING | qt-loa-cancel (to build) | LA260000000004238 | QT LOA only (BPM SourcingDP: Accept LOA / Verify LOA), not the Manual (Direct) LOA; at 62505 the Desk Officer, task Verify LOA, sends it back to the supplier -> 62520; supplier Accept LOA again -> 62505; Verify -> 62506 (SIT LA260000000004158, 2026-11-18); needs a QT LOA of ours at 62505 (QT chain QT-021/022) |
+| 62521 | Pending Cancellation Letter of Acceptance | UI_NO_FLOW | EXPLORING | qt-loa-cancel (to build) | LA260000000004238 | QT LOA at 62500/62501/62502 is cancelled -> 62521, BPM task Approve Cancellation (SIT LA260000000003780, LA260000000002938); Manual (Direct) LOA: creator sees only View in Quotation/Tender Maintenance (doc type LOA) at 62501; draft 62500 cancels straight to 62509 (flow la-cancel); find the cancel screen of a QT LOA (Quotation/Tender Maintenance, doc type LOA, as the QT desk officer) |
+| 62522 | Letter of Acceptance Cancellation Approved | UI_NO_FLOW | EXPLORING | qt-loa-cancel (to build) | LA260000000004238 | approver (e.g. 580401035583) task Approve Cancellation: Approve -> 62522 -> 62509; after 62521 |
+| 62523 | Letter of Acceptance Cancellation Rejected | UI_NO_FLOW | EXPLORING | qt-loa-cancel (to build) | LA260000000004238 | approver task Approve Cancellation: Reject -> 62523 (last on SIT 2025-11-17); after 62521 |
+
+## SC / LI
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 62402 | Pending Letter Of Intent Revision | UI_NO_FLOW | TODO |  | QT260000000004539 |  |
+| 62406 | Letter of Intent Rejected | UI_NO_FLOW | TODO |  | QT260000000004539 |  |
+| 62407 | Pending Letter Of Intent Revision Approval | UI_NO_FLOW | TODO |  | QT260000000004539 |  |
+| 62408 | Cancelled | UI_NO_FLOW | TODO |  | QT260000000004539 |  |
+
+## SC / OC
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 62008 | Pending Compliance Verification (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+
+## SC / PCB
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 60250 | Pending Procurement Board Approval | UI_NO_FLOW | TODO |  | QT260000000004735 |  |
+| 60251 | Procurement Board Approval Approved | UI_NO_FLOW | TODO |  | QT260000000004735 |  |
+| 60253 | Pending Procurement Board Revision | UI_NO_FLOW | TODO |  | QT260000000004735 |  |
+
+## SC / PD
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 60803 | Pending Request Note Creation | UI_NO_FLOW | TODO |  | PD260000000000502 |  |
+
+## SC / PI
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 60750 | Pending Submission | UI_NO_FLOW | TODO |  | PI260000000000804 |  |
+| 60752 | Pending Request Note Creation | UI_NO_FLOW | TODO |  | PI260000000000804 |  |
+| 60754 | Cancelled | UI_NO_FLOW | TODO |  | PI260000000000804 |  |
+
+## SC / QT
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 60016 | Pending Proposal Re-Evaluation | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60017 | Re-Finalization | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60027 | Pending Specification Preparation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60028 | Pending Specification Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60029 | Pending Procurement Board Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60033 | Pending Reform New Committee | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60034 | Pending Specification Committee Chairperson Sign Off | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60035 | Pending Reschedule Publication | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60036 | Pending Reschedule Proposal Closing Date | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60040 | Pending Specification Changes Endorsement | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60046 | QT Cancellation Request From User Approved By BPK,MoF | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60049 | Pending Recommendation (Revise Briefing Paper) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60051 | Pending Document Approval for Publication (Reschedule) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60053 | Cancelled Due To No Supplier Passed Technical Evaluation And Qualified For Presentation/Demonstration | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60055 | Pending Quotation / Tender Submission | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60056 | Pending Request Review from eGPA | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60057 | Pending Reschedule (eGPA) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+
+## SC / RN
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 60700 | Pending Submission | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
+| 60702 | Pending Revision | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
+| 60704 | Cancelled | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
+| 60705 | Rejected | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
+| 60707 | Pending Revision Approval | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
+
+## SC / SF
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 62202 | Pending Escalation to BPK | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62204 | Pending Bidding Coordination | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62205 | Pending Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62206 | Pending Bidding Escalation | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62207 | Pending Confirmation Finalization Committee After Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62208 | Pending Supplier Finalization After Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62209 | Pending Multiple LOI Recommendation | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62217 | Pending Confirmation Finalization Committee (Reverse LOI Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62218 | Supplier Finalization Preparation (Reverse LOI Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62221 | Pending Confirmation Finalization Committee (Reverse LOA Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62222 | Supplier Finalization Preparation (Reverse LOA Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62229 | Pending Supplier Finalization Decision (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62230 | Pending Supplier Finalization After Bidding (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62231 | Pending Multiple LOI Recommendation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+
+## SC / SQ
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 60854 | Cancelled | UI_NO_FLOW | TODO |  | SQ260000000002371 |  |
+
+## SC / TEC
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 62109 | Pending Technical Proposal Evaluation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62110 | Pending Technical Proposal Evaluation (Presentation / Demonstration) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62111 | Pending Technical Proposal Evaluation Endorsement (Presentation / Demonstration) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62112 | Pending Technical Proposal Evaluation Sign Off (Presentation / Demonstration) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62113 | Pending Technical Proposal Evaluation (Presentation / Demonstration - Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62114 | Cancelled Due To No Supplier Passed Technical Evaluation And Qualified For Presentation/Demonstration. | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62115 | Pending Cancellation | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62116 | Cancellation Approved | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+
+## SM / SR
+
+| Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
+|---|---|---|---|---|---|---|
+| 20103 | Pending Review Site Visit Report - Before Approval | FLOW_MANUAL | TODO |  | KR-25112026-0001 |  |
+| 20105 | Pending Site Visit | FLOW_MANUAL | TODO |  | KR-25112026-0001 |  |
+| 20107 | Pending Reply Enquiry by Processing Officer | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20110 | Pending Site Visit Assignment - Before Approval | FLOW_MANUAL | TODO |  | KR-25112026-0001 |  |
+| 20112 | Rejected by Processing Officer | FLOW_MANUAL | TODO |  | KR-25112026-0001 |  |
+| 20113 | Rejected by Approver | FLOW_MANUAL | TODO |  | KR-25112026-0001 |  |
+| 20116 | Pending Review Site Visit Report - After Approval | FLOW_MANUAL | TODO |  | KR-25112026-0001 |  |
+| 20117 | Pending Site Visit Assignment - After Approval | FLOW_MANUAL | TODO |  | KR-25112026-0001 |  |
+| 20188 | Delete Company | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20189 | Deleted by Contractor | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20190 | Deleted by Consultant | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20191 | MOF Account Cancelled by Contractor | FLOW | TODO |  | KR-25112026-0001 |  |
+| 20192 | MOF Account Cancelled by Consultant | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20193 | Cancelled Pre-Registration Account | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20200 | Pending Application Enquiry | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20201 | Rejection | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20252 | Pending Payment Soft Cert Fee | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20301 | Pending Review Cancellation | FLOW_MANUAL | TODO |  | KR-25112026-0001 |  |
+| 20398 | Pending Revise Application | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |
+| 20399 | Cancellation Approved | FLOW_MANUAL | TODO |  | KR-25112026-0001 |  |
+| 97350 | Cancelled Pre-Registration Account | UI_NO_FLOW | TODO |  | KN-24112026-0035 |  |

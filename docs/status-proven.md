@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-08T00:53:15+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 172 of our documents, 443 simulations. Do not edit by hand.
+Generated 2026-12-12T15:06:45+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 232 of our documents, 443 simulations. Do not edit by hand.
 
-**Proven: 680/804 (84.6%)** = 303 real runs + 377 simulated.
+**Proven: 680/804 (84.6%)** = 307 real runs + 373 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-08T00:53:15+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 43 | 96 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 114 | 142 | 0 | 2 | 10 | 40 | 0 |
+| SC | 308 | 118 | 138 | 0 | 2 | 10 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 303 | 377 | 0 | 2 | 16 | 103 | 3 |
+| **All** | 804 | 307 | 373 | 0 | 2 | 16 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -552,15 +552,15 @@ Generated 2026-12-08T00:53:15+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FEC | 62155 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | FEC | 62157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
 | FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | SIMULATED | QT260000000004524 |
-| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004240 |
-| LA | 62501 | Pending Letter Of Acceptance Approval | SIMULATED | LA260000000004238 |
-| LA | 62502 | Pending Letter of Acceptance Revision | SIMULATED | LA260000000004238 |
-| LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
-| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004228 |
-| LA | 62506 | Letter of Acceptance Completed | RUN | LA260000000004226 |
-| LA | 62507 | Letter of Acceptance Rejected | SIMULATED | LA260000000004238 |
-| LA | 62508 | Pending Letter of Acceptance Revision Approval | SIMULATED | LA260000000004238 |
-| LA | 62509 | Cancelled | RUN | LA260000000004227 |
+| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004307 |
+| LA | 62501 | Pending Letter Of Acceptance Approval | RUN | LA260000000004358 |
+| LA | 62502 | Pending Letter of Acceptance Revision | RUN | LA260000000004351 |
+| LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004318 |
+| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004227 |
+| LA | 62506 | Letter of Acceptance Completed | RUN | LA260000000004289 |
+| LA | 62507 | Letter of Acceptance Rejected | RUN | LA260000000004365 |
+| LA | 62508 | Pending Letter of Acceptance Revision Approval | RUN | LA260000000004363 |
+| LA | 62509 | Cancelled | RUN | LA260000000004373 |
 | LA | 62510 | Cancel Due To Ministry Restructuring | SIMULATED | LA260000000004238 |
 | LA | 62511 | Proceed Manual Due To Ministry Restructuring | SIMULATED | LA260000000004238 |
 | LA | 62514 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | LA260000000004238 |
@@ -759,7 +759,7 @@ Generated 2026-12-08T00:53:15+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | RUN | SQ260000000002402 |
 | SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
-| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
+| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002402 |
 | SQ | 60853 | Completed | RUN | SQ260000000002363 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |
 | SQ | 60855 | Cancelled due to Purchase in Default validity period is expired (60 days). | SIMULATED | SQ260000000002371 |
