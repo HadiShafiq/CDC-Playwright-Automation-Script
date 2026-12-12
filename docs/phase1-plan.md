@@ -106,6 +106,20 @@ Architecture decisions (Claude, within the approved plan):
   (the mask dropped the "0"); `docprep.ts setProposalValidity` now checks and retypes. Quotation prices are encrypted
   (SC_QT_ENCRYPT_DATA), so the BUMT part is proven by our QTs and the experiment only.
 
+### 2026-12-12 — G2G account registration (WIP, blocked by SIT)
+- `support/modules/sm/g2g.ts` + `tests/sm/g2g/g2g-registration.spec.ts` (`@g2g-registration`). G2G-001 PASSED
+  (sys creates Organisation Profile "QA G2G AGENCY 12122026_124252"). G2G-002: registration accepted, activation e-mail
+  read, account activated as `qag2g050903406` (eP-1217Q002C). **Blocked:** the first-login (temporary password) mail
+  comes from the Liferay portal job; `NGEP_SIT.PM_PENDING_LIFERAY` has not processed a row since 2026-12-09 12:50
+  (156 rows at status 8, ours = 61469). `/NGeP-portlet/rest/pm/createliferay` answers "success" and does nothing;
+  requeue 8→0 tested and restored (audit). Needs the SIT team; then rerun `-g "G2G-002"` (resumes at first login).
+- G2G facts (DB): no expiry (no sm_mof_account); SM_SUPPLIER.RECORD_STATUS 1 active, 5 = waiting for soft cert
+  (can log in, menu limited, "Pending for softcert issuance"), 9 cancelled (not activated in time), 0 inactive.
+  Organisation Profile Status (sys) does NOT inactivate the G2G supplier. The screen that sets 0 is not identified yet
+  (changed by the agency's own users or officers; no SM_APPL, nothing in AU_AUDITLOG).
+- Usable SIT G2G logins (shared password, 2026-12-12): g2gfr_01, g2gla_fr4, g2gssb01, g2gsg_03, hanazahra01 + 8 others;
+  g2gjr_01..04 = status 5; g2gfr_02..04 locked at SSO.
+
 ### 2026-12-10 — WIP DLOA data prep (CR #28370) DONE
 - 56/56 scenarios of WIP_DLOA_56_Claude_Data_Prep.xlsx prepared on SIT through the UI (creator = PTJ 24010101 Desk
   Officer 881204115188, supplier AINHALIM ENTERPRISE), DB-checked 0 differences: `scripts/wip-dloa.mjs`, list in

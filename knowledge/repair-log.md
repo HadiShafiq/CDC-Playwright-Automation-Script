@@ -138,3 +138,8 @@ One entry per failure investigated. Never change an expected result just to make
 - **SCRIPT** Agreement = No popup on PK7 (KAT-006, WIP-DLOA-020): several copies of `qtChangeAgreementReqDlg`; the pointer click was intercepted → scope to the shown dialog and DOM click (as the Katalon original). No LOA was created by the 3 failed attempts.
 - **SCRIPT** wip-dloa.mjs recorded 62507 targets as reached after create (createdAt = target) → the reject never ran; caught by wipverify (DB 62504) → createdAt 62504, rerun.
 - Result 2026-12-10: 56/56 WIP DLOA scenarios on SIT, wipverify 0 differences; LA-REVISE/RESUBMIT/SUPPLIER-REJECT/CANCEL raised to execution.
+
+## 2026-12-12 — G2G registration (tests/sm/g2g, support/modules/sm/g2g.ts)
+- G2G-001 PASSED (sys: Organisation Profile "QA G2G AGENCY 12122026_124252"); G2G-002 registration accepted + activated (eP-1217Q002C, login qag2g050903406).
+- **ENV (SIT)** first-time-login mail never sent: the portal (Liferay) creates the user and mails the temporary password (sender noreply@eperolehan.gov.my, not in PM_NOTIFY_*). Queue `NGEP_SIT.PM_PENDING_LIFERAY`: our row 61469 status 8, attempt 0; last row processed (status 1) 2026-12-09 12:50; 114 rows stuck at 8 since. `/NGeP-portlet/rest/pm/createliferay` answers "success" but processes nothing.
+- Statuses seen: 1 done, 8 waiting, 0 = tried and failed (attempt 1), 3, 9. Test with user permission: 61469 8→0 + createliferay → no effect → restored to 8 (audit 14:01/14:03). Needs the SIT team.

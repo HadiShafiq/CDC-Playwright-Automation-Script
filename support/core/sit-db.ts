@@ -98,6 +98,8 @@ const WRITE_ALLOWED: RegExp[] = [
   // user permission 2026-12-07 ("benarkan sambung"): move OUR QT's Briefing/Site Visit date (BSA 63500 late registration)
   // user permission 2026-12-07 (PCB, "SQL QT_TYPE='R' + real flow"): make OUR fresh Tender draft a Restricted tender
   /^UPDATE NGEP_SIT\.SC_QT SET QT_TYPE = '[OR]' WHERE QT_NO = 'QT\d{15}'$/i,
+  // user permission 2026-12-12 ("2"): requeue OUR stuck portal (Liferay) user creation row 8 ↔ 0 (G2G first-login mail)
+  /^UPDATE NGEP_SIT\.PM_PENDING_LIFERAY SET RECORD_STATUS = [08], CHANGED_DATE = SYSDATE WHERE PENDING_LIFERAY_ID = \d+ AND RECORD_STATUS = [08]$/i,
   /^UPDATE NGEP_SIT\.SC_QT_BSV_DTL SET BSV_DATE = TO_DATE\('\d{4}-\d\d-\d\d \d\d:\d\d:\d\d', 'YYYY-MM-DD HH24:MI:SS'\) WHERE QT_BSV_DTL_ID = \d+$/i,
 ];
 
