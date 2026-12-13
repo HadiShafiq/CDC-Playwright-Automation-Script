@@ -153,7 +153,13 @@
           "bm": null
         },
         "verification": "source",
-        "evidence": "KAT-030 waits for 'is successfully submitted.'; the account must be supplier 1 of KAT-029 (AINHALIM, data-overrides 2026-11-13)"
+        "evidence": "KAT-030 waits for 'is successfully submitted.'; the account must be supplier 1 of KAT-029 (AINHALIM, data-overrides 2026-11-13)",
+        "db": {
+          "kind": "PI",
+          "statusId": 60752,
+          "en": "Pending Request Note Creation",
+          "evidence": "SIT DB 2026-12-13 read: PI260000000000804 60751 (20:46:52) > 60752 (21:07:24) right after KAT-030 verified at 21:06:55 (run dp-compare_20261123-204543); 60751 > 60752 234x in SIT history"
+        }
       }
     },
     "KAT-031": {
@@ -380,6 +386,214 @@
         "verification": "source",
         "evidence": "KAT-039 waits for 'is successfully submitted.'"
       }
+    },
+    "RN-REVISE": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "rnNo",
+          "doc": "RN"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "RN",
+          "message": "Request Note.*is sent for revision"
+        }
+      ],
+      "title": "Approver sends the Request Note back for revision (Revise)",
+      "role": "Approver",
+      "login": "assignedOfficer",
+      "bpmTask": "Review Direct Purchase",
+      "onlyIfStatus": {
+        "kind": "RN",
+        "statusId": 60701
+      },
+      "source": "UI backlog 2026-12-13: support/modules/dp/rn.ts rnRevise; 60701 > 60702 305x in SIT history",
+      "checkpoint": {
+        "id": "RN_REVISION_REQUESTED",
+        "description": "Approver sends the Request Note back for revision (Revise)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run dp-rn-revise_20261213-205313 2026-12-13: approver 690127065209 Revise: \"Request Note RN260000000005118 is sent for revision.\" DB 60702",
+        "db": {
+          "kind": "RN",
+          "statusId": 60702,
+          "en": "Pending Revision",
+          "evidence": "SIT DB history 2026-12-13 (RN transitions, last year)"
+        }
+      }
+    },
+    "RN-RESUBMIT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "rnNo",
+          "doc": "RN"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "RN",
+          "message": "Request Note.*is successfully submitted"
+        }
+      ],
+      "title": "Requisitioner submits the revised Request Note",
+      "role": "Requisitioner",
+      "login": {
+        "accountOf": "KAT-028"
+      },
+      "onlyIfStatus": {
+        "kind": "RN",
+        "statusId": 60702
+      },
+      "source": "UI backlog 2026-12-13: support/modules/dp/rn.ts rnResubmit; 60702 > 60707 208x in SIT history",
+      "checkpoint": {
+        "id": "RN_REVISION_SUBMITTED",
+        "description": "Requisitioner submits the revised Request Note",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run dp-rn-revise_20261213-205313 2026-12-13: requisitioner 710527085562 Submit: \"Request Note RN260000000005118 is successfully submitted.\" DB 60707; KAT-032 then approved it (60703)",
+        "db": {
+          "kind": "RN",
+          "statusId": 60707,
+          "en": "Pending Revision Approval",
+          "evidence": "SIT DB history 2026-12-13 (RN transitions, last year)"
+        }
+      }
+    },
+    "RN-REJECT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "rnNo",
+          "doc": "RN"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "RN",
+          "message": "Request Note.*is rejected"
+        }
+      ],
+      "title": "Approver rejects the Request Note (Reject)",
+      "role": "Approver",
+      "login": "assignedOfficer",
+      "bpmTask": "Review Direct Purchase",
+      "onlyIfStatus": {
+        "kind": "RN",
+        "statusId": 60701
+      },
+      "source": "UI backlog 2026-12-13: support/modules/dp/rn.ts rnReject; 60701 > 60705 26x in SIT history",
+      "checkpoint": {
+        "id": "RN_REJECTED",
+        "description": "Approver rejects the Request Note (Reject)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run dp-rn-reject_20261213-205508 2026-12-13: approver 690127065209 Reject: \"Request Note RN260000000005119 is rejected.\" DB 60705",
+        "db": {
+          "kind": "RN",
+          "statusId": 60705,
+          "en": "Rejected",
+          "evidence": "SIT DB history 2026-12-13 (RN transitions, last year)"
+        }
+      }
+    },
+    "RN-CANCEL": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "rnNo",
+          "doc": "RN"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "RN",
+          "message": "Request Note.*is cancelled"
+        }
+      ],
+      "title": "Requisitioner cancels the saved Request Note draft (Cancel)",
+      "role": "Requisitioner",
+      "login": {
+        "accountOf": "KAT-028"
+      },
+      "onlyIfStatus": {
+        "kind": "RN",
+        "statusId": 60700
+      },
+      "source": "UI backlog 2026-12-13: support/modules/dp/rn.ts rnCancel; 60700 > 60704 11x in SIT history",
+      "checkpoint": {
+        "id": "RN_CANCELLED",
+        "description": "Request Note draft cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run dp-rn-cancel_20261213-210454 2026-12-13: requisitioner 710527085562 Cancel on the draft: \"Request Note RN260000000005120 is cancelled.\" DB 60704 (draft from dp-add-to-cart_20261213-205852, KAT-028 SubmitAction=Save, DB 60700)",
+        "db": {
+          "kind": "RN",
+          "statusId": 60704,
+          "en": "Cancelled",
+          "evidence": "SIT DB history 2026-12-13 (RN transitions, last year)"
+        }
+      }
+    },
+    "PI-CANCEL": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "piNo",
+          "doc": "PI"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "PI",
+          "message": "Item Inquiry.*is cancelled"
+        }
+      ],
+      "title": "Creator cancels the saved Item Inquiry draft (Cancel)",
+      "role": "Requisitioner",
+      "login": {
+        "accountOf": "KAT-029"
+      },
+      "onlyIfStatus": {
+        "kind": "PI",
+        "statusId": 60750
+      },
+      "source": "UI backlog 2026-12-13: support/modules/dp/rn.ts piCancel; 60750 > 60754 1x, 60752 > 60754 14x in SIT history",
+      "checkpoint": {
+        "id": "PI_CANCELLED",
+        "description": "Item Inquiry draft cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run dp-pi-cancel_20261213-213501 2026-12-13: creator 710527085562 Cancel on the draft: \"Item Inquiry PI260000000000884 is cancelled.\" DB 60754 (draft from dp-compare_20261213-212922 KAT-029 SubmitAction=Save, DB 60750)",
+        "db": {
+          "kind": "PI",
+          "statusId": 60754,
+          "en": "Cancelled",
+          "evidence": "SIT DB history 2026-12-13 (PI transitions, last year)"
+        }
+      }
     }
   },
   "flows": [
@@ -459,6 +673,52 @@
         "KAT-039"
       ],
       "submodule": "assign-code"
+    },
+    {
+      "id": "dp-rn-revise",
+      "title": "Request Note (Add to Cart) → Revise (60702) → resubmit (60707) → approve (60703)",
+      "verification": "execution",
+      "notes": "UI backlog SC/RN 60702/60707. Starts with KAT-028 (catalogue cart) or --input RN=RN26… at 60701. VERIFIED 2026-12-13 on RN260000000005118 (run dp-rn-revise_20261213-205313): 60701 > 60702 > 60707 > 60703.",
+      "steps": [
+        "KAT-028",
+        "RN-REVISE",
+        "RN-RESUBMIT",
+        "KAT-032"
+      ],
+      "submodule": "add-to-cart"
+    },
+    {
+      "id": "dp-rn-reject",
+      "title": "Request Note (Add to Cart) → approver rejects (60705)",
+      "verification": "execution",
+      "notes": "UI backlog SC/RN 60705. Starts with KAT-028 (catalogue cart) or --input RN=RN26… at 60701. VERIFIED 2026-12-13 on RN260000000005119 (run dp-rn-reject_20261213-205508): 60701 > 60705.",
+      "steps": [
+        "KAT-028",
+        "RN-REJECT"
+      ],
+      "submodule": "add-to-cart"
+    },
+    {
+      "id": "dp-rn-cancel",
+      "title": "Request Note (Add to Cart) saved as draft (60700) → cancelled (60704)",
+      "verification": "execution",
+      "notes": "UI backlog SC/RN 60700/60704. Run with --var KAT-028.SubmitAction=Save --var KAT-028.CheckpointStatus=60700, or --input RN=RN26… at 60700 --from RN-CANCEL. VERIFIED 2026-12-13 on RN260000000005120 (runs dp-add-to-cart_20261213-205852 with SubmitAction=Save > 60700, dp-rn-cancel_20261213-210454 > 60704).",
+      "steps": [
+        "KAT-028",
+        "RN-CANCEL"
+      ],
+      "submodule": "add-to-cart"
+    },
+    {
+      "id": "dp-pi-cancel",
+      "title": "Item Inquiry (Compare) saved as draft (60750) → cancelled by its creator (60754)",
+      "verification": "execution",
+      "notes": "UI backlog SC/PI 60750/60754. Run with --var KAT-029.SubmitAction=Save --var KAT-029.CheckpointStatus=60750, or --input PI=PI26… at 60750 --from PI-CANCEL. VERIFIED 2026-12-13 on PI260000000000884: 60750 > 60754.",
+      "steps": [
+        "KAT-029",
+        "PI-CANCEL"
+      ],
+      "submodule": "compare"
     }
   ]
 }

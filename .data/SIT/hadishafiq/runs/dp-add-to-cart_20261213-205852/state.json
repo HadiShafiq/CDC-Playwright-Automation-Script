@@ -1,0 +1,62 @@
+{
+  "flowRunId": "dp-add-to-cart_20261213-205852",
+  "flowId": "dp-add-to-cart",
+  "module": "dp",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T20:58:52+08:00",
+  "updatedAt": "2026-12-13T21:00:38+08:00",
+  "from": null,
+  "to": "KAT-028",
+  "docs": {
+    "RN": "RN260000000005120"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "KAT-028": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_205853",
+          "startedAt": "2026-12-13T20:58:59+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-add-to-cart\\01_KAT-028\\2026-12-13_205853",
+          "endedAt": "2026-12-13T21:00:38+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005120 is saved. Please proceed to task list."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005120"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "RN_SUBMITTED",
+      "db": {
+        "kind": "RN",
+        "docNo": "RN260000000005120",
+        "expected": 60700,
+        "statusId": 60700,
+        "en": "Pending Submission",
+        "bm": "Menunggu Penyerahan",
+        "at": "2026-12-13 21:00:29",
+        "ok": true,
+        "checkedAt": "2026-12-13T21:00:38+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-028": {
+      "SubmitAction": "Save",
+      "CheckpointStatus": "60700"
+    }
+  },
+  "status": "completed"
+}

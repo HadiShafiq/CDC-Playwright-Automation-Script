@@ -1,0 +1,66 @@
+{
+  "flowRunId": "dp-pi-cancel_20261213-213501",
+  "flowId": "dp-pi-cancel",
+  "module": "dp",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T21:35:01+08:00",
+  "updatedAt": "2026-12-13T21:35:26+08:00",
+  "from": "PI-CANCEL",
+  "to": null,
+  "docs": {
+    "PI": "PI260000000000884"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "PI-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_213502",
+          "startedAt": "2026-12-13T21:35:10+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-pi-cancel\\02_PI-CANCEL\\2026-12-13_213502",
+          "dbBefore": {
+            "kind": "PI",
+            "docNo": "PI260000000000884",
+            "statusId": 60750
+          },
+          "endedAt": "2026-12-13T21:35:26+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Agency are fully responsibility in procurement for items which is only subject to PK7 / WP Item (exceptional from government procurement procedures)."
+            },
+            {
+              "severity": "info",
+              "text": "Item Inquiry PI260000000000884 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "PI": "PI260000000000884"
+      },
+      "login": "account of KAT-029",
+      "checkpoint": "PI_CANCELLED",
+      "db": {
+        "kind": "PI",
+        "docNo": "PI260000000000884",
+        "expected": 60754,
+        "statusId": 60754,
+        "en": "Cancelled",
+        "bm": "Dibatalkan",
+        "at": "2026-12-13 21:35:18",
+        "ok": true,
+        "checkedAt": "2026-12-13T21:35:26+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

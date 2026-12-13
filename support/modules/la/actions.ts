@@ -11,7 +11,7 @@ import { openTab, pfIdle, pressAndConfirm } from '../qt/pf';
  * Button labels are not known from SIT yet: the first visible candidate is pressed; none → the step fails BEFORE any
  * click and lists the buttons of the form (safe probe). QA_LA_PROBE=1 opens the task, lists, and presses nothing.
  */
-async function taskAction(ctx: ModuleCtx, la: string, candidates: string[], ok: RegExp, remark: string): Promise<{ messages: string[] }> {
+export async function taskAction(ctx: ModuleCtx, la: string, candidates: string[], ok: RegExp, remark: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   await openTask(page, ctx.baseURL, la, log);
   const visible = (await page.locator('button:visible').allInnerTexts()).map((t) => t.trim()).filter(Boolean);

@@ -12,6 +12,7 @@ import { run } from '../../../support/katalon/steps/KAT-021';
  * Katalon step repaired: ENHANCEMENT: before Submit, open Verification And Approval and pick the first approver when the LOA asks for one ("Approver is required", ERR-760315); the Katalon script never fills it.
  * Katalon step repaired: Simple Quote: Criteria and Supplier List was filled only for procurement type 1, so with type 2 (Direct LOA, the test case default) SIT rejected the submit (ERR-760109: at least one supplier); fill it for type 2 too.
  * Katalon step repaired: Simple Quote Supplier List: the loop adds the first search result twice; a supplier already added no longer appears in the search, so with one exact company name the second round found "No records found" and failed; the second round now closes the search and stops when nobody else is found.
+ * Katalon step repaired: Last action from the run: --var KAT-021.SubmitAction=Submit (default) | Save (60850 Pending Submission, UI backlog 60854) | Probe (read-only).
  */
 test.describe('KAT-021 1. DLOA Requestioner Add Simple Quotes - Services', () => {
   test(

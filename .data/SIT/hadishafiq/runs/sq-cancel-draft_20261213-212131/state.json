@@ -1,0 +1,62 @@
+{
+  "flowRunId": "sq-cancel-draft_20261213-212131",
+  "flowId": "sq-cancel-draft",
+  "module": "sq",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T21:21:31+08:00",
+  "updatedAt": "2026-12-13T21:22:01+08:00",
+  "from": "SQ-CANCEL",
+  "to": null,
+  "docs": {
+    "SQ": "SQ260000000002415"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "SQ-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_212132",
+          "startedAt": "2026-12-13T21:21:40+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\sq-cancel-draft\\02_SQ-CANCEL\\2026-12-13_212132",
+          "dbBefore": {
+            "kind": "SQ",
+            "docNo": "SQ260000000002415",
+            "statusId": 60850
+          },
+          "endedAt": "2026-12-13T21:22:01+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Simple Quote SQ260000000002415 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "SQ": "SQ260000000002415"
+      },
+      "login": "account of KAT-021",
+      "checkpoint": "SQ_CANCELLED",
+      "db": {
+        "kind": "SQ",
+        "docNo": "SQ260000000002415",
+        "expected": 60854,
+        "statusId": 60854,
+        "en": "Cancelled",
+        "bm": "Dibatalkan",
+        "at": "2026-12-13 21:21:50",
+        "ok": true,
+        "checkedAt": "2026-12-13T21:22:01+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

@@ -13,6 +13,7 @@ import { run } from '../../../../support/katalon/steps/KAT-029';
  * Katalon defect kept as is: "SupplierName2" is used where the Katalon script does not define it (fails there, as in Katalon).
  * Katalon defect kept as is: "SupplierName3" is used where the Katalon script does not define it (fails there, as in Katalon).
  * Katalon defect kept as is: "DaytoResponse" is used where the Katalon script does not define it (fails there, as in Katalon).
+ * Katalon step repaired: Last action from the run: --var KAT-029.SubmitAction=Submit (default) | Save (60750 Pending Submission, UI backlog 60750/60754) | Probe (read-only).
  */
 test.describe('KAT-029 1. Add To Compare', () => {
   test(

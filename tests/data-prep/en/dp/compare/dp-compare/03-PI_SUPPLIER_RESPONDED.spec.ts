@@ -3,7 +3,7 @@
 // DATA PREP: DP Compare (Item Inquiry) to Purchase Order acknowledgement
 // Module:    dp / compare · flow dp-compare
 // Stops at:  PI_SUPPLIER_RESPONDED — Supplier reply to Item Inquiry submitted (after KAT-030, Supplier)
-// DB status: not mapped yet (the run records what it sees)
+// DB status: PI 60752 Pending Request Note Creation
 // Path:      KAT-029 → KAT-044 → KAT-030
 //
 // Run:  npx cross-env TEST_ENV=SIT playwright test "tests/data-prep/en/dp/compare/dp-compare/03-PI_SUPPLIER_RESPONDED.spec.ts" --project=flows --headed

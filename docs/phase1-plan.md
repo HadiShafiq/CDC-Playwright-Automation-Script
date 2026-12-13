@@ -106,6 +106,18 @@ Architecture decisions (Claude, within the approved plan):
   (the mask dropped the "0"); `docprep.ts setProposalValidity` now checks and retypes. Quotation prices are encrypted
   (SC_QT_ENCRYPT_DATA), so the BUMT part is proven by our QTs and the experiment only.
 
+### 2026-12-13 (evening) — UI backlog: SC/RN, SC/SQ 60854, SC/PI (docs/ui-backlog.md)
+- **Request Note** (Add to Cart, KAT-028; approver task "Review Direct Purchase": Save | Approve | Revise | Reject, remark
+  mandatory for Revise/Reject): `dp-rn-revise` 60701 → **60702** → requisitioner Submit → **60707** → KAT-032 → 60703
+  (RN260000000005118); `dp-rn-reject` → **60705** (RN…5119); `dp-rn-cancel`: KAT-028 `SubmitAction=Save` → **60700**,
+  creator Cancel → **60704** (RN…5120).
+- **Simple Quote** draft: KAT-021 `SubmitAction=Save` → 60850, creator Cancel on "Submit Simple Quote" → **60854**
+  (SQ260000000002415, flow `sq-cancel-draft`). A closed SQ is also cancelled from Prepare Request Note (not automated).
+- **Item Inquiry**: KAT-029 `SubmitAction=Save` → **60750**, creator Cancel → **60754** (PI260000000000884, `dp-pi-cancel`);
+  **60752** was reached by KAT-030 on PI…804 (2026-11-23) but that run did not read it; KAT-030 now carries checkpoint.db 60752 → stays TODO until the next dp-compare run.
+- Converter: `saveInsteadOfSubmit()` hook on KAT-021/028/029 (default Submit keeps the original Katalon click).
+- Still TODO in SC: PD 60803, BPK/CMT/EC/FEC/LI/OC/PCB/QT/SF/TEC (QT-chain revisions, need a full QT run each).
+
 ### 2026-12-13 — UI backlog: LOA 62520-62523 (docs/ui-backlog.md)
 - **Which LOA can reach them:** every LOA that ever reached 62520-62523 on SIT is a **PR LOA** (`SC_LOI_LOA.DOC_TYPE='PR'`
   → `SC_PURCHASE_REQUEST` → `SC_REQUEST_NOTE`: SQ → RN → LOA, flow `dloa-from-dp-rn`). Never a QT LOA or a Manual (NG) LOA.

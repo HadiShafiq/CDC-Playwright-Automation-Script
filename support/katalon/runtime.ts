@@ -782,16 +782,27 @@ export async function loaSubmitAction() {
     await page.locator('button', { hasText: /^\s*Save\s*$/ }).first().click();
     await settle();
     if (await dialogYes.first().isVisible().catch(() => false)) { await dialogYes.first().click(); await settle(); }
-    const msg = page.locator('.ui-messages-info-detail, .ui-growl-message', { hasText: /LA\d+/ }).first();
+    // LOA (KAT-025), Request Note (KAT-028, 60700) or Simple Quote (KAT-021, 60850) or Item Inquiry (KAT-029, 60750) saved as a draft (UI backlog)
+    const msg = page.locator('.ui-messages-info-detail, .ui-growl-message', { hasText: /(LA|RN|SQ|PI)\d+/ }).first();
     await msg.waitFor({ state: 'visible', timeout: 60_000 });
     const text = (await msg.innerText()).replace(/\s+/g, ' ').trim();
-    const no = text.match(/LA\d+/)?.[0];
-    if (!no) throw new Error(`Save: no LOA number in "${text}"`);
-    cur().log(observe(`✅ Captured LOA No: ${no} (saved, not submitted: ${text})`));
+    const no = text.match(/(LA|RN|SQ|PI)\d+/)?.[0];
+    if (!no) throw new Error(`Save: no LOA / RN / SQ / PI number in "${text}"`);
+    cur().log(observe(`✅ Captured ${no.startsWith('LA') ? 'LOA' : no.slice(0, 2)} No: ${no} (saved, not submitted: ${text})`));
     return true;
   }
   await page.locator("xpath=//button[.//span[normalize-space()='Submit']]").first().click();
   return false;
+}
+
+/**
+ * Like loaSubmitAction, but leaves the default (Submit) to the original Katalon click: returns false without clicking
+ * when SubmitAction is Submit; Save / Probe are handled by loaSubmitAction (UI backlog 2026-12-13: KAT-028 Request Note
+ * draft 60700, KAT-021 Simple Quote draft 60850).
+ */
+export async function saveInsteadOfSubmit(): Promise<boolean> {
+  if (String(flowVar('SubmitAction', 'Submit')) === 'Submit') return false;
+  return loaSubmitAction();
 }
 
 export const KeywordUtil = {

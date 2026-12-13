@@ -5267,5 +5267,120 @@
     "reuse": "available",
     "cr": null,
     "notes": []
+  },
+  {
+    "ref": "RN260000000005118",
+    "docType": "RN",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "dp",
+    "checkpoint": "RN_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dp-add-to-cart_20261213-204555",
+      "stepId": "KAT-028"
+    },
+    "lastStep": {
+      "flowRunId": "dp-rn-revise_20261213-205313",
+      "stepId": "KAT-032"
+    },
+    "createdAt": "2026-12-13T20:48:02+08:00",
+    "lastVerifiedAt": "2026-12-13T20:54:58+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "RN260000000005119",
+    "docType": "RN",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "dp",
+    "checkpoint": "RN_REJECTED",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "dp-rn-reject_20261213-205508",
+      "stepId": "KAT-028"
+    },
+    "lastStep": {
+      "flowRunId": "dp-rn-reject_20261213-205508",
+      "stepId": "RN-REJECT"
+    },
+    "createdAt": "2026-12-13T20:56:48+08:00",
+    "lastVerifiedAt": "2026-12-13T20:57:09+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "RN260000000005120",
+    "docType": "RN",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "dp",
+    "checkpoint": "RN_CANCELLED",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "dp-add-to-cart_20261213-205852",
+      "stepId": "KAT-028"
+    },
+    "lastStep": {
+      "flowRunId": "dp-rn-cancel_20261213-210454",
+      "stepId": "RN-CANCEL"
+    },
+    "createdAt": "2026-12-13T21:00:38+08:00",
+    "lastVerifiedAt": "2026-12-13T21:05:21+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "SQ260000000002415",
+    "docType": "SQ",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "sq",
+    "checkpoint": "SQ_CANCELLED",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "dloa-from-dp-rn_20261213-211432",
+      "stepId": "KAT-021"
+    },
+    "lastStep": {
+      "flowRunId": "sq-cancel-draft_20261213-212131",
+      "stepId": "SQ-CANCEL"
+    },
+    "createdAt": "2026-12-13T21:17:24+08:00",
+    "lastVerifiedAt": "2026-12-13T21:22:01+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "PI260000000000884",
+    "docType": "PI",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "dp",
+    "checkpoint": "PI_CANCELLED",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "dp-compare_20261213-212922",
+      "stepId": "KAT-029"
+    },
+    "lastStep": {
+      "flowRunId": "dp-pi-cancel_20261213-213501",
+      "stepId": "PI-CANCEL"
+    },
+    "createdAt": "2026-12-13T21:30:39+08:00",
+    "lastVerifiedAt": "2026-12-13T21:35:26+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
   }
 ]

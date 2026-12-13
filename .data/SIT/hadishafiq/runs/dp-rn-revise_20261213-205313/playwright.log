@@ -1,0 +1,42 @@
+
+Running 4 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-rn-revise [EN] Request Note (Add to Cart) → Revise (60702) → resubmit (60707) → approve (60703) › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-dp-rn-revise @module-dp @lang-en @FLOW @dp-rn-revise/01_KAT-028 @KAT-028
+[20:53:21] dp-rn-revise/02_RN-REVISE: BPM task "Review Direct Purchase" of RN260000000005118 is open (assigned to 690127065209)
+[20:53:23] dp-rn-revise/02_RN-REVISE: RN-REVISE Approver sends the Request Note back for revision (Revise) — role Approver, login: officer 690127065209: BPM task "Review Direct Purchase" of RN260000000005118 is ASSIGNED to 690127065209 (SIT WFTASK)
+[20:53:23] dp-rn-revise/02_RN-REVISE: RN-REVISE: login 690127065209 (BPM assignee)
+[20:53:28] dp-rn-revise/02_RN-REVISE: RN-REVISE: Logged in as 690127065209
+[20:53:32] dp-rn-revise/02_RN-REVISE: RN-REVISE: RN260000000005118 task form: buttons [Save | Approve | Revise | Reject | Apply to All] tabs []
+[20:53:33] dp-rn-revise/02_RN-REVISE: RN-REVISE: RN260000000005118: remark filled in 1 box(es)
+[20:53:45] dp-rn-revise/02_RN-REVISE: Closed the TERKINI announcement
+[20:53:46] dp-rn-revise/02_RN-REVISE: DB status RN RN260000000005118: 60702 Pending Revision / Menunggu Kaji Semula (expected 60702, OK)
+[20:53:47] dp-rn-revise/02_RN-REVISE: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-rn-revise [EN] Request Note (Add to Cart) → Revise (60702) → resubmit (60707) → approve (60703) › 02 RN-REVISE Approver sends the Request Note back for revision (Revise) @flow-dp-rn-revise @module-dp @lang-en @FLOW @dp-rn-revise/02_RN-REVISE @RN-REVISE (27.3s)
+[20:53:49] dp-rn-revise/03_RN-RESUBMIT: RN-RESUBMIT Requisitioner submits the revised Request Note — role Requisitioner, login: account of KAT-028
+[20:53:49] dp-rn-revise/03_RN-RESUBMIT: RN-RESUBMIT: login 710527085562 (account of KAT-028)
+[20:53:55] dp-rn-revise/03_RN-RESUBMIT: RN-RESUBMIT: Logged in as 710527085562
+[20:54:01] dp-rn-revise/03_RN-RESUBMIT: RN-RESUBMIT: RN260000000005118 task form: buttons [<< Item Search | Save | Submit | Cancel | Apply to All | Delete] tabs []
+[20:54:02] dp-rn-revise/03_RN-RESUBMIT: RN-RESUBMIT: RN260000000005118: remark filled in 1 box(es)
+[20:54:10] dp-rn-revise/03_RN-RESUBMIT: Closed the TERKINI announcement
+[20:54:11] dp-rn-revise/03_RN-RESUBMIT: DB status RN RN260000000005118: 60707 Pending Revision Approval / Menunggu Kelulusan Kaji Semula (expected 60707, OK)
+[20:54:12] dp-rn-revise/03_RN-RESUBMIT: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-rn-revise [EN] Request Note (Add to Cart) → Revise (60702) → resubmit (60707) → approve (60703) › 03 RN-RESUBMIT Requisitioner submits the revised Request Note @flow-dp-rn-revise @module-dp @lang-en @FLOW @dp-rn-revise/03_RN-RESUBMIT @RN-RESUBMIT (24.8s)
+[20:54:13] dp-rn-revise/04_KAT-032: KAT-032 Approve Request Note (Compare / Add to Cart) — role Approver, login: officer 690127065209: BPM task "Review Direct Purchase" of RN260000000005118 is ASSIGNED to 690127065209 (SIT WFTASK)
+[20:54:13] dp-rn-revise/04_KAT-032: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our services RN260000000004722 (KAT-028 2026-11-16, AINHALIM ENTERPRISE services item 701216070000000000, for the debit note chain); Review Direct Purchase ASSIGNED to officer 690127065209. Earlier today it approved RN260000000004719
+[20:54:13] dp-rn-revise/04_KAT-032: Using officer 690127065209 with the shared officer password (support/katalon/data-overrides.json)
+[20:54:13] dp-rn-revise/04_KAT-032: Flow inputs: Document_Number=RN260000000005118
+[20:54:13] dp-rn-revise/04_KAT-032: Flow login: officer 690127065209 (shared officer password)
+[20:54:20] dp-rn-revise/04_KAT-032: Closed the TERKINI announcement
+[20:54:24] dp-rn-revise/04_KAT-032: Closed the TERKINI announcement
+[20:54:42] dp-rn-revise/04_KAT-032: RN260000000005118 is already in My Task (no claim needed)
+[20:54:52] dp-rn-revise/04_KAT-032: Message: Request Note RN260000000005118 is approved.
+[20:54:52] dp-rn-revise/04_KAT-032: ✅ Captured RN No: RN260000000005118
+[20:54:52] dp-rn-revise/04_KAT-032: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[20:54:52] dp-rn-revise/04_KAT-032: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[20:54:56] dp-rn-revise/04_KAT-032: Closed the TERKINI announcement
+[20:54:58] dp-rn-revise/04_KAT-032: closeBrowser (the fixture closes the browser at the end of the test)
+[20:54:58] dp-rn-revise/04_KAT-032: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-rn-revise [EN] Request Note (Add to Cart) → Revise (60702) → resubmit (60707) → approve (60703) › 04 KAT-032 Approve Request Note (Compare / Add to Cart) @flow-dp-rn-revise @module-dp @lang-en @FLOW @dp-rn-revise/04_KAT-032 @KAT-032 (46.6s)
+
+  1 skipped
+  3 passed (1.8m)

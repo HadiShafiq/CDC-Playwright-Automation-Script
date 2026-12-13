@@ -1,0 +1,124 @@
+{
+  "flowRunId": "dp-rn-revise_20261213-205313",
+  "flowId": "dp-rn-revise",
+  "module": "dp",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T20:53:13+08:00",
+  "updatedAt": "2026-12-13T20:54:58+08:00",
+  "from": "RN-REVISE",
+  "to": null,
+  "docs": {
+    "RN": "RN260000000005118"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "RN-REVISE": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_205313",
+          "startedAt": "2026-12-13T20:53:22+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-rn-revise\\02_RN-REVISE\\2026-12-13_205313",
+          "dbBefore": {
+            "kind": "RN",
+            "docNo": "RN260000000005118",
+            "statusId": 60701
+          },
+          "endedAt": "2026-12-13T20:53:46+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005118 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005118"
+      },
+      "login": "officer 690127065209: BPM task \"Review Direct Purchase\" of RN260000000005118 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "RN_REVISION_REQUESTED",
+      "db": {
+        "kind": "RN",
+        "docNo": "RN260000000005118",
+        "expected": 60702,
+        "statusId": 60702,
+        "en": "Pending Revision",
+        "bm": "Menunggu Kaji Semula",
+        "at": "2026-12-13 20:53:35",
+        "ok": true,
+        "checkedAt": "2026-12-13T20:53:46+08:00"
+      }
+    },
+    "RN-RESUBMIT": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_205313",
+          "startedAt": "2026-12-13T20:53:49+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-rn-revise\\03_RN-RESUBMIT\\2026-12-13_205313",
+          "dbBefore": {
+            "kind": "RN",
+            "docNo": "RN260000000005118",
+            "statusId": 60702
+          },
+          "endedAt": "2026-12-13T20:54:11+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005118 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005118"
+      },
+      "login": "account of KAT-028",
+      "checkpoint": "RN_REVISION_SUBMITTED",
+      "db": {
+        "kind": "RN",
+        "docNo": "RN260000000005118",
+        "expected": 60707,
+        "statusId": 60707,
+        "en": "Pending Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula",
+        "at": "2026-12-13 20:54:04",
+        "ok": true,
+        "checkedAt": "2026-12-13T20:54:11+08:00"
+      }
+    },
+    "KAT-032": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_205313",
+          "startedAt": "2026-12-13T20:54:13+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-rn-revise\\04_KAT-032\\2026-12-13_205313",
+          "endedAt": "2026-12-13T20:54:58+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005118 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005118"
+      },
+      "login": "officer 690127065209: BPM task \"Review Direct Purchase\" of RN260000000005118 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "RN_APPROVED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

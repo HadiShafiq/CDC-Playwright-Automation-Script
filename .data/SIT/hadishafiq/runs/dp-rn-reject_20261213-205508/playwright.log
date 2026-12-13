@@ -1,0 +1,28 @@
+
+Running 2 tests using 1 worker
+
+[20:55:12] dp-rn-reject/01_KAT-028: KAT-028 Add to Cart (Services) and submit Request Note — role Requisitioner, login: Katalon default account of the step
+[20:55:12] dp-rn-reject/01_KAT-028: Flow inputs: (none)
+[20:55:18] dp-rn-reject/01_KAT-028: Closed the TERKINI announcement
+[20:55:25] dp-rn-reject/01_KAT-028: Closed the TERKINI announcement
+[20:56:47] dp-rn-reject/01_KAT-028: Message: Request Note RN260000000005119 is successfully submitted.
+[20:56:47] dp-rn-reject/01_KAT-028: ✅ Captured RN No: RN260000000005119
+[20:56:47] dp-rn-reject/01_KAT-028: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[20:56:47] dp-rn-reject/01_KAT-028: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[20:56:48] dp-rn-reject/01_KAT-028: Closed the TERKINI announcement
+[20:56:48] dp-rn-reject/01_KAT-028: closeBrowser (the fixture closes the browser at the end of the test)
+[20:56:49] dp-rn-reject/01_KAT-028: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-rn-reject [EN] Request Note (Add to Cart) → approver rejects (60705) › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-dp-rn-reject @module-dp @lang-en @FLOW @dp-rn-reject/01_KAT-028 @KAT-028 (1.6m)
+[20:56:51] dp-rn-reject/02_RN-REJECT: BPM task "Review Direct Purchase" of RN260000000005119 is open (assigned to 690127065209)
+[20:56:53] dp-rn-reject/02_RN-REJECT: RN-REJECT Approver rejects the Request Note (Reject) — role Approver, login: officer 690127065209: BPM task "Review Direct Purchase" of RN260000000005119 is ASSIGNED to 690127065209 (SIT WFTASK)
+[20:56:53] dp-rn-reject/02_RN-REJECT: RN-REJECT: login 690127065209 (BPM assignee)
+[20:56:55] dp-rn-reject/02_RN-REJECT: RN-REJECT: Logged in as 690127065209
+[20:57:00] dp-rn-reject/02_RN-REJECT: RN-REJECT: RN260000000005119 task form: buttons [Save | Approve | Revise | Reject | Apply to All] tabs []
+[20:57:00] dp-rn-reject/02_RN-REJECT: RN-REJECT: RN260000000005119: remark filled in 1 box(es)
+[20:57:02] dp-rn-reject/02_RN-REJECT: RN-REJECT: dialog: "REJECT Are you sure to reject this document? Yes No" -> Yes
+[20:57:08] dp-rn-reject/02_RN-REJECT: Closed the TERKINI announcement
+[20:57:09] dp-rn-reject/02_RN-REJECT: DB status RN RN260000000005119: 60705 Rejected / Ditolak (expected 60705, OK)
+[20:57:10] dp-rn-reject/02_RN-REJECT: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-rn-reject [EN] Request Note (Add to Cart) → approver rejects (60705) › 02 RN-REJECT Approver rejects the Request Note (Reject) @flow-dp-rn-reject @module-dp @lang-en @FLOW @dp-rn-reject/02_RN-REJECT @RN-REJECT (20.6s)
+
+  2 passed (2.0m)

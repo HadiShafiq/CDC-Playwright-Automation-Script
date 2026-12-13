@@ -1,0 +1,17 @@
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\sq.flow.spec.ts:12:11 › sq-cancel-draft [EN] Simple Quote saved as draft (60850) → cancelled by its creator (60854) › 01 KAT-021 Create Simple Quote - Services @flow-sq-cancel-draft @module-sq @lang-en @FLOW @sq-cancel-draft/01_KAT-021 @KAT-021
+[21:21:40] sq-cancel-draft/02_SQ-CANCEL: SQ-CANCEL Creator cancels the saved Simple Quote draft (Cancel) — role Requisitioner, login: account of KAT-021
+[21:21:40] sq-cancel-draft/02_SQ-CANCEL: SQ-CANCEL: login 710527085562 (account of KAT-021)
+[21:21:45] sq-cancel-draft/02_SQ-CANCEL: SQ-CANCEL: Logged in as 710527085562
+[21:21:49] sq-cancel-draft/02_SQ-CANCEL: SQ-CANCEL: SQ260000000002415 task form: buttons [<< Item Search | Save | Submit | Cancel | ui-button | ui-button | ui-button] tabs [General Information | Zone | Item List | Criteria and Supplier List]
+[21:21:50] sq-cancel-draft/02_SQ-CANCEL: SQ-CANCEL: SQ260000000002415: remark filled in 1 box(es)
+[21:21:50] sq-cancel-draft/02_SQ-CANCEL: SQ-CANCEL: dialog: "CANCEL Are you sure to cancel this document? Yes No" -> Yes
+[21:22:01] sq-cancel-draft/02_SQ-CANCEL: Closed the TERKINI announcement
+[21:22:01] sq-cancel-draft/02_SQ-CANCEL: DB status SQ SQ260000000002415: 60854 Cancelled / Dibatalkan (expected 60854, OK)
+[21:22:02] sq-cancel-draft/02_SQ-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\sq.flow.spec.ts:12:11 › sq-cancel-draft [EN] Simple Quote saved as draft (60850) → cancelled by its creator (60854) › 02 SQ-CANCEL Creator cancels the saved Simple Quote draft (Cancel) @flow-sq-cancel-draft @module-sq @lang-en @FLOW @sq-cancel-draft/02_SQ-CANCEL @SQ-CANCEL (24.5s)
+
+  1 skipped
+  1 passed (30.6s)

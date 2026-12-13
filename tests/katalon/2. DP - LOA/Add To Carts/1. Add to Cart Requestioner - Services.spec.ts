@@ -10,6 +10,7 @@ import { run } from '../../../../support/katalon/steps/KAT-028';
  *
  * DATA-CHANGING on SIT/UAT unless the script only reads.
  * Katalon step repaired: ENHANCEMENT: before Submit, open Verification And Approval and pick the first approver when the LOA asks for one ("Approver is required", ERR-760315); the Katalon script never fills it.
+ * Katalon step repaired: Last action from the run: --var KAT-028.SubmitAction=Submit (default) | Save (60700 Pending Submission, UI backlog 60700/60704) | Probe (read-only).
  */
 test.describe('KAT-028 1. Add to Cart Requestioner - Services', () => {
   test(

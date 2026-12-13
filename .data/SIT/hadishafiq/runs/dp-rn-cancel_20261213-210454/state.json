@@ -1,0 +1,62 @@
+{
+  "flowRunId": "dp-rn-cancel_20261213-210454",
+  "flowId": "dp-rn-cancel",
+  "module": "dp",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T21:04:54+08:00",
+  "updatedAt": "2026-12-13T21:05:21+08:00",
+  "from": "RN-CANCEL",
+  "to": null,
+  "docs": {
+    "RN": "RN260000000005120"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "RN-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_210455",
+          "startedAt": "2026-12-13T21:05:03+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-rn-cancel\\02_RN-CANCEL\\2026-12-13_210455",
+          "dbBefore": {
+            "kind": "RN",
+            "docNo": "RN260000000005120",
+            "statusId": 60700
+          },
+          "endedAt": "2026-12-13T21:05:21+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005120 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005120"
+      },
+      "login": "account of KAT-028",
+      "checkpoint": "RN_CANCELLED",
+      "db": {
+        "kind": "RN",
+        "docNo": "RN260000000005120",
+        "expected": 60704,
+        "statusId": 60704,
+        "en": "Cancelled",
+        "bm": "Dibatalkan",
+        "at": "2026-12-13 21:05:11",
+        "ok": true,
+        "checkedAt": "2026-12-13T21:05:21+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

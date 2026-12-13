@@ -4,7 +4,7 @@ Statuses SIT reaches on screens that are proven only by simulation. Goal (user 2
 with a registry flow, and record every condition (branch) met on the way. Edit `registry/ui-backlog.json` (state, flow,
 conditions, notes), then `node scripts/ui-backlog.mjs`. Recount first: `QA_TOOL=coverage` coverage tool.
 
-Source: 2026-12-13T10:05:27+08:00. **TODO** 207 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 4 (Reached through the UI (run))
+Source: 2026-12-13T21:46:04+08:00. **TODO** 199 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 12 (Reached through the UI (run))
 
 
 ## CM / CE
@@ -312,9 +312,9 @@ Source: 2026-12-13T10:05:27+08:00. **TODO** 207 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 60750 | Pending Submission | UI_NO_FLOW | TODO |  | PI260000000000804 |  |
-| 60752 | Pending Request Note Creation | UI_NO_FLOW | TODO |  | PI260000000000804 |  |
-| 60754 | Cancelled | UI_NO_FLOW | TODO |  | PI260000000000804 |  |
+| 60750 | Pending Submission | UI_NO_FLOW | DONE_UI | dp-pi-cancel (dp) | PI260000000000804 | Requisitioner (Add to Compare, KAT-029) presses Save instead of Submit: --var KAT-029.SubmitAction=Save --var KAT-029.CheckpointStatus=60750; task Start Purchase Inquiry stays with the creator (Cancel / Submit / Save); reached via UI 2026-12-13: PI260000000000884 (run dp-compare_20261213-212922) |
+| 60752 | Pending Request Note Creation | FLOW | TODO | dp-compare (dp) | PI260000000000804 | After the invited supplier replies (KAT-030) the Item Inquiry moves 60751 > 60752 by itself; already reached on our PI260000000000804 (run dp-compare_20261123-204543): 60751 20:46:52 > 60752 21:07:24 > 60753 (RN created); KAT-030 now carries checkpoint.db 60752 |
+| 60754 | Cancelled | UI_NO_FLOW | DONE_UI | dp-pi-cancel (dp) | PI260000000000804 | From the draft (60750): creator Cancel on task Start Purchase Inquiry; SIT also cancels from 60752 (14x), screen not probed; SIT DB 2026-12-13 (PI, last year): 60750 > 60754 1x, 60752 > 60754 14x; reached via UI 2026-12-13: PI260000000000884 Cancel > "Item Inquiry … is cancelled." (run dp-pi-cancel_20261213-213501) |
 
 ## SC / QT
 
@@ -342,11 +342,11 @@ Source: 2026-12-13T10:05:27+08:00. **TODO** 207 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 60700 | Pending Submission | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
-| 60702 | Pending Revision | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
-| 60704 | Cancelled | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
-| 60705 | Rejected | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
-| 60707 | Pending Revision Approval | UI_NO_FLOW | TODO |  | RN260000000004918 |  |
+| 60700 | Pending Submission | UI_NO_FLOW | DONE_UI | dp-rn-cancel (dp) | RN260000000004918 | Requisitioner (Add to Cart, KAT-028) presses Save instead of Submit: --var KAT-028.SubmitAction=Save --var KAT-028.CheckpointStatus=60700; Task "Create Direct Purchase" (no assignee) stays with the creator; screen: << Item Search / Save / Submit / Cancel; SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005120 (run dp-add-to-cart_20261213-205852) |
+| 60702 | Pending Revision | UI_NO_FLOW | DONE_UI | dp-rn-revise (dp) | RN260000000004918 | From 60701: approver task "Review Direct Purchase" (Save / Approve / Revise / Reject); remark mandatory for revision; SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005118 Revise > "is sent for revision." (run dp-rn-revise_20261213-205313) |
+| 60704 | Cancelled | UI_NO_FLOW | DONE_UI | dp-rn-cancel (dp) | RN260000000004918 | Only from the draft (60700): creator opens the Create Direct Purchase task and presses Cancel (no reason, no approval); SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005120 Cancel > "Request Note … is cancelled." (run dp-rn-cancel_20261213-210454) |
+| 60705 | Rejected | UI_NO_FLOW | DONE_UI | dp-rn-reject (dp) | RN260000000004918 | From 60701: approver Reject with remark (mandatory); final; SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005119 Reject > "is rejected." (run dp-rn-reject_20261213-205508) |
+| 60707 | Pending Revision Approval | UI_NO_FLOW | DONE_UI | dp-rn-revise (dp) | RN260000000004918 | From 60702: requisitioner (creator) Submit again; then approver Approve > 60703; SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005118 resubmitted > 60707 > KAT-032 approve 60703 (run dp-rn-revise_20261213-205313) |
 
 ## SC / SF
 
@@ -372,7 +372,7 @@ Source: 2026-12-13T10:05:27+08:00. **TODO** 207 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 60854 | Cancelled | UI_NO_FLOW | TODO |  | SQ260000000002371 |  |
+| 60854 | Cancelled | UI_NO_FLOW | DONE_UI | sq-cancel-draft (sq) | SQ260000000002371 | From the draft (60850): creator opens task "Submit Simple Quote" (<< Item Search / Save / Submit / Cancel) and presses Cancel; draft made with --var KAT-021.SubmitAction=Save --var KAT-021.CheckpointStatus=60850; A closed SQ (60852) is also cancelled by its creator from the Prepare Request Note task (SQ260000000002329, 135x 60852 > 60854); not automated; SIT DB 2026-12-13 (SQ, last year): 60850 > 60854 20x, 60852 > 60854 135x, always by the creator; reached via UI 2026-12-13: SQ260000000002415 (runs dloa-from-dp-rn_20261213-211432 Save > 60850, sq-cancel-draft_20261213-212131 > 60854) |
 
 ## SC / TEC
 

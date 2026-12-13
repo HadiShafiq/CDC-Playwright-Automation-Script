@@ -1,0 +1,27 @@
+
+Running 9 tests using 1 worker
+
+[21:29:29] dp-compare/01_KAT-029: KAT-029 Add to Compare: submit Item Inquiry to suppliers — role Requisitioner, login: Katalon default account of the step
+[21:29:29] dp-compare/01_KAT-029: Test data corrected (support/katalon/data-overrides.json): SupplierName1, ItemCode1, SupplierName2, ItemCode2, SupplierName3, ItemCode3, DaytoResponse: The script reads SupplierName1-3 and DaytoResponse, which the test case never defines (Katalon defect). 2026-11-13 new Compare chain: AINHALIM ENTERPRISE (the KAT-044/048/052 supplier account) is supplier 1 so its Item Inquiry is our own group task for KAT-044 and the PO goes to that account; pairs from Catalogue Search 2026-11-02
+[21:29:29] dp-compare/01_KAT-029: Flow inputs: SubmitAction=Save, CheckpointStatus=60750
+[21:29:35] dp-compare/01_KAT-029: Closed the TERKINI announcement
+[21:29:44] dp-compare/01_KAT-029: Closed the TERKINI announcement
+[21:29:59] dp-compare/01_KAT-029: PROCESS LOOP : 1
+[21:30:07] dp-compare/01_KAT-029: PROCESS LOOP : 2
+[21:30:14] dp-compare/01_KAT-029: PROCESS LOOP : 3
+[21:30:38] dp-compare/01_KAT-029: ✅ Captured PI No: PI260000000000884 (saved, not submitted: Item Inquiry PI260000000000884 is saved. Please proceed to task list.)
+[21:30:38] dp-compare/01_KAT-029: KAT-029: checkpoint status for this run is 60750 (--var KAT-029.CheckpointStatus), registry 60751
+[21:30:39] dp-compare/01_KAT-029: DB status PI PI260000000000884: 60750 Pending Submission / Menunggu Penyerahan (expected 60750, OK)
+[21:30:40] dp-compare/01_KAT-029: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-compare [EN] DP Compare (Item Inquiry) to Purchase Order acknowledgement › 01 KAT-029 Add to Compare: submit Item Inquiry to suppliers @flow-dp-compare @module-dp @lang-en @FLOW @dp-compare/01_KAT-029 @KAT-029 (1.2m)
+  -  2 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-compare [EN] DP Compare (Item Inquiry) to Purchase Order acknowledgement › 02 KAT-044 Claim Group Task application @flow-dp-compare @module-dp @lang-en @FLOW @dp-compare/02_KAT-044 @KAT-044
+  -  3 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-compare [EN] DP Compare (Item Inquiry) to Purchase Order acknowledgement › 03 KAT-030 Supplier responds to the Item Inquiry @flow-dp-compare @module-dp @lang-en @FLOW @dp-compare/03_KAT-030 @KAT-030
+  -  4 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-compare [EN] DP Compare (Item Inquiry) to Purchase Order acknowledgement › 04 KAT-031 Prepare Request Note from Compare @flow-dp-compare @module-dp @lang-en @FLOW @dp-compare/04_KAT-031 @KAT-031
+  -  5 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-compare [EN] DP Compare (Item Inquiry) to Purchase Order acknowledgement › 05 KAT-032 Approve Request Note (Compare / Add to Cart) @flow-dp-compare @module-dp @lang-en @FLOW @dp-compare/05_KAT-032 @KAT-032
+  -  6 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-compare [EN] DP Compare (Item Inquiry) to Purchase Order acknowledgement › 06 KAT-033 Submit Purchase Request from the approved Request Note @flow-dp-compare @module-dp @lang-en @FLOW @dp-compare/06_KAT-033 @KAT-033
+  -  7 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-compare [EN] DP Compare (Item Inquiry) to Purchase Order acknowledgement › 07 KAT-034 Approve Purchase Request (sent to iGFMAS) @flow-dp-compare @module-dp @lang-en @FLOW @dp-compare/07_KAT-034 @KAT-034
+  -  8 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-compare [EN] DP Compare (Item Inquiry) to Purchase Order acknowledgement › 08 GATE PO_LOOKUP Purchase Order number after iGFMAS verification @flow-dp-compare @module-dp @lang-en @FLOW @dp-compare/08_PO_LOOKUP @gate-PO_LOOKUP
+  -  9 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-compare [EN] DP Compare (Item Inquiry) to Purchase Order acknowledgement › 09 KAT-035 Supplier acknowledges the Purchase Order @flow-dp-compare @module-dp @lang-en @FLOW @dp-compare/09_KAT-035 @KAT-035
+
+  8 skipped
+  1 passed (1.3m)

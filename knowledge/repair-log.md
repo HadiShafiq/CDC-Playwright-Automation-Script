@@ -144,6 +144,13 @@ One entry per failure investigated. Never change an expected result just to make
 - **ENV (SIT)** first-time-login mail never sent: the portal (Liferay) creates the user and mails the temporary password (sender noreply@eperolehan.gov.my, not in PM_NOTIFY_*). Queue `NGEP_SIT.PM_PENDING_LIFERAY`: our row 61469 status 8, attempt 0; last row processed (status 1) 2026-12-09 12:50; 114 rows stuck at 8 since. `/NGeP-portlet/rest/pm/createliferay` answers "success" but processes nothing.
 - Statuses seen: 1 done, 8 waiting, 0 = tried and failed (attempt 1), 3, 9. Test with user permission: 61469 8→0 + createliferay → no effect → restored to 8 (audit 14:01/14:03). Needs the SIT team.
 
+## 2026-12-13 (evening) — UI backlog SC/RN, SQ, PI
+- Converter rule for KAT-021 did not apply: the Katalon test case is "1. DLOA Requestioner Add **Simple Quotes** - Services"
+  (the spec file name is shortened to "Add SQ"); `when` must use `meta.katalonPath`, not the spec name.
+- KAT-028/021/029 Save hook: first version replaced the Submit click by `loaSubmitAction()`, whose Submit branch uses its own
+  locator → changed to `saveInsteadOfSubmit()` + the original Katalon click, so default runs are unchanged.
+- `qa sql` against an unknown table name hangs up to 120 s (SQL*Plus); take table names from `sql/status/<DOC>.sql`.
+
 ## 2026-12-13 — UI backlog LOA 62520-62523
 - qt-loa-no-loi on QT260000000004688: QT-024 waited on 881204115188 (not the assignee) → run stopped before the document opened (status 60012 unchanged), orphan node killed; rerun with `--officer QT-024=420401010001`. **TaskStop does not kill the qa child processes**: check `active-run.json` pid.
 - LA-RETURN-SUPPLIER first attempt: "automation: module but has no function" (index.ts edit missed by a CRLF-blind script edit) → fixed, retried once.

@@ -18,6 +18,7 @@ import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { laCancel, laResubmit, laReturnToSupplier, laRevise, laSupplierReject, laSupplierResubmit, laCancelApprove, laCancelReject } from './la/actions';
 import { laMaintenanceCancel } from './la/cancel';
+import { piCancel, rnCancel, rnReject, rnResubmit, rnRevise, sqCancel } from './dp/rn';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { cancelCircular, cancelRequestNo, circularMaintenance, circularTask, createCircular, createPanelCircular } from './ct/circular';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
@@ -115,6 +116,13 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'LA-CANCEL-REQUEST': { run: async (ctx) => laMaintenanceCancel(ctx, need(ctx, 'LA')) },
   'LA-CANCEL-REJECT': { run: async (ctx) => laCancelReject(ctx, need(ctx, 'LA')) },
   'LA-CANCEL-APPROVE': { run: async (ctx) => laCancelApprove(ctx, need(ctx, 'LA')) },
+  // UI backlog SC/RN 2026-12-13: Request Note revision (60702 > 60707) and rejection (60705)
+  'RN-REVISE': { run: async (ctx) => rnRevise(ctx, need(ctx, 'RN')) },
+  'RN-RESUBMIT': { run: async (ctx) => rnResubmit(ctx, need(ctx, 'RN')) },
+  'RN-REJECT': { run: async (ctx) => rnReject(ctx, need(ctx, 'RN')) },
+  'RN-CANCEL': { run: async (ctx) => rnCancel(ctx, need(ctx, 'RN')) },
+  'SQ-CANCEL': { run: async (ctx) => sqCancel(ctx, need(ctx, 'SQ')) },
+  'PI-CANCEL': { run: async (ctx) => piCancel(ctx, need(ctx, 'PI')) },
   // FL Fulfilment Maintenance (fl-data steps.py, DEV-verified): supplier update/cancel, FL Approver approves
   'FL-101': { run: async (ctx) => maintain(ctx, 'DO', need(ctx, 'DO'), !!ctx.inputs.CO, 'Update') },
   'FL-102': { run: async (ctx) => approveMaintenance(ctx, 'DO', need(ctx, 'DO')) },

@@ -1,0 +1,17 @@
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-rn-cancel [EN] Request Note (Add to Cart) saved as draft (60700) → cancelled (60704) › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-dp-rn-cancel @module-dp @lang-en @FLOW @dp-rn-cancel/01_KAT-028 @KAT-028
+[21:05:04] dp-rn-cancel/02_RN-CANCEL: RN-CANCEL Requisitioner cancels the saved Request Note draft (Cancel) — role Requisitioner, login: account of KAT-028
+[21:05:04] dp-rn-cancel/02_RN-CANCEL: RN-CANCEL: login 710527085562 (account of KAT-028)
+[21:05:06] dp-rn-cancel/02_RN-CANCEL: RN-CANCEL: Logged in as 710527085562
+[21:05:10] dp-rn-cancel/02_RN-CANCEL: RN-CANCEL: RN260000000005120 task form: buttons [<< Item Search | Save | Submit | Cancel | Apply to All | Delete] tabs []
+[21:05:11] dp-rn-cancel/02_RN-CANCEL: RN-CANCEL: RN260000000005120: remark filled in 1 box(es)
+[21:05:11] dp-rn-cancel/02_RN-CANCEL: RN-CANCEL: dialog: "CANCEL Are you sure to cancel this document? Yes No" -> Yes
+[21:05:20] dp-rn-cancel/02_RN-CANCEL: Closed the TERKINI announcement
+[21:05:21] dp-rn-cancel/02_RN-CANCEL: DB status RN RN260000000005120: 60704 Cancelled / Dibatalkan (expected 60704, OK)
+[21:05:22] dp-rn-cancel/02_RN-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-rn-cancel [EN] Request Note (Add to Cart) saved as draft (60700) → cancelled (60704) › 02 RN-CANCEL Requisitioner cancels the saved Request Note draft (Cancel) @flow-dp-rn-cancel @module-dp @lang-en @FLOW @dp-rn-cancel/02_RN-CANCEL @RN-CANCEL (21.0s)
+
+  1 skipped
+  1 passed (27.1s)

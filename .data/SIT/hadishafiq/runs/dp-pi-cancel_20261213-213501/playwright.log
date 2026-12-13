@@ -1,0 +1,17 @@
+
+Running 2 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-pi-cancel [EN] Item Inquiry (Compare) saved as draft (60750) → cancelled by its creator (60754) › 01 KAT-029 Add to Compare: submit Item Inquiry to suppliers @flow-dp-pi-cancel @module-dp @lang-en @FLOW @dp-pi-cancel/01_KAT-029 @KAT-029
+[21:35:11] dp-pi-cancel/02_PI-CANCEL: PI-CANCEL Creator cancels the saved Item Inquiry draft (Cancel) — role Requisitioner, login: account of KAT-029
+[21:35:11] dp-pi-cancel/02_PI-CANCEL: PI-CANCEL: login 710527085562 (account of KAT-029)
+[21:35:14] dp-pi-cancel/02_PI-CANCEL: PI-CANCEL: Logged in as 710527085562
+[21:35:17] dp-pi-cancel/02_PI-CANCEL: PI-CANCEL: PI260000000000884 task form: buttons [Cancel | Submit | Save] tabs [Normal | Normal | Tier | Tier | Zonal | Zonal | Zonal Tier | Zonal Tier | Standard | Standard | Promotion | Promotion]
+[21:35:18] dp-pi-cancel/02_PI-CANCEL: PI-CANCEL: PI260000000000884: remark filled in 1 box(es)
+[21:35:18] dp-pi-cancel/02_PI-CANCEL: PI-CANCEL: dialog: "CANCEL Are you sure to cancel this document? Yes No" -> Yes
+[21:35:25] dp-pi-cancel/02_PI-CANCEL: Closed the TERKINI announcement
+[21:35:26] dp-pi-cancel/02_PI-CANCEL: DB status PI PI260000000000884: 60754 Cancelled / Dibatalkan (expected 60754, OK)
+[21:35:26] dp-pi-cancel/02_PI-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-pi-cancel [EN] Item Inquiry (Compare) saved as draft (60750) → cancelled by its creator (60754) › 02 PI-CANCEL Creator cancels the saved Item Inquiry draft (Cancel) @flow-dp-pi-cancel @module-dp @lang-en @FLOW @dp-pi-cancel/02_PI-CANCEL @PI-CANCEL (18.1s)
+
+  1 skipped
+  1 passed (24.4s)

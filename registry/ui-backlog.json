@@ -1,5 +1,5 @@
 {
- "generatedFrom": "status-proven.json 2026-12-13T10:05:27+08:00",
+ "generatedFrom": "status-proven.json 2026-12-13T21:46:04+08:00",
  "items": [
   {
    "module": "CM",
@@ -1718,23 +1718,28 @@
    "statusId": 60750,
    "en": "Pending Submission",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "PI260000000000804",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "dp-pi-cancel (dp)",
+   "conditions": [
+    "Requisitioner (Add to Compare, KAT-029) presses Save instead of Submit: --var KAT-029.SubmitAction=Save --var KAT-029.CheckpointStatus=60750; task Start Purchase Inquiry stays with the creator (Cancel | Submit | Save)"
+   ],
+   "notes": "reached via UI 2026-12-13: PI260000000000884 (run dp-compare_20261213-212922)",
+   "evidence": "PI260000000000884"
   },
   {
    "module": "SC",
    "docType": "PI",
    "statusId": 60752,
    "en": "Pending Request Note Creation",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW",
    "state": "TODO",
    "simulatedOn": "PI260000000000804",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "dp-compare (dp)",
+   "conditions": [
+    "After the invited supplier replies (KAT-030) the Item Inquiry moves 60751 > 60752 by itself"
+   ],
+   "notes": "already reached on our PI260000000000804 (run dp-compare_20261123-204543): 60751 20:46:52 > 60752 21:07:24 > 60753 (RN created); KAT-030 now carries checkpoint.db 60752"
   },
   {
    "module": "SC",
@@ -1742,11 +1747,15 @@
    "statusId": 60754,
    "en": "Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "PI260000000000804",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "dp-pi-cancel (dp)",
+   "conditions": [
+    "From the draft (60750): creator Cancel on task Start Purchase Inquiry",
+    "SIT also cancels from 60752 (14x), screen not probed"
+   ],
+   "notes": "SIT DB 2026-12-13 (PI, last year): 60750 > 60754 1x, 60752 > 60754 14x; reached via UI 2026-12-13: PI260000000000884 Cancel > \"Item Inquiry … is cancelled.\" (run dp-pi-cancel_20261213-213501)",
+   "evidence": "PI260000000000884"
   },
   {
    "module": "SC",
@@ -1958,11 +1967,15 @@
    "statusId": 60700,
    "en": "Pending Submission",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "RN260000000004918",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "dp-rn-cancel (dp)",
+   "conditions": [
+    "Requisitioner (Add to Cart, KAT-028) presses Save instead of Submit: --var KAT-028.SubmitAction=Save --var KAT-028.CheckpointStatus=60700",
+    "Task \"Create Direct Purchase\" (no assignee) stays with the creator; screen: << Item Search | Save | Submit | Cancel"
+   ],
+   "notes": "SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005120 (run dp-add-to-cart_20261213-205852)",
+   "evidence": "RN260000000005120"
   },
   {
    "module": "SC",
@@ -1970,11 +1983,14 @@
    "statusId": 60702,
    "en": "Pending Revision",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "RN260000000004918",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "dp-rn-revise (dp)",
+   "conditions": [
+    "From 60701: approver task \"Review Direct Purchase\" (Save | Approve | Revise | Reject); remark mandatory for revision"
+   ],
+   "notes": "SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005118 Revise > \"is sent for revision.\" (run dp-rn-revise_20261213-205313)",
+   "evidence": "RN260000000005118"
   },
   {
    "module": "SC",
@@ -1982,11 +1998,14 @@
    "statusId": 60704,
    "en": "Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "RN260000000004918",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "dp-rn-cancel (dp)",
+   "conditions": [
+    "Only from the draft (60700): creator opens the Create Direct Purchase task and presses Cancel (no reason, no approval)"
+   ],
+   "notes": "SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005120 Cancel > \"Request Note … is cancelled.\" (run dp-rn-cancel_20261213-210454)",
+   "evidence": "RN260000000005120"
   },
   {
    "module": "SC",
@@ -1994,11 +2013,14 @@
    "statusId": 60705,
    "en": "Rejected",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "RN260000000004918",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "dp-rn-reject (dp)",
+   "conditions": [
+    "From 60701: approver Reject with remark (mandatory); final"
+   ],
+   "notes": "SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005119 Reject > \"is rejected.\" (run dp-rn-reject_20261213-205508)",
+   "evidence": "RN260000000005119"
   },
   {
    "module": "SC",
@@ -2006,11 +2028,14 @@
    "statusId": 60707,
    "en": "Pending Revision Approval",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "RN260000000004918",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "dp-rn-revise (dp)",
+   "conditions": [
+    "From 60702: requisitioner (creator) Submit again; then approver Approve > 60703"
+   ],
+   "notes": "SIT DB 2026-12-13 (RN, last year): 60700 > 60701 (submit) 238x, 60700 > 60704 11x, 60701 > 60702 305x, 60702 > 60707 208x, 60707 > 60703 52x, 60707 > 60702 29x, 60701 > 60705 26x; reached via UI 2026-12-13: RN260000000005118 resubmitted > 60707 > KAT-032 approve 60703 (run dp-rn-revise_20261213-205313)",
+   "evidence": "RN260000000005118"
   },
   {
    "module": "SC",
@@ -2198,11 +2223,15 @@
    "statusId": 60854,
    "en": "Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "SQ260000000002371",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "sq-cancel-draft (sq)",
+   "conditions": [
+    "From the draft (60850): creator opens task \"Submit Simple Quote\" (<< Item Search | Save | Submit | Cancel) and presses Cancel; draft made with --var KAT-021.SubmitAction=Save --var KAT-021.CheckpointStatus=60850",
+    "A closed SQ (60852) is also cancelled by its creator from the Prepare Request Note task (SQ260000000002329, 135x 60852 > 60854); not automated"
+   ],
+   "notes": "SIT DB 2026-12-13 (SQ, last year): 60850 > 60854 20x, 60852 > 60854 135x, always by the creator; reached via UI 2026-12-13: SQ260000000002415 (runs dloa-from-dp-rn_20261213-211432 Save > 60850, sq-cancel-draft_20261213-212131 > 60854)",
+   "evidence": "SQ260000000002415"
   },
   {
    "module": "SC",

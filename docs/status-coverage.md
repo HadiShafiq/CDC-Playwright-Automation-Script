@@ -23,7 +23,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
-| SC | 308 | 33 | 2 | 156 | 53 | 64 |
+| SC | 308 | 40 | 2 | 149 | 53 | 64 |
 | SM | 74 | 7 | 10 | 11 | 11 | 35 |
 
 ## CD
@@ -627,9 +627,9 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | PD | 60815 | Cancelled | Dibatalkan | 59 (2026-01-07) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/PD/60815-Cancelled.spec.ts) |
 | PI | 60750 | Pending Submission | Menunggu Penyerahan | 235 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/PI/60750-Pending-Submission.spec.ts) |
 | PI | 60751 | Pending Supplier Response | Menunggu Maklumbalas Pembekal | 1256 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/PI/60751-Pending-Supplier-Response.spec.ts) |
-| PI | 60752 | Pending Request Note Creation | Menunggu Ciptaan Nota Minta | 505 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/PI/60752-Pending-Request-Note-Creation.spec.ts) |
+| PI | 60752 | Pending Request Note Creation | Menunggu Ciptaan Nota Minta | 505 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/PI/60752-Pending-Request-Note-Creation.spec.ts) |
 | PI | 60753 | Completed | Selesai | 134 (2026-11-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/PI/60753-Completed.spec.ts) |
-| PI | 60754 | Cancelled | Dibatalkan | 58 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/PI/60754-Cancelled.spec.ts) |
+| PI | 60754 | Cancelled | Dibatalkan | 58 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/sc/PI/60754-Cancelled.spec.ts) |
 | PI | 60755 | Expired | Tamat Tempoh | 537 (2026-10-19) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/PI/60755-Expired.spec.ts) |
 | PI | 60756 | Cancel Due To Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 0 | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/PI/60756-Cancel-Due-To-Ministry-Restructuring.spec.ts) |
 | PR | 61600 | Pending | Belum Selesai | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/sc/PR/61600-Pending.spec.ts) |
@@ -709,12 +709,12 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | QTA | 63402 | Completed | Selesai | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/sc/QTA/63402-Completed.spec.ts) |
 | RN | 60700 | Pending Submission | Menunggu Penyerahan | 1468 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/RN/60700-Pending-Submission.spec.ts) |
 | RN | 60701 | Pending Approval | Menunggu Kelulusan | 10395 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/RN/60701-Pending-Approval.spec.ts) |
-| RN | 60702 | Pending Revision | Menunggu Kaji Semula | 747 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/RN/60702-Pending-Revision.spec.ts) |
+| RN | 60702 | Pending Revision | Menunggu Kaji Semula | 747 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/RN/60702-Pending-Revision.spec.ts) |
 | RN | 60703 | Completed | Selesai | 8141 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/RN/60703-Completed.spec.ts) |
-| RN | 60704 | Cancelled | Dibatalkan | 2294 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/RN/60704-Cancelled.spec.ts) |
-| RN | 60705 | Rejected | Ditolak | 178 (2026-10-12) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/RN/60705-Rejected.spec.ts) |
+| RN | 60704 | Cancelled | Dibatalkan | 2294 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/sc/RN/60704-Cancelled.spec.ts) |
+| RN | 60705 | Rejected | Ditolak | 178 (2026-10-12) | FLOW | [flow](../tests/data-prep/en/by-status/sc/RN/60705-Rejected.spec.ts) |
 | RN | 60706 | Cancelled due to Purchase in Default validity period is expired (60 days). | Dibatalkan disebabkan sahlaku Pembelian Luar Aturan telah tamat (60 hari). | 96 (2026-03-02) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/RN/60706-Cancelled-due-to-Purchase-in-Default-validity-period-is-expi.spec.ts) |
-| RN | 60707 | Pending Revision Approval | Menunggu Kelulusan Kaji Semula | 512 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/RN/60707-Pending-Revision-Approval.spec.ts) |
+| RN | 60707 | Pending Revision Approval | Menunggu Kelulusan Kaji Semula | 512 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/sc/RN/60707-Pending-Revision-Approval.spec.ts) |
 | RN | 60708 | Pending Assign Item Code | Menunggu Penetapan Kod Item | 1815 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/RN/60708-Pending-Assign-Item-Code.spec.ts) |
 | RN | 60709 | Cancel Due To Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 6 (2018-09-29) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/RN/60709-Cancel-Due-To-Ministry-Restructuring.spec.ts) |
 | RN | 60710 | Cancelled due to Simple Quote validity period is expired (60 days). | Dibatalkan disebabkan tempoh sah laku Pelawaan Tawaran Harga telah tamat (60 hari). | 74 (2026-03-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/RN/60710-Cancelled-due-to-Simple-Quote-validity-period-is-expired-60-.spec.ts) |
@@ -763,7 +763,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | SQ | 60851 | Pending Supplier Response | Menunggu Maklumbalas Pembekal | 14636 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SQ/60851-Pending-Supplier-Response.spec.ts) |
 | SQ | 60852 | Pending Request Note Creation | Menunggu Ciptaan Nota Minta | 14464 (2026-11-23) | FLOW | [simulate](../tests/data-prep/en/by-status/sc/SQ/60852-Pending-Request-Note-Creation.spec.ts) |
 | SQ | 60853 | Completed | Selesai | 5917 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SQ/60853-Completed.spec.ts) |
-| SQ | 60854 | Cancelled | Dibatalkan | 3400 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SQ/60854-Cancelled.spec.ts) |
+| SQ | 60854 | Cancelled | Dibatalkan | 3400 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SQ/60854-Cancelled.spec.ts) |
 | SQ | 60855 | Cancelled due to Purchase in Default validity period is expired (60 days). | Dibatalkan disebabkan sahlaku Pembelian Luar Aturan telah tamat (60 hari). | 89 (2026-11-17) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/SQ/60855-Cancelled-due-to-Purchase-in-Default-validity-period-is-expi.spec.ts) |
 | SQ | 60856 | Response Submitted | Jawapan Telah Dihantar | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/sc/SQ/60856-Response-Submitted.spec.ts) |
 | SQ | 60857 | Pending Item Code Assignment | Menunggu Penugasan Kod Item | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/sc/SQ/60857-Pending-Item-Code-Assignment.spec.ts) |

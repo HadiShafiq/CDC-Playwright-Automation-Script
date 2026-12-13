@@ -1,0 +1,70 @@
+{
+  "flowRunId": "dp-compare_20261213-212922",
+  "flowId": "dp-compare",
+  "module": "dp",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T21:29:22+08:00",
+  "updatedAt": "2026-12-13T21:30:39+08:00",
+  "from": null,
+  "to": "KAT-029",
+  "docs": {
+    "PI": "PI260000000000884"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "KAT-029": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_212923",
+          "startedAt": "2026-12-13T21:29:29+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-compare\\01_KAT-029\\2026-12-13_212923",
+          "endedAt": "2026-12-13T21:30:39+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Day to Respond is mandatory."
+            },
+            {
+              "severity": "info",
+              "text": "Agency are fully responsibility in procurement for items which is only subject to PK7 / WP Item (exceptional from government procurement procedures)."
+            },
+            {
+              "severity": "info",
+              "text": "Item Inquiry PI260000000000884 is saved. Please proceed to task list."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "PI": "PI260000000000884"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "PI_SUBMITTED",
+      "db": {
+        "kind": "PI",
+        "docNo": "PI260000000000884",
+        "expected": 60750,
+        "statusId": 60750,
+        "en": "Pending Submission",
+        "bm": "Menunggu Penyerahan",
+        "at": "2026-12-13 21:30:38",
+        "ok": true,
+        "checkedAt": "2026-12-13T21:30:39+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-029": {
+      "SubmitAction": "Save",
+      "CheckpointStatus": "60750"
+    }
+  },
+  "status": "completed"
+}

@@ -29,9 +29,10 @@ database status it shows, and how to prepare a transaction there for **manual te
 | qt | revision | `qt-doc-revision` (8), `qt-bpk-revision` (8) |
 | qt | award | `qt-supplier-finalization` (1), `qt-loi` (4), `qt-loa` (3), `qt-loa-no-loi` (5), `qt-central-mof` (1) |
 | sq | simple-quote | `sq-services` (2), `sq-product` (2), `sq-product-services` (2) |
+| sq | main | `sq-cancel-draft` (2) |
 | dp | simple-quote-route | `dp-sq-pr` (7) |
-| dp | add-to-cart | `dp-add-to-cart` (4) |
-| dp | compare | `dp-compare` (8) |
+| dp | add-to-cart | `dp-add-to-cart` (4), `dp-rn-revise` (4), `dp-rn-reject` (2), `dp-rn-cancel` (2) |
+| dp | compare | `dp-compare` (8), `dp-pi-cancel` (2) |
 | dp | assign-code | `dp-assign-code` (2) |
 | direct-loa | one-off | `dloa-oneoff-product` (4), `dloa-oneoff-services` (4), `dloa-oneoff-product-services` (4) |
 | direct-loa | schedule | `dloa-schedule-product` (4), `dloa-schedule-services` (4), `dloa-schedule-product-services` (4) |
@@ -144,10 +145,11 @@ Requisitioner creates a Simple Quote (DP), the supplier replies, the quote close
 
 | Status | Meaning | After step (role) | DB status (EN / BM) | Verified | Reached by flows: sub-module / flow (gates on the way) |
 |---|---|---|---|---|---|
-| **SQ_SUBMITTED** | Simple Quote submitted | KAT-021 Create Simple Quote - Services (Requisitioner) | SQ **60851** Pending Supplier Response / Menunggu Maklumbalas Pembekal | execution | simple-quote / `sq-services` (1 items)<br>simple-quote-route / `dp-sq-pr` (1 items)<br>from-dp / `dloa-from-dp-rn` (1 items) |
+| **SQ_SUBMITTED** | Simple Quote submitted | KAT-021 Create Simple Quote - Services (Requisitioner) | SQ **60851** Pending Supplier Response / Menunggu Maklumbalas Pembekal | execution | simple-quote / `sq-services` (1 items)<br>main / `sq-cancel-draft` (1 items)<br>simple-quote-route / `dp-sq-pr` (1 items)<br>from-dp / `dloa-from-dp-rn` (1 items) |
 | **SQ_SUPPLIER_RESPONDED** | Supplier reply submitted | KAT-022 Supplier responds to the Simple Quote (prices every line) (Supplier) | SQ **60851** Pending Supplier Response / Menunggu Maklumbalas Pembekal | execution | simple-quote / `sq-services` (3 items; SQ_START_SQL)<br>simple-quote / `sq-product` (3 items; SQ_START_SQL)<br>simple-quote / `sq-product-services` (3 items; SQ_START_SQL)<br>simple-quote-route / `dp-sq-pr` (3 items; SQ_START_SQL)<br>from-dp / `dloa-from-dp-rn` (3 items; SQ_START_SQL) |
 | **SQ_SUBMITTED** | Simple Quote submitted | KAT-036 Create Simple Quote - Product (Requisitioner) | — | source | simple-quote / `sq-product` (1 items) |
 | **SQ_SUBMITTED** | Simple Quote submitted | KAT-037 Create Simple Quote - Product plus Services (Requisitioner) | — | source | simple-quote / `sq-product-services` (1 items) |
+| **SQ_CANCELLED** | Simple Quote draft cancelled | SQ-CANCEL Creator cancels the saved Simple Quote draft (Cancel) (Requisitioner) | SQ **60854** Cancelled /  | execution | main / `sq-cancel-draft` (2 items) |
 
 ## dp — Direct Purchase
 
@@ -160,13 +162,18 @@ Request Note from a closed Simple Quote, Add to Cart or Compare (Item Inquiry); 
 | **PR_SUBMITTED** | Purchase Request submitted | KAT-033 Submit Purchase Request from the approved Request Note (Requisitioner (PR officer)) | PR **40010** Pending Approval / Menunggu Kelulusan | execution | compare / `dp-compare` (6 items)<br>simple-quote-route / `dp-sq-pr` (7 items; SQ_START_SQL, SQ_END_SQL) |
 | **PR_APPROVED** | Purchase Request approved, sent to iGFMAS | KAT-034 Approve Purchase Request (sent to iGFMAS) (Approver) | PR **40300** Purchase Request Approved / Permintaan Pembelian Diluluskan | execution | compare / `dp-compare` (7 items)<br>simple-quote-route / `dp-sq-pr` (8 items; SQ_START_SQL, SQ_END_SQL) |
 | **PO_ACKNOWLEDGED** | Purchase Order acknowledged | KAT-035 Supplier acknowledges the Purchase Order (Supplier) | PO **41005** Pending Fulfilment / Menunggu Pemenuhan | execution | compare / `dp-compare` (9 items; PO_LOOKUP)<br>simple-quote-route / `dp-sq-pr` (10 items; SQ_START_SQL, SQ_END_SQL, PO_LOOKUP) |
-| **RN_SUBMITTED** | Request Note submitted | KAT-028 Add to Cart (Services) and submit Request Note (Requisitioner) | — | source | add-to-cart / `dp-add-to-cart` (1 items) |
-| **RN_APPROVED** | Request Note approved | KAT-032 Approve Request Note (Compare / Add to Cart) (Approver) | — | source | add-to-cart / `dp-add-to-cart` (2 items)<br>compare / `dp-compare` (5 items) |
-| **PI_SUBMITTED** | Item Inquiry submitted | KAT-029 Add to Compare: submit Item Inquiry to suppliers (Requisitioner) | PI **60751** Pending Supplier Response / Menunggu Maklumbalas Pembekal | source | compare / `dp-compare` (1 items) |
-| **PI_SUPPLIER_RESPONDED** | Supplier reply to Item Inquiry submitted | KAT-030 Supplier responds to the Item Inquiry (Supplier) | — | source | compare / `dp-compare` (3 items) |
+| **RN_SUBMITTED** | Request Note submitted | KAT-028 Add to Cart (Services) and submit Request Note (Requisitioner) | — | source | add-to-cart / `dp-add-to-cart` (1 items)<br>add-to-cart / `dp-rn-revise` (1 items)<br>add-to-cart / `dp-rn-reject` (1 items)<br>add-to-cart / `dp-rn-cancel` (1 items) |
+| **RN_APPROVED** | Request Note approved | KAT-032 Approve Request Note (Compare / Add to Cart) (Approver) | — | source | add-to-cart / `dp-add-to-cart` (2 items)<br>add-to-cart / `dp-rn-revise` (4 items)<br>compare / `dp-compare` (5 items) |
+| **PI_SUBMITTED** | Item Inquiry submitted | KAT-029 Add to Compare: submit Item Inquiry to suppliers (Requisitioner) | PI **60751** Pending Supplier Response / Menunggu Maklumbalas Pembekal | source | compare / `dp-compare` (1 items)<br>compare / `dp-pi-cancel` (1 items) |
+| **PI_SUPPLIER_RESPONDED** | Supplier reply to Item Inquiry submitted | KAT-030 Supplier responds to the Item Inquiry (Supplier) | PI **60752** Pending Request Note Creation /  | source | compare / `dp-compare` (3 items) |
 | **RN_SUBMITTED** | Request Note submitted | KAT-031 Prepare Request Note from Compare (Requisitioner) | — | source | compare / `dp-compare` (4 items) |
 | **RN_CODE_ASSIGNED** | Item code assigned | KAT-038 Assign Code - Product (Request Note lines without item code) (Codifier) | — | execution | assign-code / `dp-assign-code` (1 items) |
 | **RN_CODE_ASSIGNED** | Item code assigned | KAT-039 Assign Code - Service (Codifier) | — | source | assign-code / `dp-assign-code` (2 items) |
+| **RN_REVISION_REQUESTED** | Approver sends the Request Note back for revision (Revise) | RN-REVISE Approver sends the Request Note back for revision (Revise) (Approver) | RN **60702** Pending Revision /  | execution | add-to-cart / `dp-rn-revise` (2 items) |
+| **RN_REVISION_SUBMITTED** | Requisitioner submits the revised Request Note | RN-RESUBMIT Requisitioner submits the revised Request Note (Requisitioner) | RN **60707** Pending Revision Approval /  | execution | add-to-cart / `dp-rn-revise` (3 items) |
+| **RN_REJECTED** | Approver rejects the Request Note (Reject) | RN-REJECT Approver rejects the Request Note (Reject) (Approver) | RN **60705** Rejected /  | execution | add-to-cart / `dp-rn-reject` (2 items) |
+| **RN_CANCELLED** | Request Note draft cancelled | RN-CANCEL Requisitioner cancels the saved Request Note draft (Cancel) (Requisitioner) | RN **60704** Cancelled /  | execution | add-to-cart / `dp-rn-cancel` (2 items) |
+| **PI_CANCELLED** | Item Inquiry draft cancelled | PI-CANCEL Creator cancels the saved Item Inquiry draft (Cancel) (Requisitioner) | PI **60754** Cancelled /  | execution | compare / `dp-pi-cancel` (2 items) |
 
 ## direct-loa — Direct LOA
 

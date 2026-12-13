@@ -114,6 +114,48 @@
         },
         "proofSql": "select count(*) from ngep_sit.sc_quote q join ngep_sit.sc_quote_supplier s on s.quote_id = q.quote_id where q.quote_no = '{SQ}' and s.is_submitted = 1"
       }
+    },
+    "SQ-CANCEL": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "sqNo",
+          "doc": "SQ"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "SQ",
+          "message": "Simple Quote.*is cancelled"
+        }
+      ],
+      "title": "Creator cancels the saved Simple Quote draft (Cancel)",
+      "role": "Requisitioner",
+      "login": {
+        "accountOf": "KAT-021"
+      },
+      "onlyIfStatus": {
+        "kind": "SQ",
+        "statusId": 60850
+      },
+      "source": "UI backlog 2026-12-13: support/modules/dp/rn.ts sqCancel; 60850 > 60854 20x in SIT history (creator, task Submit Simple Quote)",
+      "checkpoint": {
+        "id": "SQ_CANCELLED",
+        "description": "Simple Quote draft cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run sq-cancel-draft_20261213-212131 2026-12-13: creator 710527085562 Cancel on the draft: \"Simple Quote SQ260000000002415 is cancelled.\" DB 60854 (draft from dloa-from-dp-rn_20261213-211432 KAT-021 SubmitAction=Save, DB 60850)",
+        "db": {
+          "kind": "SQ",
+          "statusId": 60854,
+          "en": "Cancelled",
+          "evidence": "SIT DB history 2026-12-13: SQ260000000002270 60850 > 60854 by its creator"
+        }
+      }
     }
   },
   "flows": [
@@ -167,6 +209,16 @@
         }
       ],
       "submodule": "simple-quote"
+    },
+    {
+      "id": "sq-cancel-draft",
+      "title": "Simple Quote saved as draft (60850) → cancelled by its creator (60854)",
+      "verification": "execution",
+      "notes": "UI backlog SC/SQ 60854. Run with --var KAT-021.SubmitAction=Save --var KAT-021.CheckpointStatus=60850, or --input SQ=SQ26… at 60850 --from SQ-CANCEL. A closed SQ (60852) is also cancelled from the Prepare Request Note task (SQ260000000002329), not automated. VERIFIED 2026-12-13 on SQ260000000002415: 60850 > 60854.",
+      "steps": [
+        "KAT-021",
+        "SQ-CANCEL"
+      ]
     }
   ]
 }

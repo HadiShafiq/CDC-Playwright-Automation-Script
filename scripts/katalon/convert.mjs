@@ -128,9 +128,9 @@ for (const f of walk(path.join(katalonRoot, 'Test Suites'), '.ts')) {
 const RUNTIME_EXPORTS = ['WebUI', 'findTestObject', 'TestObject', 'ConditionType', 'FailureHandling', 'Keys', 'WebUiCommonHelper',
   'WebElement', 'By', 'DriverFactory', 'KeywordUtil', 'println', 'gAssert', 'groovyMatcher', 'groovyFullMatch', 'Arrays', 'System',
   'Thread', 'SimpleDateFormat', 'LocalDate', 'DateTimeFormatter', 'File', 'Paths', 'Files', 'FileInputStream', 'FileOutputStream',
-  'XSSFWorkbook', 'katalonMissing', 'binding', 'claimGroupTaskIfAny', 'selectScheduleMonth', 'scheduleRowCount', 'deleteEmptyScheduleRows', 'flowVar', 'loaSubmitAction', 'setLoaBond', 'loaAgreementNoNeedsUpload'];
+  'XSSFWorkbook', 'katalonMissing', 'binding', 'claimGroupTaskIfAny', 'selectScheduleMonth', 'scheduleRowCount', 'deleteEmptyScheduleRows', 'flowVar', 'loaSubmitAction', 'saveInsteadOfSubmit', 'setLoaBond', 'loaAgreementNoNeedsUpload'];
 /** Runtime functions that REPAIRS call from Groovy; they are async, so calls get `await`. */
-const RUNTIME_ASYNC = ['claimGroupTaskIfAny', 'selectScheduleMonth', 'scheduleRowCount', 'deleteEmptyScheduleRows', 'loaSubmitAction', 'setLoaBond', 'loaAgreementNoNeedsUpload'];
+const RUNTIME_ASYNC = ['claimGroupTaskIfAny', 'selectScheduleMonth', 'scheduleRowCount', 'deleteEmptyScheduleRows', 'loaSubmitAction', 'saveInsteadOfSubmit', 'setLoaBond', 'loaAgreementNoNeedsUpload'];
 const WEB_HELPER_SRC = path.join(katalonRoot, 'Keywords', 'common', 'WebHelper.groovy');
 const WEB_HELPER_NAMES = [...read(WEB_HELPER_SRC).matchAll(/^\s*static\s+\S+\s+(\w+)\s*\(/gm)].map((m) => m[1]);
 /**
@@ -440,6 +440,29 @@ $1`,
     find: /^([ \t]*)c\(findTestObject\('Object Repository\/Direct LOA\/1\. Direct LOA Requistioner\/Submit and Save Button\/Submit LOA Application'\), 20\)\r?$/m,
     replace: '$1if (loaSubmitAction()) return',
     note: 'Last action from the run: --var KAT-025.SubmitAction=Submit (default) | Save (62500 Pending Letter Of Acceptance Submission, UI backlog 62521) | Probe (read-only)',
+  },
+  {
+    // Add to Cart Request Note (KAT-028): Save keeps it at 60700 Pending Submission, from where it can be cancelled
+    // (60704) (UI backlog SC/RN 2026-12-13)
+    when: (tc) => tc.rel.startsWith('2. DP - LOA/Add To Carts/1. Add to Cart Requestioner - Services'),
+    find: /^([ \t]*)c\(findTestObject\('Object Repository\/Direct LOA\/1\. Direct LOA Requistioner\/Submit and Save Button\/Submit LOA Application'\)\)\r?$/m,
+    replace: '$1if (saveInsteadOfSubmit()) return\n$&',
+    note: 'Last action from the run: --var KAT-028.SubmitAction=Submit (default) | Save (60700 Pending Submission, UI backlog 60700/60704) | Probe (read-only)',
+  },
+  {
+    // Simple Quote (KAT-021): Save keeps it at 60850 Pending Submission, from where the creator cancels it (60854)
+    // (UI backlog SC/SQ 2026-12-13)
+    when: (tc) => tc.rel.startsWith('2. DP - LOA/1. DLOA Requestioner Add Simple Quotes - Services'),
+    find: /^([ \t]*)c\(findTestObject\('Object Repository\/Direct LOA\/1\. Direct LOA Requistioner\/Submit and Save Button\/Submit LOA Application'\)\)\r?$/m,
+    replace: '$1if (saveInsteadOfSubmit()) return\n$&',
+    note: 'Last action from the run: --var KAT-021.SubmitAction=Submit (default) | Save (60850 Pending Submission, UI backlog 60854) | Probe (read-only)',
+  },
+  {
+    // Item Inquiry (KAT-029, Compare): Save keeps it at 60750 Pending Submission (UI backlog SC/PI 2026-12-13)
+    when: (tc) => tc.rel.startsWith('2. DP - LOA/Compare/1. Add To Compare'),
+    find: /^([ \t]*)c\(findTestObject\('Object Repository\/FD and Agreement\/Submit Button'\)\)\r?$/m,
+    replace: '$1if (saveInsteadOfSubmit()) return\n$&',
+    note: 'Last action from the run: --var KAT-029.SubmitAction=Submit (default) | Save (60750 Pending Submission, UI backlog 60750/60754) | Probe (read-only)',
   },
 ];
 
