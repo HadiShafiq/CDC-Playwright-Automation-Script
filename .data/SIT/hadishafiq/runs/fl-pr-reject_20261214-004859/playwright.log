@@ -1,0 +1,69 @@
+
+Running 4 tests using 1 worker
+
+[00:49:03] fl-pr-reject/01_KAT-028: KAT-028 Add to Cart (Services) and submit Request Note — role Requisitioner, login: Katalon default account of the step
+[00:49:03] fl-pr-reject/01_KAT-028: Flow inputs: (none)
+[00:49:09] fl-pr-reject/01_KAT-028: Closed the TERKINI announcement
+[00:49:16] fl-pr-reject/01_KAT-028: Closed the TERKINI announcement
+[00:50:42] fl-pr-reject/01_KAT-028: Message: Request Note RN260000000005124 is successfully submitted.
+[00:50:42] fl-pr-reject/01_KAT-028: ✅ Captured RN No: RN260000000005124
+[00:50:43] fl-pr-reject/01_KAT-028: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[00:50:43] fl-pr-reject/01_KAT-028: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[00:50:44] fl-pr-reject/01_KAT-028: Closed the TERKINI announcement
+[00:50:44] fl-pr-reject/01_KAT-028: closeBrowser (the fixture closes the browser at the end of the test)
+[00:50:44] fl-pr-reject/01_KAT-028: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-reject [EN] PR submitted → approver rejects (40310) › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-fl-pr-reject @module-fl @lang-en @FLOW @fl-pr-reject/01_KAT-028 @KAT-028 (1.7m)
+[00:50:46] fl-pr-reject/02_KAT-032: KAT-032 Approve Request Note (Compare / Add to Cart) — role Approver, login: officer 690127065209: BPM task "Review Direct Purchase" of RN260000000005124 is ASSIGNED to 690127065209 (SIT WFTASK)
+[00:50:46] fl-pr-reject/02_KAT-032: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our services RN260000000004722 (KAT-028 2026-11-16, AINHALIM ENTERPRISE services item 701216070000000000, for the debit note chain); Review Direct Purchase ASSIGNED to officer 690127065209. Earlier today it approved RN260000000004719
+[00:50:46] fl-pr-reject/02_KAT-032: Using officer 690127065209 with the shared officer password (support/katalon/data-overrides.json)
+[00:50:46] fl-pr-reject/02_KAT-032: Flow inputs: Document_Number=RN260000000005124
+[00:50:46] fl-pr-reject/02_KAT-032: Flow login: officer 690127065209 (shared officer password)
+[00:50:51] fl-pr-reject/02_KAT-032: Closed the TERKINI announcement
+[00:50:55] fl-pr-reject/02_KAT-032: Closed the TERKINI announcement
+[00:51:09] fl-pr-reject/02_KAT-032: RN260000000005124 is already in My Task (no claim needed)
+[00:51:20] fl-pr-reject/02_KAT-032: Message: Request Note RN260000000005124 is approved.
+[00:51:20] fl-pr-reject/02_KAT-032: ✅ Captured RN No: RN260000000005124
+[00:51:20] fl-pr-reject/02_KAT-032: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[00:51:20] fl-pr-reject/02_KAT-032: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[00:51:24] fl-pr-reject/02_KAT-032: Closed the TERKINI announcement
+[00:51:25] fl-pr-reject/02_KAT-032: closeBrowser (the fixture closes the browser at the end of the test)
+[00:51:26] fl-pr-reject/02_KAT-032: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-reject [EN] PR submitted → approver rejects (40310) › 02 KAT-032 Approve Request Note (Compare / Add to Cart) @flow-fl-pr-reject @module-fl @lang-en @FLOW @fl-pr-reject/02_KAT-032 @KAT-032 (41.8s)
+[00:51:27] fl-pr-reject/03_KAT-046: No open BPM task for RN260000000005124 yet: waiting up to 10 min
+[00:56:29] fl-pr-reject/03_KAT-046: KAT-046 Submit Purchase Request from an approved Request Note — role Requisitioner (PR officer), login: officer 710527085562: BPM task "Submit PR" of RN260000000005124 is ASSIGNED to 710527085562 (SIT WFTASK)
+[00:56:29] fl-pr-reject/03_KAT-046: Test data corrected (support/katalon/data-overrides.json): Document_Number: Submit the PR of our approved services RN260000000004722 (KAT-028 2026-11-16, debit note chain, supplier AINHALIM ENTERPRISE); Submit PR ASSIGNED to officer 710527085562. Earlier today it submitted PR260000000004859 from RN260000000004719
+[00:56:29] fl-pr-reject/03_KAT-046: Using officer 710527085562 with the shared officer password (support/katalon/data-overrides.json)
+[00:56:29] fl-pr-reject/03_KAT-046: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[00:56:29] fl-pr-reject/03_KAT-046: Flow inputs: Document_Number=RN260000000005124
+[00:56:29] fl-pr-reject/03_KAT-046: Flow login: officer 710527085562 (shared officer password)
+[00:56:35] fl-pr-reject/03_KAT-046: Closed the TERKINI announcement
+[00:56:39] fl-pr-reject/03_KAT-046: Closed the TERKINI announcement
+[00:56:55] fl-pr-reject/03_KAT-046: RN260000000005124 is already in My Task (no claim needed)
+[00:56:55] fl-pr-reject/03_KAT-046: RN260000000005124 is already in My Task (no claim needed)
+[00:57:03] fl-pr-reject/03_KAT-046: Fill Ordered Quantity row #1
+[00:57:08] fl-pr-reject/03_KAT-046: Tick row #1
+[00:57:22] fl-pr-reject/03_KAT-046: Final Description Search = B0
+[00:57:40] fl-pr-reject/03_KAT-046: Message: Purchase Request PR260000000005470 is successfully submitted.
+[00:57:40] fl-pr-reject/03_KAT-046: ✅ Captured PR No: PR260000000005470
+[00:57:40] fl-pr-reject/03_KAT-046: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_PURCHASE_REQUEST_2026.xlsx
+[00:57:40] fl-pr-reject/03_KAT-046: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_PURCHASE_REQUEST_2026.xlsx
+[00:57:41] fl-pr-reject/03_KAT-046: Closed the TERKINI announcement
+[00:57:41] fl-pr-reject/03_KAT-046: closeBrowser (the fixture closes the browser at the end of the test)
+[00:57:42] fl-pr-reject/03_KAT-046: DB status PR PR260000000005470: 40010 Pending Approval / Menunggu Kelulusan (expected 40010, OK)
+[00:57:43] fl-pr-reject/03_KAT-046: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-reject [EN] PR submitted → approver rejects (40310) › 03 KAT-046 Submit Purchase Request from an approved Request Note @flow-fl-pr-reject @module-fl @lang-en @FLOW @fl-pr-reject/03_KAT-046 @KAT-046 (6.3m)
+[00:57:44] fl-pr-reject/04_PR-REJECT: BPM task "Review PR" of PR260000000005470 is open (assigned to 690127065209)
+[00:57:46] fl-pr-reject/04_PR-REJECT: PR-REJECT Approver rejects the Purchase Request (Reject) — role Approver, login: officer 690127065209: BPM task "Review PR" of PR260000000005470 is ASSIGNED to 690127065209 (SIT WFTASK)
+[00:57:46] fl-pr-reject/04_PR-REJECT: PR-REJECT: login 690127065209 (BPM assignee)
+[00:57:50] fl-pr-reject/04_PR-REJECT: PR-REJECT: Logged in as 690127065209
+[00:57:54] fl-pr-reject/04_PR-REJECT: PR-REJECT: PR260000000005470 task form: buttons [Save | Approve | Revise | Reject | ui-button | ui-button | Attach File(s)] tabs [General | Delivery Address & Item | Order Summary | Charge Line Assignment]
+[00:57:54] fl-pr-reject/04_PR-REJECT: PR-REJECT: PR260000000005470: remark filled in 1 box(es)
+[00:57:55] fl-pr-reject/04_PR-REJECT: PR-REJECT: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[00:58:00] fl-pr-reject/04_PR-REJECT: Closed the TERKINI announcement
+[00:58:01] fl-pr-reject/04_PR-REJECT: DB status PR PR260000000005470: 40310 Rejected / Ditolak (expected 40310, OK)
+[00:58:02] fl-pr-reject/04_PR-REJECT: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-reject [EN] PR submitted → approver rejects (40310) › 04 PR-REJECT Approver rejects the Purchase Request (Reject) @flow-fl-pr-reject @module-fl @lang-en @FLOW @fl-pr-reject/04_PR-REJECT @PR-REJECT (19.3s)
+
+  Slow test file: [flows] › tests\flows\en\fl.flow.spec.ts (9.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  4 passed (9.0m)

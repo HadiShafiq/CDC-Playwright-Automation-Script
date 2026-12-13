@@ -1,0 +1,63 @@
+{
+  "flowRunId": "fl-cr-cancel_20261214-011521",
+  "flowId": "fl-cr-cancel",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T01:15:21+08:00",
+  "updatedAt": "2026-12-14T01:15:54+08:00",
+  "from": "CR-CANCEL",
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004286",
+    "CR": "CR260000000006651"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CR-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_011521",
+          "startedAt": "2026-12-14T01:15:27+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-cr-cancel\\03_CR-CANCEL\\2026-12-14_011521",
+          "dbBefore": {
+            "kind": "CR",
+            "docNo": "CR260000000006651",
+            "statusId": 40500
+          },
+          "endedAt": "2026-12-14T01:15:54+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Request CR260000000006651 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CR": "CR260000000006651"
+      },
+      "login": "officer 710527085562: BPM task \"Submit CR\" of CR260000000006651 is ASSIGNED to 710527085562 (SIT WFTASK)",
+      "checkpoint": "CR_CANCELLED",
+      "db": {
+        "kind": "CR",
+        "docNo": "CR260000000006651",
+        "expected": 40900,
+        "statusId": 40900,
+        "en": "Cancelled",
+        "bm": "Dibatalkan",
+        "at": "2026-12-14 01:15:49",
+        "ok": true,
+        "checkedAt": "2026-12-14T01:15:54+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

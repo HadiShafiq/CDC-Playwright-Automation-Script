@@ -783,10 +783,10 @@ export async function loaSubmitAction() {
     await settle();
     if (await dialogYes.first().isVisible().catch(() => false)) { await dialogYes.first().click(); await settle(); }
     // LOA (KAT-025), Request Note (KAT-028, 60700) or Simple Quote (KAT-021, 60850) or Item Inquiry (KAT-029, 60750) saved as a draft (UI backlog)
-    const msg = page.locator('.ui-messages-info-detail, .ui-growl-message', { hasText: /(LA|RN|SQ|PI)\d+/ }).first();
+    const msg = page.locator('.ui-messages-info-detail, .ui-growl-message', { hasText: /(LA|RN|SQ|PI|CR)\d+/ }).first();
     await msg.waitFor({ state: 'visible', timeout: 60_000 });
     const text = (await msg.innerText()).replace(/\s+/g, ' ').trim();
-    const no = text.match(/(LA|RN|SQ|PI)\d+/)?.[0];
+    const no = text.match(/(LA|RN|SQ|PI|CR)\d+/)?.[0];
     if (!no) throw new Error(`Save: no LOA / RN / SQ / PI number in "${text}"`);
     cur().log(observe(`✅ Captured ${no.startsWith('LA') ? 'LOA' : no.slice(0, 2)} No: ${no} (saved, not submitted: ${text})`));
     return true;

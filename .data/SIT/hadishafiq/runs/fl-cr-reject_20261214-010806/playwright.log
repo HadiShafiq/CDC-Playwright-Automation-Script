@@ -1,0 +1,35 @@
+
+Running 3 tests using 1 worker
+
+[01:08:10] fl-cr-reject/01_CT_LOOKUP: Gate CT_LOOKUP done by hadishafiq (--input) at 2026-12-14T01:08:10+08:00 (LA=LA260000000004286)
+  ✓  1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-cr-reject [EN] Contract Request → approver rejects (40810) › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-cr-reject @module-fl @lang-en @FLOW @fl-cr-reject/01_CT_LOOKUP @gate-CT_LOOKUP (289ms)
+[01:08:11] fl-cr-reject/02_KAT-057: KAT-057 Prepare Contract Request from a contract — role Requisitioner, login: Katalon default account of the step
+[01:08:11] fl-cr-reject/02_KAT-057: Test data corrected (support/katalon/data-overrides.json): ContractList, StartDate, EndDate, ddItemType, ItemCode: Use our contract from LA260000000004032 (FD CT260000000002209 approved, agreement approved; services contract, supplier item 72121004 from KAT-008); dates in the past are not selectable, so today and +7 days; item type 2 = Service; end date = start + 60 days, the date SIT pre-fills (Delivery/Service Period 60 days); the script picker only moves forward from that month
+[01:08:11] fl-cr-reject/02_KAT-057: Data file "2. DLOA.xlsx" (Data Files/Akta_882_RU/2- DLOA) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[01:08:11] fl-cr-reject/02_KAT-057: Live dates: StartDate=2026-12-14, EndDate=2027-02-12
+[01:08:11] fl-cr-reject/02_KAT-057: Flow inputs: ContractList=LA260000000004286
+[01:08:13] fl-cr-reject/02_KAT-057: Closed the TERKINI announcement
+[01:08:17] fl-cr-reject/02_KAT-057: Closed the TERKINI announcement
+[01:09:03] fl-cr-reject/02_KAT-057: Tick row #1
+[01:09:17] fl-cr-reject/02_KAT-057: Final Description Search = B0
+[01:09:42] fl-cr-reject/02_KAT-057: Message: Contract Request CR260000000006650 is successfully submitted.
+[01:09:42] fl-cr-reject/02_KAT-057: ✅ Captured CR No: CR260000000006650
+[01:09:42] fl-cr-reject/02_KAT-057: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_For_Contract_List(Contract_Request).xlsx
+[01:09:42] fl-cr-reject/02_KAT-057: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_For_Contract_List(Contract_Request).xlsx
+[01:09:43] fl-cr-reject/02_KAT-057: Closed the TERKINI announcement
+[01:09:43] fl-cr-reject/02_KAT-057: closeBrowser (the fixture closes the browser at the end of the test)
+[01:09:44] fl-cr-reject/02_KAT-057: DB status CR CR260000000006650: 40510 Pending Approval / Menunggu Kelulusan (expected 40510, OK)
+[01:09:45] fl-cr-reject/02_KAT-057: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-cr-reject [EN] Contract Request → approver rejects (40810) › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-cr-reject @module-fl @lang-en @FLOW @fl-cr-reject/02_KAT-057 @KAT-057 (1.6m)
+[01:09:47] fl-cr-reject/03_CR-REJECT: CR-REJECT Approver rejects the Contract Request (Reject) — role Approver, login: officer 690127065209: BPM task "Review CR" of CR260000000006650 is ASSIGNED to 690127065209 (SIT WFTASK)
+[01:09:47] fl-cr-reject/03_CR-REJECT: CR-REJECT: login 690127065209 (BPM assignee)
+[01:09:51] fl-cr-reject/03_CR-REJECT: CR-REJECT: Logged in as 690127065209
+[01:09:55] fl-cr-reject/03_CR-REJECT: CR-REJECT: CR260000000006650 task form: buttons [Save | Approve | Revise | Reject | ui-button | ui-button | Attach File(s)] tabs [General | Delivery Address & Item | Order Summary | Charge Line Assignment]
+[01:09:56] fl-cr-reject/03_CR-REJECT: CR-REJECT: CR260000000006650: remark filled in 1 box(es)
+[01:09:56] fl-cr-reject/03_CR-REJECT: CR-REJECT: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[01:10:02] fl-cr-reject/03_CR-REJECT: Closed the TERKINI announcement
+[01:10:03] fl-cr-reject/03_CR-REJECT: DB status CR CR260000000006650: 40810 Rejected / Ditolak (expected 40810, OK)
+[01:10:04] fl-cr-reject/03_CR-REJECT: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-cr-reject [EN] Contract Request → approver rejects (40810) › 03 CR-REJECT Approver rejects the Contract Request (Reject) @flow-fl-cr-reject @module-fl @lang-en @FLOW @fl-cr-reject/03_CR-REJECT @CR-REJECT (18.9s)
+
+  3 passed (1.9m)

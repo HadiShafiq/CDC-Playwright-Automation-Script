@@ -1,5 +1,5 @@
 {
- "generatedFrom": "status-proven.json 2026-12-13T21:46:04+08:00",
+ "generatedFrom": "status-proven.json 2026-12-14T01:26:21+08:00",
  "items": [
   {
    "module": "CM",
@@ -943,11 +943,14 @@
    "statusId": 40500,
    "en": "Pending Contract Request Creation",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CR260000000006054",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-cr-cancel (fl)",
+   "conditions": [
+    "KAT-057 with --var KAT-057.SubmitAction=Save --var KAT-057.CheckpointStatus=40500 (active contract with FD + agreement)"
+   ],
+   "notes": "reached via UI 2026-12-14: CR260000000006651 (run fl-cr-reject_20261214-011048)",
+   "evidence": "CR260000000006651"
   },
   {
    "module": "FL",
@@ -955,11 +958,14 @@
    "statusId": 40515,
    "en": "Pending Revision",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CR260000000006054",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-cr-revise (fl)",
+   "conditions": [
+    "From 40510: approver task Review CR > Revise (remark)"
+   ],
+   "notes": "SIT DB 2026-12-14: 40510 > 40515 104x; reached via UI: CR260000000006649 (run fl-cr-revise_20261214-010309)",
+   "evidence": "CR260000000006649"
   },
   {
    "module": "FL",
@@ -967,11 +973,14 @@
    "statusId": 40520,
    "en": "Pending Revision Approval",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CR260000000006054",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-cr-revise (fl)",
+   "conditions": [
+    "From 40515: requisitioner task Revise CR > Submit; approver Approve > 40800"
+   ],
+   "notes": "SIT DB 2026-12-14: 40515 > 40520 90x; reached via UI: CR260000000006649 (run fl-cr-revise_20261214-010309)",
+   "evidence": "CR260000000006649"
   },
   {
    "module": "FL",
@@ -991,11 +1000,14 @@
    "statusId": 40810,
    "en": "Rejected",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CR260000000006054",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-cr-reject (fl)",
+   "conditions": [
+    "From 40510: approver Reject with remark"
+   ],
+   "notes": "SIT DB 2026-12-14: 40510 > 40810 6x; reached via UI: CR260000000006650 (run fl-cr-reject_20261214-010806)",
+   "evidence": "CR260000000006650"
   },
   {
    "module": "FL",
@@ -1003,11 +1015,15 @@
    "statusId": 40900,
    "en": "Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CR260000000006054",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-cr-cancel (fl)",
+   "conditions": [
+    "From the draft (40500): requisitioner task Submit CR > Cancel",
+    "SIT also cancels approved CRs (40800 > 40900 21x), screen not probed"
+   ],
+   "notes": "reached via UI 2026-12-14: CR260000000006651 (run fl-cr-cancel_20261214-011521)",
+   "evidence": "CR260000000006651"
   },
   {
    "module": "FL",
@@ -1339,11 +1355,14 @@
    "statusId": 40015,
    "en": "Pending Revision",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "PR260000000005074",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-pr-revise (fl)",
+   "conditions": [
+    "From 40010: approver task Review PR (Revise needs a remark)"
+   ],
+   "notes": "SIT DB 2026-12-14: 40010 > 40015 75x; reached via UI: PR260000000005469 (run fl-pr-revise_20261214-003608)",
+   "evidence": "PR260000000005469"
   },
   {
    "module": "FL",
@@ -1351,11 +1370,14 @@
    "statusId": 40020,
    "en": "Pending Revision Approval",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "PR260000000005074",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-pr-revise (fl)",
+   "conditions": [
+    "From 40015: requisitioner task Revise PR; tick \"I declare\" (else ERR-745071) and Submit; approver Approve > 40300"
+   ],
+   "notes": "SIT DB 2026-12-14: 40015 > 40020 54x; reached via UI: PR260000000005469 (run fl-pr-revise_20261214-003608)",
+   "evidence": "PR260000000005469"
   },
   {
    "module": "FL",
@@ -1375,11 +1397,14 @@
    "statusId": 40310,
    "en": "Rejected",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "PR260000000005074",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-pr-reject (fl)",
+   "conditions": [
+    "From 40010: approver Reject with remark"
+   ],
+   "notes": "SIT DB 2026-12-14: 40010 > 40310 2x; reached via UI: PR260000000005470 (run fl-pr-reject_20261214-004859)",
+   "evidence": "PR260000000005470"
   },
   {
    "module": "FL",
@@ -1387,11 +1412,14 @@
    "statusId": 40400,
    "en": "Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "PR260000000005074",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-pr-cancel (fl)",
+   "conditions": [
+    "From 40000 (RN approved, PR not yet submitted): requisitioner task Submit PR (keyed by the RN) > Cancel"
+   ],
+   "notes": "SIT DB 2026-12-14: 40000 > 40400 15x, 40300 > 40400 6x; reached via UI: PR260000000005468 (run fl-pr-cancel_20261214-003522)",
+   "evidence": "PR260000000005468"
   },
   {
    "module": "FL",

@@ -20,7 +20,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 11 | 2 | 2 | 1 | 12 |
 | CT | 210 | 87 | 17 | 72 | 11 | 23 |
-| FL | 165 | 19 | 11 | 65 | 44 | 26 |
+| FL | 165 | 27 | 11 | 57 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
 | SC | 308 | 40 | 2 | 149 | 53 | 64 |
@@ -319,14 +319,14 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | CR | 40500 | Pending Contract Request Creation | Menunggu Penciptaan Permintaan Kontrak | 7532 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/CR/40500-Pending-Contract-Request-Creation.spec.ts) |
 | CR | 40501 | Pending MTO Creation | Menunggu Penciptaan MTO | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/fl/CR/40501-Pending-MTO-Creation.spec.ts) |
 | CR | 40510 | Pending Approval | Menunggu Kelulusan | 12627 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/CR/40510-Pending-Approval.spec.ts) |
-| CR | 40515 | Pending Revision | Menunggu Kaji Semula | 957 (2026-10-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/CR/40515-Pending-Revision.spec.ts) |
-| CR | 40520 | Pending Revision Approval | Menunggu Kelulusan (Kaji Semula) | 1097 (2026-10-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/CR/40520-Pending-Revision-Approval.spec.ts) |
+| CR | 40515 | Pending Revision | Menunggu Kaji Semula | 957 (2026-10-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/CR/40515-Pending-Revision.spec.ts) |
+| CR | 40520 | Pending Revision Approval | Menunggu Kelulusan (Kaji Semula) | 1097 (2026-10-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/CR/40520-Pending-Revision-Approval.spec.ts) |
 | CR | 40600 | Awaiting iGFMAS Response | Menunggu antaramuka dengan iGFMAS | 10466 (2026-11-23) | FLOW_MANUAL | [simulate](../tests/data-prep/en/by-status/fl/CR/40600-Awaiting-iGFMAS-Response.spec.ts) |
 | CR | 40610 | Pending CR Review from iGFMAS | Menunggu Semakan CR dari iGFMAS | 9127 (2026-11-23) | FLOW_MANUAL | [simulate](../tests/data-prep/en/by-status/fl/CR/40610-Pending-CR-Review-from-iGFMAS.spec.ts) |
 | CR | 40620 | Pending Query Verification | Menunggu Semakan Kuiri | 291 (2026-11-05) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/CR/40620-Pending-Query-Verification.spec.ts) |
 | CR | 40800 | Contract Request Approved | Permintaan Kontrak Diluluskan | 8241 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/CR/40800-Contract-Request-Approved.spec.ts) |
-| CR | 40810 | Rejected | Ditolak | 46286 (2026-09-09) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/CR/40810-Rejected.spec.ts) |
-| CR | 40900 | Cancelled | Dibatalkan | 23040 (2026-10-12) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/CR/40900-Cancelled.spec.ts) |
+| CR | 40810 | Rejected | Ditolak | 46286 (2026-09-09) | FLOW | [flow](../tests/data-prep/en/by-status/fl/CR/40810-Rejected.spec.ts) |
+| CR | 40900 | Cancelled | Dibatalkan | 23040 (2026-10-12) | FLOW | [flow](../tests/data-prep/en/by-status/fl/CR/40900-Cancelled.spec.ts) |
 | CR | 40910 | Cancelled by Year End Process | Dibatalkan oleh Proses Akhir Tahun | 7579 (2025-08-13) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/CR/40910-Cancelled-by-Year-End-Process.spec.ts) |
 | CR | 40911 | Closed Due To AP59 | Ditutup disebabkan AP59 | 40 (2026-10-16) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/CR/40911-Closed-Due-To-AP59.spec.ts) |
 | CR | 40940 | Cancelled due to PID validity expired | Dibatalkan disebabkan sahlaku PID telah tamat | 1 (2021-04-13) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/CR/40940-Cancelled-due-to-PID-validity-expired.spec.ts) |
@@ -409,14 +409,14 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | PO | 96708 | Both | Kedua-duanya | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/fl/PO/96708-Both.spec.ts) |
 | PR | 40000 | Pending Purchase Request Creation | Menunggu Penciptaan Permintaan Pembelian | 6045 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/PR/40000-Pending-Purchase-Request-Creation.spec.ts) |
 | PR | 40010 | Pending Approval | Menunggu Kelulusan | 4379 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/PR/40010-Pending-Approval.spec.ts) |
-| PR | 40015 | Pending Revision | Menunggu Kaji Semula | 465 (2026-10-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/PR/40015-Pending-Revision.spec.ts) |
-| PR | 40020 | Pending Revision Approval | Menunggu Kelulusan (Kaji Semula) | 438 (2026-10-19) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/PR/40020-Pending-Revision-Approval.spec.ts) |
+| PR | 40015 | Pending Revision | Menunggu Kaji Semula | 465 (2026-10-19) | FLOW | [flow](../tests/data-prep/en/by-status/fl/PR/40015-Pending-Revision.spec.ts) |
+| PR | 40020 | Pending Revision Approval | Menunggu Kelulusan (Kaji Semula) | 438 (2026-10-19) | FLOW | [flow](../tests/data-prep/en/by-status/fl/PR/40020-Pending-Revision-Approval.spec.ts) |
 | PR | 40100 | Awaiting iGFMAS Response | Menunggu antaramuka dengan iGFMAS | 3491 (2026-11-23) | FLOW_MANUAL | [simulate](../tests/data-prep/en/by-status/fl/PR/40100-Awaiting-iGFMAS-Response.spec.ts) |
 | PR | 40110 | Pending PR Review from iGFMAS | Menunggu Semakan PR dari iGFMAS | 3108 (2026-11-23) | FLOW_MANUAL | [simulate](../tests/data-prep/en/by-status/fl/PR/40110-Pending-PR-Review-from-iGFMAS.spec.ts) |
 | PR | 40120 | Pending Query Verification | Menunggu Semakan Kuiri | 160 (2026-10-16) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/PR/40120-Pending-Query-Verification.spec.ts) |
 | PR | 40300 | Purchase Request Approved | Permintaan Pembelian Diluluskan | 2831 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/PR/40300-Purchase-Request-Approved.spec.ts) |
-| PR | 40310 | Rejected | Ditolak | 338575 (2026-06-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/PR/40310-Rejected.spec.ts) |
-| PR | 40400 | Cancelled | Dibatalkan | 44663 (2026-10-15) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/PR/40400-Cancelled.spec.ts) |
+| PR | 40310 | Rejected | Ditolak | 338575 (2026-06-18) | FLOW | [flow](../tests/data-prep/en/by-status/fl/PR/40310-Rejected.spec.ts) |
+| PR | 40400 | Cancelled | Dibatalkan | 44663 (2026-10-15) | FLOW | [flow](../tests/data-prep/en/by-status/fl/PR/40400-Cancelled.spec.ts) |
 | PR | 40401 | Cancelled due to Simple Quote validity period is expired (60 days). | Dibatalkan disebabkan tempoh sah laku Pelawaan Tawaran Harga telah tamat (60 hari). | 32 (2021-04-28) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/PR/40401-Cancelled-due-to-Simple-Quote-validity-period-is-expired-60-.spec.ts) |
 | PR | 40402 | Rejected due to Simple Quote validity period is expired (60 days). | Ditolak disebabkan tempoh sah laku Pelawaan Tawaran Harga telah tamat (60 hari). | 13 (2020-05-28) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/PR/40402-Rejected-due-to-Simple-Quote-validity-period-is-expired-60-d.spec.ts) |
 | PR | 40410 | Cancelled by Year End Process | Dibatalkan oleh Proses Akhir Tahun | 189880 (2024-06-26) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/PR/40410-Cancelled-by-Year-End-Process.spec.ts) |

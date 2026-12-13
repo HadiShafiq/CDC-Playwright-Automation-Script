@@ -19,6 +19,7 @@ import { loadPasswordFor } from '../credentials';
 import { laCancel, laResubmit, laReturnToSupplier, laRevise, laSupplierReject, laSupplierResubmit, laCancelApprove, laCancelReject } from './la/actions';
 import { laMaintenanceCancel } from './la/cancel';
 import { piCancel, rnCancel, rnReject, rnResubmit, rnRevise, sqCancel } from './dp/rn';
+import { crCancel, prCancel, prReject, prResubmit, prRevise } from './fl/pr';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { cancelCircular, cancelRequestNo, circularMaintenance, circularTask, createCircular, createPanelCircular } from './ct/circular';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
@@ -123,6 +124,16 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'RN-CANCEL': { run: async (ctx) => rnCancel(ctx, need(ctx, 'RN')) },
   'SQ-CANCEL': { run: async (ctx) => sqCancel(ctx, need(ctx, 'SQ')) },
   'PI-CANCEL': { run: async (ctx) => piCancel(ctx, need(ctx, 'PI')) },
+  // UI backlog FL/PR 2026-12-14: PR cancel before submit (40400), revision (40015 > 40020), rejection (40310)
+  'PR-CANCEL': { run: async (ctx) => prCancel(ctx, need(ctx, 'RN')) },
+  'PR-REVISE': { run: async (ctx) => prRevise(ctx, need(ctx, 'PR')) },
+  'PR-RESUBMIT': { run: async (ctx) => prResubmit(ctx, need(ctx, 'PR')) },
+  'PR-REJECT': { run: async (ctx) => prReject(ctx, need(ctx, 'PR')) },
+  // same screens for the Contract Request (UI backlog FL/CR 40515/40520/40810)
+  'CR-REVISE': { run: async (ctx) => prRevise(ctx, need(ctx, 'CR')) },
+  'CR-RESUBMIT': { run: async (ctx) => prResubmit(ctx, need(ctx, 'CR')) },
+  'CR-REJECT': { run: async (ctx) => prReject(ctx, need(ctx, 'CR')) },
+  'CR-CANCEL': { run: async (ctx) => crCancel(ctx, need(ctx, 'CR')) },
   // FL Fulfilment Maintenance (fl-data steps.py, DEV-verified): supplier update/cancel, FL Approver approves
   'FL-101': { run: async (ctx) => maintain(ctx, 'DO', need(ctx, 'DO'), !!ctx.inputs.CO, 'Update') },
   'FL-102': { run: async (ctx) => approveMaintenance(ctx, 'DO', need(ctx, 'DO')) },

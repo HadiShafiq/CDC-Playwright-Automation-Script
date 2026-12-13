@@ -1,0 +1,50 @@
+{
+  "flowRunId": "fl-cr-revise_20261214-005931",
+  "flowId": "fl-cr-revise",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T00:59:31+08:00",
+  "updatedAt": "2026-12-14T01:02:01+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004233"
+  },
+  "officers": {},
+  "gates": {
+    "CT_LOOKUP": {
+      "done": true,
+      "by": "hadishafiq (--input)",
+      "at": "2026-12-14T00:59:38+08:00",
+      "values": {
+        "LA": "LA260000000004233"
+      }
+    }
+  },
+  "steps": {
+    "KAT-057": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-14_005932",
+          "startedAt": "2026-12-14T00:59:39+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-cr-revise\\02_KAT-057\\2026-12-14_005932",
+          "endedAt": "2026-12-14T01:00:54+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.fill: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "KAT-057 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run fl-cr-revise_20261214-005931 --step KAT-057"
+}

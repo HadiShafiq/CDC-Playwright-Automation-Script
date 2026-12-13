@@ -1030,6 +1030,326 @@
           ]
         }
       }
+    },
+    "PR-CANCEL": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "rnNo",
+          "doc": "RN"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "PR",
+          "message": "Purchase Request.*is cancelled"
+        }
+      ],
+      "title": "Requisitioner cancels the Purchase Request before submitting it (Cancel)",
+      "role": "Requisitioner (PR officer)",
+      "login": "assignedOfficer",
+      "bpmTask": "Submit PR",
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts prCancel; 40000 > 40400 15x in SIT history; task Submit PR (Save | Submit | Cancel | Attach File(s)) probed on RN260000000005118 / PR260000000005468",
+      "checkpoint": {
+        "id": "PR_CANCELLED",
+        "description": "Requisitioner cancels the Purchase Request before submitting it (Cancel)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-pr-cancel_20261214-003522 2026-12-14: requisitioner 710527085562 Cancel on task Submit PR of RN260000000005118: \"Purchase Request PR260000000005468 is cancelled.\" DB 40400",
+        "db": {
+          "kind": "PR",
+          "statusId": 40400,
+          "en": "Cancelled",
+          "evidence": "SIT DB history 2026-12-14 (PR transitions, last year)"
+        }
+      }
+    },
+    "PR-REVISE": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "prNo",
+          "doc": "PR"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "PR",
+          "message": "Purchase Request.*is sent for revision"
+        }
+      ],
+      "title": "Approver sends the Purchase Request back for revision (Revise)",
+      "role": "Approver",
+      "login": "assignedOfficer",
+      "bpmTask": "Review PR",
+      "onlyIfStatus": {
+        "kind": "PR",
+        "statusId": 40010
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts prRevise; 40010 > 40015 75x in SIT history",
+      "checkpoint": {
+        "id": "PR_REVISION_REQUESTED",
+        "description": "Approver sends the Purchase Request back for revision (Revise)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-pr-revise_20261214-003608 2026-12-14: approver 690127065209 Revise (task Review PR): \"Purchase Request PR260000000005469 is sent for revision.\" DB 40015",
+        "db": {
+          "kind": "PR",
+          "statusId": 40015,
+          "en": "Pending Revision",
+          "evidence": "SIT DB history 2026-12-14 (PR transitions, last year)"
+        }
+      }
+    },
+    "PR-RESUBMIT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "prNo",
+          "doc": "PR"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "PR",
+          "message": "Purchase Request.*is successfully submitted"
+        }
+      ],
+      "title": "Requisitioner submits the revised Purchase Request",
+      "role": "Requisitioner (PR officer)",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "PR",
+        "statusId": 40015
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts prResubmit; 40015 > 40020 54x in SIT history",
+      "checkpoint": {
+        "id": "PR_REVISION_SUBMITTED",
+        "description": "Requisitioner submits the revised Purchase Request",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-pr-revise_20261214-003608 2026-12-14: requisitioner 710527085562 (task Revise PR) ticks I declare + Submit: \"Purchase Request PR260000000005469 is successfully submitted.\" DB 40020; KAT-047 then 40300 (first attempt without the box: ERR-745071, self-healed)",
+        "db": {
+          "kind": "PR",
+          "statusId": 40020,
+          "en": "Pending Revision Approval",
+          "evidence": "SIT DB history 2026-12-14 (PR transitions, last year)"
+        }
+      }
+    },
+    "PR-REJECT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "prNo",
+          "doc": "PR"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "PR",
+          "message": "Purchase Request.*is rejected"
+        }
+      ],
+      "title": "Approver rejects the Purchase Request (Reject)",
+      "role": "Approver",
+      "login": "assignedOfficer",
+      "bpmTask": "Review PR",
+      "onlyIfStatus": {
+        "kind": "PR",
+        "statusId": 40010
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts prReject; 40010 > 40310 2x in SIT history",
+      "checkpoint": {
+        "id": "PR_REJECTED",
+        "description": "Approver rejects the Purchase Request (Reject)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-pr-reject_20261214-004859 2026-12-14: approver 690127065209 Reject: \"Purchase Request PR260000000005470 is rejected.\" DB 40310",
+        "db": {
+          "kind": "PR",
+          "statusId": 40310,
+          "en": "Rejected",
+          "evidence": "SIT DB history 2026-12-14 (PR transitions, last year)"
+        }
+      }
+    },
+    "CR-REVISE": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "crNo",
+          "doc": "CR"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "CR",
+          "message": "Contract Request.*is sent for revision"
+        }
+      ],
+      "title": "Approver sends the Contract Request back for revision (Revise)",
+      "role": "Approver",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "CR",
+        "statusId": 40510
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts (same screens as PR); transition from SIT history (CR, last year)",
+      "checkpoint": {
+        "id": "CR_REVISION_REQUESTED",
+        "description": "Approver sends the Contract Request back for revision (Revise)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-cr-revise_20261214-010309 2026-12-14: approver 690127065209 Revise (task Review CR): \"Contract Request CR260000000006649 is sent for revision.\" DB 40515",
+        "db": {
+          "kind": "CR",
+          "statusId": 40515,
+          "en": "Pending Revision",
+          "evidence": "SIT DB history 2026-12-14 (CR transitions, last year)"
+        }
+      }
+    },
+    "CR-RESUBMIT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "crNo",
+          "doc": "CR"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "CR",
+          "message": "Contract Request.*is successfully submitted"
+        }
+      ],
+      "title": "Requisitioner submits the revised Contract Request",
+      "role": "Requisitioner",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "CR",
+        "statusId": 40515
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts (same screens as PR); transition from SIT history (CR, last year)",
+      "checkpoint": {
+        "id": "CR_REVISION_SUBMITTED",
+        "description": "Requisitioner submits the revised Contract Request",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-cr-revise_20261214-010309 2026-12-14: requisitioner 710527085562 (task Revise CR) Submit: \"Contract Request CR260000000006649 is successfully submitted.\" DB 40520; KAT-058 then 40800",
+        "db": {
+          "kind": "CR",
+          "statusId": 40520,
+          "en": "Pending Revision Approval",
+          "evidence": "SIT DB history 2026-12-14 (CR transitions, last year)"
+        }
+      }
+    },
+    "CR-REJECT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "crNo",
+          "doc": "CR"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "CR",
+          "message": "Contract Request.*is rejected"
+        }
+      ],
+      "title": "Approver rejects the Contract Request (Reject)",
+      "role": "Approver",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "CR",
+        "statusId": 40510
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts (same screens as PR); transition from SIT history (CR, last year)",
+      "checkpoint": {
+        "id": "CR_REJECTED",
+        "description": "Approver rejects the Contract Request (Reject)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-cr-reject_20261214-010806 2026-12-14: approver 690127065209 Reject: \"Contract Request CR260000000006650 is rejected.\" DB 40810",
+        "db": {
+          "kind": "CR",
+          "statusId": 40810,
+          "en": "Rejected",
+          "evidence": "SIT DB history 2026-12-14 (CR transitions, last year)"
+        }
+      }
+    },
+    "CR-CANCEL": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "crNo",
+          "doc": "CR"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "CR",
+          "message": "Contract Request.*is cancelled"
+        }
+      ],
+      "title": "Requisitioner cancels the saved Contract Request draft (Cancel)",
+      "role": "Requisitioner",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "CR",
+        "statusId": 40500
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts (same screens as PR); transition from SIT history (CR, last year)",
+      "checkpoint": {
+        "id": "CR_CANCELLED",
+        "description": "Contract Request draft cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-cr-cancel_20261214-011521 2026-12-14: requisitioner 710527085562 Cancel on task Submit CR: \"Contract Request CR260000000006651 is cancelled.\" DB 40900 (draft from fl-cr-reject_20261214-011048, KAT-057 SubmitAction=Save, DB 40500)",
+        "db": {
+          "kind": "CR",
+          "statusId": 40900,
+          "en": "Cancelled",
+          "evidence": "SIT DB history 2026-12-14: 40500 > 40900 3x, 40800 > 40900 21x"
+        }
+      },
+      "bpmTask": "Submit CR"
     }
   },
   "flows": [
@@ -1283,6 +1603,84 @@
         },
         "KAT-056",
         "KAT-064"
+      ]
+    },
+    {
+      "id": "fl-pr-cancel",
+      "title": "Request Note approved → PR cancelled before submission (40000 → 40400)",
+      "verification": "execution",
+      "notes": "UI backlog FL/PR 40400. Starts with an approved RN (--input RN=RN26… PR=PR26… --from PR-CANCEL) or from KAT-028. VERIFIED 2026-12-14 (fl-pr-cancel_20261214-003522, PR260000000005468).",
+      "steps": [
+        "KAT-028",
+        "KAT-032",
+        "PR-CANCEL"
+      ]
+    },
+    {
+      "id": "fl-pr-revise",
+      "title": "PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300)",
+      "verification": "execution",
+      "notes": "UI backlog FL/PR 40015/40020. VERIFIED 2026-12-14 (fl-pr-revise_20261214-003608, PR260000000005469: 40010 > 40015 > 40020 > 40300).",
+      "steps": [
+        "KAT-028",
+        "KAT-032",
+        "KAT-046",
+        "PR-REVISE",
+        "PR-RESUBMIT",
+        "KAT-047"
+      ]
+    },
+    {
+      "id": "fl-pr-reject",
+      "title": "PR submitted → approver rejects (40310)",
+      "verification": "execution",
+      "notes": "UI backlog FL/PR 40310. VERIFIED 2026-12-14 (fl-pr-reject_20261214-004859, PR260000000005470).",
+      "steps": [
+        "KAT-028",
+        "KAT-032",
+        "KAT-046",
+        "PR-REJECT"
+      ]
+    },
+    {
+      "id": "fl-cr-revise",
+      "title": "Contract Request → Revise (40515) → resubmit (40520) → approve (40800)",
+      "verification": "execution",
+      "notes": "UI backlog FL/CR 40515/40520. --input LA=<contract LOA with FD + agreement>, e.g. LA260000000004233 (CT260000000002308). VERIFIED 2026-12-14 (fl-cr-revise_20261214-010309, CR260000000006649: 40510 > 40515 > 40520 > 40800). CT260000000002308 (LA…4233) is suspended: not in Contract List any more.",
+      "steps": [
+        {
+          "gate": "CT_LOOKUP"
+        },
+        "KAT-057",
+        "CR-REVISE",
+        "CR-RESUBMIT",
+        "KAT-058"
+      ]
+    },
+    {
+      "id": "fl-cr-reject",
+      "title": "Contract Request → approver rejects (40810)",
+      "verification": "execution",
+      "notes": "UI backlog FL/CR 40810. --input LA=LA260000000004286. VERIFIED 2026-12-14 (fl-cr-reject_20261214-010806, CR260000000006650).",
+      "steps": [
+        {
+          "gate": "CT_LOOKUP"
+        },
+        "KAT-057",
+        "CR-REJECT"
+      ]
+    },
+    {
+      "id": "fl-cr-cancel",
+      "title": "Contract Request saved as draft (40500) → cancelled (40900)",
+      "verification": "execution",
+      "notes": "UI backlog FL/CR 40500/40900. --input LA=LA260000000004286 --var KAT-057.SubmitAction=Save --var KAT-057.CheckpointStatus=40500, or --input CR=CR26… --from CR-CANCEL. VERIFIED 2026-12-14 (fl-cr-reject_20261214-011048 Save > 40500, fl-cr-cancel_20261214-011521 > 40900, CR260000000006651).",
+      "steps": [
+        {
+          "gate": "CT_LOOKUP"
+        },
+        "KAT-057",
+        "CR-CANCEL"
       ]
     }
   ]

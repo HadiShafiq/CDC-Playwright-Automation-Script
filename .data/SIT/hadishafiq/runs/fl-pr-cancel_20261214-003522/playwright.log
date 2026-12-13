@@ -1,0 +1,19 @@
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-cancel [EN] Request Note approved → PR cancelled before submission (40000 → 40400) › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-fl-pr-cancel @module-fl @lang-en @FLOW @fl-pr-cancel/01_KAT-028 @KAT-028
+  -  2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-cancel [EN] Request Note approved → PR cancelled before submission (40000 → 40400) › 02 KAT-032 Approve Request Note (Compare / Add to Cart) @flow-fl-pr-cancel @module-fl @lang-en @FLOW @fl-pr-cancel/02_KAT-032 @KAT-032
+[00:35:31] fl-pr-cancel/03_PR-CANCEL: BPM task "Submit PR" of RN260000000005118 is open (assigned to 710527085562)
+[00:35:32] fl-pr-cancel/03_PR-CANCEL: PR-CANCEL Requisitioner cancels the Purchase Request before submitting it (Cancel) — role Requisitioner (PR officer), login: officer 710527085562: BPM task "Submit PR" of RN260000000005118 is ASSIGNED to 710527085562 (SIT WFTASK)
+[00:35:32] fl-pr-cancel/03_PR-CANCEL: PR-CANCEL: login 710527085562 (BPM assignee)
+[00:35:36] fl-pr-cancel/03_PR-CANCEL: PR-CANCEL: Logged in as 710527085562
+[00:35:40] fl-pr-cancel/03_PR-CANCEL: PR-CANCEL: RN260000000005118 task form: buttons [Save | Submit | Cancel | ui-button | ui-button | Attach File(s)] tabs [General | Delivery Address & Item | Order Summary | Charge Line Assignment | Approver List]
+[00:35:40] fl-pr-cancel/03_PR-CANCEL: PR-CANCEL: RN260000000005118: remark filled in 1 box(es)
+[00:35:41] fl-pr-cancel/03_PR-CANCEL: PR-CANCEL: dialog: "Confirmation Are you sure you want to cancel this document? Yes No" -> Yes
+[00:35:56] fl-pr-cancel/03_PR-CANCEL: Closed the TERKINI announcement
+[00:35:57] fl-pr-cancel/03_PR-CANCEL: DB status PR PR260000000005468: 40400 Cancelled / Dibatalkan (expected 40400, OK)
+[00:35:58] fl-pr-cancel/03_PR-CANCEL: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-cancel [EN] Request Note approved → PR cancelled before submission (40000 → 40400) › 03 PR-CANCEL Requisitioner cancels the Purchase Request before submitting it (Cancel) @flow-fl-pr-cancel @module-fl @lang-en @FLOW @fl-pr-cancel/03_PR-CANCEL @PR-CANCEL (28.2s)
+
+  2 skipped
+  1 passed (34.9s)

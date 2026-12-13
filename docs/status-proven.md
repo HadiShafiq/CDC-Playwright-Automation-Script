@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-13T21:46:04+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 244 of our documents, 443 simulations. Do not edit by hand.
+Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 252 of our documents, 443 simulations. Do not edit by hand.
 
-**Proven: 680/804 (84.6%)** = 319 real runs + 361 simulated.
+**Proven: 680/804 (84.6%)** = 328 real runs + 352 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 10 | 6 | 0 | 0 | 1 | 11 | 0 |
 | CT | 210 | 113 | 91 | 0 | 0 | 0 | 6 | 0 |
-| FL | 165 | 43 | 96 | 0 | 0 | 5 | 18 | 3 |
+| FL | 165 | 52 | 87 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
 | SC | 308 | 130 | 126 | 0 | 2 | 10 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 319 | 361 | 0 | 2 | 16 | 103 | 3 |
+| **All** | 804 | 328 | 352 | 0 | 2 | 16 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -314,17 +314,17 @@ Generated 2026-12-13T21:46:04+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CO | 41932 | Closed with manual payment at iGFMAS | SIMULATED | CO260000000006653 |
 | CO | 41940 | Cancelled Due To Ministry Restructuring | SIMULATED | CO260000000006653 |
 | CO | 41941 | Cancelled due to PTJ Code Changed | SIMULATED | CO260000000006653 |
-| CR | 40500 | Pending Contract Request Creation | SIMULATED | CR260000000006054 |
+| CR | 40500 | Pending Contract Request Creation | RUN | CR260000000006651 |
 | CR | 40501 | Pending MTO Creation | SIMULATED | CR260000000006054 |
 | CR | 40510 | Pending Approval | RUN | CR260000000006053 |
-| CR | 40515 | Pending Revision | SIMULATED | CR260000000006054 |
-| CR | 40520 | Pending Revision Approval | SIMULATED | CR260000000006054 |
-| CR | 40600 | Awaiting iGFMAS Response | RUN | CR260000000006066 |
+| CR | 40515 | Pending Revision | RUN | CR260000000006649 |
+| CR | 40520 | Pending Revision Approval | RUN | CR260000000006649 |
+| CR | 40600 | Awaiting iGFMAS Response | RUN | CR260000000006649 |
 | CR | 40610 | Pending CR Review from iGFMAS | RUN | CR260000000006066 |
 | CR | 40620 | Pending Query Verification | SIMULATED | CR260000000006054 |
-| CR | 40800 | Contract Request Approved | RUN | CR260000000006053 |
-| CR | 40810 | Rejected | SIMULATED | CR260000000006054 |
-| CR | 40900 | Cancelled | SIMULATED | CR260000000006054 |
+| CR | 40800 | Contract Request Approved | RUN | CR260000000006649 |
+| CR | 40810 | Rejected | RUN | CR260000000006650 |
+| CR | 40900 | Cancelled | RUN | CR260000000006651 |
 | CR | 40910 | Cancelled by Year End Process | SIMULATED | CR260000000006054 |
 | CR | 40911 | Closed Due To AP59 | SIMULATED | CR260000000006054 |
 | CR | 40940 | Cancelled due to PID validity expired | SIMULATED | CR260000000006054 |
@@ -407,14 +407,14 @@ Generated 2026-12-13T21:46:04+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | PO | 96708 | Both | SIMULATED | PO260000000007218 |
 | PR | 40000 | Pending Purchase Request Creation | RUN | PR260000000005073 |
 | PR | 40010 | Pending Approval | RUN | PR260000000005072 |
-| PR | 40015 | Pending Revision | SIMULATED | PR260000000005074 |
-| PR | 40020 | Pending Revision Approval | SIMULATED | PR260000000005074 |
+| PR | 40015 | Pending Revision | RUN | PR260000000005469 |
+| PR | 40020 | Pending Revision Approval | RUN | PR260000000005469 |
 | PR | 40100 | Awaiting iGFMAS Response | RUN | PR260000000005075 |
 | PR | 40110 | Pending PR Review from iGFMAS | RUN | PR260000000005076 |
 | PR | 40120 | Pending Query Verification | SIMULATED | PR260000000005074 |
-| PR | 40300 | Purchase Request Approved | RUN | PR260000000005073 |
-| PR | 40310 | Rejected | SIMULATED | PR260000000005074 |
-| PR | 40400 | Cancelled | SIMULATED | PR260000000005074 |
+| PR | 40300 | Purchase Request Approved | RUN | PR260000000005469 |
+| PR | 40310 | Rejected | RUN | PR260000000005470 |
+| PR | 40400 | Cancelled | RUN | PR260000000005468 |
 | PR | 40401 | Cancelled due to Simple Quote validity period is expired (60 days). | SIMULATED | PR260000000005074 |
 | PR | 40402 | Rejected due to Simple Quote validity period is expired (60 days). | SIMULATED | PR260000000005074 |
 | PR | 40410 | Cancelled by Year End Process | SIMULATED | PR260000000005074 |

@@ -1,0 +1,188 @@
+{
+  "flowRunId": "fl-cr-revise_20261214-010309",
+  "flowId": "fl-cr-revise",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T01:03:09+08:00",
+  "updatedAt": "2026-12-14T01:06:45+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004286",
+    "CR": "CR260000000006649"
+  },
+  "officers": {},
+  "gates": {
+    "CT_LOOKUP": {
+      "done": true,
+      "by": "hadishafiq (--input)",
+      "at": "2026-12-14T01:03:15+08:00",
+      "values": {
+        "LA": "LA260000000004286"
+      }
+    }
+  },
+  "steps": {
+    "KAT-057": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_010309",
+          "startedAt": "2026-12-14T01:03:16+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-cr-revise\\02_KAT-057\\2026-12-14_010309",
+          "endedAt": "2026-12-14T01:04:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Selected Charge Line Items updated."
+            },
+            {
+              "severity": "info",
+              "text": "Contract Request CR260000000006649 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CR": "CR260000000006649"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CR_SUBMITTED",
+      "db": {
+        "kind": "CR",
+        "docNo": "CR260000000006649",
+        "expected": 40510,
+        "statusId": 40510,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-14 01:04:47",
+        "ok": true,
+        "checkedAt": "2026-12-14T01:04:53+08:00"
+      }
+    },
+    "CR-REVISE": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_010309",
+          "startedAt": "2026-12-14T01:04:56+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-cr-revise\\03_CR-REVISE\\2026-12-14_010309",
+          "dbBefore": {
+            "kind": "CR",
+            "docNo": "CR260000000006649",
+            "statusId": 40510
+          },
+          "endedAt": "2026-12-14T01:05:11+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Request CR260000000006649 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CR": "CR260000000006649"
+      },
+      "login": "officer 690127065209: BPM task \"Review CR\" of CR260000000006649 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "CR_REVISION_REQUESTED",
+      "db": {
+        "kind": "CR",
+        "docNo": "CR260000000006649",
+        "expected": 40515,
+        "statusId": 40515,
+        "en": "Pending Revision",
+        "bm": "Menunggu Kaji Semula",
+        "at": "2026-12-14 01:05:05",
+        "ok": true,
+        "checkedAt": "2026-12-14T01:05:11+08:00"
+      }
+    },
+    "CR-RESUBMIT": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_010309",
+          "startedAt": "2026-12-14T01:05:13+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-cr-revise\\04_CR-RESUBMIT\\2026-12-14_010309",
+          "dbBefore": {
+            "kind": "CR",
+            "docNo": "CR260000000006649",
+            "statusId": 40515
+          },
+          "endedAt": "2026-12-14T01:05:33+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Request CR260000000006649 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CR": "CR260000000006649"
+      },
+      "login": "officer 710527085562: BPM task \"Revise CR\" of CR260000000006649 is ASSIGNED to 710527085562 (SIT WFTASK)",
+      "checkpoint": "CR_REVISION_SUBMITTED",
+      "db": {
+        "kind": "CR",
+        "docNo": "CR260000000006649",
+        "expected": 40520,
+        "statusId": 40520,
+        "en": "Pending Revision Approval",
+        "bm": "Menunggu Kelulusan (Kaji Semula)",
+        "at": "2026-12-14 01:05:27",
+        "ok": true,
+        "checkedAt": "2026-12-14T01:05:33+08:00"
+      }
+    },
+    "KAT-058": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_010309",
+          "startedAt": "2026-12-14T01:05:35+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-cr-revise\\05_KAT-058\\2026-12-14_010309",
+          "dbBefore": {
+            "kind": "CR",
+            "docNo": "CR260000000006649",
+            "statusId": 40520
+          },
+          "endedAt": "2026-12-14T01:06:45+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Request CR260000000006649 is approved and has been sent to iGFMAS for verification. Please click Alert/Notification to review the status and print the Purchase Order document."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CR": "CR260000000006649"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CR_APPROVED",
+      "db": {
+        "kind": "CR",
+        "docNo": "CR260000000006649",
+        "expected": 40800,
+        "statusId": 40800,
+        "en": "Contract Request Approved",
+        "bm": "Permintaan Kontrak Diluluskan",
+        "at": "2026-12-14 01:06:44",
+        "ok": true,
+        "checkedAt": "2026-12-14T01:06:45+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

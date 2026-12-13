@@ -11,6 +11,7 @@ import { run } from '../../../../support/katalon/steps/KAT-057';
  * DATA-CHANGING on SIT/UAT unless the script only reads.
  * Katalon step repaired: KAT-057 schedule index from the run (--var KAT-057.ScheduleNo=N, default 1): ERR-740031 on a second CR of the same schedule (2026-11-25, CT260000000002315).
  * Katalon step repaired: Contract Request: the add-item steps run only when an "Add" button is visible; contracts that copy their items in automatically have none (the first "Add" in the page is the closed popup's button).
+ * Katalon step repaired: Last action from the run: --var KAT-057.SubmitAction=Submit (default) | Save (40500 Pending Contract Request Creation, UI backlog 40500/40900) | Probe (read-only).
  */
 test.describe('KAT-057 1. Requisitioner - Prepare Contract Request (CR)', () => {
   test(

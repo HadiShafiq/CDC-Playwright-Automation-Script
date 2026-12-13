@@ -464,6 +464,13 @@ $1`,
     replace: '$1if (saveInsteadOfSubmit()) return\n$&',
     note: 'Last action from the run: --var KAT-029.SubmitAction=Submit (default) | Save (60750 Pending Submission, UI backlog 60750/60754) | Probe (read-only)',
   },
+  {
+    // Contract Request (KAT-057): Save keeps it at 40500 Pending Contract Request Creation (UI backlog FL/CR 2026-12-14)
+    when: (tc) => tc.rel.startsWith('4. Fulfillment/4.2 Contract Fulfillment/1. Requisitioner - Prepare Contract Request'),
+    find: /^([ \t]*)c\(findTestObject\('Object Repository\/FD and Agreement\/FD Application\/Approver Setting\/Submit Button'\)\)\r?$/m,
+    replace: '$1if (saveInsteadOfSubmit()) return\n$&',
+    note: 'Last action from the run: --var KAT-057.SubmitAction=Submit (default) | Save (40500 Pending Contract Request Creation, UI backlog 40500/40900) | Probe (read-only)',
+  },
 ];
 
 /** Found by typechecking the converted specs: the Katalon scripts use these where they are not defined. */

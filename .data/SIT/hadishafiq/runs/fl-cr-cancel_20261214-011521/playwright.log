@@ -1,0 +1,19 @@
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-cr-cancel [EN] Contract Request saved as draft (40500) → cancelled (40900) › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-cr-cancel @module-fl @lang-en @FLOW @fl-cr-cancel/01_CT_LOOKUP @gate-CT_LOOKUP
+  -  2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-cr-cancel [EN] Contract Request saved as draft (40500) → cancelled (40900) › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-cr-cancel @module-fl @lang-en @FLOW @fl-cr-cancel/02_KAT-057 @KAT-057
+[01:15:26] fl-cr-cancel/03_CR-CANCEL: BPM task "Submit CR" of CR260000000006651 is open (assigned to 710527085562)
+[01:15:28] fl-cr-cancel/03_CR-CANCEL: CR-CANCEL Requisitioner cancels the saved Contract Request draft (Cancel) — role Requisitioner, login: officer 710527085562: BPM task "Submit CR" of CR260000000006651 is ASSIGNED to 710527085562 (SIT WFTASK)
+[01:15:28] fl-cr-cancel/03_CR-CANCEL: CR-CANCEL: login 710527085562 (BPM assignee)
+[01:15:33] fl-cr-cancel/03_CR-CANCEL: CR-CANCEL: Logged in as 710527085562
+[01:15:37] fl-cr-cancel/03_CR-CANCEL: CR-CANCEL: CR260000000006651 task form: buttons [Save | Submit | Cancel | ui-button | ui-button | Attach File(s)] tabs [General | Delivery Address & Item | Order Summary | Charge Line Assignment | Approver List]
+[01:15:37] fl-cr-cancel/03_CR-CANCEL: CR-CANCEL: CR260000000006651: remark filled in 1 box(es)
+[01:15:38] fl-cr-cancel/03_CR-CANCEL: CR-CANCEL: dialog: "Confirmation Are you sure you want to cancel this document? Yes No" -> Yes
+[01:15:53] fl-cr-cancel/03_CR-CANCEL: Closed the TERKINI announcement
+[01:15:54] fl-cr-cancel/03_CR-CANCEL: DB status CR CR260000000006651: 40900 Cancelled / Dibatalkan (expected 40900, OK)
+[01:15:54] fl-cr-cancel/03_CR-CANCEL: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-cr-cancel [EN] Contract Request saved as draft (40500) → cancelled (40900) › 03 CR-CANCEL Requisitioner cancels the saved Contract Request draft (Cancel) @flow-fl-cr-cancel @module-fl @lang-en @FLOW @fl-cr-cancel/03_CR-CANCEL @CR-CANCEL (29.9s)
+
+  2 skipped
+  1 passed (33.1s)

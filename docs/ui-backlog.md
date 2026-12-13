@@ -4,7 +4,7 @@ Statuses SIT reaches on screens that are proven only by simulation. Goal (user 2
 with a registry flow, and record every condition (branch) met on the way. Edit `registry/ui-backlog.json` (state, flow,
 conditions, notes), then `node scripts/ui-backlog.mjs`. Recount first: `QA_TOOL=coverage` coverage tool.
 
-Source: 2026-12-13T21:46:04+08:00. **TODO** 199 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 12 (Reached through the UI (run))
+Source: 2026-12-14T01:26:21+08:00. **TODO** 190 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 21 (Reached through the UI (run))
 
 
 ## CM / CE
@@ -159,12 +159,12 @@ Source: 2026-12-13T21:46:04+08:00. **TODO** 199 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 40500 | Pending Contract Request Creation | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
-| 40515 | Pending Revision | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
-| 40520 | Pending Revision Approval | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
+| 40500 | Pending Contract Request Creation | UI_NO_FLOW | DONE_UI | fl-cr-cancel (fl) | CR260000000006054 | KAT-057 with --var KAT-057.SubmitAction=Save --var KAT-057.CheckpointStatus=40500 (active contract with FD + agreement); reached via UI 2026-12-14: CR260000000006651 (run fl-cr-reject_20261214-011048) |
+| 40515 | Pending Revision | UI_NO_FLOW | DONE_UI | fl-cr-revise (fl) | CR260000000006054 | From 40510: approver task Review CR > Revise (remark); SIT DB 2026-12-14: 40510 > 40515 104x; reached via UI: CR260000000006649 (run fl-cr-revise_20261214-010309) |
+| 40520 | Pending Revision Approval | UI_NO_FLOW | DONE_UI | fl-cr-revise (fl) | CR260000000006054 | From 40515: requisitioner task Revise CR > Submit; approver Approve > 40800; SIT DB 2026-12-14: 40515 > 40520 90x; reached via UI: CR260000000006649 (run fl-cr-revise_20261214-010309) |
 | 40620 | Pending Query Verification | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
-| 40810 | Rejected | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
-| 40900 | Cancelled | UI_NO_FLOW | TODO |  | CR260000000006054 |  |
+| 40810 | Rejected | UI_NO_FLOW | DONE_UI | fl-cr-reject (fl) | CR260000000006054 | From 40510: approver Reject with remark; SIT DB 2026-12-14: 40510 > 40810 6x; reached via UI: CR260000000006650 (run fl-cr-reject_20261214-010806) |
+| 40900 | Cancelled | UI_NO_FLOW | DONE_UI | fl-cr-cancel (fl) | CR260000000006054 | From the draft (40500): requisitioner task Submit CR > Cancel; SIT also cancels approved CRs (40800 > 40900 21x), screen not probed; reached via UI 2026-12-14: CR260000000006651 (run fl-cr-cancel_20261214-011521) |
 
 ## FL / DN
 
@@ -227,11 +227,11 @@ Source: 2026-12-13T21:46:04+08:00. **TODO** 199 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 40015 | Pending Revision | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
-| 40020 | Pending Revision Approval | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
+| 40015 | Pending Revision | UI_NO_FLOW | DONE_UI | fl-pr-revise (fl) | PR260000000005074 | From 40010: approver task Review PR (Revise needs a remark); SIT DB 2026-12-14: 40010 > 40015 75x; reached via UI: PR260000000005469 (run fl-pr-revise_20261214-003608) |
+| 40020 | Pending Revision Approval | UI_NO_FLOW | DONE_UI | fl-pr-revise (fl) | PR260000000005074 | From 40015: requisitioner task Revise PR; tick "I declare" (else ERR-745071) and Submit; approver Approve > 40300; SIT DB 2026-12-14: 40015 > 40020 54x; reached via UI: PR260000000005469 (run fl-pr-revise_20261214-003608) |
 | 40120 | Pending Query Verification | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
-| 40310 | Rejected | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
-| 40400 | Cancelled | UI_NO_FLOW | TODO |  | PR260000000005074 |  |
+| 40310 | Rejected | UI_NO_FLOW | DONE_UI | fl-pr-reject (fl) | PR260000000005074 | From 40010: approver Reject with remark; SIT DB 2026-12-14: 40010 > 40310 2x; reached via UI: PR260000000005470 (run fl-pr-reject_20261214-004859) |
+| 40400 | Cancelled | UI_NO_FLOW | DONE_UI | fl-pr-cancel (fl) | PR260000000005074 | From 40000 (RN approved, PR not yet submitted): requisitioner task Submit PR (keyed by the RN) > Cancel; SIT DB 2026-12-14: 40000 > 40400 15x, 40300 > 40400 6x; reached via UI: PR260000000005468 (run fl-pr-cancel_20261214-003522) |
 
 ## FL / SD
 

@@ -1,0 +1,246 @@
+{
+  "flowRunId": "fl-pr-revise_20261214-003608",
+  "flowId": "fl-pr-revise",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T00:36:08+08:00",
+  "updatedAt": "2026-12-14T00:48:39+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RN": "RN260000000005123",
+    "PR": "PR260000000005469"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "KAT-028": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_003609",
+          "startedAt": "2026-12-14T00:36:11+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-pr-revise\\01_KAT-028\\2026-12-14_003609",
+          "endedAt": "2026-12-14T00:38:02+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005123 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005123"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "RN_SUBMITTED"
+    },
+    "KAT-032": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_003609",
+          "startedAt": "2026-12-14T00:38:03+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-pr-revise\\02_KAT-032\\2026-12-14_003609",
+          "endedAt": "2026-12-14T00:38:54+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005123 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005123"
+      },
+      "login": "officer 690127065209: BPM task \"Review Direct Purchase\" of RN260000000005123 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "RN_APPROVED"
+    },
+    "KAT-046": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_003609",
+          "startedAt": "2026-12-14T00:43:56+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-pr-revise\\03_KAT-046\\2026-12-14_003609",
+          "endedAt": "2026-12-14T00:45:07+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Selected Charge Line Items updated."
+            },
+            {
+              "severity": "info",
+              "text": "Purchase Request PR260000000005469 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "PR": "PR260000000005469"
+      },
+      "login": "officer 710527085562: BPM task \"Submit PR\" of RN260000000005123 is ASSIGNED to 710527085562 (SIT WFTASK)",
+      "checkpoint": "PR_SUBMITTED",
+      "db": {
+        "kind": "PR",
+        "docNo": "PR260000000005469",
+        "expected": 40010,
+        "statusId": 40010,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-14 00:45:01",
+        "ok": true,
+        "checkedAt": "2026-12-14T00:45:07+08:00"
+      }
+    },
+    "PR-REVISE": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_003609",
+          "startedAt": "2026-12-14T00:45:10+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-pr-revise\\04_PR-REVISE\\2026-12-14_003609",
+          "dbBefore": {
+            "kind": "PR",
+            "docNo": "PR260000000005469",
+            "statusId": 40010
+          },
+          "endedAt": "2026-12-14T00:45:24+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Purchase Request PR260000000005469 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "PR": "PR260000000005469"
+      },
+      "login": "officer 690127065209: BPM task \"Review PR\" of PR260000000005469 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "PR_REVISION_REQUESTED",
+      "db": {
+        "kind": "PR",
+        "docNo": "PR260000000005469",
+        "expected": 40015,
+        "statusId": 40015,
+        "en": "Pending Revision",
+        "bm": "Menunggu Kaji Semula",
+        "at": "2026-12-14 00:45:19",
+        "ok": true,
+        "checkedAt": "2026-12-14T00:45:24+08:00"
+      }
+    },
+    "PR-RESUBMIT": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_003609",
+          "startedAt": "2026-12-14T00:45:27+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-pr-revise\\05_PR-RESUBMIT\\2026-12-14_003609",
+          "dbBefore": {
+            "kind": "PR",
+            "docNo": "PR260000000005469",
+            "statusId": 40015
+          },
+          "endedAt": "2026-12-14T00:45:43+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Please declare the submission of Purchase Request/ Contract Request for approval. (ERR-745071)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-745071: Please declare the submission of Purchase Request/ Contract Request for approval. (ERR-745071)",
+          "error": "Submit on PR260000000005469 not confirmed: Please declare the submission of Purchase Request/ Contract Request for approval. (ERR-745071)"
+        },
+        {
+          "runId": "2026-12-14_004649",
+          "startedAt": "2026-12-14T00:46:58+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-pr-revise\\05_PR-RESUBMIT\\2026-12-14_004649",
+          "dbBefore": {
+            "kind": "PR",
+            "docNo": "PR260000000005469",
+            "statusId": 40015
+          },
+          "selfHeal": "the SIT DB still shows PR260000000005469 at 40015 Pending Revision, as before the attempt",
+          "endedAt": "2026-12-14T00:47:16+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Purchase Request PR260000000005469 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "PR": "PR260000000005469"
+      },
+      "login": "officer 710527085562: BPM task \"Revise PR\" of PR260000000005469 is ASSIGNED to 710527085562 (SIT WFTASK)",
+      "checkpoint": "PR_REVISION_SUBMITTED",
+      "db": {
+        "kind": "PR",
+        "docNo": "PR260000000005469",
+        "expected": 40020,
+        "statusId": 40020,
+        "en": "Pending Revision Approval",
+        "bm": "Menunggu Kelulusan (Kaji Semula)",
+        "at": "2026-12-14 00:47:09",
+        "ok": true,
+        "checkedAt": "2026-12-14T00:47:16+08:00"
+      }
+    },
+    "KAT-047": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_004649",
+          "startedAt": "2026-12-14T00:47:18+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-pr-revise\\06_KAT-047\\2026-12-14_004649",
+          "dbBefore": {
+            "kind": "PR",
+            "docNo": "PR260000000005469",
+            "statusId": 40020
+          },
+          "endedAt": "2026-12-14T00:48:39+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Purchase Request PR260000000005469 is approved and has been sent to iGFMAS for verification. Please click Alert/Notification to review the status and print the Purchase Order document."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "PR": "PR260000000005469"
+      },
+      "login": "officer 690127065209: BPM task \"Review PR\" of PR260000000005469 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "PR_APPROVED",
+      "db": {
+        "kind": "PR",
+        "docNo": "PR260000000005469",
+        "expected": 40300,
+        "statusId": 40300,
+        "en": "Purchase Request Approved",
+        "bm": "Permintaan Pembelian Diluluskan",
+        "at": "2026-12-14 00:48:37",
+        "ok": true,
+        "checkedAt": "2026-12-14T00:48:39+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

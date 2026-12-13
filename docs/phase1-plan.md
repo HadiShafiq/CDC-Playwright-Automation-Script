@@ -106,6 +106,15 @@ Architecture decisions (Claude, within the approved plan):
   (the mask dropped the "0"); `docprep.ts setProposalValidity` now checks and retypes. Quotation prices are encrypted
   (SC_QT_ENCRYPT_DATA), so the BUMT part is proven by our QTs and the experiment only.
 
+### 2026-12-14 — UI backlog: FL/PR and FL/CR (docs/ui-backlog.md)
+- **PR** (support/modules/fl/pr.ts): `fl-pr-cancel` RN approved → PR at 40000 → task Submit PR (keyed by the RN) Cancel →
+  **40400** (PR…5468); `fl-pr-revise` approver Revise → **40015** → task Revise PR, tick "I declare" (ERR-745071 without it)
+  → **40020** → KAT-047 → 40300 (PR…5469); `fl-pr-reject` → **40310** (PR…5470).
+- **CR** (same screens): `fl-cr-revise` → **40515** → **40520** → KAT-058 → 40800 (CR…6649); `fl-cr-reject` → **40810**
+  (CR…6650); KAT-057 `SubmitAction=Save` → **40500**, `fl-cr-cancel` → **40900** (CR…6651). Contract: spare
+  CT260000000002351 / LA260000000004286 — CT…2308 (LA…4233) is suspended (FS 53200) and no longer in Contract List.
+- Not done: PR 40120 / CR 40620 (iGFMAS query verification — iGFMAS side).
+
 ### 2026-12-13 (evening) — UI backlog: SC/RN, SC/SQ 60854, SC/PI (docs/ui-backlog.md)
 - **Request Note** (Add to Cart, KAT-028; approver task "Review Direct Purchase": Save | Approve | Revise | Reject, remark
   mandatory for Revise/Reject): `dp-rn-revise` 60701 → **60702** → requisitioner Submit → **60707** → KAT-032 → 60703

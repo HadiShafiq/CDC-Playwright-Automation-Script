@@ -1,0 +1,144 @@
+
+Running 6 tests using 1 worker
+
+[00:36:11] fl-pr-revise/01_KAT-028: KAT-028 Add to Cart (Services) and submit Request Note — role Requisitioner, login: Katalon default account of the step
+[00:36:12] fl-pr-revise/01_KAT-028: Flow inputs: (none)
+[00:36:17] fl-pr-revise/01_KAT-028: Closed the TERKINI announcement
+[00:36:22] fl-pr-revise/01_KAT-028: Closed the TERKINI announcement
+[00:38:00] fl-pr-revise/01_KAT-028: Message: Request Note RN260000000005123 is successfully submitted.
+[00:38:00] fl-pr-revise/01_KAT-028: ✅ Captured RN No: RN260000000005123
+[00:38:00] fl-pr-revise/01_KAT-028: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[00:38:00] fl-pr-revise/01_KAT-028: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[00:38:02] fl-pr-revise/01_KAT-028: Closed the TERKINI announcement
+[00:38:02] fl-pr-revise/01_KAT-028: closeBrowser (the fixture closes the browser at the end of the test)
+[00:38:02] fl-pr-revise/01_KAT-028: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/01_KAT-028 @KAT-028 (1.9m)
+[00:38:03] fl-pr-revise/02_KAT-032: KAT-032 Approve Request Note (Compare / Add to Cart) — role Approver, login: officer 690127065209: BPM task "Review Direct Purchase" of RN260000000005123 is ASSIGNED to 690127065209 (SIT WFTASK)
+[00:38:03] fl-pr-revise/02_KAT-032: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our services RN260000000004722 (KAT-028 2026-11-16, AINHALIM ENTERPRISE services item 701216070000000000, for the debit note chain); Review Direct Purchase ASSIGNED to officer 690127065209. Earlier today it approved RN260000000004719
+[00:38:03] fl-pr-revise/02_KAT-032: Using officer 690127065209 with the shared officer password (support/katalon/data-overrides.json)
+[00:38:03] fl-pr-revise/02_KAT-032: Flow inputs: Document_Number=RN260000000005123
+[00:38:03] fl-pr-revise/02_KAT-032: Flow login: officer 690127065209 (shared officer password)
+[00:38:12] fl-pr-revise/02_KAT-032: Closed the TERKINI announcement
+[00:38:20] fl-pr-revise/02_KAT-032: Closed the TERKINI announcement
+[00:38:38] fl-pr-revise/02_KAT-032: RN260000000005123 is already in My Task (no claim needed)
+[00:38:49] fl-pr-revise/02_KAT-032: Message: Request Note RN260000000005123 is approved.
+[00:38:49] fl-pr-revise/02_KAT-032: ✅ Captured RN No: RN260000000005123
+[00:38:49] fl-pr-revise/02_KAT-032: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[00:38:49] fl-pr-revise/02_KAT-032: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[00:38:53] fl-pr-revise/02_KAT-032: Closed the TERKINI announcement
+[00:38:54] fl-pr-revise/02_KAT-032: closeBrowser (the fixture closes the browser at the end of the test)
+[00:38:54] fl-pr-revise/02_KAT-032: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 02 KAT-032 Approve Request Note (Compare / Add to Cart) @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/02_KAT-032 @KAT-032 (52.2s)
+[00:38:55] fl-pr-revise/03_KAT-046: No open BPM task for RN260000000005123 yet: waiting up to 10 min
+[00:43:56] fl-pr-revise/03_KAT-046: KAT-046 Submit Purchase Request from an approved Request Note — role Requisitioner (PR officer), login: officer 710527085562: BPM task "Submit PR" of RN260000000005123 is ASSIGNED to 710527085562 (SIT WFTASK)
+[00:43:56] fl-pr-revise/03_KAT-046: Test data corrected (support/katalon/data-overrides.json): Document_Number: Submit the PR of our approved services RN260000000004722 (KAT-028 2026-11-16, debit note chain, supplier AINHALIM ENTERPRISE); Submit PR ASSIGNED to officer 710527085562. Earlier today it submitted PR260000000004859 from RN260000000004719
+[00:43:56] fl-pr-revise/03_KAT-046: Using officer 710527085562 with the shared officer password (support/katalon/data-overrides.json)
+[00:43:56] fl-pr-revise/03_KAT-046: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[00:43:56] fl-pr-revise/03_KAT-046: Flow inputs: Document_Number=RN260000000005123
+[00:43:56] fl-pr-revise/03_KAT-046: Flow login: officer 710527085562 (shared officer password)
+[00:43:59] fl-pr-revise/03_KAT-046: Closed the TERKINI announcement
+[00:44:03] fl-pr-revise/03_KAT-046: Closed the TERKINI announcement
+[00:44:19] fl-pr-revise/03_KAT-046: RN260000000005123 is already in My Task (no claim needed)
+[00:44:19] fl-pr-revise/03_KAT-046: RN260000000005123 is already in My Task (no claim needed)
+[00:44:28] fl-pr-revise/03_KAT-046: Fill Ordered Quantity row #1
+[00:44:33] fl-pr-revise/03_KAT-046: Tick row #1
+[00:44:47] fl-pr-revise/03_KAT-046: Final Description Search = B0
+[00:45:05] fl-pr-revise/03_KAT-046: Message: Purchase Request PR260000000005469 is successfully submitted.
+[00:45:05] fl-pr-revise/03_KAT-046: ✅ Captured PR No: PR260000000005469
+[00:45:05] fl-pr-revise/03_KAT-046: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_PURCHASE_REQUEST_2026.xlsx
+[00:45:05] fl-pr-revise/03_KAT-046: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_PURCHASE_REQUEST_2026.xlsx
+[00:45:07] fl-pr-revise/03_KAT-046: Closed the TERKINI announcement
+[00:45:07] fl-pr-revise/03_KAT-046: closeBrowser (the fixture closes the browser at the end of the test)
+[00:45:07] fl-pr-revise/03_KAT-046: DB status PR PR260000000005469: 40010 Pending Approval / Menunggu Kelulusan (expected 40010, OK)
+[00:45:08] fl-pr-revise/03_KAT-046: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 03 KAT-046 Submit Purchase Request from an approved Request Note @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/03_KAT-046 @KAT-046 (6.2m)
+[00:45:10] fl-pr-revise/04_PR-REVISE: BPM task "Review PR" of PR260000000005469 is open (assigned to 690127065209)
+[00:45:11] fl-pr-revise/04_PR-REVISE: PR-REVISE Approver sends the Purchase Request back for revision (Revise) — role Approver, login: officer 690127065209: BPM task "Review PR" of PR260000000005469 is ASSIGNED to 690127065209 (SIT WFTASK)
+[00:45:11] fl-pr-revise/04_PR-REVISE: PR-REVISE: login 690127065209 (BPM assignee)
+[00:45:14] fl-pr-revise/04_PR-REVISE: PR-REVISE: Logged in as 690127065209
+[00:45:18] fl-pr-revise/04_PR-REVISE: PR-REVISE: PR260000000005469 task form: buttons [Save | Approve | Revise | Reject | ui-button | ui-button | Attach File(s)] tabs [General | Delivery Address & Item | Order Summary | Charge Line Assignment]
+[00:45:18] fl-pr-revise/04_PR-REVISE: PR-REVISE: PR260000000005469: remark filled in 1 box(es)
+[00:45:23] fl-pr-revise/04_PR-REVISE: Closed the TERKINI announcement
+[00:45:24] fl-pr-revise/04_PR-REVISE: DB status PR PR260000000005469: 40015 Pending Revision / Menunggu Kaji Semula (expected 40015, OK)
+[00:45:25] fl-pr-revise/04_PR-REVISE: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 04 PR-REVISE Approver sends the Purchase Request back for revision (Revise) @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/04_PR-REVISE @PR-REVISE (16.9s)
+[00:45:28] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT Requisitioner submits the revised Purchase Request — role Requisitioner (PR officer), login: officer 710527085562: BPM task "Revise PR" of PR260000000005469 is ASSIGNED to 710527085562 (SIT WFTASK)
+[00:45:28] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT: login 710527085562 (BPM assignee)
+[00:45:32] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT: Logged in as 710527085562
+[00:45:35] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT: PR260000000005469 task form: buttons [Save | Submit | Cancel | ui-button | ui-button | Attach File(s)] tabs [General | Delivery Address & Item | Order Summary | Charge Line Assignment | Approver List]
+[00:45:36] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT: PR260000000005469: remark filled in 1 box(es)
+[00:45:43] fl-pr-revise/05_PR-RESUBMIT: Closed the TERKINI announcement
+[00:45:47] fl-pr-revise/05_PR-RESUBMIT: Signed out (SSO logout)
+  ✘  5 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 05 PR-RESUBMIT Requisitioner submits the revised Purchase Request @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/05_PR-RESUBMIT @PR-RESUBMIT (22.4s)
+  -  6 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 06 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/06_KAT-047 @KAT-047
+
+
+  1) [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 05 PR-RESUBMIT Requisitioner submits the revised Purchase Request @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/05_PR-RESUBMIT @PR-RESUBMIT 
+
+    Error: Submit on PR260000000005469 not confirmed: Please declare the submission of Purchase Request/ Contract Request for approval. (ERR-745071)
+
+       at ..\support\modules\la\actions.ts:51
+
+      49 |     msgs.push(...(await page.locator('.ui-messages-info-detail, .ui-growl-message, .ui-messages-error-detail').allInnerTexts()));
+      50 |   }
+    > 51 |   if (!msgs.some((m) => ok.test(m))) throw new Error(`${button} on ${la} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                            ^
+      52 |   return { messages: msgs };
+      53 | }
+      54 |
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:51:44)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\fl.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_003609\flows-en-fl.flow-fl-pr-rev-8b48b-he-revised-Purchase-Request-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_003609\flows-en-fl.flow-fl-pr-rev-8b48b-he-revised-Purchase-Request-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 05 PR-RESUBMIT Requisitioner submits the revised Purchase Request @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/05_PR-RESUBMIT @PR-RESUBMIT 
+  1 did not run
+  4 passed (9.6m)
+
+Running 6 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/01_KAT-028 @KAT-028
+  -  2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 02 KAT-032 Approve Request Note (Compare / Add to Cart) @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/02_KAT-032 @KAT-032
+  -  3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 03 KAT-046 Submit Purchase Request from an approved Request Note @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/03_KAT-046 @KAT-046
+  -  4 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 04 PR-REVISE Approver sends the Purchase Request back for revision (Revise) @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/04_PR-REVISE @PR-REVISE
+[00:46:58] fl-pr-revise/05_PR-RESUBMIT: SELF-HEAL PR-RESUBMIT: retry once — the SIT DB still shows PR260000000005469 at 40015 Pending Revision, as before the attempt
+[00:46:59] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT Requisitioner submits the revised Purchase Request — role Requisitioner (PR officer), login: officer 710527085562: BPM task "Revise PR" of PR260000000005469 is ASSIGNED to 710527085562 (SIT WFTASK)
+[00:46:59] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT: login 710527085562 (BPM assignee)
+[00:47:04] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT: Logged in as 710527085562
+[00:47:08] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT: PR260000000005469 task form: buttons [Save | Submit | Cancel | ui-button | ui-button | Attach File(s)] tabs [General | Delivery Address & Item | Order Summary | Charge Line Assignment | Approver List]
+[00:47:08] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT: PR260000000005469: remark filled in 1 box(es)
+[00:47:08] fl-pr-revise/05_PR-RESUBMIT: PR-RESUBMIT: PR form: "I declare" ticked
+[00:47:16] fl-pr-revise/05_PR-RESUBMIT: Closed the TERKINI announcement
+[00:47:16] fl-pr-revise/05_PR-RESUBMIT: DB status PR PR260000000005469: 40020 Pending Revision Approval / Menunggu Kelulusan (Kaji Semula) (expected 40020, OK)
+[00:47:17] fl-pr-revise/05_PR-RESUBMIT: Signed out (SSO logout)
+  ✓  5 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 05 PR-RESUBMIT Requisitioner submits the revised Purchase Request @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/05_PR-RESUBMIT @PR-RESUBMIT (20.6s)
+[00:47:19] fl-pr-revise/06_KAT-047: KAT-047 Approve Purchase Request (sent to iGFMAS) — role Approver, login: officer 690127065209: BPM task "Review PR" of PR260000000005469 is ASSIGNED to 690127065209 (SIT WFTASK)
+[00:47:19] fl-pr-revise/06_KAT-047: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our services PR260000000004860 (KAT-046 2026-11-16 from RN260000000004722, debit note chain); Review PR ASSIGNED to officer 690127065209. Earlier today it approved PR260000000004859
+[00:47:19] fl-pr-revise/06_KAT-047: Using officer 690127065209 with the shared officer password (support/katalon/data-overrides.json)
+[00:47:19] fl-pr-revise/06_KAT-047: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[00:47:19] fl-pr-revise/06_KAT-047: Flow inputs: Document_Number=PR260000000005469
+[00:47:19] fl-pr-revise/06_KAT-047: Flow login: officer 690127065209 (shared officer password)
+[00:47:24] fl-pr-revise/06_KAT-047: Closed the TERKINI announcement
+[00:47:27] fl-pr-revise/06_KAT-047: Closed the TERKINI announcement
+[00:47:45] fl-pr-revise/06_KAT-047: PR260000000005469 is already in My Task (no claim needed)
+[00:47:46] fl-pr-revise/06_KAT-047: PR260000000005469 is already in My Task (no claim needed)
+[00:47:57] fl-pr-revise/06_KAT-047: Message: Purchase Request PR260000000005469 is approved and has been sent to iGFMAS for verification.
+Please click Alert/Notification to review the status and print the Purchase Order document.
+[00:47:57] fl-pr-revise/06_KAT-047: ✅ Captured PR No: PR260000000005469
+[00:47:57] fl-pr-revise/06_KAT-047: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_APPROVE_PURCHASE_REQUEST_2026.xlsx
+[00:47:57] fl-pr-revise/06_KAT-047: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_APPROVE_PURCHASE_REQUEST_2026.xlsx
+[00:47:58] fl-pr-revise/06_KAT-047: Closed the TERKINI announcement
+[00:47:58] fl-pr-revise/06_KAT-047: closeBrowser (the fixture closes the browser at the end of the test)
+[00:48:39] fl-pr-revise/06_KAT-047: DB status PR PR260000000005469: 40300 Purchase Request Approved / Permintaan Pembelian Diluluskan (expected 40300, OK)
+[00:48:40] fl-pr-revise/06_KAT-047: Signed out (SSO logout)
+  ✓  6 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-pr-revise [EN] PR submitted → Revise (40015) → resubmit (40020) → approve (40100 → 40300) › 06 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-fl-pr-revise @module-fl @lang-en @FLOW @fl-pr-revise/06_KAT-047 @KAT-047 (1.4m)
+
+  4 skipped
+  2 passed (1.8m)
