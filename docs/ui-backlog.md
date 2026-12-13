@@ -4,7 +4,7 @@ Statuses SIT reaches on screens that are proven only by simulation. Goal (user 2
 with a registry flow, and record every condition (branch) met on the way. Edit `registry/ui-backlog.json` (state, flow,
 conditions, notes), then `node scripts/ui-backlog.mjs`. Recount first: `QA_TOOL=coverage` coverage tool.
 
-Source: 2026-12-14T01:26:21+08:00. **TODO** 190 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 21 (Reached through the UI (run))
+Source: 2026-12-14T02:45:12+08:00. **TODO** 174 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 37 (Reached through the UI (run))
 
 
 ## CM / CE
@@ -49,8 +49,8 @@ Source: 2026-12-14T01:26:21+08:00. **TODO** 190 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 59000 | Pending Contract Owner Submission | UI_NO_FLOW | TODO |  | CT260000000002293 |  |
-| 59250 | Contract Owner Management Cancelled | UI_NO_FLOW | TODO |  | CT260000000002293 |  |
+| 59000 | Pending Contract Owner Submission | UI_NO_FLOW | DONE_UI | ct-com-draft-cancel (ct) | CT260000000002293 | Contract Maintenance > Option > Contract Owner Management > Save (nothing submitted) COM as 580401035583 with PTJ 24010103 (as CT-291).; SIT 2 years: COM starts at 59000 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-com-draft-cancel_20261214-023122) |
+| 59250 | Contract Owner Management Cancelled | UI_NO_FLOW | DONE_UI | ct-com-draft-cancel (ct) | CT260000000002293 | Only from the draft 59000: My Task > the draft > Cancel; SIT 2 years: 59000 > 59250; reached via UI 2026-12-14 on CT260000000002351 (run ct-com-draft-cancel_20261214-023122) |
 
 ## CT / FA
 
@@ -86,37 +86,37 @@ Source: 2026-12-14T01:26:21+08:00. **TODO** 190 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 53000 | Pending Suspension Submission | UI_NO_FLOW | TODO |  | CT260000000002308 |  |
-| 53300 | Contract Suspension Cancelled | UI_NO_FLOW | TODO |  | CT260000000002308 |  |
+| 53000 | Pending Suspension Submission | UI_NO_FLOW | DONE_UI | ct-fs-draft-cancel (ct) | CT260000000002308 | Contract Maintenance > Option > Suspend Contract > Save (nothing submitted); SIT 2 years: FS starts at 53000 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-fs-draft-cancel_20261214-020120) |
+| 53300 | Contract Suspension Cancelled | UI_NO_FLOW | DONE_UI | ct-fs-draft-cancel (ct) | CT260000000002308 | Only from the draft 53000: My Task > the draft > Cancel; SIT 2 years: 53000 > 53300; reached via UI 2026-12-14 on CT260000000002351 (run ct-fs-draft-cancel_20261214-020120) |
 
 ## CT / FT
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 52000 | Pending Termination Submission | UI_NO_FLOW | TODO |  | CT260000000002293 |  |
-| 52350 | Contract Termination Cancelled | UI_NO_FLOW | TODO |  | CT260000000002293 |  |
+| 52000 | Pending Termination Submission | UI_NO_FLOW | DONE_UI | ct-ft-draft-cancel (ct) | CT260000000002293 | Contract Maintenance > Option > Termination > Save (nothing submitted) FT Save needs Termination Decision + Decision Date (ERR-100022).; SIT 2 years: FT starts at 52000 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-ft-draft-cancel_20261214-022922) |
+| 52350 | Contract Termination Cancelled | UI_NO_FLOW | DONE_UI | ct-ft-draft-cancel (ct) | CT260000000002293 | Only from the draft 52000: My Task > the draft > Cancel; SIT 2 years: 52000 > 52350; reached via UI 2026-12-14 on CT260000000002351 (run ct-ft-draft-cancel_20261214-022922) |
 
 ## CT / FW
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 54500 | Pending Amendment Without Supplemental Submission | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
-| 54800 | Amendment Without Supplemental Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 54500 | Pending Amendment Without Supplemental Submission | UI_NO_FLOW | DONE_UI | ct-fw-draft-cancel (ct) | CT260000000002301 | Contract Maintenance > Option > Amendment Without Supplement > Save (nothing submitted); SIT 2 years: FW starts at 54500 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-fw-draft-cancel_20261214-020914) |
+| 54800 | Amendment Without Supplemental Cancelled | UI_NO_FLOW | DONE_UI | ct-fw-draft-cancel (ct) | CT260000000002301 | Only from the draft 54500: My Task > the draft > Cancel; SIT 2 years: 54500 > 54800; reached via UI 2026-12-14 on CT260000000002351 (run ct-fw-draft-cancel_20261214-020914) |
 
 ## CT / NT
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 54850 | Pending Notification Setting Submission | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
-| 54990 | Notification Setting Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 54850 | Pending Notification Setting Submission | UI_NO_FLOW | DONE_UI | ct-nt-draft-cancel (ct) | CT260000000002301 | Contract Maintenance > Option > Notification Setting > Save (nothing submitted); SIT 2 years: NT starts at 54850 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-nt-draft-cancel_20261214-021019) |
+| 54990 | Notification Setting Cancelled | UI_NO_FLOW | DONE_UI | ct-nt-draft-cancel (ct) | CT260000000002301 | Only from the draft 54850: My Task > the draft > Cancel; SIT 2 years: 54850 > 54990; reached via UI 2026-12-14 on CT260000000002351 (run ct-nt-draft-cancel_20261214-021019) |
 
 ## CT / RA
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 59100 | Pending Designation of Contract Administrator Submission | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59100 | Pending Designation of Contract Administrator Submission | UI_NO_FLOW | DONE_UI | ct-ra-draft-cancel (ct) | CT260000000002301 | Contract Maintenance > Option > Request Designation of Contract Administrator > Save (nothing submitted) RA Save needs an officer picked (ERR-750054).; SIT 2 years: RA starts at 59100 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-ra-draft-cancel_20261214-023023) |
 | 59301 | Contract Administrator Designation Application completed | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
-| 59400 | Contract Administrator Designation Application Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59400 | Contract Administrator Designation Application Cancelled | UI_NO_FLOW | DONE_UI | ct-ra-draft-cancel (ct) | CT260000000002301 | Only from the draft 59100: My Task > the draft > Cancel; SIT 2 years: 59100 > 59400; reached via UI 2026-12-14 on CT260000000002351 (run ct-ra-draft-cancel_20261214-023023) |
 
 ## CT / SA
 
@@ -136,9 +136,9 @@ Source: 2026-12-14T01:26:21+08:00. **TODO** 190 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 59110 | Pending Remove Designation of Contract Administrator Submission | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59110 | Pending Remove Designation of Contract Administrator Submission | UI_NO_FLOW | DONE_UI | ct-xa-draft-cancel (ct) | CT260000000002301 | Contract Maintenance > Option > Remove Designation of Contract Administrator > Save (nothing submitted) XA only after an approved designation, by the designated officer 870926145529 (ct-admin-designation first).; SIT 2 years: XA starts at 59110 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-xa-draft-cancel_20261214-023335) |
 | 59310 | Contract Administrator Designation Cancellation Application completed | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
-| 59410 | Remove Designation of Contract Administrator Cancelled | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59410 | Remove Designation of Contract Administrator Cancelled | UI_NO_FLOW | DONE_UI | ct-xa-draft-cancel (ct) | CT260000000002301 | Only from the draft 59110: My Task > the draft > Cancel; SIT 2 years: 59110 > 59410; reached via UI 2026-12-14 on CT260000000002351 (run ct-xa-draft-cancel_20261214-023335) |
 
 ## FL / CO
 
@@ -186,10 +186,10 @@ Source: 2026-12-14T01:26:21+08:00. **TODO** 190 (Not started) · **EXPLORING** 0
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
 | 43000 | Pending Acknowledgement | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
-| 43004 | Pending Revision | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
-| 43006 | Pending Revision Approval | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
+| 43004 | Pending Revision | UI_NO_FLOW | DONE_UI | fl-fn-revise (fl) | FN260000000005812 | From 43002: Acknowledge Officer task Approve FRN (Save / Approve / Revise / Reject) > Revise with remark; SIT DB 2026-12-14: 43002 > 43004 43x; reached via UI: FN260000000006204 (run fl-fn-revise_20261214-013418) |
+| 43006 | Pending Revision Approval | UI_NO_FLOW | DONE_UI | fl-fn-revise (fl) | FN260000000005812 | From 43004: Receiving Officer task Revise FRN > Submit; then KAT-051 Approve > 43010; SIT DB 2026-12-14: 43004 > 43006 34x; reached via UI: FN260000000006204 (run fl-fn-revise_20261214-013418) |
 | 43030 | Pending Cancellation Submission | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
-| 43810 | Rejected | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
+| 43810 | Rejected | FLOW | TODO |  | FN260000000005812 |  |
 | 43900 | Cancelled | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
 
 ## FL / IN

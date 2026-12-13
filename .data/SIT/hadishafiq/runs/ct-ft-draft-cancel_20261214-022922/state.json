@@ -1,0 +1,97 @@
+{
+  "flowRunId": "ct-ft-draft-cancel_20261214-022922",
+  "flowId": "ct-ft-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T02:29:22+08:00",
+  "updatedAt": "2026-12-14T02:30:18+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-DRAFT-FT": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_022923",
+          "startedAt": "2026-12-14T02:29:29+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-ft-draft-cancel\\01_CT-DRAFT-FT\\2026-12-14_022923",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "endedAt": "2026-12-14T02:29:51+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Termination CT260000000002351 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FT_DRAFT_SAVED",
+      "db": {
+        "kind": "CT:FT",
+        "docNo": "CT260000000002351",
+        "expected": 52000,
+        "statusId": 52000,
+        "en": "Pending Termination Submission",
+        "bm": "Menunggu Penyerahan Penamatan",
+        "at": "2026-12-14 02:29:46",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:29:51+08:00"
+      }
+    },
+    "CT-DRAFT-FT-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_022923",
+          "startedAt": "2026-12-14T02:29:53+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-ft-draft-cancel\\02_CT-DRAFT-FT-CANCEL\\2026-12-14_022923",
+          "dbBefore": {
+            "kind": "CT:FT",
+            "docNo": "CT260000000002351",
+            "statusId": 52000
+          },
+          "endedAt": "2026-12-14T02:30:18+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Termination CT260000000002351 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FT_DRAFT_CANCELLED",
+      "db": {
+        "kind": "CT:FT",
+        "docNo": "CT260000000002351",
+        "expected": 52350,
+        "statusId": 52350,
+        "en": "Contract Termination Cancelled",
+        "bm": "Penamatan Kontrak Dibatalkan",
+        "at": "2026-12-14 02:30:14",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:30:18+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

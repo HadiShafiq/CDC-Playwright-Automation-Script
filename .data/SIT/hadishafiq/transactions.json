@@ -3445,18 +3445,18 @@
     "env": "SIT",
     "tester": "hadishafiq",
     "module": "ct",
-    "checkpoint": "AGREEMENT_APPROVED",
-    "verification": "verified",
+    "checkpoint": "XA_DRAFT_CANCELLED",
+    "verification": "completed-unverified",
     "createdBy": {
       "flowRunId": "ct-fd-agreement_20261207-225430",
       "stepId": "KAT-040"
     },
     "lastStep": {
-      "flowRunId": "ct-fd-agreement_20261207-230220",
-      "stepId": "KAT-043"
+      "flowRunId": "ct-xa-draft-cancel_20261214-023335",
+      "stepId": "CT-DRAFT-XA-CANCEL"
     },
     "createdAt": "2026-12-07T22:56:54+08:00",
-    "lastVerifiedAt": "2026-12-07T23:04:53+08:00",
+    "lastVerifiedAt": "2026-12-14T02:34:30+08:00",
     "parents": [
       "LA260000000004286"
     ],
@@ -5574,6 +5574,119 @@
     "lastVerifiedAt": "2026-12-14T01:15:54+08:00",
     "parents": [
       "LA260000000004286"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "PO260000000007608",
+    "docType": "PO",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "DELIVERY_SUBMITTED",
+    "verification": "completed-unverified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "fl-noncontract_20261214-012713",
+      "stepId": "KAT-049"
+    },
+    "createdAt": "2026-12-14T01:28:04+08:00",
+    "lastVerifiedAt": "2026-12-14T01:28:56+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "FN260000000006204",
+    "docType": "FN",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "FRN_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "fl-noncontract_20261214-012713",
+      "stepId": "KAT-050"
+    },
+    "lastStep": {
+      "flowRunId": "fl-fn-revise_20261214-013418",
+      "stepId": "KAT-051"
+    },
+    "createdAt": "2026-12-14T01:29:48+08:00",
+    "lastVerifiedAt": "2026-12-14T01:35:32+08:00",
+    "parents": [
+      "01309H005M2600508"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "01309H005M2600508",
+    "docType": "DO",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "FRN_CREATED",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "fl-noncontract_20261214-012713",
+      "stepId": "KAT-050"
+    },
+    "createdAt": "2026-12-14T01:29:48+08:00",
+    "lastVerifiedAt": "2026-12-14T01:29:48+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "RN260000000005125",
+    "docType": "RN",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "dp",
+    "checkpoint": "PR_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dp-add-to-cart_20261214-013659",
+      "stepId": "KAT-028"
+    },
+    "lastStep": {
+      "flowRunId": "dp-add-to-cart_20261214-013659",
+      "stepId": "KAT-046"
+    },
+    "createdAt": "2026-12-14T01:38:32+08:00",
+    "lastVerifiedAt": "2026-12-14T01:45:30+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "PR260000000005471",
+    "docType": "PR",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "PR_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "dp-add-to-cart_20261214-013659",
+      "stepId": "KAT-046"
+    },
+    "lastStep": {
+      "flowRunId": "dp-add-to-cart_20261214-013659",
+      "stepId": "KAT-046"
+    },
+    "createdAt": "2026-12-14T01:45:30+08:00",
+    "lastVerifiedAt": "2026-12-14T01:45:30+08:00",
+    "parents": [
+      "RN260000000005125"
     ],
     "reuse": "available",
     "cr": null,

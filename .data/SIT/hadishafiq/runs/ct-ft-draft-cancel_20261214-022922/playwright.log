@@ -1,0 +1,21 @@
+
+Running 2 tests using 1 worker
+
+[02:29:30] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) — role Contract Administrator, login: account of KAT-040
+[02:29:30] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: login 000011113333 (account of KAT-040)
+[02:29:34] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: Logged in as 000011113333
+[02:29:38] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: CT260000000002351: Contract Maintenance → Termination
+[02:29:48] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: CT260000000002351 FT save: Contract Termination CT260000000002351 is saved. | Contract Termination CT260000000002351 is saved. → 52000
+[02:29:50] ct-ft-draft-cancel/01_CT-DRAFT-FT: Closed the TERKINI announcement
+[02:29:51] ct-ft-draft-cancel/01_CT-DRAFT-FT: DB status CT:FT CT260000000002351: 52000 Pending Termination Submission / Menunggu Penyerahan Penamatan (expected 52000, OK)
+[02:29:51] ct-ft-draft-cancel/01_CT-DRAFT-FT: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 01 CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/01_CT-DRAFT-FT @CT-DRAFT-FT (23.1s)
+[02:29:54] ct-ft-draft-cancel/02_CT-DRAFT-FT-CANCEL: CT-DRAFT-FT-CANCEL Contract Administrator cancels the Termination draft (Cancel) — role Contract Administrator, login: account of KAT-040
+[02:29:54] ct-ft-draft-cancel/02_CT-DRAFT-FT-CANCEL: CT-DRAFT-FT-CANCEL: login 000011113333 (account of KAT-040)
+[02:29:58] ct-ft-draft-cancel/02_CT-DRAFT-FT-CANCEL: CT-DRAFT-FT-CANCEL: Logged in as 000011113333
+[02:30:03] ct-ft-draft-cancel/02_CT-DRAFT-FT-CANCEL: CT-DRAFT-FT-CANCEL: dialog: "Confirmation Are you sure you want to cancel the Contract Termination? Yes No" -> Yes
+[02:30:18] ct-ft-draft-cancel/02_CT-DRAFT-FT-CANCEL: DB status CT:FT CT260000000002351: 52350 Contract Termination Cancelled / Penamatan Kontrak Dibatalkan (expected 52350, OK)
+[02:30:19] ct-ft-draft-cancel/02_CT-DRAFT-FT-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 02 CT-DRAFT-FT-CANCEL Contract Administrator cancels the Termination draft (Cancel) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/02_CT-DRAFT-FT-CANCEL @CT-DRAFT-FT-CANCEL (27.4s)
+
+  2 passed (56.5s)

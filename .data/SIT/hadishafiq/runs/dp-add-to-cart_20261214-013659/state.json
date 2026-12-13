@@ -1,0 +1,149 @@
+{
+  "flowRunId": "dp-add-to-cart_20261214-013659",
+  "flowId": "dp-add-to-cart",
+  "module": "dp",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T01:36:59+08:00",
+  "updatedAt": "2026-12-14T01:57:25+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "RN": "RN260000000005125",
+    "PR": "PR260000000005471"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "KAT-028": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_013700",
+          "startedAt": "2026-12-14T01:37:03+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-add-to-cart\\01_KAT-028\\2026-12-14_013700",
+          "endedAt": "2026-12-14T01:38:32+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005125 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005125"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "RN_SUBMITTED"
+    },
+    "KAT-032": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_013700",
+          "startedAt": "2026-12-14T01:38:34+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-add-to-cart\\02_KAT-032\\2026-12-14_013700",
+          "endedAt": "2026-12-14T01:39:14+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005125 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005125"
+      },
+      "login": "officer 690127065209: BPM task \"Review Direct Purchase\" of RN260000000005125 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "RN_APPROVED"
+    },
+    "KAT-046": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_013700",
+          "startedAt": "2026-12-14T01:44:17+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-add-to-cart\\03_KAT-046\\2026-12-14_013700",
+          "endedAt": "2026-12-14T01:45:30+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Selected Charge Line Items updated."
+            },
+            {
+              "severity": "info",
+              "text": "Purchase Request PR260000000005471 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "PR": "PR260000000005471"
+      },
+      "login": "officer 710527085562: BPM task \"Submit PR\" of RN260000000005125 is ASSIGNED to 710527085562 (SIT WFTASK)",
+      "checkpoint": "PR_SUBMITTED",
+      "db": {
+        "kind": "PR",
+        "docNo": "PR260000000005471",
+        "expected": 40010,
+        "statusId": 40010,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-14 01:45:24",
+        "ok": true,
+        "checkedAt": "2026-12-14T01:45:30+08:00"
+      }
+    },
+    "KAT-047": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-14_013700",
+          "startedAt": "2026-12-14T01:45:32+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dp-add-to-cart\\04_KAT-047\\2026-12-14_013700",
+          "dbBefore": {
+            "kind": "PR",
+            "docNo": "PR260000000005471",
+            "statusId": 40010
+          },
+          "endedAt": "2026-12-14T01:56:12+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Purchase Request PR260000000005471 is approved and has been sent to iGFMAS for verification. Please click Alert/Notification to review the status and print the Purchase Order document."
+            }
+          ],
+          "classification": "BUSINESS_ASSERTION (high): the step finished but the SIT database status is not the expected one",
+          "error": "Expected outcome not in the database for KAT-047: PR260000000005471 is at 40110 Pending PR Review from iGFMAS, expected 40300 Purchase Request Approved (PR_APPROVED)"
+        }
+      ],
+      "outputs": {
+        "PR": "PR260000000005471"
+      },
+      "login": "officer 690127065209: BPM task \"Review PR\" of PR260000000005471 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "db": {
+        "kind": "PR",
+        "docNo": "PR260000000005471",
+        "expected": 40300,
+        "statusId": 40110,
+        "en": "Pending PR Review from iGFMAS",
+        "bm": "Menunggu Semakan PR dari iGFMAS",
+        "at": "2026-12-14 01:46:02",
+        "ok": false,
+        "checkedAt": "2026-12-14T01:56:12+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "KAT-047 failed in an earlier attempt (BUSINESS_ASSERTION (high): the step finished but the SIT database status is not the expected one). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dp-add-to-cart_20261214-013659 --step KAT-047"
+}

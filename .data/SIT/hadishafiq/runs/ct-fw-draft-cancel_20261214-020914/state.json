@@ -1,0 +1,97 @@
+{
+  "flowRunId": "ct-fw-draft-cancel_20261214-020914",
+  "flowId": "ct-fw-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T02:09:14+08:00",
+  "updatedAt": "2026-12-14T02:10:14+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-DRAFT-FW": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_020915",
+          "startedAt": "2026-12-14T02:09:18+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fw-draft-cancel\\01_CT-DRAFT-FW\\2026-12-14_020915",
+          "dbBefore": {
+            "kind": "CT:FW",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "endedAt": "2026-12-14T02:09:40+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment Without Supplement CT260000000002351 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FW_DRAFT_SAVED",
+      "db": {
+        "kind": "CT:FW",
+        "docNo": "CT260000000002351",
+        "expected": 54500,
+        "statusId": 54500,
+        "en": "Pending Amendment Without Supplemental Submission",
+        "bm": "Menunggu Penyerahan Pindaan Tanpa Kontrak Tambahan",
+        "at": "2026-12-14 02:09:35",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:09:40+08:00"
+      }
+    },
+    "CT-DRAFT-FW-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_020915",
+          "startedAt": "2026-12-14T02:09:43+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fw-draft-cancel\\02_CT-DRAFT-FW-CANCEL\\2026-12-14_020915",
+          "dbBefore": {
+            "kind": "CT:FW",
+            "docNo": "CT260000000002351",
+            "statusId": 54500
+          },
+          "endedAt": "2026-12-14T02:10:14+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Amendment Without Supplement CT260000000002351 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FW_DRAFT_CANCELLED",
+      "db": {
+        "kind": "CT:FW",
+        "docNo": "CT260000000002351",
+        "expected": 54800,
+        "statusId": 54800,
+        "en": "Amendment Without Supplemental Cancelled",
+        "bm": "Pindaan Tanpa Kontrak Tambahan Dibatalkan",
+        "at": "2026-12-14 02:10:07",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:10:14+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

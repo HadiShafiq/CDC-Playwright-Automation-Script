@@ -1,0 +1,141 @@
+{
+  "flowRunId": "fl-fn-revise_20261214-013418",
+  "flowId": "fl-fn-revise",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T01:34:18+08:00",
+  "updatedAt": "2026-12-14T01:35:32+08:00",
+  "from": "FN-REVISE",
+  "to": null,
+  "docs": {
+    "PR": "PR260000000005469",
+    "PO": "PO260000000007608",
+    "DO": "01309H005M2600508",
+    "FN": "FN260000000006204"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "FN-REVISE": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_013419",
+          "startedAt": "2026-12-14T01:34:26+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-fn-revise\\06_FN-REVISE\\2026-12-14_013419",
+          "dbBefore": {
+            "kind": "FN",
+            "docNo": "FN260000000006204",
+            "statusId": 43002
+          },
+          "endedAt": "2026-12-14T01:34:40+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Received Note for Products / Services FN260000000006204 is sent for revision."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "FN": "FN260000000006204"
+      },
+      "login": "officer 180220145443: BPM task \"Approve FRN\" of FN260000000006204 is ASSIGNED to 180220145443 (SIT WFTASK)",
+      "checkpoint": "FN_REVISION_REQUESTED",
+      "db": {
+        "kind": "FN",
+        "docNo": "FN260000000006204",
+        "expected": 43004,
+        "statusId": 43004,
+        "en": "Pending Revision",
+        "bm": "Menunggu Kaji Semula",
+        "at": "2026-12-14 01:34:35",
+        "ok": true,
+        "checkedAt": "2026-12-14T01:34:40+08:00"
+      }
+    },
+    "FN-RESUBMIT": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_013419",
+          "startedAt": "2026-12-14T01:34:42+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-fn-revise\\07_FN-RESUBMIT\\2026-12-14_013419",
+          "dbBefore": {
+            "kind": "FN",
+            "docNo": "FN260000000006204",
+            "statusId": 43004
+          },
+          "endedAt": "2026-12-14T01:34:56+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Received Note for Products / Services FN260000000006204 is successfully submitted for approval."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "FN": "FN260000000006204"
+      },
+      "login": "officer 851231015134: BPM task \"Revise FRN\" of FN260000000006204 is ASSIGNED to 851231015134 (SIT WFTASK)",
+      "checkpoint": "FN_REVISION_SUBMITTED",
+      "db": {
+        "kind": "FN",
+        "docNo": "FN260000000006204",
+        "expected": 43006,
+        "statusId": 43006,
+        "en": "Pending Revision Approval",
+        "bm": "Menunggu Kelulusan (Kaji Semula)",
+        "at": "2026-12-14 01:34:51",
+        "ok": true,
+        "checkedAt": "2026-12-14T01:34:56+08:00"
+      }
+    },
+    "KAT-051": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_013419",
+          "startedAt": "2026-12-14T01:34:58+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-fn-revise\\08_KAT-051\\2026-12-14_013419",
+          "dbBefore": {
+            "kind": "FN",
+            "docNo": "FN260000000006204",
+            "statusId": 43006
+          },
+          "endedAt": "2026-12-14T01:35:32+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Received Note for Products / Services FN260000000006204 is acknowledged and has been sent for posting at iGFMAS. Please click Alert/Notification to print the Fulfilment Received Note/Service and CoGSTR (if any)."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 180220145443: BPM task \"Approve FRN\" of FN260000000006204 is ASSIGNED to 180220145443 (SIT WFTASK)",
+      "checkpoint": "FRN_APPROVED",
+      "db": {
+        "kind": "FN",
+        "docNo": "FN260000000006204",
+        "expected": 43010,
+        "statusId": 43010,
+        "en": "Approved",
+        "bm": "Diluluskan",
+        "at": "2026-12-14 01:35:27",
+        "ok": true,
+        "checkedAt": "2026-12-14T01:35:32+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

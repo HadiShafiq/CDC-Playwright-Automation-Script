@@ -18,6 +18,7 @@ import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { laCancel, laResubmit, laReturnToSupplier, laRevise, laSupplierReject, laSupplierResubmit, laCancelApprove, laCancelReject } from './la/actions';
 import { laMaintenanceCancel } from './la/cancel';
+import { ctCancelDraft, ctSaveDraft } from './ct/drafts';
 import { piCancel, rnCancel, rnReject, rnResubmit, rnRevise, sqCancel } from './dp/rn';
 import { crCancel, prCancel, prReject, prResubmit, prRevise } from './fl/pr';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
@@ -134,6 +135,10 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'CR-RESUBMIT': { run: async (ctx) => prResubmit(ctx, need(ctx, 'CR')) },
   'CR-REJECT': { run: async (ctx) => prReject(ctx, need(ctx, 'CR')) },
   'CR-CANCEL': { run: async (ctx) => crCancel(ctx, need(ctx, 'CR')) },
+  // FRN approver Revise / Reject and the receiving officer's resubmit (UI backlog FL/FN 43004/43006/43810)
+  'FN-REVISE': { run: async (ctx) => prRevise(ctx, need(ctx, 'FN')) },
+  'FN-RESUBMIT': { run: async (ctx) => prResubmit(ctx, need(ctx, 'FN')) },
+  'FN-REJECT': { run: async (ctx) => prReject(ctx, need(ctx, 'FN')) },
   // FL Fulfilment Maintenance (fl-data steps.py, DEV-verified): supplier update/cancel, FL Approver approves
   'FL-101': { run: async (ctx) => maintain(ctx, 'DO', need(ctx, 'DO'), !!ctx.inputs.CO, 'Update') },
   'FL-102': { run: async (ctx) => approveMaintenance(ctx, 'DO', need(ctx, 'DO')) },
@@ -375,6 +380,21 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'CT-136': { run: async (ctx) => ctTaskAction(ctx, need(ctx, 'CT'), 'FU', 'Reject', 54050, 'Approver Settings', undefined, /Fulfilment Details/i) },
   'CT-137': { run: async (ctx) => updateFulfilmentBond(ctx, need(ctx, 'CT'), true) },
   'CT-138': { run: async (ctx) => cancelFulfilmentDraft(ctx, need(ctx, 'CT')) },
+  // UI backlog CT drafts 2026-12-14: Save → "Pending … Submission", Cancel → "… Cancelled" (support/modules/ct/drafts.ts)
+  'CT-DRAFT-FS': { run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'FS') },
+  'CT-DRAFT-FS-CANCEL': { run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'FS') },
+  'CT-DRAFT-FT': { run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'FT') },
+  'CT-DRAFT-FT-CANCEL': { run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'FT') },
+  'CT-DRAFT-FW': { run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'FW') },
+  'CT-DRAFT-FW-CANCEL': { run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'FW') },
+  'CT-DRAFT-NT': { run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'NT') },
+  'CT-DRAFT-NT-CANCEL': { run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'NT') },
+  'CT-DRAFT-RA': { run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'RA') },
+  'CT-DRAFT-RA-CANCEL': { run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'RA') },
+  'CT-DRAFT-XA': { loginAs: '870926145529', run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'XA') },
+  'CT-DRAFT-XA-CANCEL': { loginAs: '870926145529', run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'XA') },
+  'CT-DRAFT-COM': { loginAs: '580401035583', run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'COM') },
+  'CT-DRAFT-COM-CANCEL': { loginAs: '580401035583', run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'COM') },
   'CT-102': { run: async (ctx) => faTaskAction(ctx, need(ctx, 'CT'), 'Approve', 51050) },
   'CT-103': { run: async (ctx) => confirmFaMeeting(ctx, need(ctx, 'CT')) },
   'CT-104': { run: async (ctx) => updateFaResult(ctx, need(ctx, 'CT')) },

@@ -1,0 +1,83 @@
+
+Running 2 tests using 1 worker
+
+[02:19:42] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) — role Contract Administrator, login: account of KAT-040
+[02:19:42] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: login 000011113333 (account of KAT-040)
+[02:19:44] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: Logged in as 000011113333
+[02:19:48] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: CT260000000002351: Contract Maintenance → Request Designation of Contract Administrator
+[02:22:09] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: CT260000000002351 RA save: Please select at least one contract administrator. (ERR-750054) | Please select at least one contract administrator. (ERR-750054) → none
+[02:22:14] ct-ra-draft-cancel/01_CT-DRAFT-RA: Closed the TERKINI announcement
+[02:22:16] ct-ra-draft-cancel/01_CT-DRAFT-RA: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 01 CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/01_CT-DRAFT-RA @CT-DRAFT-RA (2.6m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 02 CT-DRAFT-RA-CANCEL Contract Administrator cancels the Request Designation of Contract Administrator draft (Cancel) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL @CT-DRAFT-RA-CANCEL
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 01 CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/01_CT-DRAFT-RA @CT-DRAFT-RA 
+
+    Error: CT260000000002351 RA save: none (expected 59100): Please select at least one contract administrator. (ERR-750054) | Please select at least one contract administrator. (ERR-750054)
+
+       at ..\support\modules\ct\drafts.ts:72
+
+      70 |   const st = await waitFor(ct, wf, d.draft, page);
+      71 |   log(`${ct} ${wf} save: ${msgs.join(' | ') || 'no message'} → ${st ?? 'none'}`);
+    > 72 |   if (st !== d.draft) throw new Error(`${ct} ${wf} save: ${st ?? 'none'} (expected ${d.draft}): ${msgs.join(' | ') || 'no message'}`);
+         |                             ^
+      73 |   return { messages: [...new Set(msgs), `${ct} ${wf} ${st}`].map(clean) };
+      74 | }
+      75 |
+        at ctSaveDraft (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\drafts.ts:72:29)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_021934\flows-en-ct.flow-ct-ra-dra-d10ad-aft-Save-nothing-submitted--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_021934\flows-en-ct.flow-ct-ra-dra-d10ad-aft-Save-nothing-submitted--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 01 CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/01_CT-DRAFT-RA @CT-DRAFT-RA 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[02:23:22] ct-ra-draft-cancel/01_CT-DRAFT-RA: SELF-HEAL CT-DRAFT-RA: retry once — the SIT DB still shows CT260000000002351 at null , as before the attempt
+[02:23:23] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) — role Contract Administrator, login: account of KAT-040
+[02:23:23] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: login 000011113333 (account of KAT-040)
+[02:23:26] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: Logged in as 000011113333
+[02:23:30] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: CT260000000002351: Contract Maintenance → Request Designation of Contract Administrator
+[02:25:52] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: CT260000000002351 RA save: Please select at least one contract administrator. (ERR-750054) | Please select at least one contract administrator. (ERR-750054) → none
+[02:25:56] ct-ra-draft-cancel/01_CT-DRAFT-RA: Closed the TERKINI announcement
+[02:25:58] ct-ra-draft-cancel/01_CT-DRAFT-RA: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 01 CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/01_CT-DRAFT-RA @CT-DRAFT-RA (2.6m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 02 CT-DRAFT-RA-CANCEL Contract Administrator cancels the Request Designation of Contract Administrator draft (Cancel) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL @CT-DRAFT-RA-CANCEL
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 01 CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/01_CT-DRAFT-RA @CT-DRAFT-RA 
+
+    Error: CT260000000002351 RA save: none (expected 59100): Please select at least one contract administrator. (ERR-750054) | Please select at least one contract administrator. (ERR-750054)
+
+       at ..\support\modules\ct\drafts.ts:72
+
+      70 |     // then ERR-100022 "Decision Date is mandatory.": the first empty date box with a picker = today (live date)
+      71 |     const date = await page.evaluate(() =>
+    > 72 |       [...document.querySelectorAll('input[type=text]')].find((e) => (e as HTMLElement).offsetParent && !(e as HTMLInputElement).value && (e.nextElementSibling as HTMLElement | null)?.classList.contains('ui-datepicker-trigger'))?.id ?? '',
+         |                             ^
+      73 |     );
+      74 |     if (date) await pickToday(page, `[id="${date}"]`);
+      75 |   }
+        at ctSaveDraft (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\drafts.ts:72:29)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_022318\flows-en-ct.flow-ct-ra-dra-d10ad-aft-Save-nothing-submitted--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_022318\flows-en-ct.flow-ct-ra-dra-d10ad-aft-Save-nothing-submitted--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 01 CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/01_CT-DRAFT-RA @CT-DRAFT-RA 
+  1 did not run

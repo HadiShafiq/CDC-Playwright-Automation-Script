@@ -1,0 +1,22 @@
+
+Running 2 tests using 1 worker
+
+[02:09:19] ct-fw-draft-cancel/01_CT-DRAFT-FW: CT-DRAFT-FW Contract Administrator saves a Amendment Without Supplement draft (Save, nothing submitted) — role Contract Administrator, login: account of KAT-040
+[02:09:19] ct-fw-draft-cancel/01_CT-DRAFT-FW: CT-DRAFT-FW: login 000011113333 (account of KAT-040)
+[02:09:22] ct-fw-draft-cancel/01_CT-DRAFT-FW: CT-DRAFT-FW: Logged in as 000011113333
+[02:09:26] ct-fw-draft-cancel/01_CT-DRAFT-FW: CT-DRAFT-FW: CT260000000002351: Contract Maintenance → Amendment Without Supplement
+[02:09:37] ct-fw-draft-cancel/01_CT-DRAFT-FW: CT-DRAFT-FW: CT260000000002351 FW save: Amendment Without Supplement CT260000000002351 is saved. | Amendment Without Supplement CT260000000002351 is saved. → 54500
+[02:09:39] ct-fw-draft-cancel/01_CT-DRAFT-FW: Closed the TERKINI announcement
+[02:09:40] ct-fw-draft-cancel/01_CT-DRAFT-FW: DB status CT:FW CT260000000002351: 54500 Pending Amendment Without Supplemental Submission / Menunggu Penyerahan Pindaan Tanpa Kontrak Tambahan (expected 54500, OK)
+[02:09:41] ct-fw-draft-cancel/01_CT-DRAFT-FW: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fw-draft-cancel [EN] Amendment Without Supplement: draft → cancel (54500 → 54800) › 01 CT-DRAFT-FW Contract Administrator saves a Amendment Without Supplement draft (Save, nothing submitted) @flow-ct-fw-draft-cancel @module-ct @lang-en @FLOW @ct-fw-draft-cancel/01_CT-DRAFT-FW @CT-DRAFT-FW (23.7s)
+[02:09:43] ct-fw-draft-cancel/02_CT-DRAFT-FW-CANCEL: CT-DRAFT-FW-CANCEL Contract Administrator cancels the Amendment Without Supplement draft (Cancel) — role Contract Administrator, login: account of KAT-040
+[02:09:43] ct-fw-draft-cancel/02_CT-DRAFT-FW-CANCEL: CT-DRAFT-FW-CANCEL: login 000011113333 (account of KAT-040)
+[02:09:47] ct-fw-draft-cancel/02_CT-DRAFT-FW-CANCEL: CT-DRAFT-FW-CANCEL: Logged in as 000011113333
+[02:09:57] ct-fw-draft-cancel/02_CT-DRAFT-FW-CANCEL: CT-DRAFT-FW-CANCEL: dialog: "Confirmation Are you sure you want to cancel the Amendment Without Supplement? Yes No" -> Yes
+[02:10:13] ct-fw-draft-cancel/02_CT-DRAFT-FW-CANCEL: Closed the TERKINI announcement
+[02:10:14] ct-fw-draft-cancel/02_CT-DRAFT-FW-CANCEL: DB status CT:FW CT260000000002351: 54800 Amendment Without Supplemental Cancelled / Pindaan Tanpa Kontrak Tambahan Dibatalkan (expected 54800, OK)
+[02:10:15] ct-fw-draft-cancel/02_CT-DRAFT-FW-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fw-draft-cancel [EN] Amendment Without Supplement: draft → cancel (54500 → 54800) › 02 CT-DRAFT-FW-CANCEL Contract Administrator cancels the Amendment Without Supplement draft (Cancel) @flow-ct-fw-draft-cancel @module-ct @lang-en @FLOW @ct-fw-draft-cancel/02_CT-DRAFT-FW-CANCEL @CT-DRAFT-FW-CANCEL (34.1s)
+
+  2 passed (1.0m)

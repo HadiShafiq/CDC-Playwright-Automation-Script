@@ -1,0 +1,97 @@
+{
+  "flowRunId": "ct-nt-draft-cancel_20261214-021019",
+  "flowId": "ct-nt-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T02:10:19+08:00",
+  "updatedAt": "2026-12-14T02:11:12+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-DRAFT-NT": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_021019",
+          "startedAt": "2026-12-14T02:10:23+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-nt-draft-cancel\\01_CT-DRAFT-NT\\2026-12-14_021019",
+          "dbBefore": {
+            "kind": "CT:NT",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "endedAt": "2026-12-14T02:10:44+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Notification Setting CT260000000002351 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "NT_DRAFT_SAVED",
+      "db": {
+        "kind": "CT:NT",
+        "docNo": "CT260000000002351",
+        "expected": 54850,
+        "statusId": 54850,
+        "en": "Pending Notification Setting Submission",
+        "bm": "Menunggu Penyerahan Penetapan Tempoh Notifikasi",
+        "at": "2026-12-14 02:10:39",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:10:44+08:00"
+      }
+    },
+    "CT-DRAFT-NT-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_021019",
+          "startedAt": "2026-12-14T02:10:47+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-nt-draft-cancel\\02_CT-DRAFT-NT-CANCEL\\2026-12-14_021019",
+          "dbBefore": {
+            "kind": "CT:NT",
+            "docNo": "CT260000000002351",
+            "statusId": 54850
+          },
+          "endedAt": "2026-12-14T02:11:12+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Notification Setting CT260000000002351 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "NT_DRAFT_CANCELLED",
+      "db": {
+        "kind": "CT:NT",
+        "docNo": "CT260000000002351",
+        "expected": 54990,
+        "statusId": 54990,
+        "en": "Notification Setting Cancelled",
+        "bm": "Penetapan Tempoh Notifikasi Dibatalkan",
+        "at": "2026-12-14 02:11:06",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:11:12+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

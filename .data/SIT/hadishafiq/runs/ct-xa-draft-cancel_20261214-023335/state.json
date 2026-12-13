@@ -1,0 +1,97 @@
+{
+  "flowRunId": "ct-xa-draft-cancel_20261214-023335",
+  "flowId": "ct-xa-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T02:33:35+08:00",
+  "updatedAt": "2026-12-14T02:34:30+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-DRAFT-XA": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_023336",
+          "startedAt": "2026-12-14T02:33:39+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-xa-draft-cancel\\01_CT-DRAFT-XA\\2026-12-14_023336",
+          "dbBefore": {
+            "kind": "CT:XA",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "endedAt": "2026-12-14T02:33:58+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Administrator Designation Cancellation Application for CT260000000002351 has been saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "XA_DRAFT_SAVED",
+      "db": {
+        "kind": "CT:XA",
+        "docNo": "CT260000000002351",
+        "expected": 59110,
+        "statusId": 59110,
+        "en": "Pending Remove Designation of Contract Administrator Submission",
+        "bm": "Menunggu Penyerahan Pembatalan Penetapan Pentadbir Kontrak",
+        "at": "2026-12-14 02:33:53",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:33:58+08:00"
+      }
+    },
+    "CT-DRAFT-XA-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_023336",
+          "startedAt": "2026-12-14T02:34:01+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-xa-draft-cancel\\02_CT-DRAFT-XA-CANCEL\\2026-12-14_023336",
+          "dbBefore": {
+            "kind": "CT:XA",
+            "docNo": "CT260000000002351",
+            "statusId": 59110
+          },
+          "endedAt": "2026-12-14T02:34:30+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Administrator Designation Cancellation Application for CT260000000002351 has been cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "XA_DRAFT_CANCELLED",
+      "db": {
+        "kind": "CT:XA",
+        "docNo": "CT260000000002351",
+        "expected": 59410,
+        "statusId": 59410,
+        "en": "Remove Designation of Contract Administrator Cancelled",
+        "bm": "Pembatalan Penetapan Pentadbir Kontrak telah dibatalkan",
+        "at": "2026-12-14 02:34:24",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:34:30+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

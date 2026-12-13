@@ -114,6 +114,14 @@ Architecture decisions (Claude, within the approved plan):
   (CR…6650); KAT-057 `SubmitAction=Save` → **40500**, `fl-cr-cancel` → **40900** (CR…6651). Contract: spare
   CT260000000002351 / LA260000000004286 — CT…2308 (LA…4233) is suspended (FS 53200) and no longer in Contract List.
 - Not done: PR 40120 / CR 40620 (iGFMAS query verification — iGFMAS side).
+- **CT drafts** (support/modules/ct/drafts.ts, flows `ct-<fs|ft|fw|nt|ra|xa|com>-draft-cancel`, all on spare CT…2351):
+  Option → <type> → **Save** → FS 53000 / FT 52000 / FW 54500 / NT 54850 / RA 59100 / XA 59110 / COM 59000, then My Task →
+  **Cancel** → 53300 / 52350 / 54800 / 54990 / 59400 / 59410 / 59250. FT Save needs Termination Decision + Decision Date;
+  RA an officer (ERR-750054); XA only after an approved designation (ct-admin-designation on CT…2351, now designated
+  870926145529), as that officer; COM as 580401035583 with PTJ 24010103.
+- **FRN**: `fl-fn-revise` FN260000000006204 43002 → Revise **43004** → Receiving Officer Submit **43006** → KAT-051 43010.
+  `fl-fn-reject` (43810) waits for a new PO: PR260000000005471 is stuck at 40110 Pending PR Review from iGFMAS (01:46);
+  run dp-add-to-cart_20261214-… is BLOCKED at KAT-047 — `qa reconcile` it once iGFMAS answers.
 
 ### 2026-12-13 (evening) — UI backlog: SC/RN, SC/SQ 60854, SC/PI (docs/ui-backlog.md)
 - **Request Note** (Add to Cart, KAT-028; approver task "Review Direct Purchase": Save | Approve | Revise | Reject, remark

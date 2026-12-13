@@ -144,6 +144,13 @@ One entry per failure investigated. Never change an expected result just to make
 - **ENV (SIT)** first-time-login mail never sent: the portal (Liferay) creates the user and mails the temporary password (sender noreply@eperolehan.gov.my, not in PM_NOTIFY_*). Queue `NGEP_SIT.PM_PENDING_LIFERAY`: our row 61469 status 8, attempt 0; last row processed (status 1) 2026-12-09 12:50; 114 rows stuck at 8 since. `/NGeP-portlet/rest/pm/createliferay` answers "success" but processes nothing.
 - Statuses seen: 1 done, 8 waiting, 0 = tried and failed (attempt 1), 3, 9. Test with user permission: 61469 8→0 + createliferay → no effect → restored to 8 (audit 14:01/14:03). Needs the SIT team.
 
+## 2026-12-14 — UI backlog CT drafts, FRN
+- CT-DRAFT-FT: "Termination Decision is mandatory." then ERR-100022 "Decision Date is mandatory." on Save → ctSaveDraft picks
+  Mutual Terminate + today. CT-DRAFT-RA: ERR-750054 → reuse requestContractAdmin with action Save. Each failed once + one
+  self-heal retry (DB status null before and after), then fixed; reruns as new runs.
+- CT-DRAFT-XA / COM: "no login" — CT-243/CT-291 log in via `loginAs` in index.ts, not the registry; copied.
+- dp-add-to-cart KAT-047: PR260000000005471 approved but iGFMAS has not answered (40110 since 01:46) → BLOCKED (SIT side).
+
 ## 2026-12-14 — UI backlog FL/PR, FL/CR
 - PR-RESUBMIT: ERR-745071 "Please declare the submission of Purchase Request/ Contract Request for approval." → taskAction
   got an optional `prepare` hook; prResubmit ticks the "I declare" box (KAT-046 locator). Self-heal retried once (DB 40015 unchanged).

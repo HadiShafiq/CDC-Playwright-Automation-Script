@@ -1,0 +1,69 @@
+
+Running 2 tests using 1 worker
+
+[02:26:11] ct-xa-draft-cancel/01_CT-DRAFT-XA: CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) — role Contract Administrator (designated), login: Katalon default account of the step
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 01 CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/01_CT-DRAFT-XA @CT-DRAFT-XA (3.5s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 02 CT-DRAFT-XA-CANCEL Contract Administrator (designated) cancels the Remove Designation of Contract Administrator draft (Cancel) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL @CT-DRAFT-XA-CANCEL
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 01 CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/01_CT-DRAFT-XA @CT-DRAFT-XA 
+
+    Error: CT-DRAFT-XA: no login (no BPM assignee, no account and no loginAs)
+
+       at ..\support\core\flow-runner.ts:761
+
+      759 |       const acc = login && 'accountOf' in login ? katalonAccount(login.accountOf) : undefined;
+      760 |       const user = acc?.Username ?? (login && 'officer' in login ? login.officer : def.loginAs);
+    > 761 |       if (!user) throw new Error(`${step.id}: no login (no BPM assignee, no account and no loginAs)`);
+          |                        ^
+      762 |       const password = acc?.Password ?? (await loadPasswordFor(env.name, user)) ?? (await loadSharedOfficerPassword(env.name));
+      763 |       if (!password) throw new Error('No shared SIT officer password (row Username "*" in .auth/credentials.xlsx)');
+      764 |       const log = (m: string) => ctx.evidence.log(`${step.id}: ${m}`);
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:761:24)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_022604\flows-en-ct.flow-ct-xa-dra-42612-aft-Save-nothing-submitted--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_022604\flows-en-ct.flow-ct-xa-dra-42612-aft-Save-nothing-submitted--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 01 CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/01_CT-DRAFT-XA @CT-DRAFT-XA 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[02:27:18] ct-xa-draft-cancel/01_CT-DRAFT-XA: SELF-HEAL CT-DRAFT-XA: retry once — the SIT DB still shows CT260000000002351 at null , as before the attempt
+[02:27:20] ct-xa-draft-cancel/01_CT-DRAFT-XA: CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) — role Contract Administrator (designated), login: Katalon default account of the step
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 01 CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/01_CT-DRAFT-XA @CT-DRAFT-XA (4.7s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 02 CT-DRAFT-XA-CANCEL Contract Administrator (designated) cancels the Remove Designation of Contract Administrator draft (Cancel) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL @CT-DRAFT-XA-CANCEL
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 01 CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/01_CT-DRAFT-XA @CT-DRAFT-XA 
+
+    Error: CT-DRAFT-XA: no login (no BPM assignee, no account and no loginAs)
+
+       at ..\support\core\flow-runner.ts:761
+
+      759 |       const acc = login && 'accountOf' in login ? katalonAccount(login.accountOf) : undefined;
+      760 |       const user = acc?.Username ?? (login && 'officer' in login ? login.officer : def.loginAs);
+    > 761 |       if (!user) throw new Error(`${step.id}: no login (no BPM assignee, no account and no loginAs)`);
+          |                        ^
+      762 |       const password = acc?.Password ?? (await loadPasswordFor(env.name, user)) ?? (await loadSharedOfficerPassword(env.name));
+      763 |       if (!password) throw new Error('No shared SIT officer password (row Username "*" in .auth/credentials.xlsx)');
+      764 |       const log = (m: string) => ctx.evidence.log(`${step.id}: ${m}`);
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:761:24)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_022714\flows-en-ct.flow-ct-xa-dra-42612-aft-Save-nothing-submitted--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_022714\flows-en-ct.flow-ct-xa-dra-42612-aft-Save-nothing-submitted--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 01 CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/01_CT-DRAFT-XA @CT-DRAFT-XA 
+  1 did not run

@@ -1,0 +1,3 @@
+# dp-add-to-cart_20261214-013659 is waiting
+
+KAT-047 failed in an earlier attempt (BUSINESS_ASSERTION (high): the step finished but the SIT database status is not the expected one). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dp-add-to-cart_20261214-013659 --step KAT-047

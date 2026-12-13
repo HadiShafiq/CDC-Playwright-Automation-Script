@@ -1,0 +1,22 @@
+
+Running 2 tests using 1 worker
+
+[02:33:40] ct-xa-draft-cancel/01_CT-DRAFT-XA: CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) — role Contract Administrator (designated), login: Katalon default account of the step
+[02:33:40] ct-xa-draft-cancel/01_CT-DRAFT-XA: CT-DRAFT-XA: login 870926145529 (role user)
+[02:33:43] ct-xa-draft-cancel/01_CT-DRAFT-XA: CT-DRAFT-XA: Logged in as 870926145529
+[02:33:47] ct-xa-draft-cancel/01_CT-DRAFT-XA: CT-DRAFT-XA: CT260000000002351: Contract Maintenance → Remove Designation of Contract Administrator
+[02:33:55] ct-xa-draft-cancel/01_CT-DRAFT-XA: CT-DRAFT-XA: CT260000000002351 XA save: Contract Administrator Designation Cancellation Application for CT260000000002351 has been saved. | Contract Administrator Designation Cancellation Application for CT260000000002351 has been saved. → 59110
+[02:33:58] ct-xa-draft-cancel/01_CT-DRAFT-XA: Closed the TERKINI announcement
+[02:33:58] ct-xa-draft-cancel/01_CT-DRAFT-XA: DB status CT:XA CT260000000002351: 59110 Pending Remove Designation of Contract Administrator Submission / Menunggu Penyerahan Pembatalan Penetapan Pentadbir Kontrak (expected 59110, OK)
+[02:33:59] ct-xa-draft-cancel/01_CT-DRAFT-XA: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 01 CT-DRAFT-XA Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/01_CT-DRAFT-XA @CT-DRAFT-XA (21.0s)
+[02:34:02] ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL: CT-DRAFT-XA-CANCEL Contract Administrator (designated) cancels the Remove Designation of Contract Administrator draft (Cancel) — role Contract Administrator (designated), login: Katalon default account of the step
+[02:34:02] ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL: CT-DRAFT-XA-CANCEL: login 870926145529 (role user)
+[02:34:04] ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL: CT-DRAFT-XA-CANCEL: Logged in as 870926145529
+[02:34:14] ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL: CT-DRAFT-XA-CANCEL: dialog: "Confirmation Are you sure you want to cancel Contract Administrator Designation Cancellation Application? Yes No" -> Yes
+[02:34:29] ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL: Closed the TERKINI announcement
+[02:34:30] ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL: DB status CT:XA CT260000000002351: 59410 Remove Designation of Contract Administrator Cancelled / Pembatalan Penetapan Pentadbir Kontrak telah dibatalkan (expected 59410, OK)
+[02:34:31] ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-xa-draft-cancel [EN] Remove Designation of Contract Administrator: draft → cancel (59110 → 59410) › 02 CT-DRAFT-XA-CANCEL Contract Administrator (designated) cancels the Remove Designation of Contract Administrator draft (Cancel) @flow-ct-xa-draft-cancel @module-ct @lang-en @FLOW @ct-xa-draft-cancel/02_CT-DRAFT-XA-CANCEL @CT-DRAFT-XA-CANCEL (31.4s)
+
+  2 passed (55.0s)

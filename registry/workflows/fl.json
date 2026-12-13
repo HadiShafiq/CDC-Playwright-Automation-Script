@@ -1350,6 +1350,128 @@
         }
       },
       "bpmTask": "Submit CR"
+    },
+    "FN-REVISE": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "fnNo",
+          "doc": "FN"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "FN",
+          "message": "Fulfilment Received Note.*is sent for revision"
+        }
+      ],
+      "title": "FRN approver sends the FRN back for revision (Revise)",
+      "role": "Acknowledge Officer",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "FN",
+        "statusId": 43002
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts (generic task actions); task Approve FRN: Save | Approve | Revise | Reject | Attach File(s) (FN260000000006204); transition from SIT history (FN, last year)",
+      "checkpoint": {
+        "id": "FN_REVISION_REQUESTED",
+        "description": "FRN approver sends the FRN back for revision (Revise)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-fn-revise_20261214-013418 2026-12-14: approver 180220145443 Revise (task Approve FRN): \"Fulfilment Received Note for Products / Services FN260000000006204 is sent for revision.\" DB 43004",
+        "db": {
+          "kind": "FN",
+          "statusId": 43004,
+          "en": "Pending Revision",
+          "evidence": "SIT DB history 2026-12-14: 43002 > 43004 43x, 43004 > 43006 34x, 43002 > 43810 2x"
+        }
+      },
+      "bpmTask": "Approve FRN"
+    },
+    "FN-RESUBMIT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "fnNo",
+          "doc": "FN"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "FN",
+          "message": "Fulfilment Received Note.*is successfully submitted"
+        }
+      ],
+      "title": "Receiving Officer submits the revised FRN",
+      "role": "Receiving Officer",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "FN",
+        "statusId": 43004
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts (generic task actions); task Approve FRN: Save | Approve | Revise | Reject | Attach File(s) (FN260000000006204); transition from SIT history (FN, last year)",
+      "checkpoint": {
+        "id": "FN_REVISION_SUBMITTED",
+        "description": "Receiving Officer submits the revised FRN",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-fn-revise_20261214-013418 2026-12-14: receiving officer 851231015134 (task Revise FRN) Submit: \"… FN260000000006204 is successfully submitted for approval.\" DB 43006; KAT-051 then 43010",
+        "db": {
+          "kind": "FN",
+          "statusId": 43006,
+          "en": "Pending Revision Approval",
+          "evidence": "SIT DB history 2026-12-14: 43002 > 43004 43x, 43004 > 43006 34x, 43002 > 43810 2x"
+        }
+      }
+    },
+    "FN-REJECT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "fnNo",
+          "doc": "FN"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "FN",
+          "message": "Fulfilment Received Note"
+        }
+      ],
+      "title": "FRN approver rejects the FRN (Reject)",
+      "role": "Acknowledge Officer",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "FN",
+        "statusId": 43002
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/pr.ts (generic task actions); task Approve FRN: Save | Approve | Revise | Reject | Attach File(s) (FN260000000006204); transition from SIT history (FN, last year)",
+      "checkpoint": {
+        "id": "FN_REJECTED",
+        "description": "FRN approver rejects the FRN (Reject)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "to be run",
+        "db": {
+          "kind": "FN",
+          "statusId": 43810,
+          "en": "Rejected",
+          "evidence": "SIT DB history 2026-12-14: 43002 > 43004 43x, 43004 > 43006 34x, 43002 > 43810 2x"
+        }
+      },
+      "bpmTask": "Approve FRN"
     }
   },
   "flows": [
@@ -1681,6 +1803,44 @@
         },
         "KAT-057",
         "CR-CANCEL"
+      ]
+    },
+    {
+      "id": "fl-fn-revise",
+      "title": "FRN → Revise (43004) → resubmit (43006) → approve",
+      "verification": "execution",
+      "notes": "UI backlog FL/FN 43004/43006. Starts from an approved PR: --input PR=PR26… (PO found by lookup). VERIFIED 2026-12-14 on FN260000000006204 (PR…5469 → PO260000000007608 → DO 01309H005M2600508), run fl-fn-revise_20261214-013418.",
+      "steps": [
+        {
+          "gate": "PO_LOOKUP"
+        },
+        "KAT-048",
+        "KAT-049",
+        {
+          "gate": "DO_LOOKUP"
+        },
+        "KAT-050",
+        "FN-REVISE",
+        "FN-RESUBMIT",
+        "KAT-051"
+      ]
+    },
+    {
+      "id": "fl-fn-reject",
+      "title": "FRN → approver rejects (43810)",
+      "verification": "unverified",
+      "notes": "UI backlog FL/FN 43810. Starts from an approved PR: --input PR=PR26….",
+      "steps": [
+        {
+          "gate": "PO_LOOKUP"
+        },
+        "KAT-048",
+        "KAT-049",
+        {
+          "gate": "DO_LOOKUP"
+        },
+        "KAT-050",
+        "FN-REJECT"
       ]
     }
   ]

@@ -1,0 +1,23 @@
+
+Running 2 tests using 1 worker
+
+[02:30:28] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) — role Contract Administrator, login: account of KAT-040
+[02:30:28] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: login 000011113333 (account of KAT-040)
+[02:30:32] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: Logged in as 000011113333
+[02:30:36] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: CT260000000002351: Contract Maintenance → Request Designation of Contract Administrator
+[02:30:37] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: designate contract administrator: Adi Firdaus
+[02:30:46] ct-ra-draft-cancel/01_CT-DRAFT-RA: CT-DRAFT-RA: RA Save: Contract Administrator Designation Application for CT260000000002351 has been saved.
+[02:30:49] ct-ra-draft-cancel/01_CT-DRAFT-RA: Closed the TERKINI announcement
+[02:30:50] ct-ra-draft-cancel/01_CT-DRAFT-RA: DB status CT:RA CT260000000002351: 59100 Pending Designation of Contract Administrator Submission / Menunggu Penyerahan Penetapan Pentadbir Kontrak (expected 59100, OK)
+[02:30:50] ct-ra-draft-cancel/01_CT-DRAFT-RA: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 01 CT-DRAFT-RA Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/01_CT-DRAFT-RA @CT-DRAFT-RA (24.4s)
+[02:30:53] ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL: CT-DRAFT-RA-CANCEL Contract Administrator cancels the Request Designation of Contract Administrator draft (Cancel) — role Contract Administrator, login: account of KAT-040
+[02:30:53] ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL: CT-DRAFT-RA-CANCEL: login 000011113333 (account of KAT-040)
+[02:30:55] ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL: CT-DRAFT-RA-CANCEL: Logged in as 000011113333
+[02:31:01] ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL: CT-DRAFT-RA-CANCEL: dialog: "Confirmation Are you sure you want to cancel Contract Administrator Designation Application? Yes No" -> Yes
+[02:31:16] ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL: Closed the TERKINI announcement
+[02:31:17] ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL: DB status CT:RA CT260000000002351: 59400 Contract Administrator Designation Application Cancelled / Permohonan Penetapan Pentadbir Kontrak telah dibatalkan (expected 59400, OK)
+[02:31:18] ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ra-draft-cancel [EN] Request Designation of Contract Administrator: draft → cancel (59100 → 59400) › 02 CT-DRAFT-RA-CANCEL Contract Administrator cancels the Request Designation of Contract Administrator draft (Cancel) @flow-ct-ra-draft-cancel @module-ct @lang-en @FLOW @ct-ra-draft-cancel/02_CT-DRAFT-RA-CANCEL @CT-DRAFT-RA-CANCEL (27.0s)
+
+  2 passed (54.1s)

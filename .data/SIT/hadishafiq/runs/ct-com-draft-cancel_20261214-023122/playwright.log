@@ -1,0 +1,23 @@
+
+Running 2 tests using 1 worker
+
+[02:31:26] ct-com-draft-cancel/01_CT-DRAFT-COM: CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) — role Contract owner officer, login: Katalon default account of the step
+[02:31:26] ct-com-draft-cancel/01_CT-DRAFT-COM: CT-DRAFT-COM: login 580401035583 (role user)
+[02:31:31] ct-com-draft-cancel/01_CT-DRAFT-COM: CT-DRAFT-COM: Logged in as 580401035583
+[02:31:35] ct-com-draft-cancel/01_CT-DRAFT-COM: CT-DRAFT-COM: CT260000000002351: Contract Maintenance → Contract Owner Management
+[02:31:38] ct-com-draft-cancel/01_CT-DRAFT-COM: CT-DRAFT-COM: new contract owner PTJ:  24010103 BAHAGIAN PENTADBIRAN - PUNGUTAN UNIT PERJUDIAN - KEMENTERIAN KEWANGAN
+[02:31:47] ct-com-draft-cancel/01_CT-DRAFT-COM: CT-DRAFT-COM: COM Save: Contract Owner Management for CT260000000002351 has been saved.
+[02:31:50] ct-com-draft-cancel/01_CT-DRAFT-COM: Closed the TERKINI announcement
+[02:31:50] ct-com-draft-cancel/01_CT-DRAFT-COM: DB status CT:COM CT260000000002351: 59000 Pending Contract Owner Submission / Menunggu Penyerahan Pemilik Kontrak (expected 59000, OK)
+[02:31:51] ct-com-draft-cancel/01_CT-DRAFT-COM: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 01 CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/01_CT-DRAFT-COM @CT-DRAFT-COM (26.5s)
+[02:31:54] ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL: CT-DRAFT-COM-CANCEL Contract owner officer cancels the Contract Owner Management draft (Cancel) — role Contract owner officer, login: Katalon default account of the step
+[02:31:54] ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL: CT-DRAFT-COM-CANCEL: login 580401035583 (role user)
+[02:31:56] ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL: CT-DRAFT-COM-CANCEL: Logged in as 580401035583
+[02:32:03] ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL: CT-DRAFT-COM-CANCEL: dialog: "Confirmation This 'Cancel' button will cancel the entire Contract Owner Management. Are you sure to cancel? Yes No" -> Yes
+[02:32:19] ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL: Closed the TERKINI announcement
+[02:32:19] ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL: DB status CT:COM CT260000000002351: 59250 Contract Owner Management Cancelled / Pengurusan Pemilik Kontrak Batal (expected 59250, OK)
+[02:32:20] ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 02 CT-DRAFT-COM-CANCEL Contract owner officer cancels the Contract Owner Management draft (Cancel) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL @CT-DRAFT-COM-CANCEL (29.1s)
+
+  2 passed (58.2s)

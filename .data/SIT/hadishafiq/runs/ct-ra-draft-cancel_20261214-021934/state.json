@@ -1,0 +1,71 @@
+{
+  "flowRunId": "ct-ra-draft-cancel_20261214-021934",
+  "flowId": "ct-ra-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T02:19:34+08:00",
+  "updatedAt": "2026-12-14T02:25:56+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-DRAFT-RA": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-14_021934",
+          "startedAt": "2026-12-14T02:19:41+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-ra-draft-cancel\\01_CT-DRAFT-RA\\2026-12-14_021934",
+          "dbBefore": {
+            "kind": "CT:RA",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "endedAt": "2026-12-14T02:22:14+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Please select at least one contract administrator. (ERR-750054)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750054: Please select at least one contract administrator. (ERR-750054)",
+          "error": "CT260000000002351 RA save: none (expected 59100): Please select at least one contract administrator. (ERR-750054) | Please select at least one contract administrator. (ERR-750054)"
+        },
+        {
+          "runId": "2026-12-14_022318",
+          "startedAt": "2026-12-14T02:23:22+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-ra-draft-cancel\\01_CT-DRAFT-RA\\2026-12-14_022318",
+          "dbBefore": {
+            "kind": "CT:RA",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "selfHeal": "the SIT DB still shows CT260000000002351 at null , as before the attempt",
+          "endedAt": "2026-12-14T02:25:56+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Please select at least one contract administrator. (ERR-750054)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-750054: Please select at least one contract administrator. (ERR-750054)",
+          "error": "CT260000000002351 RA save: none (expected 59100): Please select at least one contract administrator. (ERR-750054) | Please select at least one contract administrator. (ERR-750054)"
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

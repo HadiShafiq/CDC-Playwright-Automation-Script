@@ -1,0 +1,22 @@
+
+Running 2 tests using 1 worker
+
+[02:01:28] ct-fs-draft-cancel/01_CT-DRAFT-FS: CT-DRAFT-FS Contract Administrator saves a Suspend Contract draft (Save, nothing submitted) — role Contract Administrator, login: account of KAT-040
+[02:01:28] ct-fs-draft-cancel/01_CT-DRAFT-FS: CT-DRAFT-FS: login 000011113333 (account of KAT-040)
+[02:01:32] ct-fs-draft-cancel/01_CT-DRAFT-FS: CT-DRAFT-FS: Logged in as 000011113333
+[02:01:37] ct-fs-draft-cancel/01_CT-DRAFT-FS: CT-DRAFT-FS: CT260000000002351: Contract Maintenance → Suspend Contract
+[02:01:49] ct-fs-draft-cancel/01_CT-DRAFT-FS: CT-DRAFT-FS: CT260000000002351 FS save: Contract Suspension/Activation CT260000000002351 is saved. | Contract Suspension/Activation CT260000000002351 is saved. → 53000
+[02:01:51] ct-fs-draft-cancel/01_CT-DRAFT-FS: Closed the TERKINI announcement
+[02:01:52] ct-fs-draft-cancel/01_CT-DRAFT-FS: DB status CT:FS CT260000000002351: 53000 Pending Suspension Submission / Menunggu Penyerahan Penggantungan Kontrak (expected 53000, OK)
+[02:01:53] ct-fs-draft-cancel/01_CT-DRAFT-FS: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fs-draft-cancel [EN] Suspend Contract: draft → cancel (53000 → 53300) › 01 CT-DRAFT-FS Contract Administrator saves a Suspend Contract draft (Save, nothing submitted) @flow-ct-fs-draft-cancel @module-ct @lang-en @FLOW @ct-fs-draft-cancel/01_CT-DRAFT-FS @CT-DRAFT-FS (26.9s)
+[02:01:55] ct-fs-draft-cancel/02_CT-DRAFT-FS-CANCEL: CT-DRAFT-FS-CANCEL Contract Administrator cancels the Suspend Contract draft (Cancel) — role Contract Administrator, login: account of KAT-040
+[02:01:55] ct-fs-draft-cancel/02_CT-DRAFT-FS-CANCEL: CT-DRAFT-FS-CANCEL: login 000011113333 (account of KAT-040)
+[02:01:58] ct-fs-draft-cancel/02_CT-DRAFT-FS-CANCEL: CT-DRAFT-FS-CANCEL: Logged in as 000011113333
+[02:02:09] ct-fs-draft-cancel/02_CT-DRAFT-FS-CANCEL: CT-DRAFT-FS-CANCEL: dialog: "Confirmation Are you sure you want to cancel the Contract Suspension/Activation? Yes No" -> Yes
+[02:02:26] ct-fs-draft-cancel/02_CT-DRAFT-FS-CANCEL: Closed the TERKINI announcement
+[02:02:27] ct-fs-draft-cancel/02_CT-DRAFT-FS-CANCEL: DB status CT:FS CT260000000002351: 53300 Contract Suspension Cancelled / Penggantungan Dibatalkan (expected 53300, OK)
+[02:02:27] ct-fs-draft-cancel/02_CT-DRAFT-FS-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-fs-draft-cancel [EN] Suspend Contract: draft → cancel (53000 → 53300) › 02 CT-DRAFT-FS-CANCEL Contract Administrator cancels the Suspend Contract draft (Cancel) @flow-ct-fs-draft-cancel @module-ct @lang-en @FLOW @ct-fs-draft-cancel/02_CT-DRAFT-FS-CANCEL @CT-DRAFT-FS-CANCEL (34.3s)
+
+  2 passed (1.1m)

@@ -1,0 +1,97 @@
+{
+  "flowRunId": "ct-com-draft-cancel_20261214-023122",
+  "flowId": "ct-com-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T02:31:22+08:00",
+  "updatedAt": "2026-12-14T02:32:19+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-DRAFT-COM": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_023122",
+          "startedAt": "2026-12-14T02:31:26+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-com-draft-cancel\\01_CT-DRAFT-COM\\2026-12-14_023122",
+          "dbBefore": {
+            "kind": "CT:COM",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "endedAt": "2026-12-14T02:31:50+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Owner Management for CT260000000002351 has been saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "COM_DRAFT_SAVED",
+      "db": {
+        "kind": "CT:COM",
+        "docNo": "CT260000000002351",
+        "expected": 59000,
+        "statusId": 59000,
+        "en": "Pending Contract Owner Submission",
+        "bm": "Menunggu Penyerahan Pemilik Kontrak",
+        "at": "2026-12-14 02:31:45",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:31:50+08:00"
+      }
+    },
+    "CT-DRAFT-COM-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_023122",
+          "startedAt": "2026-12-14T02:31:53+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-com-draft-cancel\\02_CT-DRAFT-COM-CANCEL\\2026-12-14_023122",
+          "dbBefore": {
+            "kind": "CT:COM",
+            "docNo": "CT260000000002351",
+            "statusId": 59000
+          },
+          "endedAt": "2026-12-14T02:32:19+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Owner Management for CT260000000002351 has been cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "COM_DRAFT_CANCELLED",
+      "db": {
+        "kind": "CT:COM",
+        "docNo": "CT260000000002351",
+        "expected": 59250,
+        "statusId": 59250,
+        "en": "Contract Owner Management Cancelled",
+        "bm": "Pengurusan Pemilik Kontrak Batal",
+        "at": "2026-12-14 02:32:14",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:32:19+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

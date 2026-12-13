@@ -1,0 +1,97 @@
+{
+  "flowRunId": "ct-fs-draft-cancel_20261214-020120",
+  "flowId": "ct-fs-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T02:01:20+08:00",
+  "updatedAt": "2026-12-14T02:02:27+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-DRAFT-FS": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_020120",
+          "startedAt": "2026-12-14T02:01:27+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fs-draft-cancel\\01_CT-DRAFT-FS\\2026-12-14_020120",
+          "dbBefore": {
+            "kind": "CT:FS",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "endedAt": "2026-12-14T02:01:52+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Suspension/Activation CT260000000002351 is saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FS_DRAFT_SAVED",
+      "db": {
+        "kind": "CT:FS",
+        "docNo": "CT260000000002351",
+        "expected": 53000,
+        "statusId": 53000,
+        "en": "Pending Suspension Submission",
+        "bm": "Menunggu Penyerahan Penggantungan Kontrak",
+        "at": "2026-12-14 02:01:46",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:01:52+08:00"
+      }
+    },
+    "CT-DRAFT-FS-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_020120",
+          "startedAt": "2026-12-14T02:01:55+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-fs-draft-cancel\\02_CT-DRAFT-FS-CANCEL\\2026-12-14_020120",
+          "dbBefore": {
+            "kind": "CT:FS",
+            "docNo": "CT260000000002351",
+            "statusId": 53000
+          },
+          "endedAt": "2026-12-14T02:02:27+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Suspension/Activation CT260000000002351 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "FS_DRAFT_CANCELLED",
+      "db": {
+        "kind": "CT:FS",
+        "docNo": "CT260000000002351",
+        "expected": 53300,
+        "statusId": 53300,
+        "en": "Contract Suspension Cancelled",
+        "bm": "Penggantungan Dibatalkan",
+        "at": "2026-12-14 02:02:20",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:02:27+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

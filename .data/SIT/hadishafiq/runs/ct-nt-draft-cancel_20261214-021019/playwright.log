@@ -1,0 +1,22 @@
+
+Running 2 tests using 1 worker
+
+[02:10:24] ct-nt-draft-cancel/01_CT-DRAFT-NT: CT-DRAFT-NT Contract Administrator saves a Notification Setting draft (Save, nothing submitted) — role Contract Administrator, login: account of KAT-040
+[02:10:24] ct-nt-draft-cancel/01_CT-DRAFT-NT: CT-DRAFT-NT: login 000011113333 (account of KAT-040)
+[02:10:27] ct-nt-draft-cancel/01_CT-DRAFT-NT: CT-DRAFT-NT: Logged in as 000011113333
+[02:10:31] ct-nt-draft-cancel/01_CT-DRAFT-NT: CT-DRAFT-NT: CT260000000002351: Contract Maintenance → Notification Setting
+[02:10:41] ct-nt-draft-cancel/01_CT-DRAFT-NT: CT-DRAFT-NT: CT260000000002351 NT save: Notification Setting CT260000000002351 is saved. | Notification Setting CT260000000002351 is saved. → 54850
+[02:10:43] ct-nt-draft-cancel/01_CT-DRAFT-NT: Closed the TERKINI announcement
+[02:10:44] ct-nt-draft-cancel/01_CT-DRAFT-NT: DB status CT:NT CT260000000002351: 54850 Pending Notification Setting Submission / Menunggu Penyerahan Penetapan Tempoh Notifikasi (expected 54850, OK)
+[02:10:45] ct-nt-draft-cancel/01_CT-DRAFT-NT: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-nt-draft-cancel [EN] Notification Setting: draft → cancel (54850 → 54990) › 01 CT-DRAFT-NT Contract Administrator saves a Notification Setting draft (Save, nothing submitted) @flow-ct-nt-draft-cancel @module-ct @lang-en @FLOW @ct-nt-draft-cancel/01_CT-DRAFT-NT @CT-DRAFT-NT (23.1s)
+[02:10:47] ct-nt-draft-cancel/02_CT-DRAFT-NT-CANCEL: CT-DRAFT-NT-CANCEL Contract Administrator cancels the Notification Setting draft (Cancel) — role Contract Administrator, login: account of KAT-040
+[02:10:47] ct-nt-draft-cancel/02_CT-DRAFT-NT-CANCEL: CT-DRAFT-NT-CANCEL: login 000011113333 (account of KAT-040)
+[02:10:50] ct-nt-draft-cancel/02_CT-DRAFT-NT-CANCEL: CT-DRAFT-NT-CANCEL: Logged in as 000011113333
+[02:10:55] ct-nt-draft-cancel/02_CT-DRAFT-NT-CANCEL: CT-DRAFT-NT-CANCEL: dialog: "Confirmation Are you sure you want to cancel the Notification Setting? Yes No" -> Yes
+[02:11:11] ct-nt-draft-cancel/02_CT-DRAFT-NT-CANCEL: Closed the TERKINI announcement
+[02:11:12] ct-nt-draft-cancel/02_CT-DRAFT-NT-CANCEL: DB status CT:NT CT260000000002351: 54990 Notification Setting Cancelled / Penetapan Tempoh Notifikasi Dibatalkan (expected 54990, OK)
+[02:11:13] ct-nt-draft-cancel/02_CT-DRAFT-NT-CANCEL: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-nt-draft-cancel [EN] Notification Setting: draft → cancel (54850 → 54990) › 02 CT-DRAFT-NT-CANCEL Contract Administrator cancels the Notification Setting draft (Cancel) @flow-ct-nt-draft-cancel @module-ct @lang-en @FLOW @ct-nt-draft-cancel/02_CT-DRAFT-NT-CANCEL @CT-DRAFT-NT-CANCEL (27.8s)
+
+  2 passed (53.4s)

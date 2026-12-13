@@ -1,0 +1,69 @@
+
+Running 2 tests using 1 worker
+
+[02:27:31] ct-com-draft-cancel/01_CT-DRAFT-COM: CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) — role Contract owner officer, login: Katalon default account of the step
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 01 CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/01_CT-DRAFT-COM @CT-DRAFT-COM (3.6s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 02 CT-DRAFT-COM-CANCEL Contract owner officer cancels the Contract Owner Management draft (Cancel) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL @CT-DRAFT-COM-CANCEL
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 01 CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/01_CT-DRAFT-COM @CT-DRAFT-COM 
+
+    Error: CT-DRAFT-COM: no login (no BPM assignee, no account and no loginAs)
+
+       at ..\support\core\flow-runner.ts:761
+
+      759 |       const acc = login && 'accountOf' in login ? katalonAccount(login.accountOf) : undefined;
+      760 |       const user = acc?.Username ?? (login && 'officer' in login ? login.officer : def.loginAs);
+    > 761 |       if (!user) throw new Error(`${step.id}: no login (no BPM assignee, no account and no loginAs)`);
+          |                        ^
+      762 |       const password = acc?.Password ?? (await loadPasswordFor(env.name, user)) ?? (await loadSharedOfficerPassword(env.name));
+      763 |       if (!password) throw new Error('No shared SIT officer password (row Username "*" in .auth/credentials.xlsx)');
+      764 |       const log = (m: string) => ctx.evidence.log(`${step.id}: ${m}`);
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:761:24)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_022726\flows-en-ct.flow-ct-com-dr-dc22b-aft-Save-nothing-submitted--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_022726\flows-en-ct.flow-ct-com-dr-dc22b-aft-Save-nothing-submitted--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 01 CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/01_CT-DRAFT-COM @CT-DRAFT-COM 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[02:28:37] ct-com-draft-cancel/01_CT-DRAFT-COM: SELF-HEAL CT-DRAFT-COM: retry once — the SIT DB still shows CT260000000002351 at null , as before the attempt
+[02:28:39] ct-com-draft-cancel/01_CT-DRAFT-COM: CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) — role Contract owner officer, login: Katalon default account of the step
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 01 CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/01_CT-DRAFT-COM @CT-DRAFT-COM (4.3s)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 02 CT-DRAFT-COM-CANCEL Contract owner officer cancels the Contract Owner Management draft (Cancel) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/02_CT-DRAFT-COM-CANCEL @CT-DRAFT-COM-CANCEL
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 01 CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/01_CT-DRAFT-COM @CT-DRAFT-COM 
+
+    Error: CT-DRAFT-COM: no login (no BPM assignee, no account and no loginAs)
+
+       at ..\support\core\flow-runner.ts:761
+
+      759 |       const acc = login && 'accountOf' in login ? katalonAccount(login.accountOf) : undefined;
+      760 |       const user = acc?.Username ?? (login && 'officer' in login ? login.officer : def.loginAs);
+    > 761 |       if (!user) throw new Error(`${step.id}: no login (no BPM assignee, no account and no loginAs)`);
+          |                        ^
+      762 |       const password = acc?.Password ?? (await loadPasswordFor(env.name, user)) ?? (await loadSharedOfficerPassword(env.name));
+      763 |       if (!password) throw new Error('No shared SIT officer password (row Username "*" in .auth/credentials.xlsx)');
+      764 |       const log = (m: string) => ctx.evidence.log(`${step.id}: ${m}`);
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:761:24)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_022834\flows-en-ct.flow-ct-com-dr-dc22b-aft-Save-nothing-submitted--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_022834\flows-en-ct.flow-ct-com-dr-dc22b-aft-Save-nothing-submitted--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-com-draft-cancel [EN] Contract Owner Management: draft → cancel (59000 → 59250) › 01 CT-DRAFT-COM Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted) @flow-ct-com-draft-cancel @module-ct @lang-en @FLOW @ct-com-draft-cancel/01_CT-DRAFT-COM @CT-DRAFT-COM 
+  1 did not run

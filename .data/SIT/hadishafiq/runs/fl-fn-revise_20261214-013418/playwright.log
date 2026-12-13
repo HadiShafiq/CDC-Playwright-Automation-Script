@@ -1,0 +1,50 @@
+
+Running 8 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-fn-revise [EN] FRN → Revise (43004) → resubmit (43006) → approve › 01 GATE PO_LOOKUP Purchase Order number after iGFMAS verification @flow-fl-fn-revise @module-fl @lang-en @FLOW @fl-fn-revise/01_PO_LOOKUP @gate-PO_LOOKUP
+  -  2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-fn-revise [EN] FRN → Revise (43004) → resubmit (43006) → approve › 02 KAT-048 Supplier acknowledges the Purchase Order @flow-fl-fn-revise @module-fl @lang-en @FLOW @fl-fn-revise/02_KAT-048 @KAT-048
+  -  3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-fn-revise [EN] FRN → Revise (43004) → resubmit (43006) → approve › 03 KAT-049 Supplier submits delivery (Pending Delivery List) @flow-fl-fn-revise @module-fl @lang-en @FLOW @fl-fn-revise/03_KAT-049 @KAT-049
+  -  4 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-fn-revise [EN] FRN → Revise (43004) → resubmit (43006) → approve › 04 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-fn-revise @module-fl @lang-en @FLOW @fl-fn-revise/04_DO_LOOKUP @gate-DO_LOOKUP
+  -  5 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-fn-revise [EN] FRN → Revise (43004) → resubmit (43006) → approve › 05 KAT-050 Receiving Officer acknowledges the Delivery Order (creates FRN) @flow-fl-fn-revise @module-fl @lang-en @FLOW @fl-fn-revise/05_KAT-050 @KAT-050
+[01:34:25] fl-fn-revise/06_FN-REVISE: BPM task "Approve FRN" of FN260000000006204 is open (assigned to 180220145443)
+[01:34:27] fl-fn-revise/06_FN-REVISE: FN-REVISE FRN approver sends the FRN back for revision (Revise) — role Acknowledge Officer, login: officer 180220145443: BPM task "Approve FRN" of FN260000000006204 is ASSIGNED to 180220145443 (SIT WFTASK)
+[01:34:27] fl-fn-revise/06_FN-REVISE: FN-REVISE: login 180220145443 (BPM assignee)
+[01:34:31] fl-fn-revise/06_FN-REVISE: FN-REVISE: Logged in as 180220145443
+[01:34:34] fl-fn-revise/06_FN-REVISE: FN-REVISE: FN260000000006204 task form: buttons [Save | Approve | Revise | Reject | ui-button | Attach File(s)] tabs [General | Items | Supplier Evaluation]
+[01:34:34] fl-fn-revise/06_FN-REVISE: FN-REVISE: FN260000000006204: remark filled in 1 box(es)
+[01:34:39] fl-fn-revise/06_FN-REVISE: Closed the TERKINI announcement
+[01:34:40] fl-fn-revise/06_FN-REVISE: DB status FN FN260000000006204: 43004 Pending Revision / Menunggu Kaji Semula (expected 43004, OK)
+[01:34:40] fl-fn-revise/06_FN-REVISE: Signed out (SSO logout)
+  ✓  6 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-fn-revise [EN] FRN → Revise (43004) → resubmit (43006) → approve › 06 FN-REVISE FRN approver sends the FRN back for revision (Revise) @flow-fl-fn-revise @module-fl @lang-en @FLOW @fl-fn-revise/06_FN-REVISE @FN-REVISE (16.9s)
+[01:34:43] fl-fn-revise/07_FN-RESUBMIT: FN-RESUBMIT Receiving Officer submits the revised FRN — role Receiving Officer, login: officer 851231015134: BPM task "Revise FRN" of FN260000000006204 is ASSIGNED to 851231015134 (SIT WFTASK)
+[01:34:43] fl-fn-revise/07_FN-RESUBMIT: FN-RESUBMIT: login 851231015134 (BPM assignee)
+[01:34:47] fl-fn-revise/07_FN-RESUBMIT: FN-RESUBMIT: Logged in as 851231015134
+[01:34:51] fl-fn-revise/07_FN-RESUBMIT: FN-RESUBMIT: FN260000000006204 task form: buttons [Save | Submit | Reject | ui-button | Attach File(s)] tabs [General | Items | Supplier Evaluation]
+[01:34:51] fl-fn-revise/07_FN-RESUBMIT: FN-RESUBMIT: FN260000000006204: remark filled in 1 box(es)
+[01:34:51] fl-fn-revise/07_FN-RESUBMIT: FN-RESUBMIT: PR form: no "I declare" box found
+[01:34:55] fl-fn-revise/07_FN-RESUBMIT: Closed the TERKINI announcement
+[01:34:56] fl-fn-revise/07_FN-RESUBMIT: DB status FN FN260000000006204: 43006 Pending Revision Approval / Menunggu Kelulusan (Kaji Semula) (expected 43006, OK)
+[01:34:57] fl-fn-revise/07_FN-RESUBMIT: Signed out (SSO logout)
+  ✓  7 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-fn-revise [EN] FRN → Revise (43004) → resubmit (43006) → approve › 07 FN-RESUBMIT Receiving Officer submits the revised FRN @flow-fl-fn-revise @module-fl @lang-en @FLOW @fl-fn-revise/07_FN-RESUBMIT @FN-RESUBMIT (16.5s)
+[01:34:59] fl-fn-revise/08_KAT-051: KAT-051 Acknowledge Officer approves the FRN — role Acknowledge Officer, login: officer 180220145443: BPM task "Approve FRN" of FN260000000006204 is ASSIGNED to 180220145443 (SIT WFTASK)
+[01:34:59] fl-fn-revise/08_KAT-051: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our FRN FN260000000005402 (KAT-050 2026-11-16, DO 01309H005M2600503, services PO260000000007002, debit note chain); Task Status Search shows Approve FRN ASSIGNED to officer 180220145443
+[01:34:59] fl-fn-revise/08_KAT-051: Using officer 180220145443 with the shared officer password (support/katalon/data-overrides.json)
+[01:34:59] fl-fn-revise/08_KAT-051: Flow inputs: Document_Number=FN260000000006204
+[01:34:59] fl-fn-revise/08_KAT-051: Flow login: officer 180220145443 (shared officer password)
+[01:35:02] fl-fn-revise/08_KAT-051: Closed the TERKINI announcement
+[01:35:05] fl-fn-revise/08_KAT-051: Closed the TERKINI announcement
+[01:35:20] fl-fn-revise/08_KAT-051: FN260000000006204 is already in My Task (no claim needed)
+[01:35:21] fl-fn-revise/08_KAT-051: FN260000000006204 is already in My Task (no claim needed)
+[01:35:30] fl-fn-revise/08_KAT-051: Message: Fulfilment Received Note for Products / Services FN260000000006204 is acknowledged and has been sent for posting at iGFMAS.
+     Please click Alert/Notification to print the Fulfilment Received Note/Service and CoGSTR (if any).
+[01:35:30] fl-fn-revise/08_KAT-051: ✅ Captured FN No: FN260000000006204
+[01:35:30] fl-fn-revise/08_KAT-051: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Approve_Fulfillment_Received_Note.xlsx
+[01:35:30] fl-fn-revise/08_KAT-051: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Approve_Fulfillment_Received_Note.xlsx
+[01:35:31] fl-fn-revise/08_KAT-051: Closed the TERKINI announcement
+[01:35:31] fl-fn-revise/08_KAT-051: closeBrowser (the fixture closes the browser at the end of the test)
+[01:35:32] fl-fn-revise/08_KAT-051: DB status FN FN260000000006204: 43010 Approved / Diluluskan (expected 43010, OK)
+[01:35:32] fl-fn-revise/08_KAT-051: Signed out (SSO logout)
+  ✓  8 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-fn-revise [EN] FRN → Revise (43004) → resubmit (43006) → approve › 08 KAT-051 Acknowledge Officer approves the FRN @flow-fl-fn-revise @module-fl @lang-en @FLOW @fl-fn-revise/08_KAT-051 @KAT-051 (35.5s)
+
+  5 skipped
+  3 passed (1.2m)

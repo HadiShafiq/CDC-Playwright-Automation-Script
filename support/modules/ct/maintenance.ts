@@ -283,7 +283,7 @@ export async function updateNotificationSetting(ctx: StageCtx, ct: string): Prom
  * first officer that is not the current administrator (Harun Din for the KAT-040 account) → remarks → Submit → 59150.
  * Path read 2026-11-29 from CT260000000002190 (RA 59150 → 59300, XA 59160 → 59311); screen probed on CT260000000002301.
  */
-export async function requestContractAdmin(ctx: StageCtx, ct: string, current = 'Harun Din'): Promise<{ messages: string[] }> {
+export async function requestContractAdmin(ctx: StageCtx, ct: string, current = 'Harun Din', action: 'Submit' | 'Save' = 'Submit'): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   const before = ctWfStatus(ct, 'RA');
   if (before && [59100, 59150].includes(before)) throw new Error(`${ct} already has a designation request in progress (RA ${before})`);
@@ -300,10 +300,12 @@ export async function requestContractAdmin(ctx: StageCtx, ct: string, current = 
   await pfIdle(page);
   log(`designate contract administrator: ${pick.name}`);
   await remark(page, `Designate ${pick.name} as contract administrator (QA automation)`);
-  const msgs = await pressAndConfirm(page, 'Submit', log);
-  log(`RA submit: ${msgs.join(' | ') || 'no message'}`);
+  // action Save: the draft 59100 (UI backlog 2026-12-14, ct/drafts.ts)
+  const msgs = await pressAndConfirm(page, action, log);
+  log(`RA ${action}: ${msgs.join(' | ') || 'no message'}`);
   const st = await waitLeave(page, ct, 'RA', before);
-  if (st !== 59150) throw new Error(`RA submit: ${st ?? 'none'} (expected 59150): ${msgs.join(' | ') || 'no message'}`);
+  const want = action === 'Save' ? 59100 : 59150;
+  if (st !== want) throw new Error(`RA ${action}: ${st ?? 'none'} (expected ${want}): ${msgs.join(' | ') || 'no message'}`);
   return { messages: [...msgs, `${ct} RA ${st} (${pick.name})`].map(clean) };
 }
 
@@ -544,7 +546,7 @@ export async function requestBankChange(ctx: StageCtx, ct: string): Promise<{ me
  * another PTJ would hand the sandbox to that PTJ) → remarks → Submit → 59200 (path read 2026-11-29 from
  * CT260000000002190: Create COM → 59200). Screen probed on CT260000000002301.
  */
-export async function contractOwner(ctx: StageCtx, ct: string, ptj = '24010101'): Promise<{ messages: string[] }> {
+export async function contractOwner(ctx: StageCtx, ct: string, ptj = '24010101', action: 'Submit' | 'Save' = 'Submit'): Promise<{ messages: string[] }> {
   // `ptj` = PTJ code: the "Add Agencies" pop-up searches by PTJ Code (24010101 = BAHAGIAN PENTADBIRAN - CAWANGAN
   // KEWANGAN, the PTJ of our contracts) and rows are picked with their checkbox (SIT 2026-11-29)
   const { page, log } = ctx;
@@ -580,10 +582,12 @@ export async function contractOwner(ctx: StageCtx, ct: string, ptj = '24010101')
     await pfIdle(page);
   }
   await remark(page, `Contract owner management: move to PTJ ${ptj} (QA automation)`);
-  const msgs = await pressAndConfirm(page, 'Submit', log);
-  log(`COM submit: ${msgs.join(' | ') || 'no message'}`);
+  // action Save: the draft 59000 (UI backlog 2026-12-14, ct/drafts.ts)
+  const msgs = await pressAndConfirm(page, action, log);
+  log(`COM ${action}: ${msgs.join(' | ') || 'no message'}`);
   const st = await waitLeave(page, ct, 'COM', before);
-  if (st !== 59200) throw new Error(`COM submit: ${st ?? 'none'} (expected 59200): ${msgs.join(' | ') || 'no message'}`);
+  const want = action === 'Save' ? 59000 : 59200;
+  if (st !== want) throw new Error(`COM ${action}: ${st ?? 'none'} (expected ${want}): ${msgs.join(' | ') || 'no message'}`);
   return { messages: [...msgs, `${ct} COM ${st}`].map(clean) };
 }
 

@@ -1,0 +1,115 @@
+
+Running 5 tests using 1 worker
+
+[01:37:03] dp-add-to-cart/01_KAT-028: KAT-028 Add to Cart (Services) and submit Request Note — role Requisitioner, login: Katalon default account of the step
+[01:37:03] dp-add-to-cart/01_KAT-028: Flow inputs: (none)
+[01:37:05] dp-add-to-cart/01_KAT-028: Closed the TERKINI announcement
+[01:37:09] dp-add-to-cart/01_KAT-028: Closed the TERKINI announcement
+[01:38:31] dp-add-to-cart/01_KAT-028: Message: Request Note RN260000000005125 is successfully submitted.
+[01:38:31] dp-add-to-cart/01_KAT-028: ✅ Captured RN No: RN260000000005125
+[01:38:31] dp-add-to-cart/01_KAT-028: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[01:38:31] dp-add-to-cart/01_KAT-028: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumberAkta882 RUU/1.Services_Add_to_Cart.xlsx
+[01:38:32] dp-add-to-cart/01_KAT-028: Closed the TERKINI announcement
+[01:38:32] dp-add-to-cart/01_KAT-028: closeBrowser (the fixture closes the browser at the end of the test)
+[01:38:33] dp-add-to-cart/01_KAT-028: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/01_KAT-028 @KAT-028 (1.5m)
+[01:38:34] dp-add-to-cart/02_KAT-032: KAT-032 Approve Request Note (Compare / Add to Cart) — role Approver, login: officer 690127065209: BPM task "Review Direct Purchase" of RN260000000005125 is ASSIGNED to 690127065209 (SIT WFTASK)
+[01:38:34] dp-add-to-cart/02_KAT-032: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our services RN260000000004722 (KAT-028 2026-11-16, AINHALIM ENTERPRISE services item 701216070000000000, for the debit note chain); Review Direct Purchase ASSIGNED to officer 690127065209. Earlier today it approved RN260000000004719
+[01:38:34] dp-add-to-cart/02_KAT-032: Using officer 690127065209 with the shared officer password (support/katalon/data-overrides.json)
+[01:38:34] dp-add-to-cart/02_KAT-032: Flow inputs: Document_Number=RN260000000005125
+[01:38:34] dp-add-to-cart/02_KAT-032: Flow login: officer 690127065209 (shared officer password)
+[01:38:39] dp-add-to-cart/02_KAT-032: Closed the TERKINI announcement
+[01:38:43] dp-add-to-cart/02_KAT-032: Closed the TERKINI announcement
+[01:38:58] dp-add-to-cart/02_KAT-032: RN260000000005125 is already in My Task (no claim needed)
+[01:39:09] dp-add-to-cart/02_KAT-032: Message: Request Note RN260000000005125 is approved.
+[01:39:09] dp-add-to-cart/02_KAT-032: ✅ Captured RN No: RN260000000005125
+[01:39:09] dp-add-to-cart/02_KAT-032: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[01:39:09] dp-add-to-cart/02_KAT-032: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_RN_NO_Approve_2026.xlsx
+[01:39:13] dp-add-to-cart/02_KAT-032: Closed the TERKINI announcement
+[01:39:14] dp-add-to-cart/02_KAT-032: closeBrowser (the fixture closes the browser at the end of the test)
+[01:39:15] dp-add-to-cart/02_KAT-032: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 02 KAT-032 Approve Request Note (Compare / Add to Cart) @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/02_KAT-032 @KAT-032 (41.8s)
+[01:39:16] dp-add-to-cart/03_KAT-046: No open BPM task for RN260000000005125 yet: waiting up to 10 min
+[01:44:17] dp-add-to-cart/03_KAT-046: KAT-046 Submit Purchase Request from an approved Request Note — role Requisitioner (PR officer), login: officer 710527085562: BPM task "Submit PR" of RN260000000005125 is ASSIGNED to 710527085562 (SIT WFTASK)
+[01:44:17] dp-add-to-cart/03_KAT-046: Test data corrected (support/katalon/data-overrides.json): Document_Number: Submit the PR of our approved services RN260000000004722 (KAT-028 2026-11-16, debit note chain, supplier AINHALIM ENTERPRISE); Submit PR ASSIGNED to officer 710527085562. Earlier today it submitted PR260000000004859 from RN260000000004719
+[01:44:17] dp-add-to-cart/03_KAT-046: Using officer 710527085562 with the shared officer password (support/katalon/data-overrides.json)
+[01:44:17] dp-add-to-cart/03_KAT-046: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[01:44:17] dp-add-to-cart/03_KAT-046: Flow inputs: Document_Number=RN260000000005125
+[01:44:17] dp-add-to-cart/03_KAT-046: Flow login: officer 710527085562 (shared officer password)
+[01:44:23] dp-add-to-cart/03_KAT-046: Closed the TERKINI announcement
+[01:44:27] dp-add-to-cart/03_KAT-046: Closed the TERKINI announcement
+[01:44:42] dp-add-to-cart/03_KAT-046: RN260000000005125 is already in My Task (no claim needed)
+[01:44:43] dp-add-to-cart/03_KAT-046: RN260000000005125 is already in My Task (no claim needed)
+[01:44:51] dp-add-to-cart/03_KAT-046: Fill Ordered Quantity row #1
+[01:44:56] dp-add-to-cart/03_KAT-046: Tick row #1
+[01:45:11] dp-add-to-cart/03_KAT-046: Final Description Search = B0
+[01:45:28] dp-add-to-cart/03_KAT-046: Message: Purchase Request PR260000000005471 is successfully submitted.
+[01:45:28] dp-add-to-cart/03_KAT-046: ✅ Captured PR No: PR260000000005471
+[01:45:28] dp-add-to-cart/03_KAT-046: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_PURCHASE_REQUEST_2026.xlsx
+[01:45:28] dp-add-to-cart/03_KAT-046: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_PURCHASE_REQUEST_2026.xlsx
+[01:45:29] dp-add-to-cart/03_KAT-046: Closed the TERKINI announcement
+[01:45:29] dp-add-to-cart/03_KAT-046: closeBrowser (the fixture closes the browser at the end of the test)
+[01:45:30] dp-add-to-cart/03_KAT-046: DB status PR PR260000000005471: 40010 Pending Approval / Menunggu Kelulusan (expected 40010, OK)
+[01:45:31] dp-add-to-cart/03_KAT-046: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 03 KAT-046 Submit Purchase Request from an approved Request Note @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/03_KAT-046 @KAT-046 (6.3m)
+[01:45:33] dp-add-to-cart/04_KAT-047: KAT-047 Approve Purchase Request (sent to iGFMAS) — role Approver, login: officer 690127065209: BPM task "Review PR" of PR260000000005471 is ASSIGNED to 690127065209 (SIT WFTASK)
+[01:45:33] dp-add-to-cart/04_KAT-047: Test data corrected (support/katalon/data-overrides.json): Document_Number: Approve our services PR260000000004860 (KAT-046 2026-11-16 from RN260000000004722, debit note chain); Review PR ASSIGNED to officer 690127065209. Earlier today it approved PR260000000004859
+[01:45:33] dp-add-to-cart/04_KAT-047: Using officer 690127065209 with the shared officer password (support/katalon/data-overrides.json)
+[01:45:33] dp-add-to-cart/04_KAT-047: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[01:45:33] dp-add-to-cart/04_KAT-047: Flow inputs: Document_Number=PR260000000005471
+[01:45:33] dp-add-to-cart/04_KAT-047: Flow login: officer 690127065209 (shared officer password)
+[01:45:36] dp-add-to-cart/04_KAT-047: Closed the TERKINI announcement
+[01:45:39] dp-add-to-cart/04_KAT-047: Closed the TERKINI announcement
+[01:45:55] dp-add-to-cart/04_KAT-047: PR260000000005471 is already in My Task (no claim needed)
+[01:45:55] dp-add-to-cart/04_KAT-047: PR260000000005471 is already in My Task (no claim needed)
+[01:46:06] dp-add-to-cart/04_KAT-047: Message: Purchase Request PR260000000005471 is approved and has been sent to iGFMAS for verification.
+Please click Alert/Notification to review the status and print the Purchase Order document.
+[01:46:06] dp-add-to-cart/04_KAT-047: ✅ Captured PR No: PR260000000005471
+[01:46:06] dp-add-to-cart/04_KAT-047: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_APPROVE_PURCHASE_REQUEST_2026.xlsx
+[01:46:06] dp-add-to-cart/04_KAT-047: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_APPROVE_PURCHASE_REQUEST_2026.xlsx
+[01:46:07] dp-add-to-cart/04_KAT-047: Closed the TERKINI announcement
+[01:46:07] dp-add-to-cart/04_KAT-047: closeBrowser (the fixture closes the browser at the end of the test)
+[01:56:12] dp-add-to-cart/04_KAT-047: DB status PR PR260000000005471: 40110 Pending PR Review from iGFMAS / Menunggu Semakan PR dari iGFMAS (expected 40300, MISMATCH)
+[01:56:16] dp-add-to-cart/04_KAT-047: Signed out (SSO logout)
+  ✘  4 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 04 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/04_KAT-047 @KAT-047 (10.8m)
+  -  5 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 05 GATE PO_LOOKUP Purchase Order number after iGFMAS verification @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/05_PO_LOOKUP @gate-PO_LOOKUP
+
+
+  1) [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 04 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/04_KAT-047 @KAT-047 
+
+    Error: Expected outcome not in the database for KAT-047: PR260000000005471 is at 40110 Pending PR Review from iGFMAS, expected 40300 Purchase Request Approved (PR_APPROVED)
+
+       at ..\support\core\flow-runner.ts:855
+
+      853 |       });
+      854 |       emit(ctx.flowRunId, ctx.flow.id, 'failure', { item: step.id, class: 'BUSINESS_ASSERTION', error: text });
+    > 855 |       throw new Error(text);
+          |             ^
+      856 |     }
+      857 |   }
+      858 |   const proof = proofOf(step, { ...s.docs, ...outputs });
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:855:13)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\dp.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_013700\flows-en-dp.flow-dp-add-to-d0675-ase-Request-sent-to-iGFMAS--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_013700\flows-en-dp.flow-dp-add-to-d0675-ase-Request-sent-to-iGFMAS--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 04 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/04_KAT-047 @KAT-047 
+  1 did not run
+  3 passed (19.3m)
+
+Running 5 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 01 KAT-028 Add to Cart (Services) and submit Request Note @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/01_KAT-028 @KAT-028
+  -  2 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 02 KAT-032 Approve Request Note (Compare / Add to Cart) @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/02_KAT-032 @KAT-032
+  -  3 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 03 KAT-046 Submit Purchase Request from an approved Request Note @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/03_KAT-046 @KAT-046
+[01:57:25] dp-add-to-cart/04_KAT-047: BLOCKED: KAT-047 failed in an earlier attempt (BUSINESS_ASSERTION (high): the step finished but the SIT database status is not the expected one). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dp-add-to-cart_20261214-013659 --step KAT-047
+  -  4 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 04 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/04_KAT-047 @KAT-047
+  -  5 [flows] › tests\flows\en\dp.flow.spec.ts:12:11 › dp-add-to-cart [EN] DP Add to Cart (Services) to Purchase Request approval › 05 GATE PO_LOOKUP Purchase Order number after iGFMAS verification @flow-dp-add-to-cart @module-dp @lang-en @FLOW @dp-add-to-cart/05_PO_LOOKUP @gate-PO_LOOKUP
+
+  5 skipped

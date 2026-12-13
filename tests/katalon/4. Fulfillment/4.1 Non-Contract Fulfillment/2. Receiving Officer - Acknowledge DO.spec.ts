@@ -11,6 +11,7 @@ import { run } from '../../../../support/katalon/steps/KAT-050';
  * DATA-CHANGING on SIT/UAT unless the script only reads.
  * Katalon step repaired: ENHANCEMENT: before searching My Task, claim the document from Group Task if it is a group task (e.g. Submit FD is assigned to 7 officers); same steps as WebHelper.claimDocument.
  * Katalon step repaired: ENHANCEMENT: Task List search is clicked again when no result appears within 10 s (the first click sometimes renders no My Task table).
+ * Katalon step repaired: Last action from the run: --var KAT-050.SubmitAction=Submit (default) | Save (43000 Pending Acknowledgement, UI backlog 43000) | Probe (read-only).
  */
 test.describe('KAT-050 2. Receiving Officer - Acknowledge Delivery Order', () => {
   test(

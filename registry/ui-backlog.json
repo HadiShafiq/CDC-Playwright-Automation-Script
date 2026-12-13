@@ -1,5 +1,5 @@
 {
- "generatedFrom": "status-proven.json 2026-12-14T01:26:21+08:00",
+ "generatedFrom": "status-proven.json 2026-12-14T02:45:12+08:00",
  "items": [
   {
    "module": "CM",
@@ -283,11 +283,14 @@
    "statusId": 59000,
    "en": "Pending Contract Owner Submission",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002293",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-com-draft-cancel (ct)",
+   "conditions": [
+    "Contract Maintenance > Option > Contract Owner Management > Save (nothing submitted) COM as 580401035583 with PTJ 24010103 (as CT-291)."
+   ],
+   "notes": "SIT 2 years: COM starts at 59000 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-com-draft-cancel_20261214-023122)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -295,11 +298,14 @@
    "statusId": 59250,
    "en": "Contract Owner Management Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002293",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-com-draft-cancel (ct)",
+   "conditions": [
+    "Only from the draft 59000: My Task > the draft > Cancel"
+   ],
+   "notes": "SIT 2 years: 59000 > 59250; reached via UI 2026-12-14 on CT260000000002351 (run ct-com-draft-cancel_20261214-023122)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -547,11 +553,14 @@
    "statusId": 53000,
    "en": "Pending Suspension Submission",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002308",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-fs-draft-cancel (ct)",
+   "conditions": [
+    "Contract Maintenance > Option > Suspend Contract > Save (nothing submitted)"
+   ],
+   "notes": "SIT 2 years: FS starts at 53000 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-fs-draft-cancel_20261214-020120)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -559,11 +568,14 @@
    "statusId": 53300,
    "en": "Contract Suspension Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002308",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-fs-draft-cancel (ct)",
+   "conditions": [
+    "Only from the draft 53000: My Task > the draft > Cancel"
+   ],
+   "notes": "SIT 2 years: 53000 > 53300; reached via UI 2026-12-14 on CT260000000002351 (run ct-fs-draft-cancel_20261214-020120)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -571,11 +583,14 @@
    "statusId": 52000,
    "en": "Pending Termination Submission",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002293",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-ft-draft-cancel (ct)",
+   "conditions": [
+    "Contract Maintenance > Option > Termination > Save (nothing submitted) FT Save needs Termination Decision + Decision Date (ERR-100022)."
+   ],
+   "notes": "SIT 2 years: FT starts at 52000 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-ft-draft-cancel_20261214-022922)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -583,11 +598,14 @@
    "statusId": 52350,
    "en": "Contract Termination Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002293",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-ft-draft-cancel (ct)",
+   "conditions": [
+    "Only from the draft 52000: My Task > the draft > Cancel"
+   ],
+   "notes": "SIT 2 years: 52000 > 52350; reached via UI 2026-12-14 on CT260000000002351 (run ct-ft-draft-cancel_20261214-022922)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -595,11 +613,14 @@
    "statusId": 54500,
    "en": "Pending Amendment Without Supplemental Submission",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-fw-draft-cancel (ct)",
+   "conditions": [
+    "Contract Maintenance > Option > Amendment Without Supplement > Save (nothing submitted)"
+   ],
+   "notes": "SIT 2 years: FW starts at 54500 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-fw-draft-cancel_20261214-020914)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -607,11 +628,14 @@
    "statusId": 54800,
    "en": "Amendment Without Supplemental Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-fw-draft-cancel (ct)",
+   "conditions": [
+    "Only from the draft 54500: My Task > the draft > Cancel"
+   ],
+   "notes": "SIT 2 years: 54500 > 54800; reached via UI 2026-12-14 on CT260000000002351 (run ct-fw-draft-cancel_20261214-020914)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -619,11 +643,14 @@
    "statusId": 54850,
    "en": "Pending Notification Setting Submission",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-nt-draft-cancel (ct)",
+   "conditions": [
+    "Contract Maintenance > Option > Notification Setting > Save (nothing submitted)"
+   ],
+   "notes": "SIT 2 years: NT starts at 54850 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-nt-draft-cancel_20261214-021019)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -631,11 +658,14 @@
    "statusId": 54990,
    "en": "Notification Setting Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-nt-draft-cancel (ct)",
+   "conditions": [
+    "Only from the draft 54850: My Task > the draft > Cancel"
+   ],
+   "notes": "SIT 2 years: 54850 > 54990; reached via UI 2026-12-14 on CT260000000002351 (run ct-nt-draft-cancel_20261214-021019)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -643,11 +673,14 @@
    "statusId": 59100,
    "en": "Pending Designation of Contract Administrator Submission",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-ra-draft-cancel (ct)",
+   "conditions": [
+    "Contract Maintenance > Option > Request Designation of Contract Administrator > Save (nothing submitted) RA Save needs an officer picked (ERR-750054)."
+   ],
+   "notes": "SIT 2 years: RA starts at 59100 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-ra-draft-cancel_20261214-023023)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -667,11 +700,14 @@
    "statusId": 59400,
    "en": "Contract Administrator Designation Application Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-ra-draft-cancel (ct)",
+   "conditions": [
+    "Only from the draft 59100: My Task > the draft > Cancel"
+   ],
+   "notes": "SIT 2 years: 59100 > 59400; reached via UI 2026-12-14 on CT260000000002351 (run ct-ra-draft-cancel_20261214-023023)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -787,11 +823,14 @@
    "statusId": 59110,
    "en": "Pending Remove Designation of Contract Administrator Submission",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-xa-draft-cancel (ct)",
+   "conditions": [
+    "Contract Maintenance > Option > Remove Designation of Contract Administrator > Save (nothing submitted) XA only after an approved designation, by the designated officer 870926145529 (ct-admin-designation first)."
+   ],
+   "notes": "SIT 2 years: XA starts at 59110 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-xa-draft-cancel_20261214-023335)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -811,11 +850,14 @@
    "statusId": 59410,
    "en": "Remove Designation of Contract Administrator Cancelled",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-xa-draft-cancel (ct)",
+   "conditions": [
+    "Only from the draft 59110: My Task > the draft > Cancel"
+   ],
+   "notes": "SIT 2 years: 59110 > 59410; reached via UI 2026-12-14 on CT260000000002351 (run ct-xa-draft-cancel_20261214-023335)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "FL",
@@ -1103,11 +1145,14 @@
    "statusId": 43004,
    "en": "Pending Revision",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "FN260000000005812",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-fn-revise (fl)",
+   "conditions": [
+    "From 43002: Acknowledge Officer task Approve FRN (Save | Approve | Revise | Reject) > Revise with remark"
+   ],
+   "notes": "SIT DB 2026-12-14: 43002 > 43004 43x; reached via UI: FN260000000006204 (run fl-fn-revise_20261214-013418)",
+   "evidence": "FN260000000006204"
   },
   {
    "module": "FL",
@@ -1115,11 +1160,14 @@
    "statusId": 43006,
    "en": "Pending Revision Approval",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "FN260000000005812",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-fn-revise (fl)",
+   "conditions": [
+    "From 43004: Receiving Officer task Revise FRN > Submit; then KAT-051 Approve > 43010"
+   ],
+   "notes": "SIT DB 2026-12-14: 43004 > 43006 34x; reached via UI: FN260000000006204 (run fl-fn-revise_20261214-013418)",
+   "evidence": "FN260000000006204"
   },
   {
    "module": "FL",
@@ -1138,7 +1186,7 @@
    "docType": "FN",
    "statusId": 43810,
    "en": "Rejected",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW",
    "state": "TODO",
    "simulatedOn": "FN260000000005812",
    "flow": "",

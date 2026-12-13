@@ -1,0 +1,66 @@
+
+Running 10 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 01 KAT-046 Submit Purchase Request from an approved Request Note @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/01_KAT-046 @KAT-046
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 02 KAT-047 Approve Purchase Request (sent to iGFMAS) @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/02_KAT-047 @KAT-047
+[01:27:20] fl-noncontract/03_PO_LOOKUP: Gate PO_LOOKUP: found in the SIT database: PO PO260000000007608
+[01:27:20] fl-noncontract/03_PO_LOOKUP: Gate PO_LOOKUP done by SIT database (automatic lookup) at 2026-12-14T01:27:20+08:00 (PO=PO260000000007608)
+  ✓   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 03 GATE PO_LOOKUP Purchase Order number after iGFMAS verification @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/03_PO_LOOKUP @gate-PO_LOOKUP (960ms)
+[01:27:21] fl-noncontract/04_KAT-048: KAT-048 Supplier acknowledges the Purchase Order — role Supplier, login: account of KAT-035 (nurulainmof) — self-heal: the open BPM task "Acknowledge PO" is assigned to nurulainmof, 880801029878, not to NURULAINMOF
+[01:27:21] fl-noncontract/04_KAT-048: Test data corrected (support/katalon/data-overrides.json): Document_Number: PO260000000007002 was created from our services PR260000000004860 (debit note chain 2026-11-16, RN260000000004722, supplier AINHALIM ENTERPRISE = this test account); PO number from the user (DBeaver). Earlier today: PO260000000007001 from PR260000000004859
+[01:27:21] fl-noncontract/04_KAT-048: Flow inputs: Document_Number=PO260000000007608
+[01:27:21] fl-noncontract/04_KAT-048: Flow login: the account of KAT-035
+[01:27:27] fl-noncontract/04_KAT-048: Closed the TERKINI announcement
+[01:27:30] fl-noncontract/04_KAT-048: Closed the TERKINI announcement
+[01:27:53] fl-noncontract/04_KAT-048: Claimed group task PO260000000007608 (moved to My Task)
+[01:27:53] fl-noncontract/04_KAT-048: PO260000000007608 is already in My Task (no claim needed)
+[01:28:03] fl-noncontract/04_KAT-048: Message: Purchase Order PO260000000007608 is acknowledged.
+[01:28:03] fl-noncontract/04_KAT-048: ✅ Captured PO No: PO260000000007608
+[01:28:03] fl-noncontract/04_KAT-048: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/ACKNOWLEDGE_PURCHASE_REQUEST_2026.xlsx
+[01:28:03] fl-noncontract/04_KAT-048: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/ACKNOWLEDGE_PURCHASE_REQUEST_2026.xlsx
+[01:28:04] fl-noncontract/04_KAT-048: Closed the TERKINI announcement
+[01:28:04] fl-noncontract/04_KAT-048: closeBrowser (the fixture closes the browser at the end of the test)
+[01:28:05] fl-noncontract/04_KAT-048: Signed out (SSO logout)
+  ✓   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 04 KAT-048 Supplier acknowledges the Purchase Order @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/04_KAT-048 @KAT-048 (44.4s)
+[01:28:06] fl-noncontract/05_KAT-049: KAT-049 Supplier submits delivery (Pending Delivery List) — role Supplier, login: account of KAT-048
+[01:28:06] fl-noncontract/05_KAT-049: Test data corrected (support/katalon/data-overrides.json): Purchase_Number, dateValue, DeliveryQuantity, DeliveryAmount: Deliver against our services PO260000000007002 (acknowledged by KAT-048 2026-11-16, same supplier account); quantity 2 = OrderQuantity of KAT-028; amount RM1,500 ABOVE the ordered RM1,000 so the invoice creates a debit note for KAT-056 (as DN260000000002801: invoiced 4,000 against 1,500 ordered); default date 2026-10-09 is in the past, use today
+[01:28:06] fl-noncontract/05_KAT-049: Live dates: dateValue=2026-12-14
+[01:28:06] fl-noncontract/05_KAT-049: Flow inputs: Purchase_Number=PO260000000007608
+[01:28:06] fl-noncontract/05_KAT-049: Flow login: the account of KAT-048
+[01:28:12] fl-noncontract/05_KAT-049: Closed the TERKINI announcement
+[01:28:18] fl-noncontract/05_KAT-049: Closed the TERKINI announcement
+[01:28:40] fl-noncontract/05_KAT-049: Purchase Order No = PO260000000007608
+[01:28:54] fl-noncontract/05_KAT-049: Message: Delivery Order DO-PO260000000007608 is successfully submitted for acknowledgment. View Delivery Order
+[01:28:54] fl-noncontract/05_KAT-049: ✅ Captured PO No: DO-PO260000000007608
+[01:28:55] fl-noncontract/05_KAT-049: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_Pending_Delivery.xlsx
+[01:28:55] fl-noncontract/05_KAT-049: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_Pending_Delivery.xlsx
+[01:28:56] fl-noncontract/05_KAT-049: Closed the TERKINI announcement
+[01:28:56] fl-noncontract/05_KAT-049: closeBrowser (the fixture closes the browser at the end of the test)
+[01:28:56] fl-noncontract/05_KAT-049: Signed out (SSO logout)
+  ✓   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 05 KAT-049 Supplier submits delivery (Pending Delivery List) @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/05_KAT-049 @KAT-049 (51.6s)
+[01:28:57] fl-noncontract/06_DO_LOOKUP: Gate DO_LOOKUP: found in the SIT database: DO 01309H005M2600508
+[01:28:57] fl-noncontract/06_DO_LOOKUP: Gate DO_LOOKUP done by SIT database (automatic lookup) at 2026-12-14T01:28:57+08:00 (DO=01309H005M2600508)
+  ✓   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 06 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/06_DO_LOOKUP @gate-DO_LOOKUP (860ms)
+[01:28:58] fl-noncontract/07_KAT-050: KAT-050 Receiving Officer acknowledges the Delivery Order (creates FRN) — role Receiving Officer, login: Katalon default account of the step
+[01:28:58] fl-noncontract/07_KAT-050: Test data corrected (support/katalon/data-overrides.json): Document_Number: Acknowledge our delivery: KAT-049 (2026-11-16) submitted DO-PO260000000007002 (services, RM1,500 against RM1,000 ordered, debit note chain), which is Delivery Order 01309H005M2600503 in this receiving officer's Group Task
+[01:28:58] fl-noncontract/07_KAT-050: Data file "1. Request Notes.xlsx" (Data Files/Akta_882_RU/1- Request Note (RN)) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[01:28:58] fl-noncontract/07_KAT-050: Flow inputs: Document_Number=01309H005M2600508
+[01:29:04] fl-noncontract/07_KAT-050: Closed the TERKINI announcement
+[01:29:07] fl-noncontract/07_KAT-050: Closed the TERKINI announcement
+[01:29:27] fl-noncontract/07_KAT-050: Claimed group task 01309H005M2600508 (moved to My Task)
+[01:29:28] fl-noncontract/07_KAT-050: 01309H005M2600508 is already in My Task (no claim needed)
+[01:29:46] fl-noncontract/07_KAT-050: Message: Fulfilment Received Note for Products / Services FN260000000006204 is successfully submitted for approval.
+[01:29:46] fl-noncontract/07_KAT-050: ✅ Captured FN No: FN260000000006204
+[01:29:46] fl-noncontract/07_KAT-050: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_Fulfillment_Received_Note.xlsx
+[01:29:46] fl-noncontract/07_KAT-050: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/Submit_Fulfillment_Received_Note.xlsx
+[01:29:47] fl-noncontract/07_KAT-050: Closed the TERKINI announcement
+[01:29:47] fl-noncontract/07_KAT-050: closeBrowser (the fixture closes the browser at the end of the test)
+[01:29:48] fl-noncontract/07_KAT-050: DB status FN FN260000000006204: 43002 Pending Approval / Menunggu Kelulusan (expected 43002, OK)
+[01:29:49] fl-noncontract/07_KAT-050: Signed out (SSO logout)
+  ✓   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 07 KAT-050 Receiving Officer acknowledges the Delivery Order (creates FRN) @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/07_KAT-050 @KAT-050 (51.7s)
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 08 KAT-051 Acknowledge Officer approves the FRN @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/08_KAT-051 @KAT-051
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 09 KAT-054 Supplier creates the invoice @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/09_KAT-054 @KAT-054
+  -  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:11 › fl-noncontract [EN] Non-contract fulfilment: PR → PO → delivery → FRN → invoice → payment › 10 KAT-055 Payment match (non-contract) @flow-fl-noncontract @module-fl @lang-en @FLOW @fl-noncontract/10_KAT-055 @KAT-055
+
+  5 skipped
+  5 passed (2.6m)

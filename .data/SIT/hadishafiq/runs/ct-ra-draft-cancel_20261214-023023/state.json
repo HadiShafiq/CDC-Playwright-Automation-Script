@@ -1,0 +1,97 @@
+{
+  "flowRunId": "ct-ra-draft-cancel_20261214-023023",
+  "flowId": "ct-ra-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T02:30:23+08:00",
+  "updatedAt": "2026-12-14T02:31:17+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-DRAFT-RA": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_023024",
+          "startedAt": "2026-12-14T02:30:27+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-ra-draft-cancel\\01_CT-DRAFT-RA\\2026-12-14_023024",
+          "dbBefore": {
+            "kind": "CT:RA",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "endedAt": "2026-12-14T02:30:50+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Administrator Designation Application for CT260000000002351 has been saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "RA_DRAFT_SAVED",
+      "db": {
+        "kind": "CT:RA",
+        "docNo": "CT260000000002351",
+        "expected": 59100,
+        "statusId": 59100,
+        "en": "Pending Designation of Contract Administrator Submission",
+        "bm": "Menunggu Penyerahan Penetapan Pentadbir Kontrak",
+        "at": "2026-12-14 02:30:44",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:30:50+08:00"
+      }
+    },
+    "CT-DRAFT-RA-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_023024",
+          "startedAt": "2026-12-14T02:30:52+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-ra-draft-cancel\\02_CT-DRAFT-RA-CANCEL\\2026-12-14_023024",
+          "dbBefore": {
+            "kind": "CT:RA",
+            "docNo": "CT260000000002351",
+            "statusId": 59100
+          },
+          "endedAt": "2026-12-14T02:31:17+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Administrator Designation Application for CT260000000002351 has been cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-040",
+      "checkpoint": "RA_DRAFT_CANCELLED",
+      "db": {
+        "kind": "CT:RA",
+        "docNo": "CT260000000002351",
+        "expected": 59400,
+        "statusId": 59400,
+        "en": "Contract Administrator Designation Application Cancelled",
+        "bm": "Permohonan Penetapan Pentadbir Kontrak telah dibatalkan",
+        "at": "2026-12-14 02:31:11",
+        "ok": true,
+        "checkedAt": "2026-12-14T02:31:17+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

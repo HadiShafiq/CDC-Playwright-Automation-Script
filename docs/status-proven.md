@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 252 of our documents, 443 simulations. Do not edit by hand.
+Generated 2026-12-14T02:45:12+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 258 of our documents, 443 simulations. Do not edit by hand.
 
-**Proven: 680/804 (84.6%)** = 328 real runs + 352 simulated.
+**Proven: 680/804 (84.6%)** = 344 real runs + 336 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 10 | 6 | 0 | 0 | 1 | 11 | 0 |
-| CT | 210 | 113 | 91 | 0 | 0 | 0 | 6 | 0 |
-| FL | 165 | 52 | 87 | 0 | 0 | 5 | 18 | 3 |
+| CT | 210 | 127 | 77 | 0 | 0 | 0 | 6 | 0 |
+| FL | 165 | 54 | 85 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
 | SC | 308 | 130 | 126 | 0 | 2 | 10 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 328 | 352 | 0 | 2 | 16 | 103 | 3 |
+| **All** | 804 | 344 | 336 | 0 | 2 | 16 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -96,9 +96,9 @@ Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CB | 55550 | Pending Confirmation Bank Information Update | RUN | CT260000000002315 |
 | CB | 55600 | Update Bank Info Completed | RUN | CT260000000002315 |
 | CB | 55700 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002315 |
-| COM | 59000 | Pending Contract Owner Submission | SIMULATED | CT260000000002293 |
+| COM | 59000 | Pending Contract Owner Submission | RUN | CT260000000002351 |
 | COM | 59200 | Contract Owner Management Completed | RUN | CT260000000002293 |
-| COM | 59250 | Contract Owner Management Cancelled | SIMULATED | CT260000000002293 |
+| COM | 59250 | Contract Owner Management Cancelled | RUN | CT260000000002351 |
 | CQ | 58000 | Pending Treasury Circular (PP) Central Contract Creation Submission | RUN | CQ260000000000689 |
 | CQ | 58005 | Pending Treasury Circular (PP) Central Contract Creation Approval | RUN | CQ260000000000687 |
 | CQ | 58010 | Pending Treasury Circular (PP) Central Contract Creation Revision | RUN | CQ260000000000690 |
@@ -160,21 +160,21 @@ Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FD | 50250 | Pending Fulfilment Details Revision Approval | SIMULATED | CT260000000002301 |
 | FD | 50300 | Fulfilment Details Approved | RUN | CT260000000002293 |
 | FD | 50400 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002301 |
-| FS | 53000 | Pending Suspension Submission | SIMULATED | CT260000000002308 |
+| FS | 53000 | Pending Suspension Submission | RUN | CT260000000002351 |
 | FS | 53050 | Pending Suspension Approval | RUN | CT260000000002308 |
 | FS | 53100 | Pending Suspension Revision | RUN | CT260000000002308 |
 | FS | 53150 | Pending Suspension Revision Approval | RUN | CT260000000002308 |
 | FS | 53200 | Contract Suspension Approved | RUN | CT260000000002308 |
 | FS | 53250 | Contract Suspension Rejected | RUN | CT260000000002308 |
-| FS | 53300 | Contract Suspension Cancelled | SIMULATED | CT260000000002308 |
+| FS | 53300 | Contract Suspension Cancelled | RUN | CT260000000002351 |
 | FS | 53400 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002308 |
-| FT | 52000 | Pending Termination Submission | SIMULATED | CT260000000002293 |
+| FT | 52000 | Pending Termination Submission | RUN | CT260000000002351 |
 | FT | 52050 | Pending Termination Approval | RUN | CT260000000002293 |
 | FT | 52100 | Pending Termination Revision | RUN | CT260000000002293 |
 | FT | 52150 | Pending Termination Revision Approval | RUN | CT260000000002293 |
 | FT | 52200 | Pending Termination Letter Printing | RUN | CT260000000002293 |
 | FT | 52250 | Contract Termination Completed | RUN | CT260000000002293 |
-| FT | 52350 | Contract Termination Cancelled | SIMULATED | CT260000000002293 |
+| FT | 52350 | Contract Termination Cancelled | RUN | CT260000000002351 |
 | FT | 52400 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002293 |
 | FU | 54000 | Pending Fulfilment Details Submission | RUN | CT260000000002301 |
 | FU | 54050 | Pending Fulfilment Details Approval | RUN | CT260000000002301 |
@@ -183,22 +183,22 @@ Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FU | 54200 | Fulfilment Details Approved | RUN | CT260000000002301 |
 | FU | 54250 | Fulfilment Details Rejected | RUN | CT260000000002301 |
 | FU | 54300 | Fulfilment Details Cancelled | RUN | CT260000000002301 |
-| FW | 54500 | Pending Amendment Without Supplemental Submission | SIMULATED | CT260000000002301 |
+| FW | 54500 | Pending Amendment Without Supplemental Submission | RUN | CT260000000002351 |
 | FW | 54550 | Pending Amendment Without Supplemental Approval | RUN | CT260000000002301 |
 | FW | 54600 | Pending Amendment Without Supplemental Revision | RUN | CT260000000002301 |
 | FW | 54650 | Pending Amendment Without Supplemental Revision Approval | RUN | CT260000000002301 |
 | FW | 54700 | Amendment Without Supplemental Approved | RUN | CT260000000002301 |
 | FW | 54750 | Amendment Without Supplemental Rejected | RUN | CT260000000002301 |
-| FW | 54800 | Amendment Without Supplemental Cancelled | SIMULATED | CT260000000002301 |
+| FW | 54800 | Amendment Without Supplemental Cancelled | RUN | CT260000000002351 |
 | FW | 54900 | Cancelled Due to Ministry Restructuring | SIMULATED | CT260000000002301 |
 | LA | 50301 | Letter of Acceptance Verified | CANNOT_NEVER_USED |  |
-| NT | 54850 | Pending Notification Setting Submission | SIMULATED | CT260000000002301 |
+| NT | 54850 | Pending Notification Setting Submission | RUN | CT260000000002351 |
 | NT | 54860 | Pending Notification Setting Approval | RUN | CT260000000002301 |
 | NT | 54870 | Pending Notification Setting Revision | RUN | CT260000000002301 |
 | NT | 54880 | Pending Notification Setting Revision Approval | RUN | CT260000000002301 |
 | NT | 54910 | Notification Setting Approved | RUN | CT260000000002301 |
 | NT | 54950 | Notification Setting Rejected | RUN | CT260000000002301 |
-| NT | 54990 | Notification Setting Cancelled | SIMULATED | CT260000000002301 |
+| NT | 54990 | Notification Setting Cancelled | RUN | CT260000000002351 |
 | PQ | 58100 | Pending Treasury Circular (PP) Central Panel Contract Creation Submission | RUN | CQ260000000000693 |
 | PQ | 58105 | Pending Treasury Circular (PP) Central Panel Contract Creation Approval | RUN | CQ260000000000692 |
 | PQ | 58110 | Pending Treasury Circular (PP) Central Panel Contract Creation Revision | RUN | CQ260000000000694 |
@@ -218,12 +218,12 @@ Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | PQ | 58180 | Pending Cancellation Treasury Circular (PP) Central Panel Contract Revision Approval | RUN | CQ260000000000692 |
 | PQ | 58185 | Cancellation Treasury Circular (PP) Central Panel Contract Approved | RUN | CQ260000000000692 |
 | PQ | 58190 | Cancellation Treasury Circular (PP) Central Panel Contract Rejected | RUN | CQ260000000000692 |
-| RA | 59100 | Pending Designation of Contract Administrator Submission | SIMULATED | CT260000000002301 |
+| RA | 59100 | Pending Designation of Contract Administrator Submission | RUN | CT260000000002351 |
 | RA | 59150 | Pending Designation of Contract Administrator Approval | RUN | CT260000000002301 |
 | RA | 59300 | Contract Administrator Designation Application Approved | RUN | CT260000000002301 |
 | RA | 59301 | Contract Administrator Designation Application completed | SIMULATED | CT260000000002301 |
 | RA | 59350 | Contract Administrator Designation Application Rejected | RUN | CT260000000002301 |
-| RA | 59400 | Contract Administrator Designation Application Cancelled | SIMULATED | CT260000000002301 |
+| RA | 59400 | Contract Administrator Designation Application Cancelled | RUN | CT260000000002351 |
 | RC | 58600 | Pending Cancel Treasury Circular (PP) Submission | CANNOT_NEVER_USED |  |
 | RC | 58650 | Pending Cancel Treasury Circular (PP) Approval | RUN | CX260000000000261 |
 | RC | 58700 | Pending Cancel Treasury Circular (PP) Revision | RUN | CX260000000000263 |
@@ -266,12 +266,12 @@ Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | UF | 55900 | Pending Update Factoring Approval | RUN | CT260000000002315 |
 | UF | 55910 | Update Factoring Rejected | RUN | CT260000000002315 |
 | UF | 55950 | Update Factoring Approved | RUN | CT260000000002315 |
-| XA | 59110 | Pending Remove Designation of Contract Administrator Submission | SIMULATED | CT260000000002301 |
+| XA | 59110 | Pending Remove Designation of Contract Administrator Submission | RUN | CT260000000002351 |
 | XA | 59160 | Pending Remove Designation of Contract Administrator Approval | RUN | CT260000000002301 |
 | XA | 59310 | Contract Administrator Designation Cancellation Application completed | SIMULATED | CT260000000002301 |
 | XA | 59311 | Contract Administrator Designation Cancellation Approved | RUN | CT260000000002301 |
 | XA | 59360 | Remove Designation of Contract Administrator Rejected | RUN | CT260000000002301 |
-| XA | 59410 | Remove Designation of Contract Administrator Cancelled | SIMULATED | CT260000000002301 |
+| XA | 59410 | Remove Designation of Contract Administrator Cancelled | RUN | CT260000000002351 |
 | XF | 55200 | Pending Remove Factoring Submission | SIMULATED | CT260000000002315 |
 | XF | 55250 | Pending Remove Factoring Acknowledgement | RUN | CT260000000002315 |
 | XF | 55260 | Remove Factoring Acknowledgement Rejected | RUN | CT260000000002315 |
@@ -335,7 +335,7 @@ Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | DN | 45300 | Approved | RUN | DN260000000004802 |
 | DN | 45400 | Cancelled | SIMULATED | DN260000000004802 |
 | DN | 45410 | Cancelled by Year End Process | SIMULATED | DN260000000004802 |
-| DO | 42000 | Pending Acknowledgement | RUN | 01309H005M2600507 |
+| DO | 42000 | Pending Acknowledgement | RUN | 01309H005M2600508 |
 | DO | 42005 | Acknowledged | RUN | 01400K003S2600004 |
 | DO | 42010 | Pending Modification Approval | RUN | 60000730212600002 |
 | DO | 42015 | Pending Cancellation Approval | RUN | 60000730212600002 |
@@ -350,9 +350,9 @@ Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FC | 49130 | Rejected | CANNOT_UNMAPPED |  |
 | FN | 43000 | Pending Acknowledgement | SIMULATED | FN260000000005812 |
 | FN | 43002 | Pending Approval | RUN | FN260000000005812 |
-| FN | 43004 | Pending Revision | SIMULATED | FN260000000005812 |
-| FN | 43006 | Pending Revision Approval | SIMULATED | FN260000000005812 |
-| FN | 43010 | Approved | RUN | FN260000000005811 |
+| FN | 43004 | Pending Revision | RUN | FN260000000006204 |
+| FN | 43006 | Pending Revision Approval | RUN | FN260000000006204 |
+| FN | 43010 | Approved | RUN | FN260000000006204 |
 | FN | 43020 | Pending Modification Submission | SIMULATED | FN260000000005812 |
 | FN | 43030 | Pending Cancellation Submission | SIMULATED | FN260000000005812 |
 | FN | 43100 | Awaiting iGFMAS Response | RUN | FN260000000005811 |
@@ -382,8 +382,8 @@ Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | PA | 46913 | Closed with manual payment at iGFMAS | SIMULATED | PA260000000006414 |
 | PO | 41000 | Pending Supplier Acknowledgement | RUN | PO260000000007601 |
 | PO | 41002 | Pending Rejection Acknowledgement | SIMULATED | PO260000000007218 |
-| PO | 41005 | Pending Fulfilment | RUN | PO260000000007217 |
-| PO | 41010 | Pending Partial Fulfilment | RUN | PO260000000007601 |
+| PO | 41005 | Pending Fulfilment | RUN | PO260000000007608 |
+| PO | 41010 | Pending Partial Fulfilment | RUN | PO260000000007608 |
 | PO | 41015 | Pending Invoice | RUN | PO260000000007601 |
 | PO | 41017 | Pending Revision (Invoice Cancellation) | SIMULATED | PO260000000007218 |
 | PO | 41020 | Pending Debit Note Approval | SIMULATED | PO260000000007218 |
@@ -759,7 +759,7 @@ Generated 2026-12-14T01:26:21+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | RUN | SQ260000000002415 |
 | SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
-| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
+| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002402 |
 | SQ | 60853 | Completed | RUN | SQ260000000002413 |
 | SQ | 60854 | Cancelled | RUN | SQ260000000002415 |
 | SQ | 60855 | Cancelled due to Purchase in Default validity period is expired (60 days). | SIMULATED | SQ260000000002371 |

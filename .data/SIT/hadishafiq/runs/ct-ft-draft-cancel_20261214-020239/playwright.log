@@ -1,0 +1,83 @@
+
+Running 2 tests using 1 worker
+
+[02:02:44] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) — role Contract Administrator, login: account of KAT-040
+[02:02:44] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: login 000011113333 (account of KAT-040)
+[02:02:47] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: Logged in as 000011113333
+[02:02:51] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: CT260000000002351: Contract Maintenance → Termination
+[02:05:13] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: CT260000000002351 FT save: Termination Decision is mandatory. | Termination Decision is mandatory. → none
+[02:05:17] ct-ft-draft-cancel/01_CT-DRAFT-FT: Closed the TERKINI announcement
+[02:05:20] ct-ft-draft-cancel/01_CT-DRAFT-FT: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 01 CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/01_CT-DRAFT-FT @CT-DRAFT-FT (2.6m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 02 CT-DRAFT-FT-CANCEL Contract Administrator cancels the Termination draft (Cancel) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/02_CT-DRAFT-FT-CANCEL @CT-DRAFT-FT-CANCEL
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 01 CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/01_CT-DRAFT-FT @CT-DRAFT-FT 
+
+    Error: CT260000000002351 FT save: none (expected 52000): Termination Decision is mandatory. | Termination Decision is mandatory.
+
+       at ..\support\modules\ct\drafts.ts:65
+
+      63 |   const st = await waitFor(ct, wf, d.draft, page);
+      64 |   log(`${ct} ${wf} save: ${msgs.join(' | ') || 'no message'} → ${st ?? 'none'}`);
+    > 65 |   if (st !== d.draft) throw new Error(`${ct} ${wf} save: ${st ?? 'none'} (expected ${d.draft}): ${msgs.join(' | ') || 'no message'}`);
+         |                             ^
+      66 |   return { messages: [...new Set(msgs), `${ct} ${wf} ${st}`].map(clean) };
+      67 | }
+      68 |
+        at ctSaveDraft (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\drafts.ts:65:29)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_020240\flows-en-ct.flow-ct-ft-dra-b6ef0-aft-Save-nothing-submitted--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_020240\flows-en-ct.flow-ct-ft-dra-b6ef0-aft-Save-nothing-submitted--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 01 CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/01_CT-DRAFT-FT @CT-DRAFT-FT 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[02:06:28] ct-ft-draft-cancel/01_CT-DRAFT-FT: SELF-HEAL CT-DRAFT-FT: retry once — the SIT DB still shows CT260000000002351 at null , as before the attempt
+[02:06:30] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) — role Contract Administrator, login: account of KAT-040
+[02:06:30] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: login 000011113333 (account of KAT-040)
+[02:06:33] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: Logged in as 000011113333
+[02:06:41] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: CT260000000002351: Contract Maintenance → Termination
+[02:09:02] ct-ft-draft-cancel/01_CT-DRAFT-FT: CT-DRAFT-FT: CT260000000002351 FT save: Termination Decision is mandatory. | Termination Decision is mandatory. → none
+[02:09:07] ct-ft-draft-cancel/01_CT-DRAFT-FT: Closed the TERKINI announcement
+[02:09:09] ct-ft-draft-cancel/01_CT-DRAFT-FT: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 01 CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/01_CT-DRAFT-FT @CT-DRAFT-FT (2.7m)
+  -  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 02 CT-DRAFT-FT-CANCEL Contract Administrator cancels the Termination draft (Cancel) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/02_CT-DRAFT-FT-CANCEL @CT-DRAFT-FT-CANCEL
+
+
+  1) [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 01 CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/01_CT-DRAFT-FT @CT-DRAFT-FT 
+
+    Error: CT260000000002351 FT save: none (expected 52000): Termination Decision is mandatory. | Termination Decision is mandatory.
+
+       at ..\support\modules\ct\drafts.ts:65
+
+      63 |   const st = await waitFor(ct, wf, d.draft, page);
+      64 |   log(`${ct} ${wf} save: ${msgs.join(' | ') || 'no message'} → ${st ?? 'none'}`);
+    > 65 |   if (st !== d.draft) throw new Error(`${ct} ${wf} save: ${st ?? 'none'} (expected ${d.draft}): ${msgs.join(' | ') || 'no message'}`);
+         |                             ^
+      66 |   return { messages: [...new Set(msgs), `${ct} ${wf} ${st}`].map(clean) };
+      67 | }
+      68 |
+        at ctSaveDraft (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\ct\drafts.ts:65:29)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\ct.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_020621\flows-en-ct.flow-ct-ft-dra-b6ef0-aft-Save-nothing-submitted--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_020621\flows-en-ct.flow-ct-ft-dra-b6ef0-aft-Save-nothing-submitted--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\ct.flow.spec.ts:12:11 › ct-ft-draft-cancel [EN] Termination: draft → cancel (52000 → 52350) › 01 CT-DRAFT-FT Contract Administrator saves a Termination draft (Save, nothing submitted) @flow-ct-ft-draft-cancel @module-ct @lang-en @FLOW @ct-ft-draft-cancel/01_CT-DRAFT-FT @CT-DRAFT-FT 
+  1 did not run

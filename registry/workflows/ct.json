@@ -3813,6 +3813,502 @@
           "evidence": "SIT run 2026-12-02 (ct-circular-pq* flows, CQ260000000000692..695)"
         }
       }
+    },
+    "CT-DRAFT-FS": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator saves a Suspend Contract draft (Save, nothing submitted)",
+      "source": "support/modules/ct/drafts.ts ctSaveDraft (UI backlog 2026-12-14)",
+      "instructions": "Contract Maintenance → Option → Suspend Contract → Save.",
+      "checkpoint": {
+        "id": "FS_DRAFT_SAVED",
+        "description": "FS at 53000 Pending Suspension Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-fs-draft-cancel_20261214-020120 2026-12-14: \"Contract Suspension/Activation CT260000000002351 is saved.\" DB 53000",
+        "db": {
+          "kind": "CT:FS",
+          "statusId": 53000,
+          "en": "Pending Suspension Submission",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): FS starts at 53000 when saved"
+        }
+      }
+    },
+    "CT-DRAFT-FS-CANCEL": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator cancels the Suspend Contract draft (Cancel)",
+      "source": "support/modules/ct/drafts.ts ctCancelDraft (UI backlog 2026-12-14)",
+      "instructions": "My Task → the FS draft → Cancel.",
+      "onlyIfStatus": {
+        "kind": "CT:FS",
+        "statusId": 53000
+      },
+      "checkpoint": {
+        "id": "FS_DRAFT_CANCELLED",
+        "description": "FS at 53300 Contract Suspension Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-fs-draft-cancel_20261214-020120 2026-12-14: \"Contract Suspension/Activation CT260000000002351 is cancelled.\" DB 53300",
+        "db": {
+          "kind": "CT:FS",
+          "statusId": 53300,
+          "en": "Contract Suspension Cancelled",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): 53000 > 53300"
+        }
+      }
+    },
+    "CT-DRAFT-FT": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator saves a Termination draft (Save, nothing submitted)",
+      "source": "support/modules/ct/drafts.ts ctSaveDraft (UI backlog 2026-12-14)",
+      "instructions": "Contract Maintenance → Option → Termination → Save.",
+      "checkpoint": {
+        "id": "FT_DRAFT_SAVED",
+        "description": "FT at 52000 Pending Termination Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-ft-draft-cancel_20261214-022922 2026-12-14: \"Contract Termination CT260000000002351 is saved.\" DB 52000",
+        "db": {
+          "kind": "CT:FT",
+          "statusId": 52000,
+          "en": "Pending Termination Submission",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): FT starts at 52000 when saved"
+        }
+      }
+    },
+    "CT-DRAFT-FT-CANCEL": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator cancels the Termination draft (Cancel)",
+      "source": "support/modules/ct/drafts.ts ctCancelDraft (UI backlog 2026-12-14)",
+      "instructions": "My Task → the FT draft → Cancel.",
+      "onlyIfStatus": {
+        "kind": "CT:FT",
+        "statusId": 52000
+      },
+      "checkpoint": {
+        "id": "FT_DRAFT_CANCELLED",
+        "description": "FT at 52350 Contract Termination Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-ft-draft-cancel_20261214-022922 2026-12-14: \"Contract Termination CT260000000002351 is cancelled.\" DB 52350",
+        "db": {
+          "kind": "CT:FT",
+          "statusId": 52350,
+          "en": "Contract Termination Cancelled",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): 52000 > 52350"
+        }
+      }
+    },
+    "CT-DRAFT-FW": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator saves a Amendment Without Supplement draft (Save, nothing submitted)",
+      "source": "support/modules/ct/drafts.ts ctSaveDraft (UI backlog 2026-12-14)",
+      "instructions": "Contract Maintenance → Option → Amendment Without Supplement → Save.",
+      "checkpoint": {
+        "id": "FW_DRAFT_SAVED",
+        "description": "FW at 54500 Pending Amendment Without Supplemental Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-fw-draft-cancel_20261214-020914 2026-12-14: \"Amendment Without Supplement CT260000000002351 is saved.\" DB 54500",
+        "db": {
+          "kind": "CT:FW",
+          "statusId": 54500,
+          "en": "Pending Amendment Without Supplemental Submission",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): FW starts at 54500 when saved"
+        }
+      }
+    },
+    "CT-DRAFT-FW-CANCEL": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator cancels the Amendment Without Supplement draft (Cancel)",
+      "source": "support/modules/ct/drafts.ts ctCancelDraft (UI backlog 2026-12-14)",
+      "instructions": "My Task → the FW draft → Cancel.",
+      "onlyIfStatus": {
+        "kind": "CT:FW",
+        "statusId": 54500
+      },
+      "checkpoint": {
+        "id": "FW_DRAFT_CANCELLED",
+        "description": "FW at 54800 Amendment Without Supplemental Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-fw-draft-cancel_20261214-020914 2026-12-14: \"Amendment Without Supplement CT260000000002351 is cancelled.\" DB 54800",
+        "db": {
+          "kind": "CT:FW",
+          "statusId": 54800,
+          "en": "Amendment Without Supplemental Cancelled",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): 54500 > 54800"
+        }
+      }
+    },
+    "CT-DRAFT-NT": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator saves a Notification Setting draft (Save, nothing submitted)",
+      "source": "support/modules/ct/drafts.ts ctSaveDraft (UI backlog 2026-12-14)",
+      "instructions": "Contract Maintenance → Option → Notification Setting → Save.",
+      "checkpoint": {
+        "id": "NT_DRAFT_SAVED",
+        "description": "NT at 54850 Pending Notification Setting Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-nt-draft-cancel_20261214-021019 2026-12-14: \"Notification Setting CT260000000002351 is saved.\" DB 54850",
+        "db": {
+          "kind": "CT:NT",
+          "statusId": 54850,
+          "en": "Pending Notification Setting Submission",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): NT starts at 54850 when saved"
+        }
+      }
+    },
+    "CT-DRAFT-NT-CANCEL": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator cancels the Notification Setting draft (Cancel)",
+      "source": "support/modules/ct/drafts.ts ctCancelDraft (UI backlog 2026-12-14)",
+      "instructions": "My Task → the NT draft → Cancel.",
+      "onlyIfStatus": {
+        "kind": "CT:NT",
+        "statusId": 54850
+      },
+      "checkpoint": {
+        "id": "NT_DRAFT_CANCELLED",
+        "description": "NT at 54990 Notification Setting Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-nt-draft-cancel_20261214-021019 2026-12-14: \"Notification Setting CT260000000002351 is cancelled.\" DB 54990",
+        "db": {
+          "kind": "CT:NT",
+          "statusId": 54990,
+          "en": "Notification Setting Cancelled",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): 54850 > 54990"
+        }
+      }
+    },
+    "CT-DRAFT-RA": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator saves a Request Designation of Contract Administrator draft (Save, nothing submitted)",
+      "source": "support/modules/ct/drafts.ts ctSaveDraft (UI backlog 2026-12-14)",
+      "instructions": "Contract Maintenance → Option → Request Designation of Contract Administrator → Save.",
+      "checkpoint": {
+        "id": "RA_DRAFT_SAVED",
+        "description": "RA at 59100 Pending Designation of Contract Administrator Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-ra-draft-cancel_20261214-023023 2026-12-14: \"Contract Administrator Designation Application for CT260000000002351 has been saved.\" DB 59100",
+        "db": {
+          "kind": "CT:RA",
+          "statusId": 59100,
+          "en": "Pending Designation of Contract Administrator Submission",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): RA starts at 59100 when saved"
+        }
+      }
+    },
+    "CT-DRAFT-RA-CANCEL": {
+      "role": "Contract Administrator",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-040"
+      },
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator cancels the Request Designation of Contract Administrator draft (Cancel)",
+      "source": "support/modules/ct/drafts.ts ctCancelDraft (UI backlog 2026-12-14)",
+      "instructions": "My Task → the RA draft → Cancel.",
+      "onlyIfStatus": {
+        "kind": "CT:RA",
+        "statusId": 59100
+      },
+      "checkpoint": {
+        "id": "RA_DRAFT_CANCELLED",
+        "description": "RA at 59400 Contract Administrator Designation Application Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-ra-draft-cancel_20261214-023023 2026-12-14: \"Contract Administrator Designation Application for CT260000000002351 has been cancelled.\" DB 59400",
+        "db": {
+          "kind": "CT:RA",
+          "statusId": 59400,
+          "en": "Contract Administrator Designation Application Cancelled",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): 59100 > 59400"
+        }
+      }
+    },
+    "CT-DRAFT-XA": {
+      "role": "Contract Administrator (designated)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator (designated) saves a Remove Designation of Contract Administrator draft (Save, nothing submitted)",
+      "source": "support/modules/ct/drafts.ts ctSaveDraft (UI backlog 2026-12-14)",
+      "instructions": "Contract Maintenance → Option → Remove Designation of Contract Administrator → Save.",
+      "checkpoint": {
+        "id": "XA_DRAFT_SAVED",
+        "description": "XA at 59110 Pending Remove Designation of Contract Administrator Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-xa-draft-cancel_20261214-023335 2026-12-14: \"Contract Administrator Designation Cancellation Application for CT260000000002351 has been saved.\" DB 59110",
+        "db": {
+          "kind": "CT:XA",
+          "statusId": 59110,
+          "en": "Pending Remove Designation of Contract Administrator Submission",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): XA starts at 59110 when saved"
+        }
+      }
+    },
+    "CT-DRAFT-XA-CANCEL": {
+      "role": "Contract Administrator (designated)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Administrator (designated) cancels the Remove Designation of Contract Administrator draft (Cancel)",
+      "source": "support/modules/ct/drafts.ts ctCancelDraft (UI backlog 2026-12-14)",
+      "instructions": "My Task → the XA draft → Cancel.",
+      "onlyIfStatus": {
+        "kind": "CT:XA",
+        "statusId": 59110
+      },
+      "checkpoint": {
+        "id": "XA_DRAFT_CANCELLED",
+        "description": "XA at 59410 Remove Designation of Contract Administrator Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-xa-draft-cancel_20261214-023335 2026-12-14: \"Contract Administrator Designation Cancellation Application for CT260000000002351 has been cancelled.\" DB 59410",
+        "db": {
+          "kind": "CT:XA",
+          "statusId": 59410,
+          "en": "Remove Designation of Contract Administrator Cancelled",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): 59110 > 59410"
+        }
+      }
+    },
+    "CT-DRAFT-COM": {
+      "role": "Contract owner officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract owner officer saves a Contract Owner Management draft (Save, nothing submitted)",
+      "source": "support/modules/ct/drafts.ts ctSaveDraft (UI backlog 2026-12-14)",
+      "instructions": "Contract Maintenance → Option → Contract Owner Management → Save.",
+      "checkpoint": {
+        "id": "COM_DRAFT_SAVED",
+        "description": "COM at 59000 Pending Contract Owner Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-com-draft-cancel_20261214-023122 2026-12-14: \"Contract Owner Management for CT260000000002351 has been saved.\" DB 59000",
+        "db": {
+          "kind": "CT:COM",
+          "statusId": 59000,
+          "en": "Pending Contract Owner Submission",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): COM starts at 59000 when saved"
+        }
+      }
+    },
+    "CT-DRAFT-COM-CANCEL": {
+      "role": "Contract owner officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract owner officer cancels the Contract Owner Management draft (Cancel)",
+      "source": "support/modules/ct/drafts.ts ctCancelDraft (UI backlog 2026-12-14)",
+      "instructions": "My Task → the COM draft → Cancel.",
+      "onlyIfStatus": {
+        "kind": "CT:COM",
+        "statusId": 59000
+      },
+      "checkpoint": {
+        "id": "COM_DRAFT_CANCELLED",
+        "description": "COM at 59250 Contract Owner Management Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-com-draft-cancel_20261214-023122 2026-12-14: \"Contract Owner Management for CT260000000002351 has been cancelled.\" DB 59250",
+        "db": {
+          "kind": "CT:COM",
+          "statusId": 59250,
+          "en": "Contract Owner Management Cancelled",
+          "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): 59000 > 59250"
+        }
+      }
     }
   },
   "flows": [
@@ -4450,6 +4946,83 @@
       "steps": [
         "CT-419",
         "CT-420"
+      ]
+    },
+    {
+      "id": "ct-fs-draft-cancel",
+      "submodule": "maintenance",
+      "title": "Suspend Contract: draft → cancel (53000 → 53300)",
+      "verification": "execution",
+      "notes": "UI backlog CT/FS 53000/53300. --input CT=CT26… (an active contract, e.g. spare CT260000000002351). VERIFIED 2026-12-14 on CT260000000002351 (run ct-fs-draft-cancel_20261214-020120).",
+      "steps": [
+        "CT-DRAFT-FS",
+        "CT-DRAFT-FS-CANCEL"
+      ]
+    },
+    {
+      "id": "ct-ft-draft-cancel",
+      "submodule": "maintenance",
+      "title": "Termination: draft → cancel (52000 → 52350)",
+      "verification": "execution",
+      "notes": "UI backlog CT/FT 52000/52350. --input CT=CT26… (an active contract, e.g. spare CT260000000002351). VERIFIED 2026-12-14 on CT260000000002351 (run ct-ft-draft-cancel_20261214-022922). FT Save needs Termination Decision + Decision Date (ERR-100022).",
+      "steps": [
+        "CT-DRAFT-FT",
+        "CT-DRAFT-FT-CANCEL"
+      ]
+    },
+    {
+      "id": "ct-fw-draft-cancel",
+      "submodule": "maintenance",
+      "title": "Amendment Without Supplement: draft → cancel (54500 → 54800)",
+      "verification": "execution",
+      "notes": "UI backlog CT/FW 54500/54800. --input CT=CT26… (an active contract, e.g. spare CT260000000002351). VERIFIED 2026-12-14 on CT260000000002351 (run ct-fw-draft-cancel_20261214-020914).",
+      "steps": [
+        "CT-DRAFT-FW",
+        "CT-DRAFT-FW-CANCEL"
+      ]
+    },
+    {
+      "id": "ct-nt-draft-cancel",
+      "submodule": "maintenance",
+      "title": "Notification Setting: draft → cancel (54850 → 54990)",
+      "verification": "execution",
+      "notes": "UI backlog CT/NT 54850/54990. --input CT=CT26… (an active contract, e.g. spare CT260000000002351). VERIFIED 2026-12-14 on CT260000000002351 (run ct-nt-draft-cancel_20261214-021019).",
+      "steps": [
+        "CT-DRAFT-NT",
+        "CT-DRAFT-NT-CANCEL"
+      ]
+    },
+    {
+      "id": "ct-ra-draft-cancel",
+      "submodule": "maintenance",
+      "title": "Request Designation of Contract Administrator: draft → cancel (59100 → 59400)",
+      "verification": "execution",
+      "notes": "UI backlog CT/RA 59100/59400. --input CT=CT26… (an active contract, e.g. spare CT260000000002351). VERIFIED 2026-12-14 on CT260000000002351 (run ct-ra-draft-cancel_20261214-023023). RA Save needs an officer picked (ERR-750054).",
+      "steps": [
+        "CT-DRAFT-RA",
+        "CT-DRAFT-RA-CANCEL"
+      ]
+    },
+    {
+      "id": "ct-xa-draft-cancel",
+      "submodule": "maintenance",
+      "title": "Remove Designation of Contract Administrator: draft → cancel (59110 → 59410)",
+      "verification": "execution",
+      "notes": "UI backlog CT/XA 59110/59410. --input CT=CT26… (an active contract, e.g. spare CT260000000002351). VERIFIED 2026-12-14 on CT260000000002351 (run ct-xa-draft-cancel_20261214-023335). XA only after an approved designation, by the designated officer 870926145529 (ct-admin-designation first).",
+      "steps": [
+        "CT-DRAFT-XA",
+        "CT-DRAFT-XA-CANCEL"
+      ]
+    },
+    {
+      "id": "ct-com-draft-cancel",
+      "submodule": "maintenance",
+      "title": "Contract Owner Management: draft → cancel (59000 → 59250)",
+      "verification": "execution",
+      "notes": "UI backlog CT/COM 59000/59250. --input CT=CT26… (an active contract, e.g. spare CT260000000002351). VERIFIED 2026-12-14 on CT260000000002351 (run ct-com-draft-cancel_20261214-023122). COM as 580401035583 with PTJ 24010103 (as CT-291).",
+      "steps": [
+        "CT-DRAFT-COM",
+        "CT-DRAFT-COM-CANCEL"
       ]
     }
   ]

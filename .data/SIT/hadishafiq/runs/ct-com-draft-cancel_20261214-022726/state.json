@@ -1,0 +1,61 @@
+{
+  "flowRunId": "ct-com-draft-cancel_20261214-022726",
+  "flowId": "ct-com-draft-cancel",
+  "module": "ct",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T02:27:26+08:00",
+  "updatedAt": "2026-12-14T02:28:39+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "CT-DRAFT-COM": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-14_022726",
+          "startedAt": "2026-12-14T02:27:30+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-com-draft-cancel\\01_CT-DRAFT-COM\\2026-12-14_022726",
+          "dbBefore": {
+            "kind": "CT:COM",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "endedAt": "2026-12-14T02:27:31+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "CT-DRAFT-COM: no login (no BPM assignee, no account and no loginAs)"
+        },
+        {
+          "runId": "2026-12-14_022834",
+          "startedAt": "2026-12-14T02:28:38+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\ct-com-draft-cancel\\01_CT-DRAFT-COM\\2026-12-14_022834",
+          "dbBefore": {
+            "kind": "CT:COM",
+            "docNo": "CT260000000002351",
+            "statusId": null
+          },
+          "selfHeal": "the SIT DB still shows CT260000000002351 at null , as before the attempt",
+          "endedAt": "2026-12-14T02:28:39+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "CT-DRAFT-COM: no login (no BPM assignee, no account and no loginAs)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}
