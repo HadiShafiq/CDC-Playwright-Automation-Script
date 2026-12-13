@@ -64,6 +64,25 @@ export const laResubmit = (ctx: ModuleCtx, la: string) =>
 export const laSupplierReject = (ctx: ModuleCtx, la: string) =>
   taskAction(ctx, la, ['Reject', 'Decline', 'Tolak'], /success|reject|declin|ditolak/i, 'Rejected (QA automation, WIP DLOA data prep)');
 
+/**
+ * 62505 > 62520: the Desk Officer (task "Verify LOA") sends the accepted LOA back to the supplier. Only a PR LOA
+ * (SQ > RN > LOA, dloa-from-dp-rn) shows "Supplier Action" (LA260000000004377, 2026-12-13); a QT LOA shows Verify only.
+ */
+export const laReturnToSupplier = (ctx: ModuleCtx, la: string) =>
+  taskAction(ctx, la, ['Supplier Action'], /success|supplier|return|sent|submitted/i, 'Please acknowledge again (QA automation, UI backlog 62520)');
+
+/** 62520 > 62505: the supplier re-submits the returned LOA (task "Accept LOA", buttons Save | Re-Submit, LA…4377). */
+export const laSupplierResubmit = (ctx: ModuleCtx, la: string) =>
+  taskAction(ctx, la, ['Re-Submit'], /success|submitted|accepted|has been updated/i, 'Re-submitted (QA automation, UI backlog 62520)');
+
 /** 62500 > 62509: the requisitioner cancels the saved draft. */
 export const laCancel = (ctx: ModuleCtx, la: string) =>
   taskAction(ctx, la, ['Cancel LOA', 'Cancel Letter of Acceptance', 'Cancel', 'Batal'], /success|cancel|dibatalkan/i, 'Cancelled (QA automation, WIP DLOA data prep)');
+
+/** 62521 > 62523 > 62500: the LOA approver rejects the cancellation request (task "Approve Cancellation"). */
+export const laCancelReject = (ctx: ModuleCtx, la: string) =>
+  taskAction(ctx, la, ['Reject', 'Tolak'], /success|reject|ditolak/i, 'Cancellation rejected (QA automation, UI backlog 62523)');
+
+/** 62521 > 62522 > 62509: the LOA approver approves the cancellation request (task "Approve Cancellation"). */
+export const laCancelApprove = (ctx: ModuleCtx, la: string) =>
+  taskAction(ctx, la, ['Approve', 'Lulus'], /success|approv|cancel|diluluskan/i, 'Cancellation approved (QA automation, UI backlog 62522)');

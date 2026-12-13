@@ -1,0 +1,193 @@
+
+Running 3 tests using 1 worker
+
+[08:33:58] dloa-return-supplier/01_LA-RETURN-SUPPLIER: BPM task "Verify LOA" of LA260000000004377 is open (assigned to 710527085562)
+[08:34:00] dloa-return-supplier/01_LA-RETURN-SUPPLIER: LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) — role Desk Officer, login: officer 710527085562: BPM task "Verify LOA" of LA260000000004377 is ASSIGNED to 710527085562 (SIT WFTASK)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER (5.2s)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 02 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_KAT-026 @KAT-026
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 03 KAT-027 Desk Officer verifies the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/03_KAT-027 @KAT-027
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER 
+
+    Error: LA-RETURN-SUPPLIER is "automation": "module" but has no function in support/modules/index.ts
+
+       at ..\support\core\flow-runner.ts:735
+
+      733 |       // typed step (support/modules): the runner logs in, runs it, signs out
+      734 |       const def = MODULE_STEPS[step.id];
+    > 735 |       if (!def) throw new Error(`${step.id} is "automation": "module" but has no function in support/modules/index.ts`);
+          |                       ^
+      736 |       const env = getEnv();
+      737 |       if (def.selfLogin) {
+      738 |         const log = (m: string) => ctx.evidence.log(`${step.id}: ${m}`);
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:735:23)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_083351\flows-en-direct-loa.flow-d-2f0f0-e-supplier-Supplier-Action--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_083351\flows-en-direct-loa.flow-d-2f0f0-e-supplier-Supplier-Action--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER 
+  2 did not run
+
+Running 3 tests using 1 worker
+
+[08:35:06] dloa-return-supplier/01_LA-RETURN-SUPPLIER: SELF-HEAL LA-RETURN-SUPPLIER: retry once — the SIT DB still shows LA260000000004377 at 62505 Pending Verification of Acknowledgement Receipt's Letter Of Acceptance, as before the attempt
+[08:35:07] dloa-return-supplier/01_LA-RETURN-SUPPLIER: BPM task "Verify LOA" of LA260000000004377 is open (assigned to 710527085562)
+[08:35:09] dloa-return-supplier/01_LA-RETURN-SUPPLIER: LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) — role Desk Officer, login: officer 710527085562: BPM task "Verify LOA" of LA260000000004377 is ASSIGNED to 710527085562 (SIT WFTASK)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER (5.1s)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 02 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_KAT-026 @KAT-026
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 03 KAT-027 Desk Officer verifies the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/03_KAT-027 @KAT-027
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER 
+
+    Error: LA-RETURN-SUPPLIER is "automation": "module" but has no function in support/modules/index.ts
+
+       at ..\support\core\flow-runner.ts:735
+
+      733 |       // typed step (support/modules): the runner logs in, runs it, signs out
+      734 |       const def = MODULE_STEPS[step.id];
+    > 735 |       if (!def) throw new Error(`${step.id} is "automation": "module" but has no function in support/modules/index.ts`);
+          |                       ^
+      736 |       const env = getEnv();
+      737 |       if (def.selfLogin) {
+      738 |         const log = (m: string) => ctx.evidence.log(`${step.id}: ${m}`);
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:735:23)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_083503\flows-en-direct-loa.flow-d-2f0f0-e-supplier-Supplier-Action--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_083503\flows-en-direct-loa.flow-d-2f0f0-e-supplier-Supplier-Action--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER 
+  2 did not run
+
+Running 3 tests using 1 worker
+
+[08:36:31] dloa-return-supplier/01_LA-RETURN-SUPPLIER: BPM task "Verify LOA" of LA260000000004377 is open (assigned to 710527085562)
+[08:36:33] dloa-return-supplier/01_LA-RETURN-SUPPLIER: LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) — role Desk Officer, login: officer 710527085562: BPM task "Verify LOA" of LA260000000004377 is ASSIGNED to 710527085562 (SIT WFTASK)
+[08:36:33] dloa-return-supplier/01_LA-RETURN-SUPPLIER: LA-RETURN-SUPPLIER: login 710527085562 (BPM assignee)
+[08:36:35] dloa-return-supplier/01_LA-RETURN-SUPPLIER: LA-RETURN-SUPPLIER: Logged in as 710527085562
+[08:36:40] dloa-return-supplier/01_LA-RETURN-SUPPLIER: LA-RETURN-SUPPLIER: LA260000000004377 task form: buttons [Verify | Supplier Action | ui-button | ui-button | ui-button | ui-button | ui-button | Download All And Print] tabs [General Information | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Bank Details | Fulfilment Schedule | Verification And Approval | Approval]
+[08:37:25] dloa-return-supplier/01_LA-RETURN-SUPPLIER: LA-RETURN-SUPPLIER: LA260000000004377: tab Verification And Approval not opened (Error: Tab "Verification And Approval" did not open), continuing
+[08:37:25] dloa-return-supplier/01_LA-RETURN-SUPPLIER: LA-RETURN-SUPPLIER: LA260000000004377: remark filled in 0 box(es)
+[08:37:25] dloa-return-supplier/01_LA-RETURN-SUPPLIER: LA-RETURN-SUPPLIER: dialog: "Confirmation Are you sure to resubmit LOA to supplier for reupload document? Yes No" -> Yes
+[08:37:30] dloa-return-supplier/01_LA-RETURN-SUPPLIER: Closed the TERKINI announcement
+[08:37:31] dloa-return-supplier/01_LA-RETURN-SUPPLIER: DB status LA LA260000000004377: 62520 Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action) / Menunggu Pengakuan Penerimaan Surat Setuju Terima (Tindakan Pembekal) (expected 62520, OK)
+[08:37:32] dloa-return-supplier/01_LA-RETURN-SUPPLIER: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER (1.0m)
+[08:37:33] dloa-return-supplier/02_KAT-026: BPM task assigned to basicflros3; no step account matches (this step uses BASICFLROS3)
+[08:37:34] dloa-return-supplier/02_KAT-026: KAT-026 Supplier accepts the LOA (DP-LOA route) — role Supplier, login: account of KAT-022
+[08:37:34] dloa-return-supplier/02_KAT-026: Test data corrected (support/katalon/data-overrides.json): Document_Number: Accept our LOA LA260000000004130 (KAT-025 from RN260000000004702, Services Schedule SQ260000000002309, 2026-11-13) instead of the Katalon LA260000000003868; Task Status shows Accept LOA ASSIGNED to basicflros3, the KAT-022 supplier account
+[08:37:34] dloa-return-supplier/02_KAT-026: Using the login of KAT-022 (support/katalon/data-overrides.json)
+[08:37:34] dloa-return-supplier/02_KAT-026: Data file "Data_Izzah_DP.xlsx" (Data Files/Direct_Purchased/DP_Izzah) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[08:37:34] dloa-return-supplier/02_KAT-026: Flow inputs: Document_Number=LA260000000004377
+[08:37:34] dloa-return-supplier/02_KAT-026: Flow login: the account of KAT-022
+[08:37:37] dloa-return-supplier/02_KAT-026: Closed the TERKINI announcement
+[08:37:40] dloa-return-supplier/02_KAT-026: Closed the TERKINI announcement
+[08:37:54] dloa-return-supplier/02_KAT-026: LA260000000004377 is already in My Task (no claim needed)
+[08:38:30] dloa-return-supplier/02_KAT-026: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 02 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_KAT-026 @KAT-026 (58.1s)
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 03 KAT-027 Desk Officer verifies the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/03_KAT-027 @KAT-027
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 02 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_KAT-026 @KAT-026 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('//*[@id="_scLoaSupplierResponse_WAR_NGePportlet_:form:loaSuppUploadBtn:loaSuppUploadBtnBtn"]').first()
+
+
+       at ..\support\katalon\runtime.ts:413
+
+      411 |     return step(`click ${name(obj)}`, fh, undefined, async () => {
+      412 |       await guardTaskRow(obj);
+    > 413 |       await likeSelenium(() => loc(obj).click({ timeout: DEFAULT_TIMEOUT * 1000 }));
+          |                                         ^
+      414 |     });
+      415 |   },
+      416 |   async enhancedClick(obj: TestObject, fh?: FH) {
+        at action (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:41)
+        at likeSelenium (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:286:11)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:13
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-026.ts:307:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_083628\flows-en-direct-loa.flow-d-9aa3e-cepts-the-LOA-DP-LOA-route--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_083628\flows-en-direct-loa.flow-d-9aa3e-cepts-the-LOA-DP-LOA-route--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 02 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_KAT-026 @KAT-026 
+  1 did not run
+  1 passed (2.0m)
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER
+[08:39:38] dloa-return-supplier/02_KAT-026: SELF-HEAL KAT-026: retry once — the SIT DB still shows LA260000000004377 at 62520 Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action), as before the attempt
+[08:39:39] dloa-return-supplier/02_KAT-026: BPM task assigned to basicflros3; no step account matches (this step uses BASICFLROS3)
+[08:39:40] dloa-return-supplier/02_KAT-026: KAT-026 Supplier accepts the LOA (DP-LOA route) — role Supplier, login: account of KAT-022
+[08:39:40] dloa-return-supplier/02_KAT-026: Test data corrected (support/katalon/data-overrides.json): Document_Number: Accept our LOA LA260000000004130 (KAT-025 from RN260000000004702, Services Schedule SQ260000000002309, 2026-11-13) instead of the Katalon LA260000000003868; Task Status shows Accept LOA ASSIGNED to basicflros3, the KAT-022 supplier account
+[08:39:40] dloa-return-supplier/02_KAT-026: Using the login of KAT-022 (support/katalon/data-overrides.json)
+[08:39:40] dloa-return-supplier/02_KAT-026: Data file "Data_Izzah_DP.xlsx" (Data Files/Direct_Purchased/DP_Izzah) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[08:39:40] dloa-return-supplier/02_KAT-026: Flow inputs: Document_Number=LA260000000004377
+[08:39:40] dloa-return-supplier/02_KAT-026: Flow login: the account of KAT-022
+[08:39:42] dloa-return-supplier/02_KAT-026: Closed the TERKINI announcement
+[08:39:46] dloa-return-supplier/02_KAT-026: Closed the TERKINI announcement
+[08:40:02] dloa-return-supplier/02_KAT-026: LA260000000004377 is already in My Task (no claim needed)
+[08:40:36] dloa-return-supplier/02_KAT-026: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 02 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_KAT-026 @KAT-026 (59.6s)
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 03 KAT-027 Desk Officer verifies the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/03_KAT-027 @KAT-027
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 02 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_KAT-026 @KAT-026 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('//*[@id="_scLoaSupplierResponse_WAR_NGePportlet_:form:loaSuppUploadBtn:loaSuppUploadBtnBtn"]').first()
+
+
+       at ..\support\katalon\runtime.ts:413
+
+      411 |     return step(`click ${name(obj)}`, fh, undefined, async () => {
+      412 |       await guardTaskRow(obj);
+    > 413 |       await likeSelenium(() => loc(obj).click({ timeout: DEFAULT_TIMEOUT * 1000 }));
+          |                                         ^
+      414 |     });
+      415 |   },
+      416 |   async enhancedClick(obj: TestObject, fh?: FH) {
+        at action (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:41)
+        at likeSelenium (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:286:11)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:13
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-026.ts:307:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_083931\flows-en-direct-loa.flow-d-9aa3e-cepts-the-LOA-DP-LOA-route--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_083931\flows-en-direct-loa.flow-d-9aa3e-cepts-the-LOA-DP-LOA-route--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier accepts again (62505) → verified (62506) › 02 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_KAT-026 @KAT-026 
+  1 skipped
+  1 did not run

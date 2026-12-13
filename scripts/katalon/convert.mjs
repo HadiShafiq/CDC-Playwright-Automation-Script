@@ -433,6 +433,14 @@ $1`,
     replace: 'if (loaSubmitAction()) return',
     note: 'Last action from the run: --var KAT-0xx.SubmitAction=Submit (default) | Save (62500, WIP DLOA data prep) | Probe (read-only, logs the Verification And Approval tab)',
   },
+  {
+    // Same choice for Prepare LOA from an approved Request Note (KAT-025, PR LOA): Save stops at 62500, from where the
+    // Option > Cancel of Direct Purchase Maintenance asks for approval (62521) (UI backlog 2026-12-13)
+    when: (tc) => tc.rel.startsWith('2. DP - LOA/5. Prepare LOA'),
+    find: /^([ \t]*)c\(findTestObject\('Object Repository\/Direct LOA\/1\. Direct LOA Requistioner\/Submit and Save Button\/Submit LOA Application'\), 20\)\r?$/m,
+    replace: '$1if (loaSubmitAction()) return',
+    note: 'Last action from the run: --var KAT-025.SubmitAction=Submit (default) | Save (62500 Pending Letter Of Acceptance Submission, UI backlog 62521) | Probe (read-only)',
+  },
 ];
 
 /** Found by typechecking the converted specs: the Katalon scripts use these where they are not defined. */

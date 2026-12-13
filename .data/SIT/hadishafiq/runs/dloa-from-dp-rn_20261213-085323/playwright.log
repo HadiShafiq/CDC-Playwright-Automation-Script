@@ -1,0 +1,172 @@
+
+Running 10 tests using 1 worker
+
+[08:53:30] dloa-from-dp-rn/01_KAT-021: KAT-021 Create Simple Quote - Services — role Requisitioner, login: Katalon default account of the step
+[08:53:30] dloa-from-dp-rn/01_KAT-021: Test data corrected (support/katalon/data-overrides.json): dateValue, SupplierName, ItemCode, AddSupplierNameNormal, Fulfilmenttype: Start date 2026-10-19 is in the past (run date instead); default supplier Basic FL Organization (Others) 1 + item 851220040000000000 give 0 catalogue results. Use the company of KAT-022 supplier account BASICFLROS3 and its service item (Catalogue Search, 2026-10-30). Procurement type stays the test case's 2 (Direct LOA, needed for Prepare LOA KAT-025); with type 1 (used 2026-10-30 for SQ260000000002272) the RN goes to Submit PR instead. Supplier List: the test case search "ANE" invites KEDAI SERBANEKA ALI / KANEDA JAPANESE CUISINE (SQ260000000002277), whose logins we do not have; AINHALIM ENTERPRISE (NURULAINMOF) is not offered for this service SQ (search gives no records), so invite the catalogue supplier, BASICFLROS3 company (2026-11-04). Fulfilmenttype 2 (Schedule): per the user, only a Services SQ with Schedule or As And When gives an RN that goes to Prepare LOA (KAT-025); One Off (1) went to a Purchase Request (SQ260000000002305 → PR260000000004856)
+[08:53:30] dloa-from-dp-rn/01_KAT-021: Data file "1_FL FOR RN.xlsx" (Data Files/Akta_882_RU/3- NEW RN) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[08:53:30] dloa-from-dp-rn/01_KAT-021: Live dates: dateValue=2026-12-13
+[08:53:30] dloa-from-dp-rn/01_KAT-021: Flow inputs: Fulfilmenttype=2
+[08:53:33] dloa-from-dp-rn/01_KAT-021: Closed the TERKINI announcement
+[08:53:37] dloa-from-dp-rn/01_KAT-021: Closed the TERKINI announcement
+[08:54:27] dloa-from-dp-rn/01_KAT-021: Loop #1 of 1
+[09:04:27] dloa-from-dp-rn/01_KAT-021: Message: Simple Quote SQ260000000002414 is successfully submitted.
+[09:04:27] dloa-from-dp-rn/01_KAT-021: ✅ Captured SQ No: SQ260000000002414
+[09:04:27] dloa-from-dp-rn/01_KAT-021: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FL_DP_CR_DLOA_Requestioner_Service_NEW.xlsx
+[09:04:27] dloa-from-dp-rn/01_KAT-021: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/FL_DP_CR_DLOA_Requestioner_Service_NEW.xlsx
+[09:04:29] dloa-from-dp-rn/01_KAT-021: Closed the TERKINI announcement
+[09:04:29] dloa-from-dp-rn/01_KAT-021: closeBrowser (the fixture closes the browser at the end of the test)
+[09:04:30] dloa-from-dp-rn/01_KAT-021: DB status SQ SQ260000000002414: 60851 Pending Supplier Response / Menunggu Maklumbalas Pembekal (expected 60851, OK)
+[09:04:30] dloa-from-dp-rn/01_KAT-021: Signed out (SSO logout)
+  ✓   1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 01 KAT-021 Create Simple Quote - Services @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/01_KAT-021 @KAT-021 (11.0m)
+[09:04:31] dloa-from-dp-rn/02_SQ_START_SQL: Gate SQ_START_SQL: ran UPDATE NGEP_SIT.SC_QUOTE mp SET START_DATE = TO_DATE('2026-12-13 09:15:00', 'YYYY-MM-DD HH24:MI:SS') WHERE mp.QUOTE_NO IN ('SQ260000000002414')
+[09:16:30] dloa-from-dp-rn/02_SQ_START_SQL: Gate SQ_START_SQL done by hadishafiq via automatic SQL (user permission) at 2026-12-13T09:16:30+08:00
+  ✓   2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 02 GATE SQ_START_SQL Open the Simple Quote at the next quarter hour (START_DATE) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/02_SQ_START_SQL @gate-SQ_START_SQL (12.0m)
+[09:16:32] dloa-from-dp-rn/03_KAT-022: KAT-022 Supplier responds to the Simple Quote (prices every line) — role Supplier, login: Katalon default account of the step
+[09:16:32] dloa-from-dp-rn/03_KAT-022: Test data corrected (support/katalon/data-overrides.json): sqNo: Respond to our new Services (Schedule) Simple Quote SQ260000000002309 (KAT-021, 2026-11-11 18:13, Supplier List = BASICFLROS3 company) as the default BASICFLROS3 account, pricing every line; this SQ is for the LOA chain KAT-025/026/027
+[09:16:32] dloa-from-dp-rn/03_KAT-022: Data file "1_FL FOR RN.xlsx" (Data Files/Akta_882_RU/3- NEW RN) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[09:16:32] dloa-from-dp-rn/03_KAT-022: Flow inputs: sqNo=SQ260000000002414
+[09:16:39] dloa-from-dp-rn/03_KAT-022: Closed the TERKINI announcement
+[09:16:42] dloa-from-dp-rn/03_KAT-022: Closed the TERKINI announcement
+[09:16:57] dloa-from-dp-rn/03_KAT-022: Checking page index: 1 for SQ No: SQ260000000002414
+[09:16:57] dloa-from-dp-rn/03_KAT-022: ✅ Found SQ Number: SQ260000000002414 on page index 1
+[09:16:58] dloa-from-dp-rn/03_KAT-022: Price lines on this Simple Quote: 1
+[09:16:58] dloa-from-dp-rn/03_KAT-022: Fill Unit Price row #1
+[09:17:10] dloa-from-dp-rn/03_KAT-022: Closed the TERKINI announcement
+[09:17:10] dloa-from-dp-rn/03_KAT-022: closeBrowser (the fixture closes the browser at the end of the test)
+[09:17:11] dloa-from-dp-rn/03_KAT-022: DB status SQ SQ260000000002414: 60851 Pending Supplier Response / Menunggu Maklumbalas Pembekal (expected 60851, OK)
+[09:17:12] dloa-from-dp-rn/03_KAT-022: Signed out (SSO logout)
+  ✓   3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 03 KAT-022 Supplier responds to the Simple Quote (prices every line) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/03_KAT-022 @KAT-022 (42.8s)
+[09:17:13] dloa-from-dp-rn/04_SQ_END_SQL: Gate SQ_END_SQL: ran UPDATE NGEP_SIT.SC_QUOTE mp SET END_DATE = TO_DATE('2026-12-13 09:30:00', 'YYYY-MM-DD HH24:MI:SS') WHERE mp.QUOTE_NO IN ('SQ260000000002414')
+[09:31:30] dloa-from-dp-rn/04_SQ_END_SQL: Gate SQ_END_SQL done by hadishafiq via automatic SQL (user permission) at 2026-12-13T09:31:30+08:00
+[09:31:30] dloa-from-dp-rn/04_SQ_END_SQL: DB status SQ SQ260000000002414: 60852 Pending Request Note Creation / Menunggu Ciptaan Nota Minta (expected 60852, OK)
+  ✓   4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 04 GATE SQ_END_SQL Close the Simple Quote at the next quarter hour (END_DATE) — only after the supplier replied @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/04_SQ_END_SQL @gate-SQ_END_SQL (14.3m)
+[09:31:32] dloa-from-dp-rn/05_KAT-023: KAT-023 Prepare Request Note from a closed Simple Quote — role Requisitioner, login: account of KAT-021
+[09:31:32] dloa-from-dp-rn/05_KAT-023: Test data corrected (support/katalon/data-overrides.json): Document_Number, preparedBy: Prepare RN from our Services (Schedule) Simple Quote SQ260000000002309 (KAT-021, BASICFLROS3 replied 2026-11-11 18:16, END 18:30) as the requisitioner who created it (draft RN260000000004702 exists); its line has no PR/LOA Prepared By, so pick officer 710527085562 (given by the user)
+[09:31:32] dloa-from-dp-rn/05_KAT-023: Using the login of KAT-021 (support/katalon/data-overrides.json)
+[09:31:32] dloa-from-dp-rn/05_KAT-023: Data file "1_FL FOR RN.xlsx" (Data Files/Akta_882_RU/3- NEW RN) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[09:31:32] dloa-from-dp-rn/05_KAT-023: Flow inputs: Document_Number=SQ260000000002414
+[09:31:32] dloa-from-dp-rn/05_KAT-023: Flow login: the account of KAT-021
+[09:31:38] dloa-from-dp-rn/05_KAT-023: Closed the TERKINI announcement
+[09:31:41] dloa-from-dp-rn/05_KAT-023: Closed the TERKINI announcement
+[09:32:39] dloa-from-dp-rn/05_KAT-023: Signed out (SSO logout)
+  ✘   5 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 05 KAT-023 Prepare Request Note from a closed Simple Quote @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/05_KAT-023 @KAT-023 (1.2m)
+  -   6 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 06 KAT-024 Approve Request Note (SQ route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/06_KAT-024 @KAT-024
+  -   7 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 07 KAT-025 Prepare LOA from an approved Request Note (DP-LOA route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/07_KAT-025 @KAT-025
+  -   8 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 08 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/08_LA-APPROVE @LA-APPROVE
+  -   9 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 09 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/09_KAT-026 @KAT-026
+  -  10 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 10 KAT-027 Desk Officer verifies the LOA (DP-LOA route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/10_KAT-027 @KAT-027
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 05 KAT-023 Prepare Request Note from a closed Simple Quote @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/05_KAT-023 @KAT-023 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('//a[@id=\'_BpmTaskList_WAR_NGePportlet_:form:normalViewPanelId_toggler\']/span').first()
+
+
+       at ..\support\katalon\runtime.ts:413
+
+      411 |     return step(`click ${name(obj)}`, fh, undefined, async () => {
+      412 |       await guardTaskRow(obj);
+    > 413 |       await likeSelenium(() => loc(obj).click({ timeout: DEFAULT_TIMEOUT * 1000 }));
+          |                                         ^
+      414 |     });
+      415 |   },
+      416 |   async enhancedClick(obj: TestObject, fh?: FH) {
+        at action (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:41)
+        at likeSelenium (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:286:11)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:13
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-023.ts:297:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_085324\flows-en-direct-loa.flow-d-86e51--from-a-closed-Simple-Quote-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_085324\flows-en-direct-loa.flow-d-86e51--from-a-closed-Simple-Quote-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 05 KAT-023 Prepare Request Note from a closed Simple Quote @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/05_KAT-023 @KAT-023 
+  5 did not run
+  4 passed (39.3m)
+
+Running 10 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 01 KAT-021 Create Simple Quote - Services @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/01_KAT-021 @KAT-021
+[09:33:47] dloa-from-dp-rn/02_SQ_START_SQL: Gate SQ_START_SQL done by hadishafiq via automatic SQL (user permission) at 2026-12-13T09:16:30+08:00
+  ✓   2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 02 GATE SQ_START_SQL Open the Simple Quote at the next quarter hour (START_DATE) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/02_SQ_START_SQL @gate-SQ_START_SQL (204ms)
+  -   3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 03 KAT-022 Supplier responds to the Simple Quote (prices every line) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/03_KAT-022 @KAT-022
+[09:33:48] dloa-from-dp-rn/04_SQ_END_SQL: Gate SQ_END_SQL done by hadishafiq via automatic SQL (user permission) at 2026-12-13T09:31:30+08:00
+  ✓   4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 04 GATE SQ_END_SQL Close the Simple Quote at the next quarter hour (END_DATE) — only after the supplier replied @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/04_SQ_END_SQL @gate-SQ_END_SQL (180ms)
+[09:33:48] dloa-from-dp-rn/05_KAT-023: BLOCKED: KAT-023 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-from-dp-rn_20261213-085323 --step KAT-023
+  -   5 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 05 KAT-023 Prepare Request Note from a closed Simple Quote @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/05_KAT-023 @KAT-023
+  -   6 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 06 KAT-024 Approve Request Note (SQ route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/06_KAT-024 @KAT-024
+  -   7 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 07 KAT-025 Prepare LOA from an approved Request Note (DP-LOA route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/07_KAT-025 @KAT-025
+  -   8 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 08 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/08_LA-APPROVE @LA-APPROVE
+  -   9 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 09 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/09_KAT-026 @KAT-026
+  -  10 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 10 KAT-027 Desk Officer verifies the LOA (DP-LOA route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/10_KAT-027 @KAT-027
+
+  8 skipped
+  2 passed (7.6s)
+
+Running 10 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 01 KAT-021 Create Simple Quote - Services @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/01_KAT-021 @KAT-021
+[09:35:27] dloa-from-dp-rn/02_SQ_START_SQL: Gate SQ_START_SQL done by hadishafiq via automatic SQL (user permission) at 2026-12-13T09:16:30+08:00
+  ✓   2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 02 GATE SQ_START_SQL Open the Simple Quote at the next quarter hour (START_DATE) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/02_SQ_START_SQL @gate-SQ_START_SQL (281ms)
+  -   3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 03 KAT-022 Supplier responds to the Simple Quote (prices every line) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/03_KAT-022 @KAT-022
+[09:35:27] dloa-from-dp-rn/04_SQ_END_SQL: Gate SQ_END_SQL done by hadishafiq via automatic SQL (user permission) at 2026-12-13T09:31:30+08:00
+  ✓   4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 04 GATE SQ_END_SQL Close the Simple Quote at the next quarter hour (END_DATE) — only after the supplier replied @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/04_SQ_END_SQL @gate-SQ_END_SQL (193ms)
+[09:35:28] dloa-from-dp-rn/05_KAT-023: KAT-023 Prepare Request Note from a closed Simple Quote — role Requisitioner, login: account of KAT-021
+[09:35:28] dloa-from-dp-rn/05_KAT-023: Test data corrected (support/katalon/data-overrides.json): Document_Number, preparedBy: Prepare RN from our Services (Schedule) Simple Quote SQ260000000002309 (KAT-021, BASICFLROS3 replied 2026-11-11 18:16, END 18:30) as the requisitioner who created it (draft RN260000000004702 exists); its line has no PR/LOA Prepared By, so pick officer 710527085562 (given by the user)
+[09:35:28] dloa-from-dp-rn/05_KAT-023: Using the login of KAT-021 (support/katalon/data-overrides.json)
+[09:35:28] dloa-from-dp-rn/05_KAT-023: Data file "1_FL FOR RN.xlsx" (Data Files/Akta_882_RU/3- NEW RN) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[09:35:28] dloa-from-dp-rn/05_KAT-023: Flow inputs: Document_Number=SQ260000000002414
+[09:35:28] dloa-from-dp-rn/05_KAT-023: Flow login: the account of KAT-021
+[09:35:33] dloa-from-dp-rn/05_KAT-023: Closed the TERKINI announcement
+[09:35:37] dloa-from-dp-rn/05_KAT-023: Closed the TERKINI announcement
+[09:36:12] dloa-from-dp-rn/05_KAT-023: SQ260000000002414 is not in Group Task (nothing to claim)
+[09:36:38] dloa-from-dp-rn/05_KAT-023: Signed out (SSO logout)
+  ✘   5 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 05 KAT-023 Prepare Request Note from a closed Simple Quote @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/05_KAT-023 @KAT-023 (1.2m)
+  -   6 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 06 KAT-024 Approve Request Note (SQ route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/06_KAT-024 @KAT-024
+  -   7 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 07 KAT-025 Prepare LOA from an approved Request Note (DP-LOA route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/07_KAT-025 @KAT-025
+  -   8 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 08 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/08_LA-APPROVE @LA-APPROVE
+  -   9 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 09 KAT-026 Supplier accepts the LOA (DP-LOA route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/09_KAT-026 @KAT-026
+  -  10 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 10 KAT-027 Desk Officer verifies the LOA (DP-LOA route) @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/10_KAT-027 @KAT-027
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 05 KAT-023 Prepare Request Note from a closed Simple Quote @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/05_KAT-023 @KAT-023 
+
+    Error: SQ260000000002414 is not in this account's My Task (no result)
+
+       at ..\support\katalon\runtime.ts:323
+
+      321 |   const doc = taskSearchDoc.get(cur().page);
+      322 |   if (!doc) return;
+    > 323 |   if (!(await waitState(obj, 'attached', 10))) throw new Error(`${doc} is not in this account's My Task (no result)`);
+          |                                                      ^
+      324 |   const row = await loc(obj).locator('xpath=ancestor::tr[1]').innerText({ timeout: DEFAULT_TIMEOUT * 1000 });
+      325 |   if (!row.includes(doc))
+      326 |     throw new Error(`${doc} is not in this account's My Task (the first row is "${row.replace(/\s+/g, ' ').trim()}"); stopped instead of opening another task`);
+        at guardTaskRow (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:323:54)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:412:7
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-023.ts:311:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_093524\flows-en-direct-loa.flow-d-86e51--from-a-closed-Simple-Quote-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_093524\flows-en-direct-loa.flow-d-86e51--from-a-closed-Simple-Quote-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-from-dp-rn [EN] Direct LOA from a DP Simple Quote (Services, Schedule): SQ → RN → LOA → supplier → DO verify › 05 KAT-023 Prepare Request Note from a closed Simple Quote @flow-dloa-from-dp-rn @module-direct-loa @lang-en @FLOW @dloa-from-dp-rn/05_KAT-023 @KAT-023 
+  2 skipped
+  5 did not run
+  2 passed (1.3m)

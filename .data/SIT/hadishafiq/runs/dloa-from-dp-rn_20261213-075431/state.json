@@ -1,0 +1,266 @@
+{
+  "flowRunId": "dloa-from-dp-rn_20261213-075431",
+  "flowId": "dloa-from-dp-rn",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T07:54:31+08:00",
+  "updatedAt": "2026-12-13T08:27:46+08:00",
+  "from": null,
+  "to": "KAT-025",
+  "docs": {
+    "SQ": "SQ260000000002413",
+    "RN": "RN260000000005116",
+    "LA": "LA260000000004377"
+  },
+  "officers": {},
+  "gates": {
+    "SQ_START_SQL": {
+      "done": true,
+      "by": "hadishafiq via automatic SQL (user permission)",
+      "at": "2026-12-13T08:01:30+08:00"
+    },
+    "SQ_END_SQL": {
+      "done": true,
+      "by": "hadishafiq via automatic SQL (user permission)",
+      "at": "2026-12-13T08:16:30+08:00",
+      "db": {
+        "kind": "SQ",
+        "docNo": "SQ260000000002413",
+        "expected": 60852,
+        "statusId": 60852,
+        "en": "Pending Request Note Creation",
+        "bm": "Menunggu Ciptaan Nota Minta",
+        "at": "2026-12-13 08:16:01",
+        "ok": true,
+        "checkedAt": "2026-12-13T08:16:30+08:00"
+      }
+    }
+  },
+  "steps": {
+    "KAT-021": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_075432",
+          "startedAt": "2026-12-13T07:54:38+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\01_KAT-021\\2026-12-13_075432",
+          "endedAt": "2026-12-13T07:57:49+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Maximum period allowed is not more than 3.00 days. (ERR-760430)"
+            },
+            {
+              "severity": "error",
+              "text": "Maximum period allowed is not more than 3 days. (ERR-760430)"
+            },
+            {
+              "severity": "info",
+              "text": "Simple Quote SQ260000000002413 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "SQ": "SQ260000000002413"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "SQ_SUBMITTED",
+      "db": {
+        "kind": "SQ",
+        "docNo": "SQ260000000002413",
+        "expected": 60851,
+        "statusId": 60851,
+        "en": "Pending Supplier Response",
+        "bm": "Menunggu Maklumbalas Pembekal",
+        "at": "2026-12-13 07:57:44",
+        "ok": true,
+        "checkedAt": "2026-12-13T07:57:49+08:00"
+      }
+    },
+    "KAT-022": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_075432",
+          "startedAt": "2026-12-13T08:01:31+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\03_KAT-022\\2026-12-13_075432",
+          "dbBefore": {
+            "kind": "SQ",
+            "docNo": "SQ260000000002413",
+            "statusId": 60851
+          },
+          "endedAt": "2026-12-13T08:02:09+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Simple Quote SQ260000000002413 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "SQ": "SQ260000000002413"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "SQ_SUPPLIER_RESPONDED",
+      "db": {
+        "kind": "SQ",
+        "docNo": "SQ260000000002413",
+        "expected": 60851,
+        "statusId": 60851,
+        "en": "Pending Supplier Response",
+        "bm": "Menunggu Maklumbalas Pembekal",
+        "at": "2026-12-13 07:57:44",
+        "ok": true,
+        "checkedAt": "2026-12-13T08:02:08+08:00"
+      }
+    },
+    "KAT-023": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_075432",
+          "startedAt": "2026-12-13T08:16:31+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\05_KAT-023\\2026-12-13_075432",
+          "endedAt": "2026-12-13T08:17:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005116 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005116"
+      },
+      "login": "account of KAT-021",
+      "checkpoint": "RN_SUBMITTED",
+      "db": {
+        "kind": "RN",
+        "docNo": "RN260000000005116",
+        "expected": 60701,
+        "statusId": 60701,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-13 08:17:49",
+        "ok": true,
+        "checkedAt": "2026-12-13T08:17:53+08:00"
+      }
+    },
+    "KAT-024": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_075432",
+          "startedAt": "2026-12-13T08:17:55+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\06_KAT-024\\2026-12-13_075432",
+          "dbBefore": {
+            "kind": "RN",
+            "docNo": "RN260000000005116",
+            "statusId": 60701
+          },
+          "endedAt": "2026-12-13T08:19:02+08:00",
+          "messages": [],
+          "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
+          "error": "RN260000000005116 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-12-13_082007",
+          "startedAt": "2026-12-13T08:20:15+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\06_KAT-024\\2026-12-13_082007",
+          "dbBefore": {
+            "kind": "RN",
+            "docNo": "RN260000000005116",
+            "statusId": 60701
+          },
+          "selfHeal": "the attempt failed before opening the document (RN260000000005116 is not in this account's My Task (no result)), so nothing was submitted",
+          "endedAt": "2026-12-13T08:21:21+08:00",
+          "messages": [],
+          "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
+          "error": "RN260000000005116 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-12-13_082608",
+          "startedAt": "2026-12-13T08:26:15+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\06_KAT-024\\2026-12-13_082608",
+          "dbBefore": {
+            "kind": "RN",
+            "docNo": "RN260000000005116",
+            "statusId": 60701
+          },
+          "endedAt": "2026-12-13T08:26:51+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005116 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005116"
+      },
+      "login": "officer 690127065209: BPM task \"Review Direct Purchase\" of RN260000000005116 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "RN_APPROVED",
+      "db": {
+        "kind": "RN",
+        "docNo": "RN260000000005116",
+        "expected": 60701,
+        "statusId": 60701,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-13 08:17:49",
+        "ok": true,
+        "checkedAt": "2026-12-13T08:26:51+08:00"
+      }
+    },
+    "KAT-025": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_082608",
+          "startedAt": "2026-12-13T08:26:52+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\07_KAT-025\\2026-12-13_082608",
+          "endedAt": "2026-12-13T08:27:46+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004377 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004377"
+      },
+      "login": "officer 710527085562: BPM task \"Prepare LOA\" of RN260000000005116 is ASSIGNED to 710527085562 (SIT WFTASK)",
+      "checkpoint": "LA_SUBMITTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004377",
+        "expected": 62504,
+        "statusId": 62504,
+        "en": "Pending Acknowledgement Receipt's Letter Of Acceptance",
+        "bm": "Menunggu Pengakuan Penerimaan Surat Setuju Terima",
+        "at": "2026-12-13 08:27:40",
+        "ok": true,
+        "checkedAt": "2026-12-13T08:27:46+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

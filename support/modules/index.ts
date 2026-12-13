@@ -16,7 +16,8 @@ import { mofFinalization } from './qt/mof';
 import { acceptLoi, approveLoi, loiNotRequired, negotiateLoi, prepareLoi } from './qt/loi';
 import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
-import { laCancel, laResubmit, laRevise, laSupplierReject } from './la/actions';
+import { laCancel, laResubmit, laReturnToSupplier, laRevise, laSupplierReject, laSupplierResubmit, laCancelApprove, laCancelReject } from './la/actions';
+import { laMaintenanceCancel } from './la/cancel';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { cancelCircular, cancelRequestNo, circularMaintenance, circularTask, createCircular, createPanelCircular } from './ct/circular';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
@@ -108,6 +109,12 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'LA-RESUBMIT': { run: async (ctx) => laResubmit(ctx, need(ctx, 'LA')) },
   'LA-SUPPLIER-REJECT': { run: async (ctx) => laSupplierReject(ctx, need(ctx, 'LA')) },
   'LA-CANCEL': { run: async (ctx) => laCancel(ctx, need(ctx, 'LA')) },
+  // UI backlog 2026-12-13: PR LOA (dloa-from-dp-rn) at 62505, Verify LOA > Supplier Action > 62520
+  'LA-RETURN-SUPPLIER': { run: async (ctx) => laReturnToSupplier(ctx, need(ctx, 'LA')) },
+  'LA-SUPPLIER-RESUBMIT': { run: async (ctx) => laSupplierResubmit(ctx, need(ctx, 'LA')) },
+  'LA-CANCEL-REQUEST': { run: async (ctx) => laMaintenanceCancel(ctx, need(ctx, 'LA')) },
+  'LA-CANCEL-REJECT': { run: async (ctx) => laCancelReject(ctx, need(ctx, 'LA')) },
+  'LA-CANCEL-APPROVE': { run: async (ctx) => laCancelApprove(ctx, need(ctx, 'LA')) },
   // FL Fulfilment Maintenance (fl-data steps.py, DEV-verified): supplier update/cancel, FL Approver approves
   'FL-101': { run: async (ctx) => maintain(ctx, 'DO', need(ctx, 'DO'), !!ctx.inputs.CO, 'Update') },
   'FL-102': { run: async (ctx) => approveMaintenance(ctx, 'DO', need(ctx, 'DO')) },

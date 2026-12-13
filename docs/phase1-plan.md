@@ -106,6 +106,19 @@ Architecture decisions (Claude, within the approved plan):
   (the mask dropped the "0"); `docprep.ts setProposalValidity` now checks and retypes. Quotation prices are encrypted
   (SC_QT_ENCRYPT_DATA), so the BUMT part is proven by our QTs and the experiment only.
 
+### 2026-12-13 — UI backlog: LOA 62520-62523 (docs/ui-backlog.md)
+- **Which LOA can reach them:** every LOA that ever reached 62520-62523 on SIT is a **PR LOA** (`SC_LOI_LOA.DOC_TYPE='PR'`
+  → `SC_PURCHASE_REQUEST` → `SC_REQUEST_NOTE`: SQ → RN → LOA, flow `dloa-from-dp-rn`). Never a QT LOA or a Manual (NG) LOA.
+  QT LOA LA260000000004376 (QT260000000004688, our run): Verify LOA shows only Verify; Quotation/Tender Maintenance Option = View.
+- **62520 DONE (UI):** flow `dloa-return-supplier` VERIFIED on LA260000000004377 (SQ…2413 → RN…5116): Verify LOA →
+  **Supplier Action** (62520) → supplier **Re-Submit** (62505) → KAT-027 (62506). New steps LA-RETURN-SUPPLIER, LA-SUPPLIER-RESUBMIT.
+- **62521-62523 (building):** Direct Purchase Maintenance shows **Option > Cancel** only at 62500/62501/62502. Cancelling a PR
+  LOA always asks for approval (62521, task Approve Cancellation); Reject → 62523 → back to 62500 in 5 s; Approve → 62522 → 62509.
+  New: `support/modules/la/cancel.ts` (LA-CANCEL-REQUEST), LA-CANCEL-REJECT/APPROVE, flows `dloa-cancel-reject`,
+  `dloa-cancel-approve`; KAT-025 now takes `--var KAT-025.SubmitAction=Save` (stops at 62500; converter rule).
+- Ops: the QT-024 desk officer is the PTJ staff of the QT (`--officer QT-024=420401010001` for QT…4688); RN approval task
+  can lag a few minutes in My Task (KAT-024 retried once).
+
 ### 2026-12-12 — G2G account registration (WIP, blocked by SIT)
 - `support/modules/sm/g2g.ts` + `tests/sm/g2g/g2g-registration.spec.ts` (`@g2g-registration`). G2G-001 PASSED
   (sys creates Organisation Profile "QA G2G AGENCY 12122026_124252"). G2G-002: registration accepted, activation e-mail

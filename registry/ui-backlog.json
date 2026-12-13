@@ -1,5 +1,5 @@
 {
- "generatedFrom": "status-proven.json 2026-12-12T15:06:45+08:00",
+ "generatedFrom": "status-proven.json 2026-12-13T08:58:05+08:00",
  "items": [
   {
    "module": "CM",
@@ -1543,40 +1543,45 @@
    "statusId": 62520,
    "en": "Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action)",
    "class": "UI_NO_FLOW",
-   "state": "EXPLORING",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
-   "flow": "qt-loa-cancel (to build)",
+   "flow": "dloa-return-supplier (direct-loa)",
    "conditions": [
-    "QT LOA only (BPM SourcingDP: Accept LOA / Verify LOA), not the Manual (Direct) LOA",
-    "at 62505 the Desk Officer, task Verify LOA, sends it back to the supplier -> 62520; supplier Accept LOA again -> 62505; Verify -> 62506 (SIT LA260000000004158, 2026-11-18)"
+    "SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG)",
+    "PR LOA at 62505: Desk Officer task Verify LOA sends it back to the supplier -> 62520; supplier Accept LOA again -> 62505; Verify -> 62506 (SIT LA260000000004158, 2026-11-18; 64 PR LOAs)",
+    "QT LOA (LA260000000004376, 2026-12-13): Verify LOA screen has only Verify (enabled after download) and a disabled Verification And Approval tab: no return to supplier"
    ],
-   "notes": "needs a QT LOA of ours at 62505 (QT chain QT-021/022)"
+   "notes": "DONE 2026-12-13 via UI on our PR LOA LA260000000004377: Verify LOA > Supplier Action (62520) > supplier Re-Submit (62505) > KAT-027 Verify (62506); runs dloa-return-supplier_20261213-083350, dloa-return-supplier_20261213-084334",
+   "evidence": "LA260000000004377"
   },
   {
    "module": "SC",
    "docType": "LA",
    "statusId": 62521,
    "en": "Pending Cancellation Letter of Acceptance",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW",
    "state": "EXPLORING",
    "simulatedOn": "LA260000000004238",
-   "flow": "qt-loa-cancel (to build)",
+   "flow": "dloa-cancel-approval (to build on dloa-from-dp-rn)",
    "conditions": [
-    "QT LOA at 62500/62501/62502 is cancelled -> 62521, BPM task Approve Cancellation (SIT LA260000000003780, LA260000000002938)",
-    "Manual (Direct) LOA: creator sees only View in Quotation/Tender Maintenance (doc type LOA) at 62501; draft 62500 cancels straight to 62509 (flow la-cancel)"
+    "SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG)",
+    "PR LOA at 62500/62501/62502 -> 62521, BPM task Approve Cancellation to the LOA approver (SIT LA260000000001483 from 62500, LA260000000003780 from 62501, LA260000000002938 from 62502); the second 62521 row is written by the LOA creator",
+    "a draft 62500 cancelled by its creator usually goes straight to 62509 (26 LOAs since 2025-11, e.g. our WIP LA260000000004372-4374, flow la-cancel); what makes SIT ask for approval is still open",
+    "QT LOA LA260000000004376 at 62504: Quotation/Tender Maintenance (doc type LOA) Option = View only"
    ],
-   "notes": "find the cancel screen of a QT LOA (Quotation/Tender Maintenance, doc type LOA, as the QT desk officer)"
+   "notes": "need our own PR LOA at 62500/62501 (dloa-from-dp-rn to KAT-025), then find its cancel action"
   },
   {
    "module": "SC",
    "docType": "LA",
    "statusId": 62522,
    "en": "Letter of Acceptance Cancellation Approved",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW_MANUAL",
    "state": "EXPLORING",
    "simulatedOn": "LA260000000004238",
-   "flow": "qt-loa-cancel (to build)",
+   "flow": "dloa-cancel-approval (to build)",
    "conditions": [
+    "SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG)",
     "approver (e.g. 580401035583) task Approve Cancellation: Approve -> 62522 -> 62509"
    ],
    "notes": "after 62521"
@@ -1586,12 +1591,13 @@
    "docType": "LA",
    "statusId": 62523,
    "en": "Letter of Acceptance Cancellation Rejected",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW_MANUAL",
    "state": "EXPLORING",
    "simulatedOn": "LA260000000004238",
-   "flow": "qt-loa-cancel (to build)",
+   "flow": "dloa-cancel-approval (to build)",
    "conditions": [
-    "approver task Approve Cancellation: Reject -> 62523 (last on SIT 2025-11-17)"
+    "SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG)",
+    "approver task Approve Cancellation: Reject -> 62523, then back to the status before the request (LA250000000006134/6153: 62523 -> 62500; last 2025-11-17)"
    ],
    "notes": "after 62521"
   },

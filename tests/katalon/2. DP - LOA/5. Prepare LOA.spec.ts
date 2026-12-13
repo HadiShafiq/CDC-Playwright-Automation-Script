@@ -11,6 +11,7 @@ import { run } from '../../../support/katalon/steps/KAT-025';
  * DATA-CHANGING on SIT/UAT unless the script only reads.
  * Katalon step repaired: ENHANCEMENT: before Submit, open Verification And Approval and pick the first approver when the LOA asks for one ("Approver is required", ERR-760315); the Katalon script never fills it.
  * Katalon step repaired: Datepicker dates were hard-coded (2026-10-01, 2026-10-13, 2026-10-14), now in the past ("Date not found in datepicker"), and the Contract Effective Date was before the LOA Signing Date By Government (ERR-760468); now signing dates = run date, Contract Effective Date = run date + 1.
+ * Katalon step repaired: Last action from the run: --var KAT-025.SubmitAction=Submit (default) | Save (62500 Pending Letter Of Acceptance Submission, UI backlog 62521) | Probe (read-only).
  */
 test.describe('KAT-025 5. Prepare LOA', () => {
   test(

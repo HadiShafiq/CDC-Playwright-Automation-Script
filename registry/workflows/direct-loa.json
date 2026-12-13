@@ -854,6 +854,206 @@
           "evidence": "SIT run la-cancel_20261210-205044 2026-12-10: LA260000000004374 62500 > 62509 (button Cancel on the draft); 3 WIP DLOA LOAs"
         }
       }
+    },
+    "LA-RETURN-SUPPLIER": {
+      "title": "Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action)",
+      "role": "Desk Officer",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "bpmTask": "Verify LOA",
+      "onlyIfStatus": {
+        "kind": "LA",
+        "statusId": 62505
+      },
+      "source": "UI backlog 2026-12-13: support/modules/la/actions.ts laReturnToSupplier; button \"Supplier Action\" seen on the Verify LOA task of PR LOA LA260000000004377 (qa probe); transition from SIT history (LA260000000004158 62505 > 62520 > 62505 > 62506)",
+      "inputs": [
+        {
+          "var": "laNo",
+          "doc": "LA"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "LA",
+          "message": "Letter of Acceptance.*has been sent to.*for update"
+        }
+      ],
+      "checkpoint": {
+        "id": "LA_RETURNED_TO_SUPPLIER",
+        "description": "LOA sent back to the supplier for acknowledgement",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run dloa-return-supplier_20261213-083350 2026-12-13 08:37: LA260000000004377 62505 > 62520 (officer 710527085562, button Supplier Action): \"Letter of Acceptance LA260000000004377 for Request Note RN260000000005116 has been sent to Basic FL ROC (registration with SSM as ROC) 3 for update.\"",
+        "db": {
+          "kind": "LA",
+          "statusId": 62520,
+          "en": "Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action)",
+          "bm": "Menunggu Pengakuan Penerimaan Surat Setuju Terima (Tindakan Pembekal)",
+          "evidence": "SIT DB 2026-12-13 08:37:26: LA260000000004377 62520 (our run); before: LA260000000004158 2026-11-18"
+        }
+      }
+    },
+    "LA-SUPPLIER-RESUBMIT": {
+      "title": "Supplier re-submits the LOA sent back to it (Re-Submit)",
+      "role": "Supplier",
+      "stateChanging": true,
+      "login": {
+        "accountOf": "KAT-022"
+      },
+      "automation": "module",
+      "bpmTask": "Accept LOA",
+      "onlyIfStatus": {
+        "kind": "LA",
+        "statusId": 62520
+      },
+      "source": "UI backlog 2026-12-13: support/modules/la/actions.ts laSupplierResubmit; buttons View LOA | Save | Re-Submit on the supplier task at 62520 (qa probe LA260000000004377); transition from SIT history (LA260000000004158 62520 > 62505)",
+      "inputs": [
+        {
+          "var": "laNo",
+          "doc": "LA"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "LA",
+          "message": "Letter of Acceptance.*has been updated by"
+        }
+      ],
+      "checkpoint": {
+        "id": "LA_RESUBMITTED_BY_SUPPLIER",
+        "description": "Supplier re-submitted the returned LOA; Desk Officer to verify",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run dloa-return-supplier_20261213-084334 2026-12-13 08:43:50: LA260000000004377 62520 > 62505 (basicflros3, button Re-Submit): \"Letter of Acceptance LA260000000004377 for Request Note RN260000000005116 has been updated by Basic FL ROC (registration with SSM as ROC) 3.\"",
+        "db": {
+          "kind": "LA",
+          "statusId": 62505,
+          "en": "Pending Verification of Acknowledgement Receipt's Letter Of Acceptance",
+          "bm": "Menunggu Pengesahan Pengakuan Penerimaan Surat Setuju Terima",
+          "evidence": "SIT DB 2026-12-13 08:43:50: LA260000000004377 62505 (our run)"
+        }
+      }
+    },
+    "LA-CANCEL-REQUEST": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "laNo",
+          "doc": "LA"
+        }
+      ],
+      "outputs": [],
+      "title": "LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel)",
+      "role": "Requisitioner (LOA officer)",
+      "login": {
+        "accountOf": "KAT-025"
+      },
+      "source": "UI backlog 2026-12-13: support/modules/la/cancel.ts; Option shown only at 62500/62501/62502, menu item Cancel (read on LA260000000004148)",
+      "checkpoint": {
+        "id": "LA_CANCEL_REQUESTED",
+        "description": "Cancellation requested; LOA approver to approve or reject",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509",
+        "db": {
+          "kind": "LA",
+          "statusId": 62521,
+          "en": "Pending Cancellation Letter of Acceptance",
+          "bm": "Menunggu Pembatalan  Surat Setuju Terima",
+          "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509"
+        }
+      }
+    },
+    "LA-CANCEL-REJECT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "laNo",
+          "doc": "LA"
+        }
+      ],
+      "outputs": [],
+      "title": "LOA approver rejects the cancellation request",
+      "role": "LOA Approver",
+      "login": "assignedOfficer",
+      "bpmTask": "Approve Cancellation",
+      "onlyIfStatus": {
+        "kind": "LA",
+        "statusId": 62521
+      },
+      "source": "UI backlog 2026-12-13: support/modules/la/actions.ts laCancelReject; transition from SIT history (LA250000000006153)",
+      "checkpoint": {
+        "id": "LA_CANCEL_REJECTED",
+        "description": "Cancellation rejected; the LOA is back where it was",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509",
+        "db": {
+          "kind": "LA",
+          "statusId": 62500,
+          "en": "Pending Letter Of Acceptance Submission",
+          "bm": "Menunggu Penyerahan Surat Setuju Terima",
+          "via": [
+            62523
+          ],
+          "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509"
+        }
+      }
+    },
+    "LA-CANCEL-APPROVE": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "laNo",
+          "doc": "LA"
+        }
+      ],
+      "outputs": [],
+      "title": "LOA approver approves the cancellation request",
+      "role": "LOA Approver",
+      "login": "assignedOfficer",
+      "bpmTask": "Approve Cancellation",
+      "onlyIfStatus": {
+        "kind": "LA",
+        "statusId": 62521
+      },
+      "source": "UI backlog 2026-12-13: support/modules/la/actions.ts laCancelApprove; transition from SIT history (LA260000000003780, LA250000000006153)",
+      "checkpoint": {
+        "id": "LA_CANCEL_APPROVED",
+        "description": "Cancellation approved; LOA cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509",
+        "db": {
+          "kind": "LA",
+          "statusId": 62509,
+          "en": "Cancelled",
+          "bm": "Dibatalkan",
+          "via": [
+            62522
+          ],
+          "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509"
+        }
+      }
     }
   },
   "flows": [
@@ -1130,6 +1330,40 @@
       "notes": "Starts from an existing LOA: --input LA=LA26… (WIP DLOA data prep, scripts/wip-dloa.mjs).",
       "steps": [
         "LA-CANCEL"
+      ],
+      "submodule": "maintenance"
+    },
+    {
+      "id": "dloa-return-supplier",
+      "title": "PR LOA at 62505 → back to the supplier (62520) → supplier re-submits (62505) → verified (62506)",
+      "verification": "execution",
+      "notes": "Starts from an existing PR LOA (SQ > RN > LOA, flow dloa-from-dp-rn to KAT-026): --input LA=LA26…. Only PR LOAs offer Supplier Action; QT and Manual LOAs do not. VERIFIED 2026-12-13: LA260000000004377 (SQ260000000002413 > RN260000000005116) 62505 > 62520 > 62505 > 62506 (runs dloa-return-supplier_20261213-083350, dloa-return-supplier_20261213-084334).",
+      "steps": [
+        "LA-RETURN-SUPPLIER",
+        "LA-SUPPLIER-RESUBMIT",
+        "KAT-027"
+      ],
+      "submodule": "maintenance"
+    },
+    {
+      "id": "dloa-cancel-reject",
+      "title": "PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500)",
+      "verification": "unverified",
+      "notes": "Starts from our PR LOA at 62500/62501/62502 (dloa-from-dp-rn --to KAT-025 --var KAT-025.SubmitAction=Save): --input LA=LA26…. A Manual (NG) LOA draft cancels straight to 62509 instead (flow la-cancel).",
+      "steps": [
+        "LA-CANCEL-REQUEST",
+        "LA-CANCEL-REJECT"
+      ],
+      "submodule": "maintenance"
+    },
+    {
+      "id": "dloa-cancel-approve",
+      "title": "PR LOA → cancellation requested (62521) → approver approves (62522 → 62509 Cancelled)",
+      "verification": "unverified",
+      "notes": "Starts from our PR LOA at 62500/62501/62502 (dloa-from-dp-rn --to KAT-025 --var KAT-025.SubmitAction=Save): --input LA=LA26…. A Manual (NG) LOA draft cancels straight to 62509 instead (flow la-cancel).",
+      "steps": [
+        "LA-CANCEL-REQUEST",
+        "LA-CANCEL-APPROVE"
       ],
       "submodule": "maintenance"
     }

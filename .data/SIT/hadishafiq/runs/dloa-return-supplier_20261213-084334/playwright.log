@@ -1,0 +1,71 @@
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier re-submits (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER
+[08:43:42] dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT: BPM task "Accept LOA" of LA260000000004377 is open (assigned to basicflros3)
+[08:43:43] dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT: BPM task assigned to basicflros3; no step account matches (this step uses BASICFLROS3)
+[08:43:44] dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT: LA-SUPPLIER-RESUBMIT Supplier re-submits the LOA sent back to it (Re-Submit) — role Supplier, login: account of KAT-022
+[08:43:44] dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT: LA-SUPPLIER-RESUBMIT: login BASICFLROS3 (account of KAT-022)
+[08:43:46] dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT: LA-SUPPLIER-RESUBMIT: Logged in as BASICFLROS3
+[08:43:50] dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT: LA-SUPPLIER-RESUBMIT: LA260000000004377 task form: buttons [View LOA | Save | Re-Submit | ui-button] tabs [General Information | Letter Of Acceptance And Attachment | Zone / Item Details | Payment Deduction | Fulfilment Schedule | Performance Bond]
+[08:43:50] dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT: LA-SUPPLIER-RESUBMIT: LA260000000004377: remark filled in 0 box(es)
+[08:43:56] dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT: Closed the TERKINI announcement
+[08:43:59] dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier re-submits (62505) → verified (62506) › 02 LA-SUPPLIER-RESUBMIT Supplier re-submits the LOA sent back to it (Re-Submit) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT @LA-SUPPLIER-RESUBMIT (18.1s)
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier re-submits (62505) → verified (62506) › 03 KAT-027 Desk Officer verifies the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/03_KAT-027 @KAT-027
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier re-submits (62505) → verified (62506) › 02 LA-SUPPLIER-RESUBMIT Supplier re-submits the LOA sent back to it (Re-Submit) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT @LA-SUPPLIER-RESUBMIT 
+
+    Error: Re-Submit on LA260000000004377 not confirmed: Letter of Acceptance LA260000000004377 for Request Note RN260000000005116 has been updated by Basic FL ROC (registration with SSM as ROC) 3.
+
+       at ..\support\modules\la\actions.ts:51
+
+      49 |     msgs.push(...(await page.locator('.ui-messages-info-detail, .ui-growl-message, .ui-messages-error-detail').allInnerTexts()));
+      50 |   }
+    > 51 |   if (!msgs.some((m) => ok.test(m))) throw new Error(`${button} on ${la} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                            ^
+      52 |   return { messages: msgs };
+      53 | }
+      54 |
+        at taskAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\actions.ts:51:44)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_084335\flows-en-direct-loa.flow-d-99f1e--sent-back-to-it-Re-Submit--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_084335\flows-en-direct-loa.flow-d-99f1e--sent-back-to-it-Re-Submit--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier re-submits (62505) → verified (62506) › 02 LA-SUPPLIER-RESUBMIT Supplier re-submits the LOA sent back to it (Re-Submit) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT @LA-SUPPLIER-RESUBMIT 
+  1 skipped
+  1 did not run
+
+Running 3 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier re-submits (62505) → verified (62506) › 01 LA-RETURN-SUPPLIER Desk Officer sends the accepted PR LOA back to the supplier (Supplier Action) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/01_LA-RETURN-SUPPLIER @LA-RETURN-SUPPLIER
+  ✓  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier re-submits (62505) → verified (62506) › 02 LA-SUPPLIER-RESUBMIT Supplier re-submits the LOA sent back to it (Re-Submit) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/02_LA-SUPPLIER-RESUBMIT @LA-SUPPLIER-RESUBMIT (933ms)
+[08:45:06] dloa-return-supplier/03_KAT-027: KAT-027 Desk Officer verifies the LOA (DP-LOA route) — role Desk Officer, login: officer 710527085562: BPM task "Verify LOA" of LA260000000004377 is ASSIGNED to 710527085562 (SIT WFTASK)
+[08:45:06] dloa-return-supplier/03_KAT-027: Test data corrected (support/katalon/data-overrides.json): Document_Number: Verify our LOA LA260000000004130 (accepted by basicflros3 2026-11-13 15:29) instead of the Katalon LA260000000003868; Task Status shows Verify LOA ASSIGNED to officer 710527085562
+[08:45:06] dloa-return-supplier/03_KAT-027: Using officer 710527085562 with the shared officer password (support/katalon/data-overrides.json)
+[08:45:06] dloa-return-supplier/03_KAT-027: Data file "Data_Izzah_DP.xlsx" (Data Files/Direct_Purchased/DP_Izzah) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[08:45:06] dloa-return-supplier/03_KAT-027: Flow inputs: Document_Number=LA260000000004377
+[08:45:06] dloa-return-supplier/03_KAT-027: Flow login: officer 710527085562 (shared officer password)
+[08:45:09] dloa-return-supplier/03_KAT-027: Closed the TERKINI announcement
+[08:45:12] dloa-return-supplier/03_KAT-027: Closed the TERKINI announcement
+[08:45:26] dloa-return-supplier/03_KAT-027: LA260000000004377 is already in My Task (no claim needed)
+[08:46:36] dloa-return-supplier/03_KAT-027: Message: Letter of Acceptance (LOA) LA260000000004377 is completed.
+[08:46:36] dloa-return-supplier/03_KAT-027: ✅ Captured LOA No: LA260000000004377
+[08:46:37] dloa-return-supplier/03_KAT-027: Result appended to C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_DO_Verify_April_2026.xlsx
+[08:46:37] dloa-return-supplier/03_KAT-027: ✅ Appended to Excel: C:\Users\hadishafiq\CDC-Playwright-Automation-Script\reports\katalon-home/Desktop/PrepDataFileNumber/DLOA_DO_Verify_April_2026.xlsx
+[08:46:38] dloa-return-supplier/03_KAT-027: Closed the TERKINI announcement
+[08:46:38] dloa-return-supplier/03_KAT-027: closeBrowser (the fixture closes the browser at the end of the test)
+[08:46:39] dloa-return-supplier/03_KAT-027: DB status LA LA260000000004377: 62506 Letter of Acceptance Completed / Surat Setuju Terima Telah Selesai (expected 62506, OK)
+[08:46:39] dloa-return-supplier/03_KAT-027: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-return-supplier [EN] PR LOA at 62505 → back to the supplier (62520) → supplier re-submits (62505) → verified (62506) › 03 KAT-027 Desk Officer verifies the LOA (DP-LOA route) @flow-dloa-return-supplier @module-direct-loa @lang-en @FLOW @dloa-return-supplier/03_KAT-027 @KAT-027 (1.6m)
+
+  1 skipped
+  2 passed (1.7m)

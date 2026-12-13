@@ -143,3 +143,10 @@ One entry per failure investigated. Never change an expected result just to make
 - G2G-001 PASSED (sys: Organisation Profile "QA G2G AGENCY 12122026_124252"); G2G-002 registration accepted + activated (eP-1217Q002C, login qag2g050903406).
 - **ENV (SIT)** first-time-login mail never sent: the portal (Liferay) creates the user and mails the temporary password (sender noreply@eperolehan.gov.my, not in PM_NOTIFY_*). Queue `NGEP_SIT.PM_PENDING_LIFERAY`: our row 61469 status 8, attempt 0; last row processed (status 1) 2026-12-09 12:50; 114 rows stuck at 8 since. `/NGeP-portlet/rest/pm/createliferay` answers "success" but processes nothing.
 - Statuses seen: 1 done, 8 waiting, 0 = tried and failed (attempt 1), 3, 9. Test with user permission: 61469 8→0 + createliferay → no effect → restored to 8 (audit 14:01/14:03). Needs the SIT team.
+
+## 2026-12-13 — UI backlog LOA 62520-62523
+- qt-loa-no-loi on QT260000000004688: QT-024 waited on 881204115188 (not the assignee) → run stopped before the document opened (status 60012 unchanged), orphan node killed; rerun with `--officer QT-024=420401010001`. **TaskStop does not kill the qa child processes**: check `active-run.json` pid.
+- LA-RETURN-SUPPLIER first attempt: "automation: module but has no function" (index.ts edit missed by a CRLF-blind script edit) → fixed, retried once.
+- LA-SUPPLIER-RESUBMIT: SIT message is "…has been updated by <supplier>" → ok-regex now includes it (self-heal had proven 62505 from the DB).
+- KAT-024 / KAT-023: task not in My Task / task panel toggler missing right after the previous step (SIT task list lag) → nothing submitted (RN at 60701 / draft RN without status), `qa retry` once.
+- Converter rule for KAT-025 first did not apply: `tc.rel` is "2. DP - LOA/5. Prepare LOA.tc" (no trailing slash) and the Groovy line ends in CRLF (`\r?$`).

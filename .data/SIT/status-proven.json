@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:06:45+08:00",
+ "at": "2026-12-13T08:58:05+08:00",
  "rows": [
   {
    "module": "CD",
@@ -4452,7 +4452,7 @@
    "docType": "LA",
    "statusId": 62500,
    "en": "Pending Letter Of Acceptance Submission",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW",
    "state": "RUN",
    "evidence": "LA260000000004307"
   },
@@ -4587,16 +4587,16 @@
    "docType": "LA",
    "statusId": 62520,
    "en": "Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action)",
-   "class": "UI_NO_FLOW",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "LA260000000004377"
   },
   {
    "module": "SC",
    "docType": "LA",
    "statusId": 62521,
    "en": "Pending Cancellation Letter of Acceptance",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW",
    "state": "SIMULATED",
    "evidence": "LA260000000004238"
   },
@@ -4605,7 +4605,7 @@
    "docType": "LA",
    "statusId": 62522,
    "en": "Letter of Acceptance Cancellation Approved",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW_MANUAL",
    "state": "SIMULATED",
    "evidence": "LA260000000004238"
   },
@@ -4614,7 +4614,7 @@
    "docType": "LA",
    "statusId": 62523,
    "en": "Letter of Acceptance Cancellation Rejected",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW_MANUAL",
    "state": "SIMULATED",
    "evidence": "LA260000000004238"
   },
@@ -6326,7 +6326,7 @@
    "en": "Completed",
    "class": "UI_NO_FLOW",
    "state": "RUN",
-   "evidence": "SQ260000000002363"
+   "evidence": "SQ260000000002413"
   },
   {
    "module": "SC",

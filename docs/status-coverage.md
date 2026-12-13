@@ -23,7 +23,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FL | 165 | 19 | 11 | 65 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
-| SC | 308 | 30 | 0 | 161 | 53 | 64 |
+| SC | 308 | 33 | 2 | 156 | 53 | 64 |
 | SM | 74 | 7 | 10 | 11 | 11 | 35 |
 
 ## CD
@@ -554,7 +554,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FEC | 62155 | Cancel Due To Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 5 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/FEC/62155-Cancel-Due-To-Ministry-Restructuring.spec.ts) |
 | FEC | 62157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | Sebutharga Telah Dibatalkan Disebabkan Tamat Tempoh Sahlaku. Kelulusan Daripada Mof Perlu Diperolehi Sekiranya Perlu Tindakan Selanjutnya | 30 (2021-09-13) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/FEC/62157-Quotation-Has-Been-Cancelled-Due-To-Proposal-Validity-Expire.spec.ts) |
 | FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | Menunggu Penilaian Cadangan Kewangan (Kaji Semula) | 269 (2026-10-29) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/FEC/62158-Pending-Financial-Proposal-Evaluation-Revision.spec.ts) |
-| LA | 62500 | Pending Letter Of Acceptance Submission | Menunggu Penyerahan Surat Setuju Terima | 8825 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62500-Pending-Letter-Of-Acceptance-Submission.spec.ts) |
+| LA | 62500 | Pending Letter Of Acceptance Submission | Menunggu Penyerahan Surat Setuju Terima | 8825 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62500-Pending-Letter-Of-Acceptance-Submission.spec.ts) |
 | LA | 62501 | Pending Letter Of Acceptance Approval | Menunggu Kelulusan Surat Setuju Terima | 1943 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62501-Pending-Letter-Of-Acceptance-Approval.spec.ts) |
 | LA | 62502 | Pending Letter of Acceptance Revision | Menunggu Kaji Semula Surat Setuju Terima | 1018 (2026-11-19) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62502-Pending-Letter-of-Acceptance-Revision.spec.ts) |
 | LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | Menunggu Pengakuan Penerimaan Surat Setuju Terima | 12140 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62504-Pending-Acknowledgement-Receipt-s-Letter-Of-Acceptance.spec.ts) |
@@ -569,10 +569,10 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | LA | 62515 | Rejected due to Simple Quote validity period is expired (60 days). | Ditolak disebabkan tempoh sahlaku Pelawaan Tawaran Harga telah tamat (60 hari). | 36 (2023-06-07) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/LA/62515-Rejected-due-to-Simple-Quote-validity-period-is-expired-60-d.spec.ts) |
 | LA | 62516 | Cancelled due to Simple Quote validity period is expired (60 days). | Dibatalkan disebabkan tempoh sahlaku Pelawaan Tawaran Harga telah tamat (60 hari). | 29 (2026-07-13) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/LA/62516-Cancelled-due-to-Simple-Quote-validity-period-is-expired-60-.spec.ts) |
 | LA | 62517 | Cancelled (Not agree with extension validity period) | Dibatalkan (Tidak setuju pelanjutan tempoh sah laku) | 56 (2025-08-22) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/LA/62517-Cancelled-Not-agree-with-extension-validity-period.spec.ts) |
-| LA | 62520 | Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action) | Menunggu Pengakuan Penerimaan Surat Setuju Terima (Tindakan Pembekal) | 73 (2026-11-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62520-Pending-Acknowledgement-Receipt-s-Letter-Of-Acceptance-Suppl.spec.ts) |
-| LA | 62521 | Pending Cancellation Letter of Acceptance | Menunggu Pembatalan  Surat Setuju Terima | 143 (2026-10-06) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62521-Pending-Cancellation-Letter-of-Acceptance.spec.ts) |
-| LA | 62522 | Letter of Acceptance Cancellation Approved | Pembatalan Surat Setuju Terima Diluluskan | 22 (2026-10-06) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62522-Letter-of-Acceptance-Cancellation-Approved.spec.ts) |
-| LA | 62523 | Letter of Acceptance Cancellation Rejected | Pembatalan Surat Setuju Terima Ditolak | 18 (2025-11-17) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/LA/62523-Letter-of-Acceptance-Cancellation-Rejected.spec.ts) |
+| LA | 62520 | Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action) | Menunggu Pengakuan Penerimaan Surat Setuju Terima (Tindakan Pembekal) | 73 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62520-Pending-Acknowledgement-Receipt-s-Letter-Of-Acceptance-Suppl.spec.ts) |
+| LA | 62521 | Pending Cancellation Letter of Acceptance | Menunggu Pembatalan  Surat Setuju Terima | 143 (2026-10-06) | FLOW | [flow](../tests/data-prep/en/by-status/sc/LA/62521-Pending-Cancellation-Letter-of-Acceptance.spec.ts) |
+| LA | 62522 | Letter of Acceptance Cancellation Approved | Pembatalan Surat Setuju Terima Diluluskan | 22 (2026-10-06) | FLOW_MANUAL | [simulate](../tests/data-prep/en/by-status/sc/LA/62522-Letter-of-Acceptance-Cancellation-Approved.spec.ts) |
+| LA | 62523 | Letter of Acceptance Cancellation Rejected | Pembatalan Surat Setuju Terima Ditolak | 18 (2025-11-17) | FLOW_MANUAL | [simulate](../tests/data-prep/en/by-status/sc/LA/62523-Letter-of-Acceptance-Cancellation-Rejected.spec.ts) |
 | LA | 62602 | Letter of Acceptance Verified | Surat Setuju Terima Telah Disahkan | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/sc/LA/62602-Letter-of-Acceptance-Verified.spec.ts) |
 | LA | 62604 | QT Cancellation Request From User Approved By BPK,MoF | Permohonan Pembatalan QT Dari Pengguna Telah Diluluskan Oleh BPK,MoF | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/sc/LA/62604-QT-Cancellation-Request-From-User-Approved-By-BPK-MoF.spec.ts) |
 | LA | 62605 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | Sebut Harga/Tender Telah Ditutup Oleh Agensi Disebabkan Tempoh Sah Laku Telah Tamat/Kelulusan Khas | 0 | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/LA/62605-Quotation-Tender-Closed-by-Agency-Due-To-Validity-Period-Exp.spec.ts) |

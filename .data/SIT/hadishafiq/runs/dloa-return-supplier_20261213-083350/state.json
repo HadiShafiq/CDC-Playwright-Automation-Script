@@ -1,0 +1,129 @@
+{
+  "flowRunId": "dloa-return-supplier_20261213-083350",
+  "flowId": "dloa-return-supplier",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T08:33:50+08:00",
+  "updatedAt": "2026-12-13T08:40:34+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004377"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "LA-RETURN-SUPPLIER": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_083351",
+          "startedAt": "2026-12-13T08:33:59+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-return-supplier\\01_LA-RETURN-SUPPLIER\\2026-12-13_083351",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004377",
+            "statusId": 62505
+          },
+          "endedAt": "2026-12-13T08:34:00+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "LA-RETURN-SUPPLIER is \"automation\": \"module\" but has no function in support/modules/index.ts"
+        },
+        {
+          "runId": "2026-12-13_083503",
+          "startedAt": "2026-12-13T08:35:08+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-return-supplier\\01_LA-RETURN-SUPPLIER\\2026-12-13_083503",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004377",
+            "statusId": 62505
+          },
+          "selfHeal": "the SIT DB still shows LA260000000004377 at 62505 Pending Verification of Acknowledgement Receipt's Letter Of Acceptance, as before the attempt",
+          "endedAt": "2026-12-13T08:35:09+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "LA-RETURN-SUPPLIER is \"automation\": \"module\" but has no function in support/modules/index.ts"
+        },
+        {
+          "runId": "2026-12-13_083628",
+          "startedAt": "2026-12-13T08:36:32+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-return-supplier\\01_LA-RETURN-SUPPLIER\\2026-12-13_083628",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004377",
+            "statusId": 62505
+          },
+          "endedAt": "2026-12-13T08:37:31+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance LA260000000004377 for Request Note RN260000000005116 has been sent to Basic FL ROC (registration with SSM as ROC) 3 for update."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 710527085562: BPM task \"Verify LOA\" of LA260000000004377 is ASSIGNED to 710527085562 (SIT WFTASK)",
+      "checkpoint": "LA_RETURNED_TO_SUPPLIER",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004377",
+        "expected": 62520,
+        "statusId": 62520,
+        "en": "Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action)",
+        "bm": "Menunggu Pengakuan Penerimaan Surat Setuju Terima (Tindakan Pembekal)",
+        "at": "2026-12-13 08:37:26",
+        "ok": true,
+        "checkedAt": "2026-12-13T08:37:31+08:00"
+      }
+    },
+    "KAT-026": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-13_083628",
+          "startedAt": "2026-12-13T08:37:33+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-return-supplier\\02_KAT-026\\2026-12-13_083628",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004377",
+            "statusId": 62520
+          },
+          "endedAt": "2026-12-13T08:38:27+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-13_083931",
+          "startedAt": "2026-12-13T08:39:39+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-return-supplier\\02_KAT-026\\2026-12-13_083931",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004377",
+            "statusId": 62520
+          },
+          "selfHeal": "the SIT DB still shows LA260000000004377 at 62520 Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action), as before the attempt",
+          "endedAt": "2026-12-13T08:40:34+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-022"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

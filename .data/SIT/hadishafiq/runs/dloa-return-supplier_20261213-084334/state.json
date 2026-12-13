@@ -1,0 +1,102 @@
+{
+  "flowRunId": "dloa-return-supplier_20261213-084334",
+  "flowId": "dloa-return-supplier",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T08:43:34+08:00",
+  "updatedAt": "2026-12-13T08:46:39+08:00",
+  "from": "LA-SUPPLIER-RESUBMIT",
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004377"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "LA-SUPPLIER-RESUBMIT": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_084335",
+          "startedAt": "2026-12-13T08:43:43+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-return-supplier\\02_LA-SUPPLIER-RESUBMIT\\2026-12-13_084335",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004377",
+            "statusId": 62520
+          },
+          "endedAt": "2026-12-13T08:43:56+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance LA260000000004377 for Request Note RN260000000005116 has been updated by Basic FL ROC (registration with SSM as ROC) 3."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Re-Submit on LA260000000004377 not confirmed: Letter of Acceptance LA260000000004377 for Request Note RN260000000005116 has been updated by Basic FL ROC (registration with SSM as ROC) 3.",
+          "selfHeal": "DB shows 62505 Pending Verification of Acknowledgement Receipt's Letter Of Acceptance: the attempt went through"
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-022",
+      "checkpoint": "LA_RESUBMITTED_BY_SUPPLIER",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004377",
+        "expected": 62505,
+        "statusId": 62505,
+        "en": "Pending Verification of Acknowledgement Receipt's Letter Of Acceptance",
+        "bm": "Menunggu Pengesahan Pengakuan Penerimaan Surat Setuju Terima",
+        "at": "2026-12-13 08:43:50",
+        "ok": true,
+        "checkedAt": "2026-12-13T08:45:04+08:00"
+      }
+    },
+    "KAT-027": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_084500",
+          "startedAt": "2026-12-13T08:45:05+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-return-supplier\\03_KAT-027\\2026-12-13_084500",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004377",
+            "statusId": 62505
+          },
+          "endedAt": "2026-12-13T08:46:39+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004377 is completed."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004377"
+      },
+      "login": "officer 710527085562: BPM task \"Verify LOA\" of LA260000000004377 is ASSIGNED to 710527085562 (SIT WFTASK)",
+      "checkpoint": "LA_VERIFIED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004377",
+        "expected": 62506,
+        "statusId": 62506,
+        "en": "Letter of Acceptance Completed",
+        "bm": "Surat Setuju Terima Telah Selesai",
+        "at": "2026-12-13 08:46:34",
+        "ok": true,
+        "checkedAt": "2026-12-13T08:46:39+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}
