@@ -1,0 +1,83 @@
+
+Running 2 tests using 1 worker
+
+[09:47:15] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) — role Requisitioner (LOA officer), login: officer 710527085562 (given for this run)
+[09:47:15] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: login 710527085562 (BPM assignee)
+[09:47:18] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: Logged in as 710527085562
+[09:47:21] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: LA260000000004378 after Option > Cancel: {"url":"/web/epapp/direct-purchase-maintenance","dialog":[],"buttons":["<< Back","Cancel","Attach File(s)"],"boxes":["approverNameId_focus","j_idt65"]}
+[09:47:21] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: dialog: "CANCEL Are you sure to cancel Letter of Acceptance preparation? If Yes, required to resubmit for new simple quote. Yes N" -> Yes
+[09:47:28] dloa-cancel-reject/01_LA-CANCEL-REQUEST: Closed the TERKINI announcement
+[09:47:30] dloa-cancel-reject/01_LA-CANCEL-REQUEST: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST (15.9s)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 02 LA-CANCEL-REJECT LOA approver rejects the cancellation request @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/02_LA-CANCEL-REJECT @LA-CANCEL-REJECT
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST 
+
+    Error: Cancel of LA260000000004378 not confirmed: Attachment is mandatory. (ERR-100022) | Attachment is mandatory. (ERR-100022)
+
+       at ..\support\modules\la\cancel.ts:62
+
+      60 |   const msgs = await pressAndConfirm(page, go, log);
+      61 |   msgs.push(...(await pageMessages(page)));
+    > 62 |   if (!msgs.some((m) => /success|cancel|batal/i.test(m))) throw new Error(`Cancel of ${la} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                                                 ^
+      63 |   return { messages: [...new Set(msgs)] };
+      64 | }
+      65 |
+        at laMaintenanceCancel (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\cancel.ts:62:65)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_094709\flows-en-direct-loa.flow-d-5bdb3--Maintenance-Option-Cancel--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_094709\flows-en-direct-loa.flow-d-5bdb3--Maintenance-Option-Cancel--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST 
+  1 did not run
+
+Running 2 tests using 1 worker
+
+[09:48:35] dloa-cancel-reject/01_LA-CANCEL-REQUEST: SELF-HEAL LA-CANCEL-REQUEST: retry once — the SIT DB still shows LA260000000004378 at 62500 Pending Letter Of Acceptance Submission, as before the attempt
+[09:48:36] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) — role Requisitioner (LOA officer), login: officer 710527085562 (given for this run)
+[09:48:36] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: login 710527085562 (BPM assignee)
+[09:48:40] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: Logged in as 710527085562
+[09:48:43] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: LA260000000004378 after Option > Cancel: {"url":"/web/epapp/direct-purchase-maintenance","dialog":[],"buttons":["<< Back","Cancel","Attach File(s)"],"boxes":["approverNameId_focus","j_idt65"]}
+[09:48:44] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: dialog: "CANCEL Are you sure to cancel Letter of Acceptance preparation? If Yes, required to resubmit for new simple quote. Yes N" -> Yes
+[09:48:52] dloa-cancel-reject/01_LA-CANCEL-REQUEST: Closed the TERKINI announcement
+[09:48:54] dloa-cancel-reject/01_LA-CANCEL-REQUEST: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST (19.7s)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 02 LA-CANCEL-REJECT LOA approver rejects the cancellation request @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/02_LA-CANCEL-REJECT @LA-CANCEL-REJECT
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST 
+
+    Error: Cancel of LA260000000004378 not confirmed: Attachment is mandatory. (ERR-100022) | Attachment is mandatory. (ERR-100022)
+
+       at ..\support\modules\la\cancel.ts:62
+
+      60 |   const msgs = await pressAndConfirm(page, go, log);
+      61 |   msgs.push(...(await pageMessages(page)));
+    > 62 |   if (!msgs.some((m) => /success|cancel|batal/i.test(m))) throw new Error(`Cancel of ${la} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                                                 ^
+      63 |   return { messages: [...new Set(msgs)] };
+      64 | }
+      65 |
+        at laMaintenanceCancel (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\cancel.ts:62:65)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_094832\flows-en-direct-loa.flow-d-5bdb3--Maintenance-Option-Cancel--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_094832\flows-en-direct-loa.flow-d-5bdb3--Maintenance-Option-Cancel--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST 
+  1 did not run

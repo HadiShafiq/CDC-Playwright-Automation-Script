@@ -1,0 +1,73 @@
+{
+  "flowRunId": "dloa-cancel-reject_20261213-094708",
+  "flowId": "dloa-cancel-reject",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T09:47:08+08:00",
+  "updatedAt": "2026-12-13T09:48:52+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004378"
+  },
+  "officers": {
+    "LA-CANCEL-REQUEST": "710527085562"
+  },
+  "gates": {},
+  "steps": {
+    "LA-CANCEL-REQUEST": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-13_094709",
+          "startedAt": "2026-12-13T09:47:15+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-cancel-reject\\01_LA-CANCEL-REQUEST\\2026-12-13_094709",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004378",
+            "statusId": 62500
+          },
+          "endedAt": "2026-12-13T09:47:28+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Attachment is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Attachment is mandatory. (ERR-100022)",
+          "error": "Cancel of LA260000000004378 not confirmed: Attachment is mandatory. (ERR-100022) | Attachment is mandatory. (ERR-100022)"
+        },
+        {
+          "runId": "2026-12-13_094832",
+          "startedAt": "2026-12-13T09:48:35+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-cancel-reject\\01_LA-CANCEL-REQUEST\\2026-12-13_094832",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004378",
+            "statusId": 62500
+          },
+          "selfHeal": "the SIT DB still shows LA260000000004378 at 62500 Pending Letter Of Acceptance Submission, as before the attempt",
+          "endedAt": "2026-12-13T09:48:52+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Attachment is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Attachment is mandatory. (ERR-100022)",
+          "error": "Cancel of LA260000000004378 not confirmed: Attachment is mandatory. (ERR-100022) | Attachment is mandatory. (ERR-100022)"
+        }
+      ],
+      "outputs": {},
+      "login": "officer 710527085562 (given for this run)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

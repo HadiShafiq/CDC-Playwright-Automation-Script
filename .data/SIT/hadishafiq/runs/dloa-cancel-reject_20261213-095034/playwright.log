@@ -1,0 +1,26 @@
+
+Running 2 tests using 1 worker
+
+[09:50:41] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) — role Requisitioner (LOA officer), login: officer 710527085562 (given for this run)
+[09:50:41] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: login 710527085562 (BPM assignee)
+[09:50:46] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: Logged in as 710527085562
+[09:50:49] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: LA260000000004378 after Option > Cancel: {"url":"/web/epapp/direct-purchase-maintenance","dialog":[],"buttons":["<< Back","Cancel","Attach File(s)"],"boxes":["approverNameId_focus","j_idt65"]}
+[09:50:51] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: upload File_pdf_for_testing.pdf via dialog: no message
+[09:50:51] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: dialog: "CANCEL Are you sure to cancel Letter of Acceptance preparation? If Yes, required to resubmit for new simple quote. Yes N" -> Yes
+[09:50:56] dloa-cancel-reject/01_LA-CANCEL-REQUEST: Closed the TERKINI announcement
+[09:50:57] dloa-cancel-reject/01_LA-CANCEL-REQUEST: DB status LA LA260000000004378: 62521 Pending Cancellation Letter of Acceptance / Menunggu Pembatalan  Surat Setuju Terima (expected 62521, OK)
+[09:50:58] dloa-cancel-reject/01_LA-CANCEL-REQUEST: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST (18.0s)
+[09:51:00] dloa-cancel-reject/02_LA-CANCEL-REJECT: BPM task "Approve Cancellation" of LA260000000004378 is open (assigned to 690127065209)
+[09:51:01] dloa-cancel-reject/02_LA-CANCEL-REJECT: LA-CANCEL-REJECT LOA approver rejects the cancellation request — role LOA Approver, login: officer 690127065209: BPM task "Approve Cancellation" of LA260000000004378 is ASSIGNED to 690127065209 (SIT WFTASK)
+[09:51:01] dloa-cancel-reject/02_LA-CANCEL-REJECT: LA-CANCEL-REJECT: login 690127065209 (BPM assignee)
+[09:51:08] dloa-cancel-reject/02_LA-CANCEL-REJECT: LA-CANCEL-REJECT: Logged in as 690127065209
+[09:51:12] dloa-cancel-reject/02_LA-CANCEL-REJECT: LA-CANCEL-REJECT: LA260000000004378 task form: buttons [Reject | Approve | Attach File(s)] tabs []
+[09:51:12] dloa-cancel-reject/02_LA-CANCEL-REJECT: LA-CANCEL-REJECT: LA260000000004378: remark filled in 1 box(es)
+[09:51:13] dloa-cancel-reject/02_LA-CANCEL-REJECT: LA-CANCEL-REJECT: dialog: "REJECT Are you sure to reject cancellation Letter of Acceptance preparation? Yes No" -> Yes
+[09:51:22] dloa-cancel-reject/02_LA-CANCEL-REJECT: Closed the TERKINI announcement
+[09:51:23] dloa-cancel-reject/02_LA-CANCEL-REJECT: DB status LA LA260000000004378: 62500 Pending Letter Of Acceptance Submission / Menunggu Penyerahan Surat Setuju Terima (expected 62500, OK)
+[09:51:24] dloa-cancel-reject/02_LA-CANCEL-REJECT: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 02 LA-CANCEL-REJECT LOA approver rejects the cancellation request @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/02_LA-CANCEL-REJECT @LA-CANCEL-REJECT (25.8s)
+
+  2 passed (49.4s)

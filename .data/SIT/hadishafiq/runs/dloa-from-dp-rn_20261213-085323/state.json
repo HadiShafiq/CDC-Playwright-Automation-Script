@@ -7,11 +7,12 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-12-13T08:53:23+08:00",
-  "updatedAt": "2026-12-13T09:36:36+08:00",
+  "updatedAt": "2026-12-13T09:40:17+08:00",
   "from": null,
   "to": "KAT-025",
   "docs": {
-    "SQ": "SQ260000000002414"
+    "SQ": "SQ260000000002414",
+    "RN": "RN260000000005117"
   },
   "officers": {},
   "gates": {
@@ -120,7 +121,7 @@
       }
     },
     "KAT-023": {
-      "state": "failed",
+      "state": "verified",
       "attempts": [
         {
           "runId": "2026-12-13_085324",
@@ -141,10 +142,99 @@
           "messages": [],
           "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
           "error": "SQ260000000002414 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-12-13_093740",
+          "startedAt": "2026-12-13T09:37:46+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\05_KAT-023\\2026-12-13_093740",
+          "selfHeal": "the attempt failed before opening the document (SQ260000000002414 is not in this account's My Task (no result)), so nothing was submitted",
+          "endedAt": "2026-12-13T09:38:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005117 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005117"
+      },
+      "login": "account of KAT-021",
+      "checkpoint": "RN_SUBMITTED",
+      "db": {
+        "kind": "RN",
+        "docNo": "RN260000000005117",
+        "expected": 60701,
+        "statusId": 60701,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-13 09:38:37",
+        "ok": true,
+        "checkedAt": "2026-12-13T09:38:41+08:00"
+      }
+    },
+    "KAT-024": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_093740",
+          "startedAt": "2026-12-13T09:38:43+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\06_KAT-024\\2026-12-13_093740",
+          "dbBefore": {
+            "kind": "RN",
+            "docNo": "RN260000000005117",
+            "statusId": 60701
+          },
+          "endedAt": "2026-12-13T09:39:23+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Request Note RN260000000005117 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "RN": "RN260000000005117"
+      },
+      "login": "officer 690127065209: BPM task \"Review Direct Purchase\" of RN260000000005117 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "RN_APPROVED",
+      "db": {
+        "kind": "RN",
+        "docNo": "RN260000000005117",
+        "expected": 60701,
+        "statusId": 60701,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-13 09:38:37",
+        "ok": true,
+        "checkedAt": "2026-12-13T09:39:23+08:00"
+      }
+    },
+    "KAT-025": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-13_093740",
+          "startedAt": "2026-12-13T09:39:25+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-from-dp-rn\\07_KAT-025\\2026-12-13_093740",
+          "endedAt": "2026-12-13T09:40:17+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004378 has been successfully saved. Further action needs to be taken through Task List."
+            }
+          ],
+          "classification": "BUSINESS_ASSERTION (high): the step finished but its expected outcome was not seen",
+          "error": "Expected outcome not observed for KAT-025: expected message /submitted successfully/ with a LA number was not observed"
         }
       ],
       "outputs": {},
-      "login": "account of KAT-021"
+      "login": "officer 710527085562: BPM task \"Prepare LOA\" of RN260000000005117 is ASSIGNED to 710527085562 (SIT WFTASK)"
     }
   },
   "allowRerun": [],

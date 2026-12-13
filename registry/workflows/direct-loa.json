@@ -950,13 +950,18 @@
           "doc": "LA"
         }
       ],
-      "outputs": [],
+      "outputs": [
+        {
+          "doc": "LA",
+          "message": "Cancellation for Letter of Acceptance preparation.*successfully submitted for approval"
+        }
+      ],
       "title": "LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel)",
       "role": "Requisitioner (LOA officer)",
       "login": {
         "accountOf": "KAT-025"
       },
-      "source": "UI backlog 2026-12-13: support/modules/la/cancel.ts; Option shown only at 62500/62501/62502, menu item Cancel (read on LA260000000004148)",
+      "source": "UI backlog 2026-12-13: support/modules/la/cancel.ts; Option shown only at 62500/62501/62502, menu item Cancel (read on LA260000000004148); the menu item is disabled for anyone but the Prepared By officer (run with --officer LA-CANCEL-REQUEST=<preparer>, e.g. 710527085562 for dloa-from-dp-rn)",
       "checkpoint": {
         "id": "LA_CANCEL_REQUESTED",
         "description": "Cancellation requested; LOA approver to approve or reject",
@@ -964,14 +969,14 @@
           "en": null,
           "bm": null
         },
-        "verification": "unverified",
-        "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509",
+        "verification": "execution",
+        "evidence": "SIT runs dloa-cancel-reject_20261213-095034 09:50 + dloa-cancel-approve_20261213-095258 09:53 2026-12-13: LA260000000004378 (PR LOA, SQ260000000002414 > RN260000000005117) 62500 > 62521 as Prepared By officer 710527085562: Option > Cancel > Attach File(s) (mandatory, ERR-100022) > remarks > Cancel > Yes: \"Cancellation for Letter of Acceptance preparation LA260000000004378 application is successfully submitted for approval.\"",
         "db": {
           "kind": "LA",
           "statusId": 62521,
           "en": "Pending Cancellation Letter of Acceptance",
           "bm": "Menunggu Pembatalan  Surat Setuju Terima",
-          "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509"
+          "evidence": "SIT DB 2026-12-13 09:50:51 and 09:53:12: LA260000000004378 62521 (task Approve Cancellation to 690127065209)"
         }
       }
     },
@@ -984,7 +989,12 @@
           "doc": "LA"
         }
       ],
-      "outputs": [],
+      "outputs": [
+        {
+          "doc": "LA",
+          "message": "Cancellation status Letter of Acceptance.*has been rejected"
+        }
+      ],
       "title": "LOA approver rejects the cancellation request",
       "role": "LOA Approver",
       "login": "assignedOfficer",
@@ -1001,8 +1011,8 @@
           "en": null,
           "bm": null
         },
-        "verification": "unverified",
-        "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509",
+        "verification": "execution",
+        "evidence": "SIT run dloa-cancel-reject_20261213-095034 2026-12-13 09:51: approver 690127065209 Reject > Yes: \"Cancellation status Letter of Acceptance LA260000000004378 preparation Request Note RN260000000005117 has been rejected.\"",
         "db": {
           "kind": "LA",
           "statusId": 62500,
@@ -1011,7 +1021,7 @@
           "via": [
             62523
           ],
-          "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509"
+          "evidence": "SIT DB 2026-12-13: LA260000000004378 62523 (09:51:13) > 62500 (09:51:18)"
         }
       }
     },
@@ -1024,7 +1034,12 @@
           "doc": "LA"
         }
       ],
-      "outputs": [],
+      "outputs": [
+        {
+          "doc": "LA",
+          "message": "LOA preparation.*has been cancelled"
+        }
+      ],
       "title": "LOA approver approves the cancellation request",
       "role": "LOA Approver",
       "login": "assignedOfficer",
@@ -1041,8 +1056,8 @@
           "en": null,
           "bm": null
         },
-        "verification": "unverified",
-        "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509",
+        "verification": "execution",
+        "evidence": "SIT run dloa-cancel-approve_20261213-095258 2026-12-13 09:53: approver 690127065209 Approve: \"The LOA preparation LA260000000004378 for Request Note RN260000000005117 has been cancelled.\"",
         "db": {
           "kind": "LA",
           "statusId": 62509,
@@ -1051,7 +1066,7 @@
           "via": [
             62522
           ],
-          "evidence": "SIT DB 2026-12-13: every cancelled PR LOA (SC_LOI_LOA.DOC_TYPE=PR, 8 since 2025-06) went 62521 (task Approve Cancellation); e.g. LA250000000006153 62500 > 62521 > 62523 > 62500 (5 s) > 62521 > 62522 > 62509"
+          "evidence": "SIT DB 2026-12-13: LA260000000004378 62522 (09:53:31) > 62509 (09:53:38)"
         }
       }
     }
@@ -1348,8 +1363,8 @@
     {
       "id": "dloa-cancel-reject",
       "title": "PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500)",
-      "verification": "unverified",
-      "notes": "Starts from our PR LOA at 62500/62501/62502 (dloa-from-dp-rn --to KAT-025 --var KAT-025.SubmitAction=Save): --input LA=LA26…. A Manual (NG) LOA draft cancels straight to 62509 instead (flow la-cancel).",
+      "verification": "execution",
+      "notes": "Starts from our PR LOA at 62500/62501/62502 (dloa-from-dp-rn --to KAT-025 --var KAT-025.SubmitAction=Save): --input LA=LA26…. A Manual (NG) LOA draft cancels straight to 62509 instead (flow la-cancel). VERIFIED 2026-12-13 on LA260000000004378 (runs dloa-cancel-reject_20261213-095034, dloa-cancel-approve_20261213-095258). Prepare the LOA with: qa run --flow dloa-from-dp-rn --to KAT-025 --var KAT-025.SubmitAction=Save --var KAT-025.CheckpointStatus=62500 (QA_AUTO_SQL=1 for the SQ gates); then --officer LA-CANCEL-REQUEST=710527085562 (the LOA's Prepared By).",
       "steps": [
         "LA-CANCEL-REQUEST",
         "LA-CANCEL-REJECT"
@@ -1359,8 +1374,8 @@
     {
       "id": "dloa-cancel-approve",
       "title": "PR LOA → cancellation requested (62521) → approver approves (62522 → 62509 Cancelled)",
-      "verification": "unverified",
-      "notes": "Starts from our PR LOA at 62500/62501/62502 (dloa-from-dp-rn --to KAT-025 --var KAT-025.SubmitAction=Save): --input LA=LA26…. A Manual (NG) LOA draft cancels straight to 62509 instead (flow la-cancel).",
+      "verification": "execution",
+      "notes": "Starts from our PR LOA at 62500/62501/62502 (dloa-from-dp-rn --to KAT-025 --var KAT-025.SubmitAction=Save): --input LA=LA26…. A Manual (NG) LOA draft cancels straight to 62509 instead (flow la-cancel). VERIFIED 2026-12-13 on LA260000000004378 (runs dloa-cancel-reject_20261213-095034, dloa-cancel-approve_20261213-095258). Prepare the LOA with: qa run --flow dloa-from-dp-rn --to KAT-025 --var KAT-025.SubmitAction=Save --var KAT-025.CheckpointStatus=62500 (QA_AUTO_SQL=1 for the SQ gates); then --officer LA-CANCEL-REQUEST=710527085562 (the LOA's Prepared By).",
       "steps": [
         "LA-CANCEL-REQUEST",
         "LA-CANCEL-APPROVE"

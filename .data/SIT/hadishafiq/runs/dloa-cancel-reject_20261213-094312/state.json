@@ -1,0 +1,45 @@
+{
+  "flowRunId": "dloa-cancel-reject_20261213-094312",
+  "flowId": "dloa-cancel-reject",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T09:43:12+08:00",
+  "updatedAt": "2026-12-13T09:43:32+08:00",
+  "from": null,
+  "to": "LA-CANCEL-REQUEST",
+  "docs": {
+    "LA": "LA260000000004378"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "LA-CANCEL-REQUEST": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-13_094313",
+          "startedAt": "2026-12-13T09:43:18+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-cancel-reject\\01_LA-CANCEL-REQUEST\\2026-12-13_094313",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004378",
+            "statusId": 62500
+          },
+          "endedAt": "2026-12-13T09:43:32+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "PROBE (QA_LA_PROBE=1): Option > Cancel opened on LA260000000004378; nothing confirmed. {\"url\":\"/web/epapp/direct-purchase-maintenance\",\"dialog\":[],\"buttons\":[\"ui-button\",\"ui-button\",\"Search\",\"Reset\",\"Option\"],\"boxes\":[\"searchMinistrylov(ro)\",\"searchPtjGrouplov(ro)\",\"searchPtjlov(ro)\",\"j_idt179_focus\",\"j_idt184\",\"j_idt188\",\"j_idt192_focus\",\"j_idt197_input\",\"toDate_input\"]}"
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-025"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

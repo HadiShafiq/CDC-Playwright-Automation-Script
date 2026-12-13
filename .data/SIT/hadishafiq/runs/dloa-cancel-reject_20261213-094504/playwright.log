@@ -1,0 +1,40 @@
+
+Running 2 tests using 1 worker
+
+[09:45:08] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) — role Requisitioner (LOA officer), login: officer 710527085562 (given for this run)
+[09:45:08] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: login 710527085562 (BPM assignee)
+[09:45:11] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: Logged in as 710527085562
+[09:45:14] dloa-cancel-reject/01_LA-CANCEL-REQUEST: LA-CANCEL-REQUEST: LA260000000004378 after Option > Cancel: {"url":"/web/epapp/direct-purchase-maintenance","dialog":[],"buttons":["<< Back","Cancel","Attach File(s)"],"boxes":["approverNameId_focus","j_idt65"]}
+[09:45:18] dloa-cancel-reject/01_LA-CANCEL-REQUEST: Closed the TERKINI announcement
+[09:45:21] dloa-cancel-reject/01_LA-CANCEL-REQUEST: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST (13.4s)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 02 LA-CANCEL-REJECT LOA approver rejects the cancellation request @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/02_LA-CANCEL-REJECT @LA-CANCEL-REJECT
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST 
+
+    Error: PROBE (QA_LA_PROBE=1): Option > Cancel opened on LA260000000004378; nothing confirmed. {"url":"/web/epapp/direct-purchase-maintenance","dialog":[],"buttons":["<< Back","Cancel","Attach File(s)"],"boxes":["approverNameId_focus","j_idt65"]}
+
+       at ..\support\modules\la\cancel.ts:47
+
+      45 |   log(`${la} after Option > Cancel: ${JSON.stringify(what)}`);
+      46 |   await ctx.evidence.capture('Option > Cancel', { step: `Cancel ${la}`, actual: JSON.stringify(what).slice(0, 200), page }).catch(() => {});
+    > 47 |   if (process.env.QA_LA_PROBE === '1') throw new Error(`PROBE (QA_LA_PROBE=1): Option > Cancel opened on ${la}; nothing confirmed. ${JSON.stringify(what)}`);
+         |                                              ^
+      48 |   // reason / remark: every empty editable textarea of the dialog (or page)
+      49 |   const scope = page.locator('.ui-dialog[aria-hidden="false"]').first();
+      50 |   const boxes = ((await scope.count()) ? scope : page.locator('body')).locator('textarea:visible:not([readonly]):not([disabled])');
+        at laMaintenanceCancel (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\la\cancel.ts:47:46)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-13_094505\flows-en-direct-loa.flow-d-5bdb3--Maintenance-Option-Cancel--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-13_094505\flows-en-direct-loa.flow-d-5bdb3--Maintenance-Option-Cancel--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:11 › dloa-cancel-reject [EN] PR LOA → cancellation requested (62521) → approver rejects (62523 → back to 62500) › 01 LA-CANCEL-REQUEST LOA officer cancels the PR LOA from Direct Purchase Maintenance (Option > Cancel) @flow-dloa-cancel-reject @module-direct-loa @lang-en @FLOW @dloa-cancel-reject/01_LA-CANCEL-REQUEST @LA-CANCEL-REQUEST 
+  1 did not run

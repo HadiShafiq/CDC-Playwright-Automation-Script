@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-13T08:58:05+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 236 of our documents, 443 simulations. Do not edit by hand.
+Generated 2026-12-13T10:05:27+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 239 of our documents, 443 simulations. Do not edit by hand.
 
-**Proven: 680/804 (84.6%)** = 308 real runs + 372 simulated.
+**Proven: 680/804 (84.6%)** = 311 real runs + 369 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-13T08:58:05+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 43 | 96 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 119 | 137 | 0 | 2 | 10 | 40 | 0 |
+| SC | 308 | 122 | 134 | 0 | 2 | 10 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 308 | 372 | 0 | 2 | 16 | 103 | 3 |
+| **All** | 804 | 311 | 369 | 0 | 2 | 16 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -568,9 +568,9 @@ Generated 2026-12-13T08:58:05+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | LA | 62516 | Cancelled due to Simple Quote validity period is expired (60 days). | SIMULATED | LA260000000004238 |
 | LA | 62517 | Cancelled (Not agree with extension validity period) | SIMULATED | LA260000000004238 |
 | LA | 62520 | Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action) | RUN | LA260000000004377 |
-| LA | 62521 | Pending Cancellation Letter of Acceptance | SIMULATED | LA260000000004238 |
-| LA | 62522 | Letter of Acceptance Cancellation Approved | SIMULATED | LA260000000004238 |
-| LA | 62523 | Letter of Acceptance Cancellation Rejected | SIMULATED | LA260000000004238 |
+| LA | 62521 | Pending Cancellation Letter of Acceptance | RUN | LA260000000004378 |
+| LA | 62522 | Letter of Acceptance Cancellation Approved | RUN | LA260000000004378 |
+| LA | 62523 | Letter of Acceptance Cancellation Rejected | RUN | LA260000000004378 |
 | LA | 62602 | Letter of Acceptance Verified | SIMULATED | LA260000000004238 |
 | LA | 62604 | QT Cancellation Request From User Approved By BPK,MoF | SIMULATED | LA260000000004238 |
 | LA | 62605 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | SIMULATED | LA260000000004238 |
@@ -758,8 +758,8 @@ Generated 2026-12-13T08:58:05+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | RUN | SQ260000000002402 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
-| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002402 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
+| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002413 |
 | SQ | 60854 | Cancelled | SIMULATED | SQ260000000002371 |
 | SQ | 60855 | Cancelled due to Purchase in Default validity period is expired (60 days). | SIMULATED | SQ260000000002371 |

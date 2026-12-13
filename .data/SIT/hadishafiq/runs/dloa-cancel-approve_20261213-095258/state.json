@@ -1,0 +1,99 @@
+{
+  "flowRunId": "dloa-cancel-approve_20261213-095258",
+  "flowId": "dloa-cancel-approve",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-13T09:52:58+08:00",
+  "updatedAt": "2026-12-13T09:53:47+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004378"
+  },
+  "officers": {
+    "LA-CANCEL-REQUEST": "710527085562"
+  },
+  "gates": {},
+  "steps": {
+    "LA-CANCEL-REQUEST": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_095259",
+          "startedAt": "2026-12-13T09:53:01+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-cancel-approve\\01_LA-CANCEL-REQUEST\\2026-12-13_095259",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004378",
+            "statusId": 62500
+          },
+          "endedAt": "2026-12-13T09:53:18+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Cancellation for Letter of Acceptance preparation LA260000000004378 application is successfully submitted for approval."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 710527085562 (given for this run)",
+      "checkpoint": "LA_CANCEL_REQUESTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004378",
+        "expected": 62521,
+        "statusId": 62521,
+        "en": "Pending Cancellation Letter of Acceptance",
+        "bm": "Menunggu Pembatalan  Surat Setuju Terima",
+        "at": "2026-12-13 09:53:12",
+        "ok": true,
+        "checkedAt": "2026-12-13T09:53:18+08:00"
+      }
+    },
+    "LA-CANCEL-APPROVE": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-13_095259",
+          "startedAt": "2026-12-13T09:53:21+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-cancel-approve\\02_LA-CANCEL-APPROVE\\2026-12-13_095259",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004378",
+            "statusId": 62521
+          },
+          "endedAt": "2026-12-13T09:53:47+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "The LOA preparation LA260000000004378 for Request Note RN260000000005117 has been cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 690127065209: BPM task \"Approve Cancellation\" of LA260000000004378 is ASSIGNED to 690127065209 (SIT WFTASK)",
+      "checkpoint": "LA_CANCEL_APPROVED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004378",
+        "expected": 62509,
+        "statusId": 62509,
+        "en": "Cancelled",
+        "bm": "Dibatalkan",
+        "at": "2026-12-13 09:53:38",
+        "ok": true,
+        "checkedAt": "2026-12-13T09:53:47+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

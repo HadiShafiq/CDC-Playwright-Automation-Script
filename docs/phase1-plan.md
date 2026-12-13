@@ -112,10 +112,13 @@ Architecture decisions (Claude, within the approved plan):
   QT LOA LA260000000004376 (QT260000000004688, our run): Verify LOA shows only Verify; Quotation/Tender Maintenance Option = View.
 - **62520 DONE (UI):** flow `dloa-return-supplier` VERIFIED on LA260000000004377 (SQ…2413 → RN…5116): Verify LOA →
   **Supplier Action** (62520) → supplier **Re-Submit** (62505) → KAT-027 (62506). New steps LA-RETURN-SUPPLIER, LA-SUPPLIER-RESUBMIT.
-- **62521-62523 (building):** Direct Purchase Maintenance shows **Option > Cancel** only at 62500/62501/62502. Cancelling a PR
-  LOA always asks for approval (62521, task Approve Cancellation); Reject → 62523 → back to 62500 in 5 s; Approve → 62522 → 62509.
-  New: `support/modules/la/cancel.ts` (LA-CANCEL-REQUEST), LA-CANCEL-REJECT/APPROVE, flows `dloa-cancel-reject`,
-  `dloa-cancel-approve`; KAT-025 now takes `--var KAT-025.SubmitAction=Save` (stops at 62500; converter rule).
+- **62521-62523 DONE (UI):** Direct Purchase Maintenance shows **Option > Cancel** only at 62500/62501/62502, and the item is
+  enabled only for the LOA's Prepared By officer. It opens a request page (Approver Name preselected, Remarks, **Attach File(s)
+  mandatory**, Cancel > Yes). PR LOA LA260000000004378 (SQ…2414 → RN…5117, saved with `--var KAT-025.SubmitAction=Save
+  --var KAT-025.CheckpointStatus=62500`): `dloa-cancel-reject` 62500 → 62521 → Reject 62523 → 62500 (5 s), then
+  `dloa-cancel-approve` 62521 → Approve 62522 → 62509 (runs dloa-cancel-reject_20261213-095034, dloa-cancel-approve_20261213-095258;
+  `--officer LA-CANCEL-REQUEST=710527085562`). New: `support/modules/la/cancel.ts`, steps LA-CANCEL-REQUEST/REJECT/APPROVE;
+  KAT-025 takes `--var KAT-025.SubmitAction=Save|Probe` (converter rule).
 - Ops: the QT-024 desk officer is the PTJ staff of the QT (`--officer QT-024=420401010001` for QT…4688); RN approval task
   can lag a few minutes in My Task (KAT-024 retried once).
 
