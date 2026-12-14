@@ -1,0 +1,28 @@
+{
+  "flowRunId": "fl-contract-inv-maint_20261214-162322",
+  "flowId": "fl-contract-inv-maint",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T16:23:22+08:00",
+  "updatedAt": "2026-12-14T16:23:27+08:00",
+  "from": null,
+  "to": "KAT-062",
+  "docs": {
+    "CT": "CT260000000002351"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {},
+  "allowRerun": [],
+  "vars": {
+    "KAT-060": {
+      "DeliveryQuantity": "2",
+      "DeliveryAmount": "60000"
+    }
+  },
+  "status": "blocked",
+  "blockedReason": "KAT-057 needs a Letter of Acceptance (LA) and this run has none. Run the earlier steps, or start with --input LA=<number>."
+}

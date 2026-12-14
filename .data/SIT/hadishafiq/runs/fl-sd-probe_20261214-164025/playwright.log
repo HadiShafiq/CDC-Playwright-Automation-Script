@@ -1,0 +1,48 @@
+
+Running 10 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/01_CT_LOOKUP @gate-CT_LOOKUP
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/02_KAT-057 @KAT-057
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 03 KAT-058 Approve Contract Request (sent to iGFMAS) @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/03_KAT-058 @KAT-058
+  -   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 04 GATE CO_LOOKUP Contract Order number after iGFMAS verification @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/04_CO_LOOKUP @gate-CO_LOOKUP
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 05 KAT-059 Supplier acknowledges the Contract Order @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/05_KAT-059 @KAT-059
+  -   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/06_KAT-060 @KAT-060
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 07 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/07_DO_LOOKUP @gate-DO_LOOKUP
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 08 KAT-061 Receiving Officer acknowledges the contract Delivery Order (FRN) @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/08_KAT-061 @KAT-061
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 09 KAT-062 Acknowledge Officer approves the contract FRN @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/09_KAT-062 @KAT-062
+[16:40:37] fl-sd-probe/10_SD-PROBE: SD-PROBE Supplier opens the Stop Delivery Instruction form (read-only probe) — role Supplier, login: account of KAT-008
+[16:40:37] fl-sd-probe/10_SD-PROBE: SD-PROBE: login MOFFLROS_6 (account of KAT-008)
+[16:40:42] fl-sd-probe/10_SD-PROBE: SD-PROBE: Logged in as MOFFLROS_6
+[16:40:47] fl-sd-probe/10_SD-PROBE: SD-PROBE: CO260000000007049 Option menu: View | Print | Stop Delivery Instruction
+[16:40:48] fl-sd-probe/10_SD-PROBE: SD-PROBE: CO260000000007049 Stop Delivery form buttons: << Back | Save | Stop Fulfilment | Attach File(s)
+[16:41:18] fl-sd-probe/10_SD-PROBE: Signed out (SSO logout)
+  ✘  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 10 SD-PROBE Supplier opens the Stop Delivery Instruction form (read-only probe) @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/10_SD-PROBE @SD-PROBE (43.4s)
+
+
+  1) [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 10 SD-PROBE Supplier opens the Stop Delivery Instruction form (read-only probe) @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/10_SD-PROBE @SD-PROBE 
+
+    Error: PROBE: nothing pressed on CO260000000007049; buttons: << Back | Save | Stop Fulfilment | Attach File(s)
+
+       at ..\support\modules\fl\stop.ts:59
+
+      57 |   const buttons = (await page.locator('button:visible').allInnerTexts()).map((t) => t.trim()).filter(Boolean);
+      58 |   log(`${order} Stop Delivery form buttons: ${buttons.join(' | ')}`);
+    > 59 |   if (action === 'Probe') throw new Error(`PROBE: nothing pressed on ${order}; buttons: ${buttons.join(' | ')}`);
+         |                                 ^
+      60 |
+      61 |   // Justification: the first real option; Explanation: free text (KAT-052)
+      62 |   const just = page.locator('xpath=//label[contains(normalize-space(.),"Justification")]/following::div[contains(@class,"ui-selectonemenu")][1]').first();
+        at sdCreate (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\fl\stop.ts:59:33)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\fl.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_164026\flows-en-fl.flow-fl-sd-pro-6e01b-ction-form-read-only-probe--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_164026\flows-en-fl.flow-fl-sd-pro-6e01b-ction-form-read-only-probe--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-probe [EN] Contract order partly delivered → read the Stop Delivery Instruction form › 10 SD-PROBE Supplier opens the Stop Delivery Instruction form (read-only probe) @flow-fl-sd-probe @module-fl @lang-en @FLOW @fl-sd-probe/10_SD-PROBE @SD-PROBE 
+  9 skipped

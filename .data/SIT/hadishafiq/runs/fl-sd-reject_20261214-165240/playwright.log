@@ -1,0 +1,37 @@
+
+Running 11 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/01_CT_LOOKUP @gate-CT_LOOKUP
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/02_KAT-057 @KAT-057
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 03 KAT-058 Approve Contract Request (sent to iGFMAS) @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/03_KAT-058 @KAT-058
+  -   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 04 GATE CO_LOOKUP Contract Order number after iGFMAS verification @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/04_CO_LOOKUP @gate-CO_LOOKUP
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 05 KAT-059 Supplier acknowledges the Contract Order @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/05_KAT-059 @KAT-059
+  -   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/06_KAT-060 @KAT-060
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 07 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/07_DO_LOOKUP @gate-DO_LOOKUP
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 08 KAT-061 Receiving Officer acknowledges the contract Delivery Order (FRN) @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/08_KAT-061 @KAT-061
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 09 KAT-062 Acknowledge Officer approves the contract FRN @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/09_KAT-062 @KAT-062
+[16:52:49] fl-sd-reject/10_SD-SUBMIT: SD-SUBMIT Supplier submits a Stop Delivery Instruction (Stop Fulfilment → Sign) — role Supplier, login: account of KAT-008
+[16:52:49] fl-sd-reject/10_SD-SUBMIT: SD-SUBMIT: login MOFFLROS_6 (account of KAT-008)
+[16:52:57] fl-sd-reject/10_SD-SUBMIT: SD-SUBMIT: Logged in as MOFFLROS_6
+[16:53:02] fl-sd-reject/10_SD-SUBMIT: SD-SUBMIT: CO260000000007049 Option menu: View | Print | Stop Delivery Instruction
+[16:53:03] fl-sd-reject/10_SD-SUBMIT: SD-SUBMIT: CO260000000007049 Stop Delivery form buttons: << Back | Save | Stop Fulfilment | Attach File(s)
+[16:53:03] fl-sd-reject/10_SD-SUBMIT: SD-SUBMIT: Justification: Shortage of Stock
+[16:53:09] fl-sd-reject/10_SD-SUBMIT: SD-SUBMIT: CO260000000007049 Stop Delivery Submit: Stop Delivery Instruction SD260000000003402 is successfully submitted.
+[16:53:13] fl-sd-reject/10_SD-SUBMIT: Closed the TERKINI announcement
+[16:53:15] fl-sd-reject/10_SD-SUBMIT: DB status SD SD260000000003402: 47005 Pending Approval / Menunggu Kelulusan (expected 47005, OK)
+[16:53:16] fl-sd-reject/10_SD-SUBMIT: Signed out (SSO logout)
+  ✓  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 10 SD-SUBMIT Supplier submits a Stop Delivery Instruction (Stop Fulfilment → Sign) @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/10_SD-SUBMIT @SD-SUBMIT (30.8s)
+[16:53:22] fl-sd-reject/11_SD-REJECT: SD-REJECT Approver rejects the Stop Delivery Instruction — role Approver, login: officer 690127065209: BPM task "Review SD" of SD260000000003402 is ASSIGNED to 690127065209 (SIT WFTASK)
+[16:53:22] fl-sd-reject/11_SD-REJECT: SD-REJECT: login 690127065209 (BPM assignee)
+[16:53:27] fl-sd-reject/11_SD-REJECT: SD-REJECT: Logged in as 690127065209
+[16:53:54] fl-sd-reject/11_SD-REJECT: SD-REJECT: SD260000000003402 not on this user's task list yet: waiting up to 8 min
+[16:54:24] fl-sd-reject/11_SD-REJECT: SD-REJECT: SD260000000003402 task form: buttons [Save | Approve | Reject | Attach File(s)] tabs [General | Delivery Items | Item Summary]
+[16:54:25] fl-sd-reject/11_SD-REJECT: SD-REJECT: SD260000000003402: remark filled in 1 box(es)
+[16:54:25] fl-sd-reject/11_SD-REJECT: SD-REJECT: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[16:54:31] fl-sd-reject/11_SD-REJECT: Closed the TERKINI announcement
+[16:54:33] fl-sd-reject/11_SD-REJECT: DB status SD SD260000000003402: 47810 Rejected / Ditolak (expected 47810, OK)
+[16:54:34] fl-sd-reject/11_SD-REJECT: Signed out (SSO logout)
+  ✓  11 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-reject [EN] Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810) › 11 SD-REJECT Approver rejects the Stop Delivery Instruction @flow-fl-sd-reject @module-fl @lang-en @FLOW @fl-sd-reject/11_SD-REJECT @SD-REJECT (1.3m)
+
+  9 skipped
+  2 passed (1.9m)

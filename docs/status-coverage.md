@@ -20,7 +20,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 11 | 2 | 2 | 1 | 12 |
 | CT | 210 | 103 | 17 | 56 | 11 | 23 |
-| FL | 165 | 32 | 11 | 52 | 44 | 26 |
+| FL | 165 | 35 | 11 | 49 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
 | SC | 308 | 40 | 2 | 149 | 53 | 64 |
@@ -435,12 +435,12 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | RS | 49210 | Approved | Telah Diluluskan | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/fl/RS/49210-Approved.spec.ts) |
 | RS | 49220 | Cancelled | Telah Dibatalkan | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/fl/RS/49220-Cancelled.spec.ts) |
 | RS | 49221 | Closed Due To AP59 | Ditutup disebabkan AP59 | 0 | SYSTEM | [never-used-type](../tests/data-prep/en/by-status/fl/RS/49221-Closed-Due-To-AP59.spec.ts) |
-| SD | 47000 | Pending Submission | Menunggu Penyerahan | 107 (2026-10-15) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/SD/47000-Pending-Submission.spec.ts) |
+| SD | 47000 | Pending Submission | Menunggu Penyerahan | 107 (2026-10-15) | FLOW | [flow](../tests/data-prep/en/by-status/fl/SD/47000-Pending-Submission.spec.ts) |
 | SD | 47005 | Pending Approval | Menunggu Kelulusan | 232 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/SD/47005-Pending-Approval.spec.ts) |
 | SD | 47100 | Awaiting iGFMAS Response | Menunggu antaramuka dengan iGFMAS | 426 (2026-11-23) | FLOW_MANUAL | [simulate](../tests/data-prep/en/by-status/fl/SD/47100-Awaiting-iGFMAS-Response.spec.ts) |
 | SD | 47800 | Approved | Diluluskan | 6931 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/SD/47800-Approved.spec.ts) |
-| SD | 47810 | Rejected | Ditolak | 15 (2023-03-03) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/SD/47810-Rejected.spec.ts) |
-| SD | 47900 | Cancelled | Dibatalkan | 120 (2026-02-10) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/SD/47900-Cancelled.spec.ts) |
+| SD | 47810 | Rejected | Ditolak | 15 (2023-03-03) | FLOW | [flow](../tests/data-prep/en/by-status/fl/SD/47810-Rejected.spec.ts) |
+| SD | 47900 | Cancelled | Dibatalkan | 120 (2026-02-10) | FLOW | [flow](../tests/data-prep/en/by-status/fl/SD/47900-Cancelled.spec.ts) |
 | SD | 47910 | Cancelled by Year End Process | Dibatalkan oleh Proses Akhir Tahun | 2 (2021-10-26) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/SD/47910-Cancelled-by-Year-End-Process.spec.ts) |
 | SD | 47911 | Closed Due To AP59 | Ditutup disebabkan AP59 | 5 (2025-08-07) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/SD/47911-Closed-Due-To-AP59.spec.ts) |
 | SI | 48000 | Pending Shipping Instruction Creation | Menunggu Penciptaan Arahan Perkapalan | 0 | NEVER_USED | [never-used-type](../tests/data-prep/en/by-status/fl/SI/48000-Pending-Shipping-Instruction-Creation.spec.ts) |

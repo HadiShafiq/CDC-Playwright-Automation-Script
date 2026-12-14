@@ -1,0 +1,43 @@
+{
+  "flowRunId": "fl-sd-cancel_20261214-164145",
+  "flowId": "fl-sd-cancel",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T16:41:45+08:00",
+  "updatedAt": "2026-12-14T16:44:13+08:00",
+  "from": "SD-SAVE",
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004286",
+    "CT": "CT260000000002351",
+    "CO": "CO260000000007049"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "SD-SAVE": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-14_164145",
+          "startedAt": "2026-12-14T16:41:57+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-sd-cancel\\10_SD-SAVE\\2026-12-14_164145",
+          "endedAt": "2026-12-14T16:42:54+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.fill: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-008"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "SD-SAVE failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run fl-sd-cancel_20261214-164145 --step SD-SAVE"
+}

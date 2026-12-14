@@ -3429,11 +3429,11 @@
       "stepId": "KAT-015"
     },
     "lastStep": {
-      "flowRunId": "fl-cr-reject_20261214-011048",
+      "flowRunId": "fl-contract-inv-maint_20261214-162402",
       "stepId": "KAT-057"
     },
     "createdAt": "2026-12-07T22:50:39+08:00",
-    "lastVerifiedAt": "2026-12-14T01:12:14+08:00",
+    "lastVerifiedAt": "2026-12-14T16:25:53+08:00",
     "parents": [],
     "reuse": "available",
     "cr": null,
@@ -5798,6 +5798,146 @@
     "createdAt": "2026-12-14T12:42:20+08:00",
     "lastVerifiedAt": "2026-12-14T12:42:20+08:00",
     "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CR260000000006652",
+    "docType": "CR",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "CR_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "fl-contract-inv-maint_20261214-162402",
+      "stepId": "KAT-057"
+    },
+    "lastStep": {
+      "flowRunId": "fl-contract-inv-maint_20261214-162402",
+      "stepId": "KAT-058"
+    },
+    "createdAt": "2026-12-14T16:25:53+08:00",
+    "lastVerifiedAt": "2026-12-14T16:30:32+08:00",
+    "parents": [
+      "LA260000000004286"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "CO260000000007049",
+    "docType": "CO",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "SD_SUBMITTED",
+    "verification": "completed-unverified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "fl-sd-reject_20261214-165240",
+      "stepId": "SD-SUBMIT"
+    },
+    "createdAt": "2026-12-14T16:31:20+08:00",
+    "lastVerifiedAt": "2026-12-14T16:53:15+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "FN260000000006207",
+    "docType": "FN",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "FRN_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "fl-contract-inv-maint_20261214-162402",
+      "stepId": "KAT-061"
+    },
+    "lastStep": {
+      "flowRunId": "fl-contract-inv-maint_20261214-162402",
+      "stepId": "KAT-062"
+    },
+    "createdAt": "2026-12-14T16:33:02+08:00",
+    "lastVerifiedAt": "2026-12-14T16:33:47+08:00",
+    "parents": [
+      "01400K003S2600007"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "01400K003S2600007",
+    "docType": "DO",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "FRN_CREATED",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "fl-contract-inv-maint_20261214-162402",
+      "stepId": "KAT-061"
+    },
+    "createdAt": "2026-12-14T16:33:02+08:00",
+    "lastVerifiedAt": "2026-12-14T16:33:02+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "SD260000000003401",
+    "docType": "SD",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "SD_CANCELLED",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "fl-sd-cancel_20261214-165124",
+      "stepId": "SD-SAVE"
+    },
+    "lastStep": {
+      "flowRunId": "fl-sd-cancel_20261214-165124",
+      "stepId": "SD-CANCEL"
+    },
+    "createdAt": "2026-12-14T16:52:02+08:00",
+    "lastVerifiedAt": "2026-12-14T16:52:27+08:00",
+    "parents": [
+      "CO260000000007049"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "SD260000000003402",
+    "docType": "SD",
+    "env": "SIT",
+    "tester": "hadishafiq",
+    "module": "fl",
+    "checkpoint": "SD_REJECTED",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "fl-sd-reject_20261214-165240",
+      "stepId": "SD-SUBMIT"
+    },
+    "lastStep": {
+      "flowRunId": "fl-sd-reject_20261214-165240",
+      "stepId": "SD-REJECT"
+    },
+    "createdAt": "2026-12-14T16:53:15+08:00",
+    "lastVerifiedAt": "2026-12-14T16:54:33+08:00",
+    "parents": [
+      "CO260000000007049"
+    ],
     "reuse": "available",
     "cr": null,
     "notes": []

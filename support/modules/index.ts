@@ -22,6 +22,7 @@ import { ctCancelDraft, ctSaveDraft } from './ct/drafts';
 import { piCancel, rnCancel, rnReject, rnResubmit, rnRevise, sqCancel } from './dp/rn';
 import { crCancel, prCancel, prReject, prResubmit, prRevise } from './fl/pr';
 import { doFrnSave, doReject } from './fl/frn';
+import { sdCancel, sdCreate, sdReject } from './fl/stop';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { cancelCircular, cancelRequestNo, circularMaintenance, circularTask, createCircular, createPanelCircular } from './ct/circular';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
@@ -143,6 +144,12 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   // Receiving Officer on the DO task Create FRN: Save (FN 43000) / Reject (DO 42810) (UI backlog FL/FN, FL/DO)
   'DO-FRN-SAVE': { run: async (ctx) => doFrnSave(ctx, need(ctx, 'DO')) },
   'DO-REJECT': { run: async (ctx) => doReject(ctx, need(ctx, 'DO')) },
+  // Stop Delivery Instruction by the supplier of an order at Pending Partial Fulfilment (UI backlog FL/SD)
+  'SD-PROBE': { run: async (ctx) => sdCreate(ctx, ctx.inputs.CO ?? need(ctx, 'PO'), 'Probe') },
+  'SD-SAVE': { run: async (ctx) => sdCreate(ctx, ctx.inputs.CO ?? need(ctx, 'PO'), 'Save') },
+  'SD-SUBMIT': { run: async (ctx) => sdCreate(ctx, ctx.inputs.CO ?? need(ctx, 'PO'), 'Submit') },
+  'SD-CANCEL': { run: async (ctx) => sdCancel(ctx, need(ctx, 'SD')) },
+  'SD-REJECT': { run: async (ctx) => sdReject(ctx, need(ctx, 'SD')) },
   // FL Fulfilment Maintenance (fl-data steps.py, DEV-verified): supplier update/cancel, FL Approver approves
   'FL-101': { run: async (ctx) => maintain(ctx, 'DO', need(ctx, 'DO'), !!ctx.inputs.CO, 'Update') },
   'FL-102': { run: async (ctx) => approveMaintenance(ctx, 'DO', need(ctx, 'DO')) },

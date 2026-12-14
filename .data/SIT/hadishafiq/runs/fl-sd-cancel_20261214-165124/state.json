@@ -1,0 +1,99 @@
+{
+  "flowRunId": "fl-sd-cancel_20261214-165124",
+  "flowId": "fl-sd-cancel",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T16:51:24+08:00",
+  "updatedAt": "2026-12-14T16:52:27+08:00",
+  "from": "SD-SAVE",
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004286",
+    "CT": "CT260000000002351",
+    "CO": "CO260000000007049",
+    "SD": "SD260000000003401"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "SD-SAVE": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_165125",
+          "startedAt": "2026-12-14T16:51:36+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-sd-cancel\\10_SD-SAVE\\2026-12-14_165125",
+          "endedAt": "2026-12-14T16:52:01+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Stop Delivery Instruction SD260000000003401 is successfully saved."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "SD": "SD260000000003401"
+      },
+      "login": "account of KAT-008",
+      "checkpoint": "SD_SAVED",
+      "db": {
+        "kind": "SD",
+        "docNo": "SD260000000003401",
+        "expected": 47000,
+        "statusId": 47000,
+        "en": "Pending Submission",
+        "bm": "Menunggu Penyerahan",
+        "at": "2026-12-14 16:51:54",
+        "ok": true,
+        "checkedAt": "2026-12-14T16:52:01+08:00"
+      }
+    },
+    "SD-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_165125",
+          "startedAt": "2026-12-14T16:52:06+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-sd-cancel\\11_SD-CANCEL\\2026-12-14_165125",
+          "dbBefore": {
+            "kind": "SD",
+            "docNo": "SD260000000003401",
+            "statusId": 47000
+          },
+          "endedAt": "2026-12-14T16:52:27+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Stop Delivery Instruction SD260000000003401 is cancelled."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "SD": "SD260000000003401"
+      },
+      "login": "account of KAT-008",
+      "checkpoint": "SD_CANCELLED",
+      "db": {
+        "kind": "SD",
+        "docNo": "SD260000000003401",
+        "expected": 47900,
+        "statusId": 47900,
+        "en": "Cancelled",
+        "bm": "Dibatalkan",
+        "at": "2026-12-14 16:52:20",
+        "ok": true,
+        "checkedAt": "2026-12-14T16:52:27+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

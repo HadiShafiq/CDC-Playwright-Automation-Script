@@ -1,0 +1,42 @@
+{
+  "flowRunId": "fl-sd-probe_20261214-163726",
+  "flowId": "fl-sd-probe",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T16:37:26+08:00",
+  "updatedAt": "2026-12-14T16:38:31+08:00",
+  "from": "SD-PROBE",
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004286",
+    "CT": "CT260000000002351",
+    "CO": "CO260000000007049"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "SD-PROBE": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-14_163727",
+          "startedAt": "2026-12-14T16:37:34+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-sd-probe\\10_SD-PROBE\\2026-12-14_163727",
+          "endedAt": "2026-12-14T16:38:31+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "CO260000000007049 not found in Fulfilment Maintenance (41510 Pending Partial Fulfilment)"
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-059"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

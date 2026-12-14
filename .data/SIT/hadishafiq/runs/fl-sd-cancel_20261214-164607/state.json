@@ -1,0 +1,43 @@
+{
+  "flowRunId": "fl-sd-cancel_20261214-164607",
+  "flowId": "fl-sd-cancel",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T16:46:07+08:00",
+  "updatedAt": "2026-12-14T16:49:50+08:00",
+  "from": "SD-SAVE",
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004286",
+    "CT": "CT260000000002351",
+    "CO": "CO260000000007049"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "SD-SAVE": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-14_164608",
+          "startedAt": "2026-12-14T16:46:21+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-sd-cancel\\10_SD-SAVE\\2026-12-14_164608",
+          "endedAt": "2026-12-14T16:48:24+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Login as MOFFLROS_6 failed: still on the SSO page (wrong password, or the account is not active yet)"
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-008"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "SD-SAVE failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run fl-sd-cancel_20261214-164607 --step SD-SAVE"
+}

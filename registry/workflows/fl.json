@@ -1554,6 +1554,203 @@
         }
       },
       "bpmTask": "Create FRN"
+    },
+    "SD-PROBE": {
+      "stateChanging": false,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "orderNo",
+          "doc": "CO"
+        }
+      ],
+      "outputs": [],
+      "title": "Supplier opens the Stop Delivery Instruction form (read-only probe)",
+      "role": "Supplier",
+      "login": {
+        "accountOf": "KAT-008"
+      },
+      "onlyIfStatus": {
+        "kind": "CO",
+        "statusId": 41510
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/stop.ts; Fulfilment Maintenance → order → Option → Stop Delivery Instruction (KAT-052); transition from SIT history (all years)",
+      "checkpoint": {
+        "id": "SD_FORM",
+        "description": "Supplier opens the Stop Delivery Instruction form (read-only probe)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-sd-probe_20261214-164039 2026-12-14: Option menu View | Print | Stop Delivery Instruction; form buttons << Back | Save | Stop Fulfilment | Attach File(s) (CO260000000007049)"
+      }
+    },
+    "SD-SAVE": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "orderNo",
+          "doc": "CO"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "SD",
+          "message": "Stop Delivery Instruction.*is"
+        }
+      ],
+      "title": "Supplier saves a Stop Delivery Instruction (Save, not submitted)",
+      "role": "Supplier",
+      "login": {
+        "accountOf": "KAT-008"
+      },
+      "onlyIfStatus": {
+        "kind": "CO",
+        "statusId": 41510
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/stop.ts; Fulfilment Maintenance → order → Option → Stop Delivery Instruction (KAT-052); transition from SIT history (all years)",
+      "checkpoint": {
+        "id": "SD_SAVED",
+        "description": "Supplier saves a Stop Delivery Instruction (Save, not submitted)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-sd-cancel_20261214-165124 2026-12-14: supplier MOFFLROS_6 (account of KAT-008) on CO260000000007049 (41510): Justification Shortage of Stock, Save: \"Stop Delivery Instruction SD260000000003401 is successfully saved.\" DB 47000",
+        "db": {
+          "kind": "SD",
+          "statusId": 47000,
+          "en": "Pending Submission",
+          "evidence": "SIT DB history: SD created at 47000 106x; 47000 > 47900 17x"
+        }
+      }
+    },
+    "SD-SUBMIT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "orderNo",
+          "doc": "CO"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "SD",
+          "message": "Stop Delivery Instruction.*is"
+        }
+      ],
+      "title": "Supplier submits a Stop Delivery Instruction (Stop Fulfilment → Sign)",
+      "role": "Supplier",
+      "login": {
+        "accountOf": "KAT-008"
+      },
+      "onlyIfStatus": {
+        "kind": "CO",
+        "statusId": 41510
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/stop.ts; Fulfilment Maintenance → order → Option → Stop Delivery Instruction (KAT-052); transition from SIT history (all years)",
+      "checkpoint": {
+        "id": "SD_SUBMITTED",
+        "description": "Supplier submits a Stop Delivery Instruction (Stop Fulfilment → Sign)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-sd-reject_20261214-165240 2026-12-14: Stop Fulfilment > Sign: \"Stop Delivery Instruction SD260000000003402 is successfully submitted.\" DB 47005",
+        "db": {
+          "kind": "SD",
+          "statusId": 47005,
+          "en": "Pending Approval",
+          "evidence": "SIT DB: KAT-052 SD260000000002802 47005"
+        }
+      }
+    },
+    "SD-CANCEL": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "sdNo",
+          "doc": "SD"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "SD",
+          "message": "Stop Delivery Instruction.*is"
+        }
+      ],
+      "title": "Supplier cancels the saved Stop Delivery Instruction",
+      "role": "Supplier",
+      "login": {
+        "accountOf": "KAT-008"
+      },
+      "onlyIfStatus": {
+        "kind": "SD",
+        "statusId": 47000
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/stop.ts; Fulfilment Maintenance → order → Option → Stop Delivery Instruction (KAT-052); transition from SIT history (all years)",
+      "checkpoint": {
+        "id": "SD_CANCELLED",
+        "description": "Supplier cancels the saved Stop Delivery Instruction",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-sd-cancel_20261214-165124 2026-12-14: supplier task (Save | Submit | Cancel | Attach File(s)) > Cancel: \"Stop Delivery Instruction SD260000000003401 is cancelled.\" DB 47900",
+        "db": {
+          "kind": "SD",
+          "statusId": 47900,
+          "en": "Cancelled",
+          "evidence": "SIT DB history: 47000 > 47900 17x (last 2026-02-10)"
+        }
+      }
+    },
+    "SD-REJECT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "sdNo",
+          "doc": "SD"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "SD",
+          "message": "Stop Delivery Instruction.*is"
+        }
+      ],
+      "title": "Approver rejects the Stop Delivery Instruction",
+      "role": "Approver",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "SD",
+        "statusId": 47005
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/stop.ts; Fulfilment Maintenance → order → Option → Stop Delivery Instruction (KAT-052); transition from SIT history (all years)",
+      "checkpoint": {
+        "id": "SD_REJECTED",
+        "description": "Approver rejects the Stop Delivery Instruction",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-sd-reject_20261214-165240 2026-12-14: officer 690127065209 task Review SD (Save | Approve | Reject | Attach File(s)) > Reject: \"Stop Delivery Instruction SD260000000003402 is rejected.\" DB 47810",
+        "db": {
+          "kind": "SD",
+          "statusId": 47810,
+          "en": "Rejected",
+          "evidence": "SIT DB history: 47005 > 47810 15x (last 2023-03-03)"
+        }
+      }
     }
   },
   "flows": [
@@ -1967,6 +2164,80 @@
           "gate": "DO_LOOKUP"
         },
         "DO-REJECT"
+      ]
+    },
+    {
+      "id": "fl-sd-probe",
+      "title": "Contract order partly delivered → read the Stop Delivery Instruction form",
+      "verification": "execution",
+      "notes": "Partial delivery: --var KAT-060.DeliveryQuantity=2 --var KAT-060.DeliveryAmount=60000 (CO 41510). On an existing CO at 41510: --from <SD step> --input CO=<no>. VERIFIED 2026-12-14 on CO260000000007049 (CR260000000006652, partial DO of 2 units, FN260000000006207 approved; run fl-contract-inv-maint_20261214-162402), run fl-sd-probe_20261214-164039. Document Type is \"Purchase Order\" also for a CO (P2).",
+      "steps": [
+        {
+          "gate": "CT_LOOKUP"
+        },
+        "KAT-057",
+        "KAT-058",
+        {
+          "gate": "CO_LOOKUP"
+        },
+        "KAT-059",
+        "KAT-060",
+        {
+          "gate": "DO_LOOKUP"
+        },
+        "KAT-061",
+        "KAT-062",
+        "SD-PROBE"
+      ]
+    },
+    {
+      "id": "fl-sd-cancel",
+      "title": "Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900)",
+      "verification": "execution",
+      "notes": "UI backlog FL/SD 47000/47900. Partial delivery: --var KAT-060.DeliveryQuantity=2 --var KAT-060.DeliveryAmount=60000 (CO 41510). On an existing CO at 41510: --from <SD step> --input CO=<no>. VERIFIED 2026-12-14 on CO260000000007049 (CR260000000006652, partial DO of 2 units, FN260000000006207 approved; run fl-contract-inv-maint_20261214-162402), run fl-sd-cancel_20261214-165124. Document Type is \"Purchase Order\" also for a CO (P2).",
+      "steps": [
+        {
+          "gate": "CT_LOOKUP"
+        },
+        "KAT-057",
+        "KAT-058",
+        {
+          "gate": "CO_LOOKUP"
+        },
+        "KAT-059",
+        "KAT-060",
+        {
+          "gate": "DO_LOOKUP"
+        },
+        "KAT-061",
+        "KAT-062",
+        "SD-SAVE",
+        "SD-CANCEL"
+      ]
+    },
+    {
+      "id": "fl-sd-reject",
+      "title": "Contract order partly delivered → Stop Delivery submitted (47005) → rejected (47810)",
+      "verification": "execution",
+      "notes": "UI backlog FL/SD 47810. Partial delivery: --var KAT-060.DeliveryQuantity=2 --var KAT-060.DeliveryAmount=60000 (CO 41510). On an existing CO at 41510: --from <SD step> --input CO=<no>. VERIFIED 2026-12-14 on CO260000000007049 (CR260000000006652, partial DO of 2 units, FN260000000006207 approved; run fl-contract-inv-maint_20261214-162402), run fl-sd-reject_20261214-165240. Document Type is \"Purchase Order\" also for a CO (P2).",
+      "steps": [
+        {
+          "gate": "CT_LOOKUP"
+        },
+        "KAT-057",
+        "KAT-058",
+        {
+          "gate": "CO_LOOKUP"
+        },
+        "KAT-059",
+        "KAT-060",
+        {
+          "gate": "DO_LOOKUP"
+        },
+        "KAT-061",
+        "KAT-062",
+        "SD-SUBMIT",
+        "SD-REJECT"
       ]
     }
   ]

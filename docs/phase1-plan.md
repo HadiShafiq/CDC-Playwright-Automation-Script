@@ -128,6 +128,17 @@ Architecture decisions (Claude, within the approved plan):
   The CO goes back to 41505; a 2nd delivery needs `--var KAT-060.DoRefSuffix=-2` (ERR-740042: supplier DO ref used).
   Not possible: supplier cancel (FL-103) of a DO whose FRN is already submitted (43002) — not in Fulfilment Maintenance
   (DO 01400K003S2600006 / FN…6206, run fl-contract-do-maint_20261214-124403 left FAILED, nothing changed).
+- **PAUSED 2026-12-14 17:00 (laptop closed) — resume here:** (1) coverage recount was stopped before it finished:
+  run `TEST_ENV=SIT QA_TOOL=coverage npx playwright test tests/tools/coverage.tool.spec.ts --project=tools --workers=1`
+  then `node scripts/ui-backlog.mjs` (≈25 min), commit — it confirms SD 47000/47900/47810 and CO 41510 (marked DONE_UI
+  by hand, runs below). (2) PR260000000005471 still at 40110 (iGFMAS): `qa doc-status`, then reconcile its BLOCKED run.
+  (3) Next backlog groups: FL PO/IN/PA/DN, CT AC/FA/SA/FD revisions, SC QT/SF/TEC/CMT, SM/SR.
+- **Stop Delivery** (support/modules/fl/stop.ts, flows `fl-sd-cancel` / `fl-sd-reject` / `fl-sd-probe`): needs the order at
+  Pending Partial Fulfilment — CR260000000006652 → CO260000000007049, partial delivery `--var KAT-060.DeliveryQuantity=2
+  --var KAT-060.DeliveryAmount=60000`, FRN FN…6207 approved → **CO 41510**. Supplier (account of KAT-008) Fulfilment
+  Maintenance → P2, Document Type "Purchase Order" (no "Contract Order" entry) → Option → Stop Delivery Instruction:
+  Save **47000** → task Cancel **47900** (SD…3401); Stop Fulfilment → Sign 47005 → officer Review SD Reject **47810** (SD…3402).
+  CO260000000007049 stays at 41510 with 8 units undelivered (usable for a further SD → approve 47100/47800).
 - **Contract administrator by the owner** (`ct-admin-owner`, CT…2351): the contract owner 580401035583 removes (XA
   **59310**) and designates (RA **59301**) the administrator itself — no approval task ("completed"). By the designated
   officer / another officer the same options go 59160 / 59150 → approve. SIT rows of 59301/59310 in 2026: all by owners.

@@ -1,0 +1,282 @@
+{
+  "flowRunId": "fl-contract-inv-maint_20261214-162402",
+  "flowId": "fl-contract-inv-maint",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T16:24:02+08:00",
+  "updatedAt": "2026-12-14T16:33:47+08:00",
+  "from": null,
+  "to": "KAT-062",
+  "docs": {
+    "LA": "LA260000000004286",
+    "CT": "CT260000000002351",
+    "CR": "CR260000000006652",
+    "CO": "CO260000000007049",
+    "DO": "01400K003S2600007",
+    "FN": "FN260000000006207"
+  },
+  "officers": {},
+  "gates": {
+    "CT_LOOKUP": {
+      "done": true,
+      "by": "hadishafiq (--input)",
+      "at": "2026-12-14T16:24:09+08:00",
+      "values": {
+        "LA": "LA260000000004286"
+      }
+    },
+    "CO_LOOKUP": {
+      "done": true,
+      "by": "SIT database (automatic lookup)",
+      "at": "2026-12-14T16:30:35+08:00",
+      "values": {
+        "CO": "CO260000000007049"
+      }
+    },
+    "DO_LOOKUP": {
+      "done": true,
+      "by": "SIT database (automatic lookup)",
+      "at": "2026-12-14T16:32:11+08:00",
+      "values": {
+        "DO": "01400K003S2600007"
+      }
+    }
+  },
+  "steps": {
+    "KAT-057": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_162403",
+          "startedAt": "2026-12-14T16:24:11+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\02_KAT-057\\2026-12-14_162403",
+          "endedAt": "2026-12-14T16:25:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Selected Charge Line Items updated."
+            },
+            {
+              "severity": "info",
+              "text": "Contract Request CR260000000006652 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CR": "CR260000000006652"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CR_SUBMITTED",
+      "db": {
+        "kind": "CR",
+        "docNo": "CR260000000006652",
+        "expected": 40510,
+        "statusId": 40510,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-14 16:25:44",
+        "ok": true,
+        "checkedAt": "2026-12-14T16:25:53+08:00"
+      }
+    },
+    "KAT-058": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_162403",
+          "startedAt": "2026-12-14T16:25:56+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\03_KAT-058\\2026-12-14_162403",
+          "dbBefore": {
+            "kind": "CR",
+            "docNo": "CR260000000006652",
+            "statusId": 40510
+          },
+          "endedAt": "2026-12-14T16:27:43+08:00",
+          "messages": [],
+          "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
+          "error": "CR260000000006652 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-12-14_162856",
+          "startedAt": "2026-12-14T16:29:06+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\03_KAT-058\\2026-12-14_162856",
+          "dbBefore": {
+            "kind": "CR",
+            "docNo": "CR260000000006652",
+            "statusId": 40510
+          },
+          "selfHeal": "the attempt failed before opening the document (CR260000000006652 is not in this account's My Task (no result)), so nothing was submitted",
+          "endedAt": "2026-12-14T16:30:32+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Contract Request CR260000000006652 is approved and has been sent to iGFMAS for verification. Please click Alert/Notification to review the status and print the Purchase Order document."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CR": "CR260000000006652"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "CR_APPROVED",
+      "db": {
+        "kind": "CR",
+        "docNo": "CR260000000006652",
+        "expected": 40800,
+        "statusId": 40800,
+        "en": "Contract Request Approved",
+        "bm": "Permintaan Kontrak Diluluskan",
+        "at": "2026-12-14 16:30:28",
+        "ok": true,
+        "checkedAt": "2026-12-14T16:30:32+08:00"
+      }
+    },
+    "KAT-059": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_162856",
+          "startedAt": "2026-12-14T16:30:37+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\05_KAT-059\\2026-12-14_162856",
+          "dbBefore": {
+            "kind": "CO",
+            "docNo": "CO260000000007049",
+            "statusId": 41500
+          },
+          "endedAt": "2026-12-14T16:31:20+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Purchase Order CO260000000007049 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "CO": "CO260000000007049"
+      },
+      "login": "account of KAT-008",
+      "checkpoint": "CO_ACKNOWLEDGED",
+      "db": {
+        "kind": "CO",
+        "docNo": "CO260000000007049",
+        "expected": 41505,
+        "statusId": 41505,
+        "en": "Pending Fulfilment",
+        "bm": "Menunggu Pemenuhan",
+        "at": "2026-12-14 16:31:12",
+        "ok": true,
+        "checkedAt": "2026-12-14T16:31:20+08:00"
+      }
+    },
+    "KAT-060": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_162856",
+          "startedAt": "2026-12-14T16:31:22+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\06_KAT-060\\2026-12-14_162856",
+          "endedAt": "2026-12-14T16:32:08+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Delivery Order DO-CO260000000007049 is successfully submitted for acknowledgment. View Delivery Order"
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-008",
+      "checkpoint": "DELIVERY_SUBMITTED"
+    },
+    "KAT-061": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_162856",
+          "startedAt": "2026-12-14T16:32:13+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\08_KAT-061\\2026-12-14_162856",
+          "endedAt": "2026-12-14T16:33:02+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Received Note for Products / Services FN260000000006207 is successfully submitted for approval."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "FN": "FN260000000006207"
+      },
+      "login": "officer 831221115096: BPM task \"Create FRN\" of 01400K003S2600007 is ASSIGNED to 831221115096 (SIT WFTASK)",
+      "checkpoint": "FRN_CREATED",
+      "db": {
+        "kind": "FN",
+        "docNo": "FN260000000006207",
+        "expected": 43002,
+        "statusId": 43002,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-14 16:32:53",
+        "ok": true,
+        "checkedAt": "2026-12-14T16:33:02+08:00"
+      }
+    },
+    "KAT-062": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_162856",
+          "startedAt": "2026-12-14T16:33:05+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\09_KAT-062\\2026-12-14_162856",
+          "dbBefore": {
+            "kind": "FN",
+            "docNo": "FN260000000006207",
+            "statusId": 43002
+          },
+          "endedAt": "2026-12-14T16:33:47+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Received Note for Products / Services FN260000000006207 is acknowledged and has been sent for posting at iGFMAS. Please click Alert/Notification to print the Fulfilment Received Note/Service and CoGSTR (if any)."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 180220145443: BPM task \"Approve FRN\" of FN260000000006207 is ASSIGNED to 180220145443 (SIT WFTASK)",
+      "checkpoint": "FRN_APPROVED",
+      "db": {
+        "kind": "FN",
+        "docNo": "FN260000000006207",
+        "expected": 43010,
+        "statusId": 43010,
+        "en": "Approved",
+        "bm": "Diluluskan",
+        "at": "2026-12-14 16:33:41",
+        "ok": true,
+        "checkedAt": "2026-12-14T16:33:47+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-060": {
+      "DeliveryQuantity": "2",
+      "DeliveryAmount": "60000"
+    }
+  },
+  "status": "completed"
+}

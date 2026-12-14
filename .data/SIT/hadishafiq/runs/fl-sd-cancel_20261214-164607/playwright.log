@@ -1,0 +1,64 @@
+
+Running 11 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/01_CT_LOOKUP @gate-CT_LOOKUP
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/02_KAT-057 @KAT-057
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 03 KAT-058 Approve Contract Request (sent to iGFMAS) @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/03_KAT-058 @KAT-058
+  -   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 04 GATE CO_LOOKUP Contract Order number after iGFMAS verification @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/04_CO_LOOKUP @gate-CO_LOOKUP
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 05 KAT-059 Supplier acknowledges the Contract Order @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/05_KAT-059 @KAT-059
+  -   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/06_KAT-060 @KAT-060
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 07 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/07_DO_LOOKUP @gate-DO_LOOKUP
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 08 KAT-061 Receiving Officer acknowledges the contract Delivery Order (FRN) @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/08_KAT-061 @KAT-061
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 09 KAT-062 Acknowledge Officer approves the contract FRN @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/09_KAT-062 @KAT-062
+[16:46:21] fl-sd-cancel/10_SD-SAVE: SD-SAVE Supplier saves a Stop Delivery Instruction (Save, not submitted) — role Supplier, login: account of KAT-008
+[16:46:21] fl-sd-cancel/10_SD-SAVE: SD-SAVE: login MOFFLROS_6 (account of KAT-008)
+[16:48:36] fl-sd-cancel/10_SD-SAVE: Signed out (SSO logout)
+  ✘  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 10 SD-SAVE Supplier saves a Stop Delivery Instruction (Save, not submitted) @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/10_SD-SAVE @SD-SAVE (2.4m)
+  -  11 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 11 SD-CANCEL Supplier cancels the saved Stop Delivery Instruction @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/11_SD-CANCEL @SD-CANCEL
+
+
+  1) [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 10 SD-SAVE Supplier saves a Stop Delivery Instruction (Save, not submitted) @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/10_SD-SAVE @SD-SAVE 
+
+    Error: Login as MOFFLROS_6 failed: still on the SSO page (wrong password, or the account is not active yet)
+
+       at ..\support\mof\sso.ts:25
+
+      23 |     await page.getByRole('button', { name: /^(Log Masuk|Login)$/ }).click();
+      24 |     const ok = await page.waitForURL((u) => !onLogin(u, env), { timeout: 120_000 }).then(() => true, () => false);
+    > 25 |     if (!ok) throw new Error(`Login as ${username} failed: still on the SSO page (wrong password, or the account is not active yet)`);
+         |                    ^
+      26 |     await waitForAjaxIdle(page);
+      27 |     await closeAnnouncement(page);
+      28 |     if (/^\/web\/epapp\//.test(new URL(page.url()).pathname)) {
+        at ssoLogin (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\mof\sso.ts:25:20)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:766:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\fl.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_164608\flows-en-fl.flow-fl-sd-can-4d78c-ruction-Save-not-submitted--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_164608\flows-en-fl.flow-fl-sd-can-4d78c-ruction-Save-not-submitted--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 10 SD-SAVE Supplier saves a Stop Delivery Instruction (Save, not submitted) @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/10_SD-SAVE @SD-SAVE 
+  9 skipped
+  1 did not run
+
+Running 11 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/01_CT_LOOKUP @gate-CT_LOOKUP
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/02_KAT-057 @KAT-057
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 03 KAT-058 Approve Contract Request (sent to iGFMAS) @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/03_KAT-058 @KAT-058
+  -   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 04 GATE CO_LOOKUP Contract Order number after iGFMAS verification @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/04_CO_LOOKUP @gate-CO_LOOKUP
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 05 KAT-059 Supplier acknowledges the Contract Order @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/05_KAT-059 @KAT-059
+  -   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/06_KAT-060 @KAT-060
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 07 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/07_DO_LOOKUP @gate-DO_LOOKUP
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 08 KAT-061 Receiving Officer acknowledges the contract Delivery Order (FRN) @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/08_KAT-061 @KAT-061
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 09 KAT-062 Acknowledge Officer approves the contract FRN @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/09_KAT-062 @KAT-062
+[16:49:50] fl-sd-cancel/10_SD-SAVE: BLOCKED: SD-SAVE failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run fl-sd-cancel_20261214-164607 --step SD-SAVE
+  -  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 10 SD-SAVE Supplier saves a Stop Delivery Instruction (Save, not submitted) @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/10_SD-SAVE @SD-SAVE
+  -  11 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-sd-cancel [EN] Contract order partly delivered → Stop Delivery saved (47000) → cancelled (47900) › 11 SD-CANCEL Supplier cancels the saved Stop Delivery Instruction @flow-fl-sd-cancel @module-fl @lang-en @FLOW @fl-sd-cancel/11_SD-CANCEL @SD-CANCEL
+
+  11 skipped
