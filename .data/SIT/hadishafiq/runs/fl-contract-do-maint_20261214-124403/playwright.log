@@ -1,0 +1,99 @@
+
+Running 11 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/01_CT_LOOKUP @gate-CT_LOOKUP
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/02_KAT-057 @KAT-057
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 03 KAT-058 Approve Contract Request (sent to iGFMAS) @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/03_KAT-058 @KAT-058
+  -   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 04 GATE CO_LOOKUP Contract Order number after iGFMAS verification @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/04_CO_LOOKUP @gate-CO_LOOKUP
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 05 KAT-059 Supplier acknowledges the Contract Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/05_KAT-059 @KAT-059
+  -   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/06_KAT-060 @KAT-060
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 07 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/07_DO_LOOKUP @gate-DO_LOOKUP
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 08 FL-101 Supplier updates the Delivery Order (Fulfilment Maintenance) @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/08_FL-101 @FL-101
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 09 FL-102 FL Approver approves the DO modification @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/09_FL-102 @FL-102
+[12:44:17] fl-contract-do-maint/10_FL-103: FL-103 Supplier cancels the Delivery Order — role Supplier, login: account of KAT-048
+[12:44:17] fl-contract-do-maint/10_FL-103: FL-103: login NURULAINMOF (account of KAT-048)
+[12:44:28] fl-contract-do-maint/10_FL-103: FL-103: Logged in as NURULAINMOF
+[12:45:32] fl-contract-do-maint/10_FL-103: Closed the TERKINI announcement
+[12:45:55] fl-contract-do-maint/10_FL-103: Signed out (SSO logout)
+  ✘  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 10 FL-103 Supplier cancels the Delivery Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/10_FL-103 @FL-103 (1.7m)
+  -  11 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 11 FL-104 FL Approver approves the DO cancellation @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/11_FL-104 @FL-104
+
+
+  1) [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 10 FL-103 Supplier cancels the Delivery Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/10_FL-103 @FL-103 
+
+    Error: 01400K003S2600006 not found in Fulfilment Maintenance (status 42000 Pending Acknowledgement)
+
+       at ..\support\modules\fl\maintenance.ts:55
+
+      53 |   const row = page.locator('tr', { hasText: docNo }).locator('visible=true').last();
+      54 |   await row.waitFor({ timeout: 30_000 }).catch(() => {
+    > 55 |     throw new Error(`${docNo} not found in Fulfilment Maintenance (status ${statusText(kind, docNo)})`);
+         |           ^
+      56 |   });
+      57 |   await row.getByRole('button').last().click();
+      58 |   const menu = page.locator('.ui-menuitem-link:visible');
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\fl\maintenance.ts:55:11
+        at openMaintenance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\fl\maintenance.ts:54:3)
+        at maintain (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\fl\maintenance.ts:69:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\fl.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_124404\flows-en-fl.flow-fl-contra-0b4b0--cancels-the-Delivery-Order-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_124404\flows-en-fl.flow-fl-contra-0b4b0--cancels-the-Delivery-Order-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 10 FL-103 Supplier cancels the Delivery Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/10_FL-103 @FL-103 
+  9 skipped
+  1 did not run
+
+Running 11 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/01_CT_LOOKUP @gate-CT_LOOKUP
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/02_KAT-057 @KAT-057
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 03 KAT-058 Approve Contract Request (sent to iGFMAS) @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/03_KAT-058 @KAT-058
+  -   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 04 GATE CO_LOOKUP Contract Order number after iGFMAS verification @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/04_CO_LOOKUP @gate-CO_LOOKUP
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 05 KAT-059 Supplier acknowledges the Contract Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/05_KAT-059 @KAT-059
+  -   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/06_KAT-060 @KAT-060
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 07 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/07_DO_LOOKUP @gate-DO_LOOKUP
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 08 FL-101 Supplier updates the Delivery Order (Fulfilment Maintenance) @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/08_FL-101 @FL-101
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 09 FL-102 FL Approver approves the DO modification @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/09_FL-102 @FL-102
+[12:47:03] fl-contract-do-maint/10_FL-103: SELF-HEAL FL-103: retry once — the SIT DB still shows 01400K003S2600006 at 42000 Pending Acknowledgement, as before the attempt
+[12:47:07] fl-contract-do-maint/10_FL-103: FL-103 Supplier cancels the Delivery Order — role Supplier, login: account of KAT-048
+[12:47:07] fl-contract-do-maint/10_FL-103: FL-103: login NURULAINMOF (account of KAT-048)
+[12:49:32] fl-contract-do-maint/10_FL-103: Signed out (SSO logout)
+  ✘  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 10 FL-103 Supplier cancels the Delivery Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/10_FL-103 @FL-103 (2.5m)
+  -  11 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 11 FL-104 FL Approver approves the DO cancellation @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/11_FL-104 @FL-104
+
+
+  1) [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 10 FL-103 Supplier cancels the Delivery Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/10_FL-103 @FL-103 
+
+    Error: Login as NURULAINMOF failed: still on the SSO page (wrong password, or the account is not active yet)
+
+       at ..\support\mof\sso.ts:25
+
+      23 |     await page.getByRole('button', { name: /^(Log Masuk|Login)$/ }).click();
+      24 |     const ok = await page.waitForURL((u) => !onLogin(u, env), { timeout: 120_000 }).then(() => true, () => false);
+    > 25 |     if (!ok) throw new Error(`Login as ${username} failed: still on the SSO page (wrong password, or the account is not active yet)`);
+         |                    ^
+      26 |     await waitForAjaxIdle(page);
+      27 |     await closeAnnouncement(page);
+      28 |     if (/^\/web\/epapp\//.test(new URL(page.url()).pathname)) {
+        at ssoLogin (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\mof\sso.ts:25:20)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:766:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\fl.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_124657\flows-en-fl.flow-fl-contra-0b4b0--cancels-the-Delivery-Order-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_124657\flows-en-fl.flow-fl-contra-0b4b0--cancels-the-Delivery-Order-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-do-maint [EN] Contract: DO update and cancel (Fulfilment Maintenance, P2 Contract Order) › 10 FL-103 Supplier cancels the Delivery Order @flow-fl-contract-do-maint @module-fl @lang-en @FLOW @fl-contract-do-maint/10_FL-103 @FL-103 
+  9 skipped
+  1 did not run

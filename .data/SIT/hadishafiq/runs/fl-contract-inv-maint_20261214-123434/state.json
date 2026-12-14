@@ -1,0 +1,48 @@
+{
+  "flowRunId": "fl-contract-inv-maint_20261214-123434",
+  "flowId": "fl-contract-inv-maint",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T12:34:34+08:00",
+  "updatedAt": "2026-12-14T12:38:31+08:00",
+  "from": "KAT-060",
+  "to": "KAT-061",
+  "docs": {
+    "CT": "CT260000000002351",
+    "CR": "CR260000000006649",
+    "CO": "CO260000000007048"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "KAT-060": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-14_123434",
+          "startedAt": "2026-12-14T12:34:41+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\06_KAT-060\\2026-12-14_123434",
+          "endedAt": "2026-12-14T12:37:03+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Delivery Order No (Supplier) DO-CO260000000007048 already exists for MOF FL LLP (registration with SSM as LLP)6. (ERR-740042)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-740042: Delivery Order No (Supplier) DO-CO260000000007048 already exists for MOF FL LLP (registration with SSM as LLP)6. (ERR-740042)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-008"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "KAT-060 failed in an earlier attempt (APPLICATION_VALIDATION (medium): the application showed ERR-740042: Delivery Order No (Supplier) DO-CO260000000007048 already exists for MOF FL LLP (registration with SSM as LLP)6. (ERR-740042)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run fl-contract-inv-maint_20261214-123434 --step KAT-060"
+}

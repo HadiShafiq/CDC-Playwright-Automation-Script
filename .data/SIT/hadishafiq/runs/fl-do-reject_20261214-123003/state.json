@@ -1,0 +1,62 @@
+{
+  "flowRunId": "fl-do-reject_20261214-123003",
+  "flowId": "fl-do-reject",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T12:30:03+08:00",
+  "updatedAt": "2026-12-14T12:30:50+08:00",
+  "from": "DO-REJECT",
+  "to": null,
+  "docs": {
+    "CT": "CT260000000002351",
+    "CO": "CO260000000007048",
+    "DO": "01400K003S2600005"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "DO-REJECT": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_123004",
+          "startedAt": "2026-12-14T12:30:16+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-do-reject\\08_DO-REJECT\\2026-12-14_123004",
+          "dbBefore": {
+            "kind": "DO",
+            "docNo": "01400K003S2600005",
+            "statusId": 42000
+          },
+          "endedAt": "2026-12-14T12:30:50+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Delivery Order DO-CO260000000007048 is rejected."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 831221115096: BPM task \"Create FRN\" of 01400K003S2600005 is ASSIGNED to 831221115096 (SIT WFTASK)",
+      "checkpoint": "DO_REJECTED",
+      "db": {
+        "kind": "DO",
+        "docNo": "01400K003S2600005",
+        "expected": 42810,
+        "statusId": 42810,
+        "en": "Rejected",
+        "bm": "Ditolak",
+        "at": "2026-12-14 12:30:41",
+        "ok": true,
+        "checkedAt": "2026-12-14T12:30:50+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

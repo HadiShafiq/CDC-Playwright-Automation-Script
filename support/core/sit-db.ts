@@ -63,9 +63,17 @@ export function sitQuery(sql: string): string[][] {
     `${statement};`,
     'EXIT',
   ].join('\n');
-  const r = spawnSync(SQLPLUS, ['-S', '/nolog'], { input: script, encoding: 'utf8', timeout: 60_000, windowsHide: true });
-  const out = (r.stdout ?? '').split(password).join('***');
-  if (r.status !== 0) throw new Error(`sit-db: query failed: ${out.trim().split('\n').slice(-3).join(' ').slice(0, 300)}`);
+  // read-only, so a dropped connection (VPN blip) is retried: up to 3 attempts, 10 s / 30 s apart (2026-12-14: coverage
+  // recounts died on ORA-12547 / ORA-03114 after 10+ minutes)
+  let out = '';
+  for (let attempt = 1; ; attempt++) {
+    const r = spawnSync(SQLPLUS, ['-S', '/nolog'], { input: script, encoding: 'utf8', timeout: 60_000, windowsHide: true });
+    out = (r.stdout ?? '').split(password).join('***');
+    if (r.status === 0) break;
+    const transient = !!r.error || /ORA-(12547|03113|03114|03135|12545|12170|12541|12543|12537)\b/.test(out);
+    if (!transient || attempt >= 3) throw new Error(`sit-db: query failed: ${out.trim().split('\n').slice(-3).join(' ').slice(0, 300)}`);
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, attempt === 1 ? 10_000 : 30_000);
+  }
   return out
     .split(/\r?\n/)
     .filter((l) => l.trim() && !/^Session altered\.?$/.test(l.trim()))

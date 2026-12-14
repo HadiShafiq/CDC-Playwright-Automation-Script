@@ -1,0 +1,25 @@
+
+Running 2 tests using 1 worker
+
+[14:19:28] ct-admin-owner/01_CT-XA-OWNER: CT-XA-OWNER Contract Owner removes the designation of the contract administrator itself (Submit, no approval) — role Contract Owner, login: Katalon default account of the step
+[14:19:28] ct-admin-owner/01_CT-XA-OWNER: CT-XA-OWNER: login 580401035583 (role user)
+[14:19:33] ct-admin-owner/01_CT-XA-OWNER: CT-XA-OWNER: Logged in as 580401035583
+[14:19:39] ct-admin-owner/01_CT-XA-OWNER: CT-XA-OWNER: CT260000000002351: Contract Maintenance → Remove Designation of Contract Administrator
+[14:19:49] ct-admin-owner/01_CT-XA-OWNER: CT-XA-OWNER: XA submit: Contract Administrator Designation Cancellation Application for CT260000000002351 has been submitted by Hashmuddin Bin Mohammad.
+[14:19:54] ct-admin-owner/01_CT-XA-OWNER: Closed the TERKINI announcement
+[14:19:56] ct-admin-owner/01_CT-XA-OWNER: DB status CT:XA CT260000000002351: 59310 Contract Administrator Designation Cancellation Application completed / Permohonan Pembatalan Penetapan Pentadbir Kontrak selesai (expected 59310, OK)
+[14:19:58] ct-admin-owner/01_CT-XA-OWNER: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\ct.flow.spec.ts:12:7 › ct-admin-owner [EN] Contract Owner removes (59310) and designates (59301) the contract administrator itself › 01 CT-XA-OWNER Contract Owner removes the designation of the contract administrator itself (Submit, no approval) @flow-ct-admin-owner @module-ct @lang-en @FLOW @ct-admin-owner/01_CT-XA-OWNER @CT-XA-OWNER (33.2s)
+[14:20:00] ct-admin-owner/02_CT-RA-OWNER: Waiting for memory before CT-RA-OWNER: 1.1 GB free, need 1.2 GB
+[14:21:02] ct-admin-owner/02_CT-RA-OWNER: CT-RA-OWNER Contract Owner designates a contract administrator itself (Submit, no approval) — role Contract Owner, login: Katalon default account of the step
+[14:21:02] ct-admin-owner/02_CT-RA-OWNER: CT-RA-OWNER: login 580401035583 (role user)
+[14:21:08] ct-admin-owner/02_CT-RA-OWNER: CT-RA-OWNER: Logged in as 580401035583
+[14:21:14] ct-admin-owner/02_CT-RA-OWNER: CT-RA-OWNER: CT260000000002351: Contract Maintenance → Request Designation of Contract Administrator
+[14:21:15] ct-admin-owner/02_CT-RA-OWNER: CT-RA-OWNER: designate contract administrator: Adi Firdaus
+[14:21:23] ct-admin-owner/02_CT-RA-OWNER: CT-RA-OWNER: RA Submit: Contract Administrator Designation Application for CT260000000002351 has been submitted by Hashmuddin Bin Mohammad.
+[14:21:28] ct-admin-owner/02_CT-RA-OWNER: Closed the TERKINI announcement
+[14:21:30] ct-admin-owner/02_CT-RA-OWNER: DB status CT:RA CT260000000002351: 59301 Contract Administrator Designation Application completed / Permohonan Penetapan Pentadbir Kontrak selesai (expected 59301, OK)
+[14:21:31] ct-admin-owner/02_CT-RA-OWNER: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\ct.flow.spec.ts:12:7 › ct-admin-owner [EN] Contract Owner removes (59310) and designates (59301) the contract administrator itself › 02 CT-RA-OWNER Contract Owner designates a contract administrator itself (Submit, no approval) @flow-ct-admin-owner @module-ct @lang-en @FLOW @ct-admin-owner/02_CT-RA-OWNER @CT-RA-OWNER (1.6m)
+
+  2 passed (2.2m)

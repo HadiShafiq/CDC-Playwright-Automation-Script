@@ -1,0 +1,100 @@
+
+Running 14 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/01_CT_LOOKUP @gate-CT_LOOKUP
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/02_KAT-057 @KAT-057
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 03 KAT-058 Approve Contract Request (sent to iGFMAS) @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/03_KAT-058 @KAT-058
+  -   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 04 GATE CO_LOOKUP Contract Order number after iGFMAS verification @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/04_CO_LOOKUP @gate-CO_LOOKUP
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 05 KAT-059 Supplier acknowledges the Contract Order @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/05_KAT-059 @KAT-059
+[12:34:41] fl-contract-inv-maint/06_KAT-060: KAT-060 Supplier submits delivery against the Contract Order — role Supplier, login: account of KAT-008
+[12:34:42] fl-contract-inv-maint/06_KAT-060: Test data corrected (support/katalon/data-overrides.json): Purchase_Number, dateValue, DeliveryAmount: Deliver against our CO260000000005848 (acknowledged by KAT-059 as the KAT-008 supplier account, which owns the CO); default date 2026-06-23 is in the past, use today (delivery window 30/10/2026-29/12/2026); full order 10 x RM30,000 = RM300,000
+[12:34:42] fl-contract-inv-maint/06_KAT-060: Using the login of KAT-008 (support/katalon/data-overrides.json)
+[12:34:42] fl-contract-inv-maint/06_KAT-060: Live dates: dateValue=2026-12-14
+[12:34:42] fl-contract-inv-maint/06_KAT-060: Flow inputs: Purchase_Number=CO260000000007048
+[12:34:42] fl-contract-inv-maint/06_KAT-060: Flow login: the account of KAT-008
+[12:34:45] fl-contract-inv-maint/06_KAT-060: Closed the TERKINI announcement
+[12:34:53] fl-contract-inv-maint/06_KAT-060: Closed the TERKINI announcement
+[12:35:21] fl-contract-inv-maint/06_KAT-060: Purchase Order No = CO260000000007048
+[12:37:21] fl-contract-inv-maint/06_KAT-060: Application message on failure: Delivery Order No (Supplier) DO-CO260000000007048 already exists for MOF FL LLP (registration with SSM as LLP)6. (ERR-740042)
+[12:37:21] fl-contract-inv-maint/06_KAT-060: Signed out (SSO logout)
+  ✘   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/06_KAT-060 @KAT-060 (2.7m)
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 07 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/07_DO_LOOKUP @gate-DO_LOOKUP
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 08 KAT-061 Receiving Officer acknowledges the contract Delivery Order (FRN) @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/08_KAT-061 @KAT-061
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 09 KAT-062 Acknowledge Officer approves the contract FRN @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/09_KAT-062 @KAT-062
+  -  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 10 KAT-063 Supplier creates the contract invoice @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/10_KAT-063 @KAT-063
+  -  11 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 11 FL-111 Supplier updates the invoice (Fulfilment Maintenance) @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/11_FL-111 @FL-111
+  -  12 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 12 FL-112 FL Approver approves the invoice modification @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/12_FL-112 @FL-112
+  -  13 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 13 FL-113 Supplier cancels the invoice @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/13_FL-113 @FL-113
+  -  14 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 14 FL-114 FL Approver approves the invoice cancellation @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/14_FL-114 @FL-114
+
+
+  1) [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/06_KAT-060 @KAT-060 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('xpath=(//button[.//span[text()=\'Sign\']])[2]').first()
+        - locator resolved to <button type="submit" role="button" aria-disabled="false" id="_flPendingDeliveryList_WAR_NGePportlet_:form:spkiPopUp:spkiSign" name="_flPendingDeliveryList_WAR_NGePportlet_:form:spkiPopUp:spkiSign" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" onclick="spkiBlockWidget.show(); setRunEnableAutoUpdate(false);;PrimeFaces.ab({source:'_flPendingDeliveryList_WAR_NGePportlet_:form:spkiPopUp:spkiSign',update:'_flPendingDeliveryList_WAR_NGePportlet_:form:spkiPopUp:spkiPanel',onc…>…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        58 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+
+
+       at ..\support\katalon\runtime.ts:413
+
+      411 |     return step(`click ${name(obj)}`, fh, undefined, async () => {
+      412 |       await guardTaskRow(obj);
+    > 413 |       await likeSelenium(() => loc(obj).click({ timeout: DEFAULT_TIMEOUT * 1000 }));
+          |                                         ^
+      414 |     });
+      415 |   },
+      416 |   async enhancedClick(obj: TestObject, fh?: FH) {
+        at action (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:41)
+        at likeSelenium (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:286:11)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:413:13
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at c (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\helpers.ts:61:3)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-060.ts:363:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\fl.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-14_123434\flows-en-fl.flow-fl-contra-fc719--against-the-Contract-Order-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-14_123434\flows-en-fl.flow-fl-contra-fc719--against-the-Contract-Order-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/06_KAT-060 @KAT-060 
+  5 skipped
+  8 did not run
+
+Running 14 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 01 GATE CT_LOOKUP Contract (or its LOA) for a Contract Request @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/01_CT_LOOKUP @gate-CT_LOOKUP
+  -   2 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 02 KAT-057 Prepare Contract Request from a contract @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/02_KAT-057 @KAT-057
+  -   3 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 03 KAT-058 Approve Contract Request (sent to iGFMAS) @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/03_KAT-058 @KAT-058
+  -   4 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 04 GATE CO_LOOKUP Contract Order number after iGFMAS verification @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/04_CO_LOOKUP @gate-CO_LOOKUP
+  -   5 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 05 KAT-059 Supplier acknowledges the Contract Order @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/05_KAT-059 @KAT-059
+[12:38:31] fl-contract-inv-maint/06_KAT-060: BLOCKED: KAT-060 failed in an earlier attempt (APPLICATION_VALIDATION (medium): the application showed ERR-740042: Delivery Order No (Supplier) DO-CO260000000007048 already exists for MOF FL LLP (registration with SSM as LLP)6. (ERR-740042)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run fl-contract-inv-maint_20261214-123434 --step KAT-060
+  -   6 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 06 KAT-060 Supplier submits delivery against the Contract Order @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/06_KAT-060 @KAT-060
+  -   7 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 07 GATE DO_LOOKUP Delivery Order number in the receiving officer's Group Task @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/07_DO_LOOKUP @gate-DO_LOOKUP
+  -   8 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 08 KAT-061 Receiving Officer acknowledges the contract Delivery Order (FRN) @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/08_KAT-061 @KAT-061
+  -   9 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 09 KAT-062 Acknowledge Officer approves the contract FRN @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/09_KAT-062 @KAT-062
+  -  10 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 10 KAT-063 Supplier creates the contract invoice @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/10_KAT-063 @KAT-063
+  -  11 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 11 FL-111 Supplier updates the invoice (Fulfilment Maintenance) @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/11_FL-111 @FL-111
+  -  12 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 12 FL-112 FL Approver approves the invoice modification @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/12_FL-112 @FL-112
+  -  13 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 13 FL-113 Supplier cancels the invoice @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/13_FL-113 @FL-113
+  -  14 [flows] › tests\flows\en\fl.flow.spec.ts:12:7 › fl-contract-inv-maint [EN] Contract: invoice update and cancel › 14 FL-114 FL Approver approves the invoice cancellation @flow-fl-contract-inv-maint @module-fl @lang-en @FLOW @fl-contract-inv-maint/14_FL-114 @FL-114
+
+  14 skipped

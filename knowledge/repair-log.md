@@ -144,6 +144,13 @@ One entry per failure investigated. Never change an expected result just to make
 - **ENV (SIT)** first-time-login mail never sent: the portal (Liferay) creates the user and mails the temporary password (sender noreply@eperolehan.gov.my, not in PM_NOTIFY_*). Queue `NGEP_SIT.PM_PENDING_LIFERAY`: our row 61469 status 8, attempt 0; last row processed (status 1) 2026-12-09 12:50; 114 rows stuck at 8 since. `/NGeP-portlet/rest/pm/createliferay` answers "success" but processes nothing.
 - Statuses seen: 1 done, 8 waiting, 0 = tried and failed (attempt 1), 3, 9. Test with user permission: 61469 8→0 + createliferay → no effect → restored to 8 (audit 14:01/14:03). Needs the SIT team.
 
+## 2026-12-14 (midday) — UI backlog DO / FRN draft
+- KAT-060 2nd delivery on CO260000000007048: ERR-740042 "Delivery Order No (Supplier) DO-CO… already exists" (Katalon
+  always types "DO-<order>"). **SCRIPT** → converter repair: `--var KAT-060|KAT-049.DoRefSuffix=-2`. Run
+  fl-contract-inv-maint_20261214-123434 left BLOCKED (nothing changed); new run with the suffix passed.
+- FL-103 on DO 01400K003S2600006 (FRN FN…6206 submitted, 43002): "not found in Fulfilment Maintenance" twice (one
+  self-heal retry, DB unchanged at 42000). **DATA**: maintenance cancel only before the FRN is submitted; left FAILED.
+
 ## 2026-12-14 — UI backlog CT drafts, FRN
 - CT-DRAFT-FT: "Termination Decision is mandatory." then ERR-100022 "Decision Date is mandatory." on Save → ctSaveDraft picks
   Mutual Terminate + today. CT-DRAFT-RA: ERR-750054 → reuse requestContractAdmin with action Save. Each failed once + one

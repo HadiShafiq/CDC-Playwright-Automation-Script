@@ -21,6 +21,7 @@ import { laMaintenanceCancel } from './la/cancel';
 import { ctCancelDraft, ctSaveDraft } from './ct/drafts';
 import { piCancel, rnCancel, rnReject, rnResubmit, rnRevise, sqCancel } from './dp/rn';
 import { crCancel, prCancel, prReject, prResubmit, prRevise } from './fl/pr';
+import { doFrnSave, doReject } from './fl/frn';
 import { approveMaintenance, maintain, paymentMatchWith } from './fl/maintenance';
 import { cancelCircular, cancelRequestNo, circularMaintenance, circularTask, createCircular, createPanelCircular } from './ct/circular';
 import { ackFaSupplier, approveSa, confirmFaMeeting, createFa, createSa, faTaskAction, prepareSupplementalLetter, signOffFa, updateFaResult } from './ct/amendment';
@@ -139,6 +140,9 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'FN-REVISE': { run: async (ctx) => prRevise(ctx, need(ctx, 'FN')) },
   'FN-RESUBMIT': { run: async (ctx) => prResubmit(ctx, need(ctx, 'FN')) },
   'FN-REJECT': { run: async (ctx) => prReject(ctx, need(ctx, 'FN')) },
+  // Receiving Officer on the DO task Create FRN: Save (FN 43000) / Reject (DO 42810) (UI backlog FL/FN, FL/DO)
+  'DO-FRN-SAVE': { run: async (ctx) => doFrnSave(ctx, need(ctx, 'DO')) },
+  'DO-REJECT': { run: async (ctx) => doReject(ctx, need(ctx, 'DO')) },
   // FL Fulfilment Maintenance (fl-data steps.py, DEV-verified): supplier update/cancel, FL Approver approves
   'FL-101': { run: async (ctx) => maintain(ctx, 'DO', need(ctx, 'DO'), !!ctx.inputs.CO, 'Update') },
   'FL-102': { run: async (ctx) => approveMaintenance(ctx, 'DO', need(ctx, 'DO')) },
@@ -389,6 +393,9 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'CT-DRAFT-FW-CANCEL': { run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'FW') },
   'CT-DRAFT-NT': { run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'NT') },
   'CT-DRAFT-NT-CANCEL': { run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'NT') },
+  // the contract owner removes / designates the administrator itself: no approval, straight to completed (UI backlog CT/XA 59310, CT/RA 59301)
+  'CT-XA-OWNER': { loginAs: '580401035583', run: async (ctx) => removeContractAdmin(ctx, need(ctx, 'CT'), 59310) },
+  'CT-RA-OWNER': { loginAs: '580401035583', run: async (ctx) => requestContractAdmin(ctx, need(ctx, 'CT'), '', 'Submit', 59301) },
   'CT-DRAFT-RA': { run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'RA') },
   'CT-DRAFT-RA-CANCEL': { run: async (ctx) => ctCancelDraft(ctx, need(ctx, 'CT'), 'RA') },
   'CT-DRAFT-XA': { loginAs: '870926145529', run: async (ctx) => ctSaveDraft(ctx, need(ctx, 'CT'), 'XA') },

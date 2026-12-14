@@ -1,5 +1,5 @@
 {
- "generatedFrom": "status-proven.json 2026-12-14T02:45:12+08:00",
+ "generatedFrom": "status-proven.json 2026-12-14T16:16:51+08:00",
  "items": [
   {
    "module": "CM",
@@ -688,11 +688,14 @@
    "statusId": 59301,
    "en": "Contract Administrator Designation Application completed",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-admin-owner (ct)",
+   "conditions": [
+    "The CONTRACT OWNER (580401035583) Option > Request Designation of Contract Administrator > officer > Submit; no approval (by another officer it is 59150 > approve 59300)"
+   ],
+   "notes": "SIT DB: 59301 first row 40x, 59100 > 59301 17x; reached via UI 2026-12-14 on CT260000000002351 (run ct-admin-owner_20261214-141917)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -838,11 +841,14 @@
    "statusId": 59310,
    "en": "Contract Administrator Designation Cancellation Application completed",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "CT260000000002301",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "ct-admin-owner (ct)",
+   "conditions": [
+    "After an approved designation (RA 59300): the CONTRACT OWNER (580401035583) Option > Remove Designation of Contract Administrator > Submit; no approval (by the designated officer it is 59160 > approve)"
+   ],
+   "notes": "SIT DB: 59310 first row 50x, 59110/59160 > 59310; reached via UI 2026-12-14 on CT260000000002351 (run ct-admin-owner_20261214-141917)",
+   "evidence": "CT260000000002351"
   },
   {
    "module": "CT",
@@ -1121,11 +1127,14 @@
    "statusId": 42810,
    "en": "Rejected",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "01309H005M2600504",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-do-reject (fl)",
+   "conditions": [
+    "Receiving Officer task Create FRN on a DO at 42000 > Reject (a saved FRN is rejected with it)"
+   ],
+   "notes": "SIT DB: 42000 > 42810 107x; reached via UI 2026-12-14: DO 01400K003S2600005 (run fl-do-reject_20261214-123003)",
+   "evidence": "01400K003S2600005"
   },
   {
    "module": "FL",
@@ -1133,11 +1142,14 @@
    "statusId": 43000,
    "en": "Pending Acknowledgement",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "FN260000000005812",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-frn-save (fl)",
+   "conditions": [
+    "Receiving Officer task Create FRN on a DO at 42000 (Save | Submit | Reject) > Save"
+   ],
+   "notes": "SIT DB: FN created at 43000 585x; reached via UI 2026-12-14: FN260000000006205 on DO 01400K003S2600005 (run fl-frn-save_20261214-122415)",
+   "evidence": "FN260000000006205"
   },
   {
    "module": "FL",
@@ -1187,11 +1199,14 @@
    "statusId": 43810,
    "en": "Rejected",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "FN260000000005812",
-   "flow": "",
-   "conditions": [],
-   "notes": ""
+   "flow": "fl-do-reject (fl) after fl-frn-save",
+   "conditions": [
+    "FRN saved (43000), then the Receiving Officer rejects its DO: FN 43000 > 43810 (also 43002 > 43810 by the FRN approver, fl-fn-reject)"
+   ],
+   "notes": "Reached via UI 2026-12-14: FN260000000006205 43000 > 43810 when DO 01400K003S2600005 was rejected (runs fl-frn-save_20261214-122415, fl-do-reject_20261214-123003)",
+   "evidence": "FN260000000006205"
   },
   {
    "module": "FL",

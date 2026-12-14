@@ -1472,6 +1472,88 @@
         }
       },
       "bpmTask": "Approve FRN"
+    },
+    "DO-FRN-SAVE": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "doNo",
+          "doc": "DO"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "FN",
+          "message": "Fulfilment Received Note.*saved"
+        }
+      ],
+      "title": "Receiving Officer saves the FRN without submitting it (Save)",
+      "role": "Receiving Officer",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "DO",
+        "statusId": 42000
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/frn.ts; DO task Create FRN: Save | Submit | Reject | Attach File(s) (DO 01400K003S2600005, CO260000000007048); transition from SIT history (all years)",
+      "checkpoint": {
+        "id": "FRN_SAVED",
+        "description": "Receiving Officer saves the FRN without submitting it (Save)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-frn-save_20261214-122415 2026-12-14: Receiving Officer 831221115096 Save on DO 01400K003S2600005 (CO260000000007048): \"Fulfilment Received Note for Products / Services FN260000000006205 is successfully saved.\" DB FN 43000",
+        "db": {
+          "kind": "FN",
+          "statusId": 43000,
+          "en": "Pending Acknowledgement",
+          "evidence": "SIT DB history: FN created at 43000 585x (last 2026-12-03); 43000 > 43900 19x"
+        }
+      },
+      "bpmTask": "Create FRN"
+    },
+    "DO-REJECT": {
+      "stateChanging": true,
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "doNo",
+          "doc": "DO"
+        }
+      ],
+      "outputs": [
+        {
+          "doc": "DO",
+          "message": "Delivery Order.*is rejected"
+        }
+      ],
+      "title": "Receiving Officer rejects the Delivery Order (Reject)",
+      "role": "Receiving Officer",
+      "login": "assignedOfficer",
+      "onlyIfStatus": {
+        "kind": "DO",
+        "statusId": 42000
+      },
+      "source": "UI backlog 2026-12-14: support/modules/fl/frn.ts; DO task Create FRN: Save | Submit | Reject | Attach File(s) (DO 01400K003S2600005, CO260000000007048); transition from SIT history (all years)",
+      "checkpoint": {
+        "id": "DO_REJECTED",
+        "description": "Receiving Officer rejects the Delivery Order (Reject)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run fl-do-reject_20261214-123003 2026-12-14: Reject on DO 01400K003S2600005: \"Delivery Order DO-CO260000000007048 is rejected.\" DB DO 42810; the saved FRN FN260000000006205 went 43000 > 43810 Rejected at the same time",
+        "db": {
+          "kind": "DO",
+          "statusId": 42810,
+          "en": "Rejected",
+          "evidence": "SIT DB history: DO 42000 > 42810 107x (last 2026-09-18)"
+        }
+      },
+      "bpmTask": "Create FRN"
     }
   },
   "flows": [
@@ -1841,6 +1923,50 @@
         },
         "KAT-050",
         "FN-REJECT"
+      ]
+    },
+    {
+      "id": "fl-frn-save",
+      "title": "Contract DO → Receiving Officer saves the FRN (FN 43000)",
+      "verification": "execution",
+      "notes": "UI backlog FL/FN 43000. On an existing DO at 42000: --from DO-FRN-SAVE --input DO=<no>. VERIFIED 2026-12-14: DO 01400K003S2600005 → FN260000000006205 43000. Run fl-frn-save_20261214-122415.",
+      "steps": [
+        {
+          "gate": "CT_LOOKUP"
+        },
+        "KAT-057",
+        "KAT-058",
+        {
+          "gate": "CO_LOOKUP"
+        },
+        "KAT-059",
+        "KAT-060",
+        {
+          "gate": "DO_LOOKUP"
+        },
+        "DO-FRN-SAVE"
+      ]
+    },
+    {
+      "id": "fl-do-reject",
+      "title": "Contract DO → Receiving Officer rejects it (DO 42810)",
+      "verification": "execution",
+      "notes": "UI backlog FL/DO 42810. On an existing DO at 42000: --from DO-REJECT --input DO=<no>. VERIFIED 2026-12-14: DO 01400K003S2600005 42810; its saved FRN FN260000000006205 → 43810 Rejected with it. A further delivery on the same CO needs --var KAT-060.DoRefSuffix=-2 (ERR-740042). Run fl-do-reject_20261214-123003.",
+      "steps": [
+        {
+          "gate": "CT_LOOKUP"
+        },
+        "KAT-057",
+        "KAT-058",
+        {
+          "gate": "CO_LOOKUP"
+        },
+        "KAT-059",
+        "KAT-060",
+        {
+          "gate": "DO_LOOKUP"
+        },
+        "DO-REJECT"
       ]
     }
   ]

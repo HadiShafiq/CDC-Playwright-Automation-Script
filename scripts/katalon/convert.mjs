@@ -478,6 +478,14 @@ $1`,
     replace: '$1if (saveInsteadOfSubmit()) return\n$&',
     note: 'Last action from the run: --var KAT-050.SubmitAction=Submit (default) | Save (43000 Pending Acknowledgement, UI backlog 43000) | Probe (read-only)',
   },
+  {
+    // Supplier delivery (KAT-049 / KAT-060): the supplier's DO reference "DO-<order>" may be used once per supplier
+    // (ERR-740042 "… already exists"), so a second delivery on the same order needs a suffix (UI backlog FL/DO 2026-12-14)
+    when: (tc) => /^4\. Fulfillment\/4\.[12] (Non-)?Contract Fulfillment\/(1\. Pending Delivery List|4\. Supplier - Pending Delivery List)$/.test(tc.rel),
+    find: /^([ \t]*String purchaseNo = "DO-" \+ poNo)\r?$/m,
+    replace: "$1 + flowVar('DoRefSuffix', '')",
+    note: 'Supplier DO reference: --var KAT-060.DoRefSuffix=-2 (or KAT-049) for a further delivery on the same order (ERR-740042)',
+  },
 ];
 
 /** Found by typechecking the converted specs: the Katalon scripts use these where they are not defined. */

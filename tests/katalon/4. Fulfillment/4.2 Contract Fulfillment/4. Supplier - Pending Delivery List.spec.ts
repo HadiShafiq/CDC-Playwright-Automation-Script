@@ -10,6 +10,7 @@ import { run } from '../../../../support/katalon/steps/KAT-060';
  *
  * DATA-CHANGING on SIT/UAT unless the script only reads.
  * Katalon step repaired: Pending Delivery: the Delivery Quantity change is sent when the box loses focus, which was the click into Delivery Amount; the row then re-rendered and reset the typed amount to 0 ("Delivery Amount (RM) must be greater than 0"); Tab out of the quantity first so the re-render finishes before the amount is typed.
+ * Katalon step repaired: Supplier DO reference: --var KAT-060.DoRefSuffix=-2 (or KAT-049) for a further delivery on the same order (ERR-740042).
  */
 test.describe('KAT-060 4. Supplier - Pending Delivery List', () => {
   test(

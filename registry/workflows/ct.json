@@ -4309,6 +4309,70 @@
           "evidence": "SIT CT_WORKFLOW_STATUS (2 years, 2026-12-14): 59000 > 59250"
         }
       }
+    },
+    "CT-XA-OWNER": {
+      "role": "Contract Owner",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Owner removes the designation of the contract administrator itself (Submit, no approval)",
+      "source": "support/modules/ct/maintenance.ts (UI backlog 2026-12-14); SIT: these rows are made by the contract owner 580401035583",
+      "instructions": "Contract Maintenance → Option → Remove Designation of Contract Administrator → remarks → Submit (as the contract owner).",
+      "checkpoint": {
+        "id": "XA_COMPLETED",
+        "description": "XA at 59310 Contract Administrator Designation Cancellation Application completed",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-admin-owner_20261214-141917 2026-12-14: \"Contract Administrator Designation Cancellation Application for CT260000000002351 has been submitted by Hashmuddin Bin Mohammad.\" DB 59310 (from XA 59410, designation RA 59300 before)",
+        "db": {
+          "kind": "CT:XA",
+          "statusId": 59310,
+          "en": "Contract Administrator Designation Cancellation Application completed",
+          "evidence": "SIT CT_WORKFLOW_STATUS 2026-12-14: 59310 50x as first row, 59110 > 59310 20x, 59160 > 59310 22x; the 2026 rows by 580401035583 / 000011112222"
+        }
+      }
+    },
+    "CT-RA-OWNER": {
+      "role": "Contract Owner",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "inputs": [
+        {
+          "var": "contractNo",
+          "doc": "CT"
+        }
+      ],
+      "outputs": [],
+      "title": "Contract Owner designates a contract administrator itself (Submit, no approval)",
+      "source": "support/modules/ct/maintenance.ts (UI backlog 2026-12-14); SIT: these rows are made by the contract owner 580401035583",
+      "instructions": "Contract Maintenance → Option → Request Designation of Contract Administrator → officer → remarks → Submit (as the contract owner).",
+      "checkpoint": {
+        "id": "RA_COMPLETED",
+        "description": "RA at 59301 Contract Administrator Designation Application completed",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT run ct-admin-owner_20261214-141917 2026-12-14: \"Contract Administrator Designation Application for CT260000000002351 has been submitted by Hashmuddin Bin Mohammad.\" DB 59301",
+        "db": {
+          "kind": "CT:RA",
+          "statusId": 59301,
+          "en": "Contract Administrator Designation Application completed",
+          "evidence": "SIT CT_WORKFLOW_STATUS 2026-12-14: 59301 40x as first row, 59100 > 59301 17x; the 2026 rows by 580401035583 / 000011112222"
+        }
+      }
     }
   },
   "flows": [
@@ -5023,6 +5087,17 @@
       "steps": [
         "CT-DRAFT-COM",
         "CT-DRAFT-COM-CANCEL"
+      ]
+    },
+    {
+      "id": "ct-admin-owner",
+      "submodule": "maintenance",
+      "title": "Contract Owner removes (59310) and designates (59301) the contract administrator itself",
+      "verification": "execution",
+      "notes": "UI backlog CT/XA 59310, CT/RA 59301. --input CT=CT26… with an approved designation (ct-admin-designation first). Owner 580401035583 (contract CT…2351). VERIFIED 2026-12-14 on CT260000000002351 (run ct-admin-owner_20261214-141917): XA 59310 then RA 59301, no approval task.",
+      "steps": [
+        "CT-XA-OWNER",
+        "CT-RA-OWNER"
       ]
     }
   ]

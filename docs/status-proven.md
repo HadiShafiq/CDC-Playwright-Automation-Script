@@ -1,20 +1,20 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-14T02:45:12+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 258 of our documents, 443 simulations. Do not edit by hand.
+Generated 2026-12-14T16:16:51+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 265 of our documents, 443 simulations. Do not edit by hand.
 
-**Proven: 680/804 (84.6%)** = 344 real runs + 336 simulated.
+**Proven: 680/804 (84.6%)** = 349 real runs + 331 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | CM | 28 | 10 | 6 | 0 | 0 | 1 | 11 | 0 |
-| CT | 210 | 127 | 77 | 0 | 0 | 0 | 6 | 0 |
-| FL | 165 | 54 | 85 | 0 | 0 | 5 | 18 | 3 |
+| CT | 210 | 129 | 75 | 0 | 0 | 0 | 6 | 0 |
+| FL | 165 | 57 | 82 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
 | SC | 308 | 130 | 126 | 0 | 2 | 10 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 344 | 336 | 0 | 2 | 16 | 103 | 3 |
+| **All** | 804 | 349 | 331 | 0 | 2 | 16 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -221,7 +221,7 @@ Generated 2026-12-14T02:45:12+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | RA | 59100 | Pending Designation of Contract Administrator Submission | RUN | CT260000000002351 |
 | RA | 59150 | Pending Designation of Contract Administrator Approval | RUN | CT260000000002301 |
 | RA | 59300 | Contract Administrator Designation Application Approved | RUN | CT260000000002301 |
-| RA | 59301 | Contract Administrator Designation Application completed | SIMULATED | CT260000000002301 |
+| RA | 59301 | Contract Administrator Designation Application completed | RUN | CT260000000002351 |
 | RA | 59350 | Contract Administrator Designation Application Rejected | RUN | CT260000000002301 |
 | RA | 59400 | Contract Administrator Designation Application Cancelled | RUN | CT260000000002351 |
 | RC | 58600 | Pending Cancel Treasury Circular (PP) Submission | CANNOT_NEVER_USED |  |
@@ -268,7 +268,7 @@ Generated 2026-12-14T02:45:12+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | UF | 55950 | Update Factoring Approved | RUN | CT260000000002315 |
 | XA | 59110 | Pending Remove Designation of Contract Administrator Submission | RUN | CT260000000002351 |
 | XA | 59160 | Pending Remove Designation of Contract Administrator Approval | RUN | CT260000000002301 |
-| XA | 59310 | Contract Administrator Designation Cancellation Application completed | SIMULATED | CT260000000002301 |
+| XA | 59310 | Contract Administrator Designation Cancellation Application completed | RUN | CT260000000002351 |
 | XA | 59311 | Contract Administrator Designation Cancellation Approved | RUN | CT260000000002301 |
 | XA | 59360 | Remove Designation of Contract Administrator Rejected | RUN | CT260000000002301 |
 | XA | 59410 | Remove Designation of Contract Administrator Cancelled | RUN | CT260000000002351 |
@@ -340,7 +340,7 @@ Generated 2026-12-14T02:45:12+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | DO | 42010 | Pending Modification Approval | RUN | 60000730212600002 |
 | DO | 42015 | Pending Cancellation Approval | RUN | 60000730212600002 |
 | DO | 42030 | Pending Cancellation Submission | SIMULATED | 01309H005M2600504 |
-| DO | 42810 | Rejected | SIMULATED | 01309H005M2600504 |
+| DO | 42810 | Rejected | RUN | 01400K003S2600005 |
 | DO | 42900 | Cancelled | RUN | 60000730212600002 |
 | DO | 42910 | Cancelled by Year End Process | SIMULATED | 01309H005M2600504 |
 | DO | 42911 | Closed Due To AP59 | SIMULATED | 01309H005M2600504 |
@@ -348,7 +348,7 @@ Generated 2026-12-14T02:45:12+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FC | 49110 | Pending Factoring Company Verification | CANNOT_UNMAPPED |  |
 | FC | 49120 | Acknowledged | CANNOT_UNMAPPED |  |
 | FC | 49130 | Rejected | CANNOT_UNMAPPED |  |
-| FN | 43000 | Pending Acknowledgement | SIMULATED | FN260000000005812 |
+| FN | 43000 | Pending Acknowledgement | RUN | FN260000000006205 |
 | FN | 43002 | Pending Approval | RUN | FN260000000005812 |
 | FN | 43004 | Pending Revision | RUN | FN260000000006204 |
 | FN | 43006 | Pending Revision Approval | RUN | FN260000000006204 |
@@ -356,7 +356,7 @@ Generated 2026-12-14T02:45:12+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FN | 43020 | Pending Modification Submission | SIMULATED | FN260000000005812 |
 | FN | 43030 | Pending Cancellation Submission | SIMULATED | FN260000000005812 |
 | FN | 43100 | Awaiting iGFMAS Response | RUN | FN260000000005811 |
-| FN | 43810 | Rejected | SIMULATED | FN260000000005812 |
+| FN | 43810 | Rejected | RUN | FN260000000006205 |
 | FN | 43900 | Cancelled | SIMULATED | FN260000000005812 |
 | FN | 43910 | Cancelled by Year End Process | SIMULATED | FN260000000005812 |
 | FN | 43911 | Closed Due To AP59 | SIMULATED | FN260000000005812 |
@@ -758,8 +758,8 @@ Generated 2026-12-14T02:45:12+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | RUN | SQ260000000002415 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
-| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002402 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
+| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002413 |
 | SQ | 60854 | Cancelled | RUN | SQ260000000002415 |
 | SQ | 60855 | Cancelled due to Purchase in Default validity period is expired (60 days). | SIMULATED | SQ260000000002371 |

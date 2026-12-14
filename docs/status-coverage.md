@@ -19,8 +19,8 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 |---|---|---|---|---|---|---|
 | CD | 3 | 0 | 0 | 0 | 0 | 3 |
 | CM | 28 | 11 | 2 | 2 | 1 | 12 |
-| CT | 210 | 101 | 17 | 58 | 11 | 23 |
-| FL | 165 | 30 | 11 | 54 | 44 | 26 |
+| CT | 210 | 103 | 17 | 56 | 11 | 23 |
+| FL | 165 | 32 | 11 | 52 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
 | SC | 308 | 40 | 2 | 149 | 53 | 64 |
@@ -223,7 +223,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | RA | 59100 | Pending Designation of Contract Administrator Submission | Menunggu Penyerahan Penetapan Pentadbir Kontrak | 127 (2026-10-15) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RA/59100-Pending-Designation-of-Contract-Administrator-Submission.spec.ts) |
 | RA | 59150 | Pending Designation of Contract Administrator Approval | Menunggu Kelulusan Penetapan Pentadbir Kontrak | 148 (2026-10-27) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RA/59150-Pending-Designation-of-Contract-Administrator-Approval.spec.ts) |
 | RA | 59300 | Contract Administrator Designation Application Approved | Penetapan Pentadbir Kontrak diluluskan | 114 (2026-10-27) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RA/59300-Contract-Administrator-Designation-Application-Approved.spec.ts) |
-| RA | 59301 | Contract Administrator Designation Application completed | Permohonan Penetapan Pentadbir Kontrak selesai | 57 (2026-08-03) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/RA/59301-Contract-Administrator-Designation-Application-completed.spec.ts) |
+| RA | 59301 | Contract Administrator Designation Application completed | Permohonan Penetapan Pentadbir Kontrak selesai | 57 (2026-08-03) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RA/59301-Contract-Administrator-Designation-Application-completed.spec.ts) |
 | RA | 59350 | Contract Administrator Designation Application Rejected | Penetapan Pentadbir Kontrak telah ditolak | 46 (2026-03-06) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RA/59350-Contract-Administrator-Designation-Application-Rejected.spec.ts) |
 | RA | 59400 | Contract Administrator Designation Application Cancelled | Permohonan Penetapan Pentadbir Kontrak telah dibatalkan | 47 (2026-03-02) | FLOW | [flow](../tests/data-prep/en/by-status/ct/RA/59400-Contract-Administrator-Designation-Application-Cancelled.spec.ts) |
 | RC | 58600 | Pending Cancel Treasury Circular (PP) Submission | Menunggu Penyerahan Pembatalan Pekeliling Perbendaharaan (PP) | 0 | NEVER_USED | [simulate](../tests/data-prep/en/by-status/ct/RC/58600-Pending-Cancel-Treasury-Circular-PP-Submission.spec.ts) |
@@ -270,7 +270,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | UF | 55950 | Update Factoring Approved | Kemaskini Pemfaktoran Diluluskan | 91 (2026-10-26) | FLOW | [flow](../tests/data-prep/en/by-status/ct/UF/55950-Update-Factoring-Approved.spec.ts) |
 | XA | 59110 | Pending Remove Designation of Contract Administrator Submission | Menunggu Penyerahan Pembatalan Penetapan Pentadbir Kontrak | 100 (2026-04-28) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XA/59110-Pending-Remove-Designation-of-Contract-Administrator-Submiss.spec.ts) |
 | XA | 59160 | Pending Remove Designation of Contract Administrator Approval | Menunggu Kelulusan Pembatalan Penetapan Pentadbir Kontrak | 91 (2026-10-27) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XA/59160-Pending-Remove-Designation-of-Contract-Administrator-Approva.spec.ts) |
-| XA | 59310 | Contract Administrator Designation Cancellation Application completed | Permohonan Pembatalan Penetapan Pentadbir Kontrak selesai | 92 (2026-09-27) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/ct/XA/59310-Contract-Administrator-Designation-Cancellation-Application-.spec.ts) |
+| XA | 59310 | Contract Administrator Designation Cancellation Application completed | Permohonan Pembatalan Penetapan Pentadbir Kontrak selesai | 92 (2026-09-27) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XA/59310-Contract-Administrator-Designation-Cancellation-Application-.spec.ts) |
 | XA | 59311 | Contract Administrator Designation Cancellation Approved | Pembatalan Penetapan Pentadbir Kontrak telah diluluskan | 43 (2026-10-27) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XA/59311-Contract-Administrator-Designation-Cancellation-Approved.spec.ts) |
 | XA | 59360 | Remove Designation of Contract Administrator Rejected | Pembatalan Penetapan Pentadbir Kontrak telah ditolak | 33 (2024-09-30) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XA/59360-Remove-Designation-of-Contract-Administrator-Rejected.spec.ts) |
 | XA | 59410 | Remove Designation of Contract Administrator Cancelled | Pembatalan Penetapan Pentadbir Kontrak telah dibatalkan | 34 (2025-11-07) | FLOW | [flow](../tests/data-prep/en/by-status/ct/XA/59410-Remove-Designation-of-Contract-Administrator-Cancelled.spec.ts) |
@@ -342,7 +342,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | DO | 42010 | Pending Modification Approval | Menunggu Kelulusan | 75 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/DO/42010-Pending-Modification-Approval.spec.ts) |
 | DO | 42015 | Pending Cancellation Approval | Menunggu Kelulusan Pembatalan | 198 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/DO/42015-Pending-Cancellation-Approval.spec.ts) |
 | DO | 42030 | Pending Cancellation Submission | Menunggu Penyerahan Pembatalan | 9 (2024-01-29) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/DO/42030-Pending-Cancellation-Submission.spec.ts) |
-| DO | 42810 | Rejected | Ditolak | 497 (2026-09-18) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/DO/42810-Rejected.spec.ts) |
+| DO | 42810 | Rejected | Ditolak | 497 (2026-09-18) | FLOW | [flow](../tests/data-prep/en/by-status/fl/DO/42810-Rejected.spec.ts) |
 | DO | 42900 | Cancelled | Dibatalkan | 69626 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/DO/42900-Cancelled.spec.ts) |
 | DO | 42910 | Cancelled by Year End Process | Dibatalkan oleh Proses Akhir Tahun | 116 (2025-08-13) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/DO/42910-Cancelled-by-Year-End-Process.spec.ts) |
 | DO | 42911 | Closed Due To AP59 | Ditutup disebabkan AP59 | 44 (2026-10-16) | SYSTEM | [simulate](../tests/data-prep/en/by-status/fl/DO/42911-Closed-Due-To-AP59.spec.ts) |
@@ -350,7 +350,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FC | 49110 | Pending Factoring Company Verification | Menunggu Pengesahan Syarikat Pemfaktoran | 20 (2026-07-16) | UI_NO_FLOW | [unmapped](../tests/data-prep/en/by-status/fl/FC/49110-Pending-Factoring-Company-Verification.spec.ts) |
 | FC | 49120 | Acknowledged | Telah Diperakui | 12 (2025-03-24) | UI_NO_FLOW | [unmapped](../tests/data-prep/en/by-status/fl/FC/49120-Acknowledged.spec.ts) |
 | FC | 49130 | Rejected | Telah Ditolak | 3 (2024-06-07) | UI_NO_FLOW | [unmapped](../tests/data-prep/en/by-status/fl/FC/49130-Rejected.spec.ts) |
-| FN | 43000 | Pending Acknowledgement | Menunggu Pengesahan | 584 (2026-10-15) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/fl/FN/43000-Pending-Acknowledgement.spec.ts) |
+| FN | 43000 | Pending Acknowledgement | Menunggu Pengesahan | 584 (2026-10-15) | FLOW | [flow](../tests/data-prep/en/by-status/fl/FN/43000-Pending-Acknowledgement.spec.ts) |
 | FN | 43002 | Pending Approval | Menunggu Kelulusan | 4739 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/fl/FN/43002-Pending-Approval.spec.ts) |
 | FN | 43004 | Pending Revision | Menunggu Kaji Semula | 247 (2026-10-15) | FLOW | [flow](../tests/data-prep/en/by-status/fl/FN/43004-Pending-Revision.spec.ts) |
 | FN | 43006 | Pending Revision Approval | Menunggu Kelulusan (Kaji Semula) | 216 (2026-10-15) | FLOW | [flow](../tests/data-prep/en/by-status/fl/FN/43006-Pending-Revision-Approval.spec.ts) |

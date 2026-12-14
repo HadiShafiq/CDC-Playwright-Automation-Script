@@ -122,6 +122,15 @@ Architecture decisions (Claude, within the approved plan):
 - **FRN**: `fl-fn-revise` FN260000000006204 43002 → Revise **43004** → Receiving Officer Submit **43006** → KAT-051 43010.
   `fl-fn-reject` (43810) waits for a new PO: PR260000000005471 is stuck at 40110 Pending PR Review from iGFMAS (01:46);
   run dp-add-to-cart_20261214-… is BLOCKED at KAT-047 — `qa reconcile` it once iGFMAS answers.
+- **DO / FRN draft** (support/modules/fl/frn.ts; CO260000000007048 from CR…6649, contract CT…2351): Receiving Officer
+  task Create FRN = Save | Submit | Reject. `fl-frn-save` Save → FN260000000006205 **43000**; `fl-do-reject` Reject →
+  DO 01400K003S2600005 **42810** and the saved FRN 43000 → **43810** with it (so 43810 no longer waits for iGFMAS).
+  The CO goes back to 41505; a 2nd delivery needs `--var KAT-060.DoRefSuffix=-2` (ERR-740042: supplier DO ref used).
+  Not possible: supplier cancel (FL-103) of a DO whose FRN is already submitted (43002) — not in Fulfilment Maintenance
+  (DO 01400K003S2600006 / FN…6206, run fl-contract-do-maint_20261214-124403 left FAILED, nothing changed).
+- **Contract administrator by the owner** (`ct-admin-owner`, CT…2351): the contract owner 580401035583 removes (XA
+  **59310**) and designates (RA **59301**) the administrator itself — no approval task ("completed"). By the designated
+  officer / another officer the same options go 59160 / 59150 → approve. SIT rows of 59301/59310 in 2026: all by owners.
 
 ### 2026-12-13 (evening) — UI backlog: SC/RN, SC/SQ 60854, SC/PI (docs/ui-backlog.md)
 - **Request Note** (Add to Cart, KAT-028; approver task "Review Direct Purchase": Save | Approve | Revise | Reject, remark

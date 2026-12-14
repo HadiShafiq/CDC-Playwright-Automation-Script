@@ -4,7 +4,7 @@ Statuses SIT reaches on screens that are proven only by simulation. Goal (user 2
 with a registry flow, and record every condition (branch) met on the way. Edit `registry/ui-backlog.json` (state, flow,
 conditions, notes), then `node scripts/ui-backlog.mjs`. Recount first: `QA_TOOL=coverage` coverage tool.
 
-Source: 2026-12-14T02:45:12+08:00. **TODO** 174 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 37 (Reached through the UI (run))
+Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 42 (Reached through the UI (run))
 
 
 ## CM / CE
@@ -115,7 +115,7 @@ Source: 2026-12-14T02:45:12+08:00. **TODO** 174 (Not started) · **EXPLORING** 0
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
 | 59100 | Pending Designation of Contract Administrator Submission | UI_NO_FLOW | DONE_UI | ct-ra-draft-cancel (ct) | CT260000000002301 | Contract Maintenance > Option > Request Designation of Contract Administrator > Save (nothing submitted) RA Save needs an officer picked (ERR-750054).; SIT 2 years: RA starts at 59100 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-ra-draft-cancel_20261214-023023) |
-| 59301 | Contract Administrator Designation Application completed | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59301 | Contract Administrator Designation Application completed | UI_NO_FLOW | DONE_UI | ct-admin-owner (ct) | CT260000000002301 | The CONTRACT OWNER (580401035583) Option > Request Designation of Contract Administrator > officer > Submit; no approval (by another officer it is 59150 > approve 59300); SIT DB: 59301 first row 40x, 59100 > 59301 17x; reached via UI 2026-12-14 on CT260000000002351 (run ct-admin-owner_20261214-141917) |
 | 59400 | Contract Administrator Designation Application Cancelled | UI_NO_FLOW | DONE_UI | ct-ra-draft-cancel (ct) | CT260000000002301 | Only from the draft 59100: My Task > the draft > Cancel; SIT 2 years: 59100 > 59400; reached via UI 2026-12-14 on CT260000000002351 (run ct-ra-draft-cancel_20261214-023023) |
 
 ## CT / SA
@@ -137,7 +137,7 @@ Source: 2026-12-14T02:45:12+08:00. **TODO** 174 (Not started) · **EXPLORING** 0
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
 | 59110 | Pending Remove Designation of Contract Administrator Submission | UI_NO_FLOW | DONE_UI | ct-xa-draft-cancel (ct) | CT260000000002301 | Contract Maintenance > Option > Remove Designation of Contract Administrator > Save (nothing submitted) XA only after an approved designation, by the designated officer 870926145529 (ct-admin-designation first).; SIT 2 years: XA starts at 59110 on Save; reached via UI 2026-12-14 on CT260000000002351 (run ct-xa-draft-cancel_20261214-023335) |
-| 59310 | Contract Administrator Designation Cancellation Application completed | UI_NO_FLOW | TODO |  | CT260000000002301 |  |
+| 59310 | Contract Administrator Designation Cancellation Application completed | UI_NO_FLOW | DONE_UI | ct-admin-owner (ct) | CT260000000002301 | After an approved designation (RA 59300): the CONTRACT OWNER (580401035583) Option > Remove Designation of Contract Administrator > Submit; no approval (by the designated officer it is 59160 > approve); SIT DB: 59310 first row 50x, 59110/59160 > 59310; reached via UI 2026-12-14 on CT260000000002351 (run ct-admin-owner_20261214-141917) |
 | 59410 | Remove Designation of Contract Administrator Cancelled | UI_NO_FLOW | DONE_UI | ct-xa-draft-cancel (ct) | CT260000000002301 | Only from the draft 59110: My Task > the draft > Cancel; SIT 2 years: 59110 > 59410; reached via UI 2026-12-14 on CT260000000002351 (run ct-xa-draft-cancel_20261214-023335) |
 
 ## FL / CO
@@ -179,17 +179,17 @@ Source: 2026-12-14T02:45:12+08:00. **TODO** 174 (Not started) · **EXPLORING** 0
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
 | 42030 | Pending Cancellation Submission | UI_NO_FLOW | TODO |  | 01309H005M2600504 |  |
-| 42810 | Rejected | UI_NO_FLOW | TODO |  | 01309H005M2600504 |  |
+| 42810 | Rejected | UI_NO_FLOW | DONE_UI | fl-do-reject (fl) | 01309H005M2600504 | Receiving Officer task Create FRN on a DO at 42000 > Reject (a saved FRN is rejected with it); SIT DB: 42000 > 42810 107x; reached via UI 2026-12-14: DO 01400K003S2600005 (run fl-do-reject_20261214-123003) |
 
 ## FL / FN
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 43000 | Pending Acknowledgement | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
+| 43000 | Pending Acknowledgement | UI_NO_FLOW | DONE_UI | fl-frn-save (fl) | FN260000000005812 | Receiving Officer task Create FRN on a DO at 42000 (Save / Submit / Reject) > Save; SIT DB: FN created at 43000 585x; reached via UI 2026-12-14: FN260000000006205 on DO 01400K003S2600005 (run fl-frn-save_20261214-122415) |
 | 43004 | Pending Revision | UI_NO_FLOW | DONE_UI | fl-fn-revise (fl) | FN260000000005812 | From 43002: Acknowledge Officer task Approve FRN (Save / Approve / Revise / Reject) > Revise with remark; SIT DB 2026-12-14: 43002 > 43004 43x; reached via UI: FN260000000006204 (run fl-fn-revise_20261214-013418) |
 | 43006 | Pending Revision Approval | UI_NO_FLOW | DONE_UI | fl-fn-revise (fl) | FN260000000005812 | From 43004: Receiving Officer task Revise FRN > Submit; then KAT-051 Approve > 43010; SIT DB 2026-12-14: 43004 > 43006 34x; reached via UI: FN260000000006204 (run fl-fn-revise_20261214-013418) |
 | 43030 | Pending Cancellation Submission | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
-| 43810 | Rejected | FLOW | TODO |  | FN260000000005812 |  |
+| 43810 | Rejected | FLOW | DONE_UI | fl-do-reject (fl) after fl-frn-save | FN260000000005812 | FRN saved (43000), then the Receiving Officer rejects its DO: FN 43000 > 43810 (also 43002 > 43810 by the FRN approver, fl-fn-reject); Reached via UI 2026-12-14: FN260000000006205 43000 > 43810 when DO 01400K003S2600005 was rejected (runs fl-frn-save_20261214-122415, fl-do-reject_20261214-123003) |
 | 43900 | Cancelled | UI_NO_FLOW | TODO |  | FN260000000005812 |  |
 
 ## FL / IN

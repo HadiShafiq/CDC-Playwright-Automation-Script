@@ -283,7 +283,7 @@ export async function updateNotificationSetting(ctx: StageCtx, ct: string): Prom
  * first officer that is not the current administrator (Harun Din for the KAT-040 account) → remarks → Submit → 59150.
  * Path read 2026-11-29 from CT260000000002190 (RA 59150 → 59300, XA 59160 → 59311); screen probed on CT260000000002301.
  */
-export async function requestContractAdmin(ctx: StageCtx, ct: string, current = 'Harun Din', action: 'Submit' | 'Save' = 'Submit'): Promise<{ messages: string[] }> {
+export async function requestContractAdmin(ctx: StageCtx, ct: string, current = 'Harun Din', action: 'Submit' | 'Save' = 'Submit', expect?: number): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   const before = ctWfStatus(ct, 'RA');
   if (before && [59100, 59150].includes(before)) throw new Error(`${ct} already has a designation request in progress (RA ${before})`);
@@ -304,7 +304,8 @@ export async function requestContractAdmin(ctx: StageCtx, ct: string, current = 
   const msgs = await pressAndConfirm(page, action, log);
   log(`RA ${action}: ${msgs.join(' | ') || 'no message'}`);
   const st = await waitLeave(page, ct, 'RA', before);
-  const want = action === 'Save' ? 59100 : 59150;
+  // the contract owner's own request skips the approval: 59301 completed (UI backlog 2026-12-14)
+  const want = expect ?? (action === 'Save' ? 59100 : 59150);
   if (st !== want) throw new Error(`RA ${action}: ${st ?? 'none'} (expected ${want}): ${msgs.join(' | ') || 'no message'}`);
   return { messages: [...msgs, `${ct} RA ${st} (${pick.name})`].map(clean) };
 }
@@ -314,7 +315,7 @@ export async function requestContractAdmin(ctx: StageCtx, ct: string, current = 
  * "Remove Designation of Contract Administrator" (the original account sees View only, SIT 2026-11-29) → remarks →
  * Submit → 59160. Probed with 870926145529 (Adi Firdaus) on CT260000000002301.
  */
-export async function removeContractAdmin(ctx: StageCtx, ct: string): Promise<{ messages: string[] }> {
+export async function removeContractAdmin(ctx: StageCtx, ct: string, expect = 59160): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   const before = ctWfStatus(ct, 'XA');
   if (before && [59110, 59160].includes(before)) throw new Error(`${ct} already has a removal in progress (XA ${before})`);
@@ -324,7 +325,7 @@ export async function removeContractAdmin(ctx: StageCtx, ct: string): Promise<{ 
   const msgs = await pressAndConfirm(page, 'Submit', log);
   log(`XA submit: ${msgs.join(' | ') || 'no message'}`);
   const st = await waitLeave(page, ct, 'XA', before);
-  if (st !== 59160) throw new Error(`XA submit: ${st ?? 'none'} (expected 59160): ${msgs.join(' | ') || 'no message'}`);
+  if (st !== expect) throw new Error(`XA submit: ${st ?? 'none'} (expected ${expect}): ${msgs.join(' | ') || 'no message'}`);
   return { messages: [...msgs, `${ct} XA ${st}`].map(clean) };
 }
 

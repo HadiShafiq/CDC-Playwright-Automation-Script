@@ -1,0 +1,95 @@
+{
+  "flowRunId": "fl-contract-inv-maint_20261214-124023",
+  "flowId": "fl-contract-inv-maint",
+  "module": "fl",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-14T12:40:23+08:00",
+  "updatedAt": "2026-12-14T12:42:20+08:00",
+  "from": "KAT-060",
+  "to": "KAT-061",
+  "docs": {
+    "CT": "CT260000000002351",
+    "CR": "CR260000000006649",
+    "CO": "CO260000000007048",
+    "DO": "01400K003S2600006",
+    "FN": "FN260000000006206"
+  },
+  "officers": {},
+  "gates": {
+    "DO_LOOKUP": {
+      "done": true,
+      "by": "SIT database (automatic lookup)",
+      "at": "2026-12-14T12:41:30+08:00",
+      "values": {
+        "DO": "01400K003S2600006"
+      }
+    }
+  },
+  "steps": {
+    "KAT-060": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_124023",
+          "startedAt": "2026-12-14T12:40:32+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\06_KAT-060\\2026-12-14_124023",
+          "endedAt": "2026-12-14T12:41:24+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Delivery Order DO-CO260000000007048-2 is successfully submitted for acknowledgment. View Delivery Order"
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "account of KAT-008",
+      "checkpoint": "DELIVERY_SUBMITTED"
+    },
+    "KAT-061": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-14_124023",
+          "startedAt": "2026-12-14T12:41:32+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\fl-contract-inv-maint\\08_KAT-061\\2026-12-14_124023",
+          "endedAt": "2026-12-14T12:42:20+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Fulfilment Received Note for Products / Services FN260000000006206 is successfully submitted for approval."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "FN": "FN260000000006206"
+      },
+      "login": "officer 831221115096: BPM task \"Create FRN\" of 01400K003S2600006 is ASSIGNED to 831221115096 (SIT WFTASK)",
+      "checkpoint": "FRN_CREATED",
+      "db": {
+        "kind": "FN",
+        "docNo": "FN260000000006206",
+        "expected": 43002,
+        "statusId": 43002,
+        "en": "Pending Approval",
+        "bm": "Menunggu Kelulusan",
+        "at": "2026-12-14 12:42:12",
+        "ok": true,
+        "checkedAt": "2026-12-14T12:42:20+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-060": {
+      "DoRefSuffix": "-2"
+    }
+  },
+  "status": "completed"
+}
