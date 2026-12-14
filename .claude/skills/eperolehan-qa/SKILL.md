@@ -50,6 +50,27 @@ then `npm run qa -- runs --env sit`. The `references/` folder holds the detailed
 - **PM** access application (`pm/access.ts`): attachments via row link -> "Pilih Fail" -> `label.fileinput-button` filechooser -> `table.files td.start button`. Approval tasks 'Approve Company Profile' / 'Approve Market Research'. **Open:** activation needs the Kod Pengaktifan from the e-mail; pages still BM - switch with `/home` select `#_82_languageId` = `en_US` and re-probe labels.
 - **Outlook** mailboxes newsupplier001/002/003@commercedc.com.my (rows Role "Outlook mailbox" in credentials.xlsx). `ensureInbox` waits up to 60 s for inbox OR sign-in page; never treat a sign-in page as an empty inbox.
 
+## UI backlog (simulated → real UI, Dec 2026)
+- List: `registry/ui-backlog.json` / `docs/ui-backlog.md` (211). A status counts DONE_UI only after the coverage recount sees it in
+  a run's documents (`QA_TOOL=coverage` tool spec, about 25 minutes, run it WITHOUT a timeout, then `node scripts/ui-backlog.mjs`).
+  Where we stopped: `docs/phase1-plan.md` (PAUSED note).
+- Find the path first: SIT history of the target status (LAG over `*_workflow_status` by doc), then `qa probe` (read-only), then the step.
+- Generic task buttons: `taskAction(ctx, doc, ['Revise'|'Reject'|'Cancel'|'Save'], okRegex, remark, prepare?)` (la/actions.ts).
+- Katalon "Save instead of Submit": converter REPAIRS + `saveInsteadOfSubmit()` with `--var KAT-0xx.SubmitAction=Save`
+  (KAT-021/028/029/050/057). The same supplier DO reference twice gives ERR-740042, so use `--var KAT-060.DoRefSuffix=-2`.
+- Partial contract delivery: `--var KAT-060.DeliveryQuantity=2 --var KAT-060.DeliveryAmount=60000` takes the CO to 41510, which
+  makes Stop Delivery possible (fl/stop.ts). Supplier = account of KAT-008. Fulfilment Maintenance Document Type is "Purchase
+  Order" for a CO too. Save gives 47000, then Cancel gives 47900. Stop Fulfilment → Sign gives 47005, then Review SD Reject gives 47810.
+- DO task "Create FRN" (Save | Submit | Reject): Save gives FN 43000. Reject gives DO 42810, and a saved FRN goes 43810 with it.
+  DO maintenance cancel is impossible once the FRN is submitted.
+- CT drafts (ct/drafts.ts): Option → Save → My Task Cancel for FS/FT/FW/NT/RA/XA/COM. FT needs a decision and a date. RA needs an
+  officer. XA is only possible after an approved designation, by the designated officer. The CONTRACT OWNER (580401035583) gets
+  RA 59301 / XA 59310 straight away (no approval).
+- PR/CR resubmit needs the "I declare" box (ERR-745071). Spare contract: CT260000000002351 / LA260000000004286
+  (CT…2308 is suspended).
+- `sitQuery` retries dropped connections (ORA-12547/03114 …) 3 times. SSO login of a supplier can stick once, so check the
+  DB and rerun as a new run.
+
 ## PrimeFaces / UI helpers
 `support/modules/qt/pf.ts`: pfIdle, pfSelect, pressAndConfirm, openTab, settledEval, pageMessages, clickButton. `qt/tasklist.ts` openTask (with claim). Locate by id suffix for JSF ids. ERR-000001 on SIT = server error (environment, rerun later; around 06:00 the server restarts - resume from 07:00).
 
