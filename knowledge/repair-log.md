@@ -185,3 +185,22 @@ One entry per failure investigated. Never change an expected result just to make
 - LA-SUPPLIER-RESUBMIT: SIT message is "…has been updated by <supplier>" → ok-regex now includes it (self-heal had proven 62505 from the DB).
 - KAT-024 / KAT-023: task not in My Task / task panel toggler missing right after the previous step (SIT task list lag) → nothing submitted (RN at 60701 / draft RN without status), `qa retry` once.
 - Converter rule for KAT-025 first did not apply: `tc.rel` is "2. DP - LOA/5. Prepare LOA.tc" (no trailing slash) and the Groovy line ends in CRLF (`\r?$`).
+
+## 2026-12-15 WIP DLOA on PTJ 52010700 (`scripts/wip-dloa.mjs --ptj 52010700 --desk-officer 520107000001 --signer "Loa Contract Signer 52010700"`)
+- **KAT-011: LOA signer not selected.** The default Katalon signer ("Siti Roveah Binti Simon") belongs to another PTJ. Fix: new `--signer` option; use the creator PTJ's LOA Contract Signer.
+- **LOA submit: ERR-760512 "There are no active Contract Administrators in the selected Agency".** The agency is the Kumpulan PTJ (52, KDN), and it had no MIN_CONTRACT_ADMIN. KDN's only CAs are in group 57. This blocks every Submit, Agreement Yes and No. Fix (user decision): new user 520107000039 "Contract Admin 52010700", created by `sys` with the ptj-users-create tool.
+  - The role map now includes MINISTRY CONTRACT ADMINISTRATOR.
+  - The Save locator also matches by role: the sys screen's Save button is not `<button>`.
+- **KAT-014 / KAT-006 / KAT-016: intermittent problems, all before Save (DB showed no new LOA), fresh rerun each time:**
+  - (Corrected: the Contract Type failure of 041 and 029 was NOT intermittent, see the next entry.)
+  - The Save message did not appear within 60 s, for 017.
+- **Run killed by Claude Code for low memory during KAT-009 of 023.** LA260000000004429 stayed at 62504 (the task was claimed, not accepted). Fixed with `qa reconcile --step KAT-009 --redo`, then `qa resume`, which reached 62506. The result was recorded by hand.
+- **KAT-014 / KAT-016 / KAT-004 with Contract Type = Central: the option does not exist for PTJ 52010700 (029 three times, 041 once).**
+  - The page DOM at failure (run 20261215-153052 and 20261215-165304) has only "- Select One -" and "Ministry". The error text "stale/DOM refresh" is misleading. For PTJ 24010101 (2026-12-09) the list also has "Central".
+  - SIT DB (read-only): Central LOAs were created only from 8 PTJs, none in KDN (52). All 8 have an active BPK_CCA user, and 7 of the 8 have PM_ORG_PROFILE.IS_BPK = 1. 52010700 has IS_BPK = 0 and no BPK_CCA user. Which of the two controls the option is not proven.
+  - Blocks 029-056 (all 28 are Central). Nothing was saved. Do not rerun until the user decides.
+- **2026-12-16, user chose "create a BPK_CCA user in 52010700": not possible in the application, no user created.** Dry runs of ptj-users-create as `sys` (nothing saved): "Central Contract Administrator" is offered for PTJ 24010101 (IS_BPK = 1) and not for 52010700 or 25010101 (both IS_BPK = 0). So this role needs a BPK PTJ. That the same flag also controls the "Central" contract type is likely, not proven. Marking the PTJ as a BPK needs a user decision.
+  - Confirmed 2026-12-16 in PM_ROLE_MATRIX: BPK_CCA can be assigned only where IS_BPK = 1, for every admin role. The flag (PM_ORG_PROFILE.IS_BPK) has no field on the sys Organisation Profile Maintenance page (compared 86030400 and 52010700), so the only route found is a SIT data change: not on the sitExecute allow-list, waiting for the user's explicit OK.
+- **2026-12-16, how does a PTJ become a BPK? (explored read-only at the user's request, 52010700 not changed): no screen found.**
+  - No BPK field on: sys Organisation Profile Maintenance (edit PTJ / Kumpulan PTJ / Ministry / eP Profile, and Create, which offers only Ministry for Federal Government), MOF Approving Authority, System Parameters (first view), Reason Maintenance. BPK Administrator (110000000066, viewed with the user's OK) can open only the organisation type BPK, not PTJs.
+  - Audit screen (Organization and User Administration Search) as a control: our own UI update of 50010201 is there with the same time as PM_ORG_PROFILE.CHANGED_DATE (2026-12-04 01:04:01). BPK PTJs 86030400 (changed 2026-12-10) and 42140301 (2026-04-21) have no record; 38010600 has only 2025-11-03 records although changed 2026-10-13. So those changes did not go through this screen: most likely a data change (SQL), not seen directly.

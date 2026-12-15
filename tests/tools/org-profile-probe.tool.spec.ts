@@ -21,10 +21,11 @@ async function dump(page: Page, tag: string) {
     return {
       buttons: [...document.querySelectorAll('button,input[type=submit],input[type=button],a.ui-commandlink')].filter((e) => !!(e as HTMLElement).offsetParent).map((b) => ((b as HTMLInputElement).value || b.textContent || '').trim()).filter(Boolean),
       fields: [...document.querySelectorAll('input[type=text],input:not([type]),textarea,input[type=checkbox],input[type=radio]')].filter(vis).map((f) => `${(f as HTMLInputElement).type} ${f.id.replace(/^.*:form:/, '')} checked=${(f as HTMLInputElement).checked} disabled=${(f as HTMLInputElement).disabled} | ${lab(f)}`),
+      selects: [...document.querySelectorAll('select')].filter((s) => !/addressTabs/.test(s.id)).map((s) => `${s.id.replace(/^.*:form:/, '')} = "${(s as HTMLSelectElement).selectedOptions[0]?.text.trim()}" of ${[...(s as HTMLSelectElement).options].map((o) => o.text.trim()).slice(0, 20).join(' / ')}`),
       text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 3500),
     };
   });
-  console.log(`===== ${tag} =====\nurl ${page.url()}\nbuttons: ${info.buttons.join(' | ')}\nfields:\n  ${info.fields.join('\n  ')}\ntext: ${info.text}`);
+  console.log(`===== ${tag} =====\nurl ${page.url()}\nbuttons: ${info.buttons.join(' | ')}\nfields:\n  ${info.fields.join('\n  ')}\nselects:\n  ${info.selects.join('\n  ')}\ntext: ${info.text}`);
   await page.screenshot({ path: path.join(outDir, `orgprofile-${tag}.png`), fullPage: true });
 }
 
@@ -44,7 +45,7 @@ test('org-profile-probe @tool', async ({ page }) => {
   await pfIdle(page).catch(() => {});
   await page.locator(`[id="${F}sorSearchOrgTypeId:0"]`).check({ force: true }).catch(async () => page.locator(`label[for="${F}sorSearchOrgTypeId:0"]`).click());
   await pfIdle(page).catch(() => {});
-  await pfSelect(page, `${F}orgTypeFederalList`, 'Pusat Tanggungjawab (PTJ)');
+  await pfSelect(page, `${F}orgTypeFederalList`, process.env.QA_ORG_TYPE ?? 'Pusat Tanggungjawab (PTJ)');
   await pfIdle(page).catch(() => {});
   await page.locator(`[id="${F}j_idt29"]`).fill(process.env.QA_ORG ?? '25160104');
   await page.getByRole('button', { name: 'Search' }).click();

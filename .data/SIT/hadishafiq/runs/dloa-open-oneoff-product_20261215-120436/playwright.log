@@ -1,0 +1,68 @@
+
+Running 4 tests using 1 worker
+
+[12:04:42] dloa-open-oneoff-product/01_KAT-011: KAT-011 Create Direct LOA: Open Open Direct LOA One-Off - Product — role Requisitioner, login: officer 520107000001 (given for this run)
+[12:04:42] dloa-open-oneoff-product/01_KAT-011: Test data corrected (support/katalon/data-overrides.json): FileReference1, SupplierName: File Reference No. unique (ERR-700027); supplier = company of KAT-007 account MOFFLROSNEW3
+[12:04:42] dloa-open-oneoff-product/01_KAT-011: Live dates: FileReference1=Test1215120442
+[12:04:42] dloa-open-oneoff-product/01_KAT-011: Flow inputs: SupplierName=AINHALIM ENTERPRISE, TitleLetterofAcceptance=WIP_JGNUSIK_28370 _17_DLOA _AINHALIM, LOASigner=Loa Contract Signer 52010700, ContractType=1, ProcurementTypeCategory=1, ProcurementMethod=2, QuotationTenderType=3, FulfilmentType=1, ContractPeriod=12, LOAOfferedPrice=100000, PerformanceBond=2, Agreement=2, RequiredOnlineVerification=2, ProductQuaty=10, ProductUnitPrice=1000, SubmitAction=Save, CheckpointStatus=62500
+[12:04:42] dloa-open-oneoff-product/01_KAT-011: Flow login: officer 520107000001 (shared officer password)
+[12:04:49] dloa-open-oneoff-product/01_KAT-011: Closed the TERKINI announcement
+[12:04:53] dloa-open-oneoff-product/01_KAT-011: Closed the TERKINI announcement
+[12:05:43] dloa-open-oneoff-product/01_KAT-011: Final File Reference No_1 = Test1215120442
+[12:05:53] dloa-open-oneoff-product/01_KAT-011: Final LOA Offered Price = 100,000.00
+[12:05:57] dloa-open-oneoff-product/01_KAT-011: Final Sales Tax / Service Tax (RM) = 0.00
+[12:06:00] dloa-open-oneoff-product/01_KAT-011: Performance Bond set to No (radio 0=false 1=true)
+[12:06:09] dloa-open-oneoff-product/01_KAT-011: Final Month Period / Duration = 12
+[12:06:24] dloa-open-oneoff-product/01_KAT-011: Agreement No: radio selected, no popup and no upload icon (nothing more needed)
+[12:06:24] dloa-open-oneoff-product/01_KAT-011: Agreement = No, skip upload button.
+[12:06:39] dloa-open-oneoff-product/01_KAT-011: Zone Location = No. Skip zonal coverage and zone locality section.
+[12:06:41] dloa-open-oneoff-product/01_KAT-011: Loop #1 of 2
+[12:06:58] dloa-open-oneoff-product/01_KAT-011: Loop #2 of 2
+[12:14:56] dloa-open-oneoff-product/01_KAT-011: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 01 KAT-011 Create Direct LOA: Open Open Direct LOA One-Off - Product @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/01_KAT-011 @KAT-011 (10.3m)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 03 KAT-007 Supplier acknowledges Direct LOA - Product @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/03_KAT-007 @KAT-007
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/04_KAT-010 @KAT-010
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 01 KAT-011 Create Direct LOA: Open Open Direct LOA One-Off - Product @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/01_KAT-011 @KAT-011 
+
+    TimeoutError: locator.waitFor: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for locator('.ui-messages-info-detail, .ui-growl-message').filter({ hasText: /(LA|RN|SQ|PI|CR|FN)\d+/ }).first() to be visible
+
+
+       at ..\support\katalon\runtime.ts:787
+
+      785 |     // LOA (KAT-025), Request Note (KAT-028, 60700) or Simple Quote (KAT-021, 60850) or Item Inquiry (KAT-029, 60750) saved as a draft (UI backlog)
+      786 |     const msg = page.locator('.ui-messages-info-detail, .ui-growl-message', { hasText: /(LA|RN|SQ|PI|CR|FN)\d+/ }).first();
+    > 787 |     await msg.waitFor({ state: 'visible', timeout: 60_000 });
+          |               ^
+      788 |     const text = (await msg.innerText()).replace(/\s+/g, ' ').trim();
+      789 |     const no = text.match(/(LA|RN|SQ|PI|CR|FN)\d+/)?.[0];
+      790 |     if (!no) throw new Error(`Save: no LOA / RN / SQ / PI number in "${text}"`);
+        at loaSubmitAction (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:787:15)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-011.ts:728:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-15_120437\flows-en-direct-loa.flow-d-0bd71-irect-LOA-One-Off---Product-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-15_120437\flows-en-direct-loa.flow-d-0bd71-irect-LOA-One-Off---Product-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 01 KAT-011 Create Direct LOA: Open Open Direct LOA One-Off - Product @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/01_KAT-011 @KAT-011 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[12:16:10] dloa-open-oneoff-product/01_KAT-011: BLOCKED: KAT-011 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-open-oneoff-product_20261215-120436 --step KAT-011
+  -  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 01 KAT-011 Create Direct LOA: Open Open Direct LOA One-Off - Product @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/01_KAT-011 @KAT-011
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 03 KAT-007 Supplier acknowledges Direct LOA - Product @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/03_KAT-007 @KAT-007
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-oneoff-product [EN] Direct LOA Open Open Direct LOA One-Off - Product → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-open-oneoff-product @module-direct-loa @lang-en @FLOW @dloa-open-oneoff-product/04_KAT-010 @KAT-010
+
+  4 skipped

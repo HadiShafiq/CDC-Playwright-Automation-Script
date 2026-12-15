@@ -1,0 +1,84 @@
+{
+  "flowRunId": "dloa-oneoff-product-services_20261215-140322",
+  "flowId": "dloa-oneoff-product-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-15T14:03:22+08:00",
+  "updatedAt": "2026-12-15T14:06:44+08:00",
+  "from": null,
+  "to": "KAT-003",
+  "docs": {
+    "LA": "LA260000000004418"
+  },
+  "officers": {
+    "KAT-003": "520107000001"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-003": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-15_140322",
+          "startedAt": "2026-12-15T14:03:25+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-oneoff-product-services\\01_KAT-003\\2026-12-15_140322",
+          "endedAt": "2026-12-15T14:06:44+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Agency are fully responsibility in procurement for items which is only subject to PK 7/WP Item (exceptional from government procurement procedures)."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004418 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004418"
+      },
+      "login": "officer 520107000001 (given for this run)",
+      "checkpoint": "LA_SUBMITTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004418",
+        "expected": 62504,
+        "statusId": 62504,
+        "en": "Pending Acknowledgement Receipt's Letter Of Acceptance",
+        "bm": "Menunggu Pengakuan Penerimaan Surat Setuju Terima",
+        "at": "2026-12-15 14:06:41",
+        "ok": true,
+        "checkedAt": "2026-12-15T14:06:44+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-003": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _13_DLOA _AINHALIM",
+      "LOASigner": "Loa Contract Signer 52010700",
+      "ContractType": "1",
+      "ProcurementTypeCategory": "2",
+      "ProcurementMethod": "1",
+      "QuotationTenderType": "7",
+      "FulfilmentType": "1",
+      "ContractPeriod": "12",
+      "LOAOfferedPrice": "100000",
+      "PerformanceBond": "2",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "2",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1"
+    }
+  },
+  "status": "completed"
+}

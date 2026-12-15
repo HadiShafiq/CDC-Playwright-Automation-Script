@@ -46,6 +46,10 @@ export function roleCodes(roleEn: string, roleBm = '', extra = ''): string[] {
     'PLAN OFFICER': ['PLAN_OFFICER'],
     'VERIFICATION PLAN OFFICER': ['PLAN_VERF_OFFICER'],
     'APPROVAL PLAN OFFICER': ['PLAN_APPROVER'],
+    // user 2026-12-15: PTJ 52010700 had no active CA in its agency (ERR-760512 on LOA submit)
+    'MINISTRY CONTRACT ADMINISTRATOR': ['MIN_CONTRACT_ADMIN'],
+    // user 2026-12-16: PTJ 52010700 is not offered contract type Central (no BPK_CCA user, not a BPK)
+    'CENTRAL CONTRACT ADMINISTRATOR': ['BPK_CCA'],
   };
   const codes = map[r];
   if (!codes) throw new Error(`ptj-user: no role code for "${roleEn}" (${roleBm} ${extra})`);
@@ -54,6 +58,8 @@ export function roleCodes(roleEn: string, roleBm = '', extra = ''): string[] {
 
 /** SIT role names (EN, PM_ROLE_DESC) as the Authorisation picker shows them. */
 export const ROLE_NAME: Record<string, string> = {
+  MIN_CONTRACT_ADMIN: 'Ministry Contract Administrator',
+  BPK_CCA: 'Central Contract Administrator',
   DESK_OFFICER: 'Desk Officer', CONTRACT_SIGNER: 'LOA/Contract Signer', COMMITTEE_APPROVER: 'Committee Appointment Approver',
   PUBLICATION_APPROVER: 'Publication Approver', SC_CHAIRPERSON: 'Specification Committee Chairperson',
   SC_SECRETARY: 'Specification Committee Secretary', SC_MEMBER: 'Specification Committee Members',
@@ -205,7 +211,12 @@ const APPROVAL_LIMIT: Record<string, string> = { CONTRACT_SIGNER: '100000000' };
 
 /** Save → "Are you sure…" Yes; returns the page messages. */
 export async function saveUser(page: Page, log: (m: string) => void): Promise<string[]> {
-  await page.locator(`[id="${P}j_idt11"], button:text-is("Save")`).first().click();
+  // the Save id moves between screens (j_idt11 on create; sys on 2026-12-15 had another id): match by role/name too
+  const save = page.locator(`[id="${P}j_idt11"]`)
+    .or(page.getByRole('button', { name: 'Save', exact: true }))
+    .or(page.getByRole('link', { name: 'Save', exact: true }))
+    .or(page.locator('input[type="submit"][value="Save"], input[type="button"][value="Save"]'));
+  await save.filter({ visible: true }).first().click();
   await pfIdle(page);
   const yes = page.locator(`[id="${P}saveInfoDlg:yesWithParamId"]`);
   if (await yes.isVisible().catch(() => false)) {

@@ -1,0 +1,144 @@
+{
+  "flowRunId": "dloa-schedule-product-services_20261215-131842",
+  "flowId": "dloa-schedule-product-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-15T13:18:42+08:00",
+  "updatedAt": "2026-12-15T13:27:49+08:00",
+  "from": null,
+  "to": "KAT-009",
+  "docs": {
+    "LA": "LA260000000004412"
+  },
+  "officers": {
+    "KAT-006": "520107000001",
+    "KAT-009": "account:KAT-030"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-006": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-15_131843",
+          "startedAt": "2026-12-15T13:18:46+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-schedule-product-services\\01_KAT-006\\2026-12-15_131843",
+          "endedAt": "2026-12-15T13:22:27+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Agency are fully responsibility in procurement for items which is only subject to PK 7/WP Item (exceptional from government procurement procedures)."
+            },
+            {
+              "severity": "error",
+              "text": "No. is mandatory."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004412 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004412"
+      },
+      "login": "officer 520107000001 (given for this run)",
+      "checkpoint": "LA_SUBMITTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004412",
+        "expected": 62504,
+        "statusId": 62504,
+        "en": "Pending Acknowledgement Receipt's Letter Of Acceptance",
+        "bm": "Menunggu Pengakuan Penerimaan Surat Setuju Terima",
+        "at": "2026-12-15 13:22:24",
+        "ok": true,
+        "checkedAt": "2026-12-15T13:22:27+08:00"
+      }
+    },
+    "KAT-009": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-15_131843",
+          "startedAt": "2026-12-15T13:22:32+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-schedule-product-services\\03_KAT-009\\2026-12-15_131843",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004412",
+            "statusId": 62504
+          },
+          "endedAt": "2026-12-15T13:23:39+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.fill: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-15_132447",
+          "startedAt": "2026-12-15T13:24:59+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-schedule-product-services\\03_KAT-009\\2026-12-15_132447",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004412",
+            "statusId": 62504
+          },
+          "selfHeal": "the SIT DB still shows LA260000000004412 at 62504 Pending Acknowledgement Receipt's Letter Of Acceptance, as before the attempt",
+          "endedAt": "2026-12-15T13:27:49+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004412 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004412"
+      },
+      "login": "account of KAT-030 (given for this run)",
+      "checkpoint": "LA_ACKNOWLEDGED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004412",
+        "expected": 62505,
+        "statusId": 62505,
+        "en": "Pending Verification of Acknowledgement Receipt's Letter Of Acceptance",
+        "bm": "Menunggu Pengesahan Pengakuan Penerimaan Surat Setuju Terima",
+        "at": "2026-12-15 13:27:40",
+        "ok": true,
+        "checkedAt": "2026-12-15T13:27:49+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-006": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _06_DLOA _AINHALIM",
+      "LOASigner": "Loa Contract Signer 52010700",
+      "ContractType": "1",
+      "ProcurementTypeCategory": "1",
+      "ProcurementMethod": "1",
+      "QuotationTenderType": "7",
+      "FulfilmentType": "2",
+      "ContractPeriod": "24",
+      "LOAOfferedPrice": "300000",
+      "PerformanceBond": "2",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "2",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1"
+    }
+  },
+  "status": "completed"
+}

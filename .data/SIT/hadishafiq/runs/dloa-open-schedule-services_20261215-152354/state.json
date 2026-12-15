@@ -1,0 +1,127 @@
+{
+  "flowRunId": "dloa-open-schedule-services_20261215-152354",
+  "flowId": "dloa-open-schedule-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-15T15:23:54+08:00",
+  "updatedAt": "2026-12-15T15:30:50+08:00",
+  "from": null,
+  "to": "KAT-008",
+  "docs": {
+    "LA": "LA260000000004436"
+  },
+  "officers": {
+    "KAT-015": "520107000001",
+    "KAT-008": "account:KAT-030"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-015": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-15_152354",
+          "startedAt": "2026-12-15T15:23:57+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-services\\01_KAT-015\\2026-12-15_152354",
+          "endedAt": "2026-12-15T15:26:55+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "No. is mandatory."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004436 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004436"
+      },
+      "login": "officer 520107000001 (given for this run)",
+      "checkpoint": "LA_SUBMITTED"
+    },
+    "KAT-008": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-15_152354",
+          "startedAt": "2026-12-15T15:27:01+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-services\\03_KAT-008\\2026-12-15_152354",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004436",
+            "statusId": 62504
+          },
+          "endedAt": "2026-12-15T15:28:03+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.fill: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-15_152909",
+          "startedAt": "2026-12-15T15:29:23+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-services\\03_KAT-008\\2026-12-15_152909",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004436",
+            "statusId": 62504
+          },
+          "selfHeal": "the SIT DB still shows LA260000000004436 at 62504 Pending Acknowledgement Receipt's Letter Of Acceptance, as before the attempt",
+          "endedAt": "2026-12-15T15:30:50+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004436 is acknowledged."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004436"
+      },
+      "login": "account of KAT-030 (given for this run)",
+      "checkpoint": "LA_ACKNOWLEDGED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004436",
+        "expected": 62505,
+        "statusId": 62505,
+        "en": "Pending Verification of Acknowledgement Receipt's Letter Of Acceptance",
+        "bm": "Menunggu Pengesahan Pengakuan Penerimaan Surat Setuju Terima",
+        "at": "2026-12-15 15:30:43",
+        "ok": true,
+        "checkedAt": "2026-12-15T15:30:50+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-015": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _28_DLOA _AINHALIM",
+      "LOASigner": "Loa Contract Signer 52010700",
+      "ContractType": "1",
+      "ProcurementTypeCategory": "2",
+      "ProcurementMethod": "2",
+      "QuotationTenderType": "6",
+      "FulfilmentType": "2",
+      "ContractPeriod": "24",
+      "LOAOfferedPrice": "300000",
+      "PerformanceBond": "1",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "2",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1"
+    }
+  },
+  "status": "completed"
+}

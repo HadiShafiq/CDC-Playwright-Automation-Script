@@ -1,0 +1,69 @@
+{
+  "flowRunId": "dloa-open-schedule-product_20261215-114139",
+  "flowId": "dloa-open-schedule-product",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-15T11:41:39+08:00",
+  "updatedAt": "2026-12-15T11:54:02+08:00",
+  "from": null,
+  "to": "KAT-014",
+  "docs": {},
+  "officers": {
+    "KAT-014": "520107000001"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-014": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-15_114140",
+          "startedAt": "2026-12-15T11:41:48+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product\\01_KAT-014\\2026-12-15_114140",
+          "endedAt": "2026-12-15T11:52:51+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "No. is mandatory."
+            },
+            {
+              "severity": "error",
+              "text": "There are no active Contract Administrators in the selected Agency. Please ensure there is at least one (1) active Contract Administrator in the Profile Management module for the selected Agency. (ERR-760512)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760512: No. is mandatory.",
+          "error": "❌ LOA number not found. Message was: "
+        }
+      ],
+      "outputs": {},
+      "login": "officer 520107000001 (given for this run)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-014": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _02_DLOA _AINHALIM",
+      "LOASigner": "Loa Contract Signer 52010700",
+      "ContractType": "1",
+      "ProcurementTypeCategory": "1",
+      "ProcurementMethod": "1",
+      "QuotationTenderType": "2",
+      "FulfilmentType": "2",
+      "ContractPeriod": "24",
+      "LOAOfferedPrice": "300000",
+      "PerformanceBond": "1",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "1",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "CheckpointStatus": "62501"
+    }
+  },
+  "status": "blocked",
+  "blockedReason": "KAT-014 failed in an earlier attempt (APPLICATION_VALIDATION (medium): the application showed ERR-760512: No. is mandatory.). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-open-schedule-product_20261215-114139 --step KAT-014"
+}

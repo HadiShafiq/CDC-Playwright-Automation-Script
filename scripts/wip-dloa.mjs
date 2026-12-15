@@ -6,18 +6,24 @@
 //   node scripts/wip-dloa.mjs --xlsx <path> --only 2,3 [--dry]     run some scenarios (--dry prints the commands)
 //   node scripts/wip-dloa.mjs --xlsx <path> --targets 62500,62504  run every scenario with these target statuses
 // Creator: Desk Officer 881204115188 (PTJ 3, 24010101); supplier AINHALIM ENTERPRISE (login of KAT-030, nurulainmof).
+// Another PTJ (user 2026-12-15): --ptj 52010700 --desk-officer 520107000001 → results in .data/SIT/wip-dloa-52010700/,
+// so the first 56 (PTJ 24010101, .data/SIT/wip-dloa/) are never touched. Officer passwords: credentials.xlsx "*" row.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import JSZip from 'jszip';
 
 const root = path.resolve(import.meta.dirname, '..');
-const outDir = path.join(root, '.data', 'SIT', 'wip-dloa');
-const resultsFile = path.join(outDir, 'results.json');
 const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const has = (k) => process.argv.includes(`--${k}`);
-const DESK_OFFICER = '881204115188';
-const SUPPLIER = 'AINHALIM ENTERPRISE';
+const PTJ = arg('ptj');
+const outDir = path.join(root, '.data', 'SIT', PTJ ? `wip-dloa-${PTJ}` : 'wip-dloa');
+const resultsFile = path.join(outDir, 'results.json');
+if (PTJ && !arg('desk-officer')) throw new Error('--ptj needs --desk-officer <login of that PTJ>');
+const DESK_OFFICER = arg('desk-officer') ?? '881204115188';
+const SUPPLIER = arg('supplier') ?? 'AINHALIM ENTERPRISE';
+// LOA signer name as the signer search finds it in the creator's PTJ (default: the Katalon data's signer)
+const SIGNER = arg('signer');
 
 /* ---------- workbook ---------- */
 const np = (s) => s.replace(/<(\/?)x:/g, '<$1');
@@ -77,7 +83,7 @@ export function mapScenario(s) {
   // SUPPLIER rejects (474 cases, MOF logins), 62500 > 62509 the requisitioner cancels the saved draft (77 cases)
   const approval = [62501, 62502, 62508].includes(target);
   const vars = {
-    SupplierName: SUPPLIER, TitleLetterofAcceptance: s.title,
+    SupplierName: SUPPLIER, TitleLetterofAcceptance: s.title, ...(SIGNER ? { LOASigner: SIGNER } : {}),
     ContractType: s.contractType === 'Central' ? 2 : 1, ProcurementTypeCategory: s.category === 'Services' ? 2 : 1,
     ProcurementMethod: s.method === 'Tender' ? 2 : 1, QuotationTenderType: qt, FulfilmentType: fulfil,
     ContractPeriod: parseInt(s.month, 10), LOAOfferedPrice: amount,
@@ -167,7 +173,7 @@ for (const s of pick) {
     loa = [...r.out.matchAll(/LA(26\d{13})\b/g)].map((x) => `LA${x[1]}`).at(-1);
     const run = r.out.match(/(dloa-[\w-]+_\d{8}-\d{6})/)?.[1];
     if (!r.ok || !loa) stop(s.id, run, 'create');
-    results[s.id] = { loa, status: m.createdAt, flow: m.flow, run, at: new Date().toISOString(), creator: DESK_OFFICER };
+    results[s.id] = { loa, status: m.createdAt, flow: m.flow, run, at: new Date().toISOString(), creator: DESK_OFFICER, ...(PTJ ? { ptj: PTJ } : {}) };
     save();
     console.log(`${s.id}: ${loa} created at ${m.createdAt}`);
   }
