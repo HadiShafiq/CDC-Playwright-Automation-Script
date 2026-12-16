@@ -1,0 +1,69 @@
+{
+  "flowRunId": "dloa-open-schedule-product-services_20261216-112607",
+  "flowId": "dloa-open-schedule-product-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-16T11:26:07+08:00",
+  "updatedAt": "2026-12-16T11:29:26+08:00",
+  "from": null,
+  "to": "KAT-016",
+  "docs": {
+    "LA": "LA260000000004461"
+  },
+  "officers": {
+    "KAT-016": "100000000021"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-016": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-16_112608",
+          "startedAt": "2026-12-16T11:26:11+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product-services\\01_KAT-016\\2026-12-16_112608",
+          "endedAt": "2026-12-16T11:29:26+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004461 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004461"
+      },
+      "login": "officer 100000000021 (given for this run)",
+      "checkpoint": "LA_SUBMITTED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-016": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _45_DLOA _AINHALIM",
+      "LOASigner": "Loa Contract Signer 24010301",
+      "ContractType": "2",
+      "ProcurementTypeCategory": "2",
+      "ProcurementMethod": "1",
+      "QuotationTenderType": "3",
+      "FulfilmentType": "3",
+      "ContractPeriod": "12",
+      "LOAOfferedPrice": "600000",
+      "PerformanceBond": "1",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "2",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1"
+    }
+  },
+  "status": "completed"
+}

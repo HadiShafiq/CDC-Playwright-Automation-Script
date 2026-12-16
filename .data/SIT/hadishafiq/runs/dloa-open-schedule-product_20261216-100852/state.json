@@ -1,0 +1,61 @@
+{
+  "flowRunId": "dloa-open-schedule-product_20261216-100852",
+  "flowId": "dloa-open-schedule-product",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-16T10:08:52+08:00",
+  "updatedAt": "2026-12-16T10:11:07+08:00",
+  "from": null,
+  "to": "KAT-014",
+  "docs": {},
+  "officers": {
+    "KAT-014": "100000000021"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-014": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-16_100853",
+          "startedAt": "2026-12-16T10:09:00+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product\\01_KAT-014\\2026-12-16_100853",
+          "endedAt": "2026-12-16T10:10:01+08:00",
+          "messages": [],
+          "classification": "ENVIRONMENT (medium): network/VPN or server problem",
+          "error": "page.goto: Timeout 60000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "officer 100000000021 (given for this run)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-014": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _33_DLOA _AINHALIM",
+      "LOASigner": "Loa Contract Signer 24010301",
+      "ContractType": "2",
+      "ProcurementTypeCategory": "1",
+      "ProcurementMethod": "1",
+      "QuotationTenderType": "5",
+      "FulfilmentType": "3",
+      "ContractPeriod": "12",
+      "LOAOfferedPrice": "600000",
+      "PerformanceBond": "1",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "2",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "SubmitAction": "Save",
+      "CheckpointStatus": "62500"
+    }
+  },
+  "status": "blocked",
+  "blockedReason": "KAT-014 failed in an earlier attempt (ENVIRONMENT (medium): network/VPN or server problem). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-open-schedule-product_20261216-100852 --step KAT-014"
+}

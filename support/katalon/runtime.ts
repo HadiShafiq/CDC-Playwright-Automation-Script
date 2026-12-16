@@ -385,7 +385,12 @@ export const WebUI = {
       u.protocol = base.protocol;
       u.host = base.host;
     }
-    await cur().page.goto(u.toString());
+    // SIT's public home page sometimes renders but its load event never fires (2026-12-16, twice in one batch).
+    // Opening it changes nothing, so only that page is loaded once more after a timeout.
+    await cur().page.goto(u.toString()).catch(async (e: Error) => {
+      if (u.pathname !== '/home' || !/Timeout/.test(e.message)) throw e;
+      await cur().page.goto(u.toString());
+    });
   },
   async maximizeWindow() {},
   async waitForPageLoad(seconds = DEFAULT_TIMEOUT, fh?: FH) {

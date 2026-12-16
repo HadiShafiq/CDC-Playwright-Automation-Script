@@ -1,0 +1,63 @@
+{
+  "flowRunId": "dloa-open-schedule-product-services_20261216-114631",
+  "flowId": "dloa-open-schedule-product-services",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-16T11:46:31+08:00",
+  "updatedAt": "2026-12-16T11:52:15+08:00",
+  "from": null,
+  "to": "KAT-016",
+  "docs": {},
+  "officers": {
+    "KAT-016": "100000000021"
+  },
+  "gates": {},
+  "steps": {
+    "KAT-016": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-16_114631",
+          "startedAt": "2026-12-16T11:46:34+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\dloa-open-schedule-product-services\\01_KAT-016\\2026-12-16_114631",
+          "endedAt": "2026-12-16T11:51:06+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "officer 100000000021 (given for this run)"
+    }
+  },
+  "allowRerun": [],
+  "vars": {
+    "KAT-016": {
+      "SupplierName": "AINHALIM ENTERPRISE",
+      "TitleLetterofAcceptance": "WIP_JGNUSIK_28370 _51_DLOA _AINHALIM",
+      "LOASigner": "Loa Contract Signer 24010301",
+      "ContractType": "2",
+      "ProcurementTypeCategory": "2",
+      "ProcurementMethod": "2",
+      "QuotationTenderType": "2",
+      "FulfilmentType": "3",
+      "ContractPeriod": "12",
+      "LOAOfferedPrice": "100000",
+      "PerformanceBond": "2",
+      "Agreement": "1",
+      "RequiredOnlineVerification": "1",
+      "ProductQuaty": "10",
+      "ProductUnitPrice": "1000",
+      "ServiceQty": "10",
+      "ServiceUnitPrice": "100",
+      "FreqperUOM": "1",
+      "CheckpointStatus": "62501"
+    }
+  },
+  "status": "blocked",
+  "blockedReason": "KAT-016 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-open-schedule-product-services_20261216-114631 --step KAT-016"
+}

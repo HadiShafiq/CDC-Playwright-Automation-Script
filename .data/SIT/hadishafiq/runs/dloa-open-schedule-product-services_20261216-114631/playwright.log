@@ -1,0 +1,70 @@
+
+Running 4 tests using 1 worker
+
+[11:46:34] dloa-open-schedule-product-services/01_KAT-016: KAT-016 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service — role Requisitioner, login: officer 100000000021 (given for this run)
+[11:46:34] dloa-open-schedule-product-services/01_KAT-016: Test data corrected (support/katalon/data-overrides.json): FileReference1, StartMonth, StartYear, EndMonth, EndYear, StartMonth2, StartYear2, EndMonth2, EndYear2: File Reference No. unique (ERR-700027) (supplier BUMI = KAT-009 account bumiwarisanmaju); Fulfilment Schedule from the live date (user rule 2026-11-23; ERR-760348 "End date should be in contract validity period" with the fixed Katalon months): row 1 = this month, row 2 = next month; month index = month number, year index 1 = current year (list seen on SIT 2026-11-23)
+[11:46:34] dloa-open-schedule-product-services/01_KAT-016: Data file "LOA_Variables_Open_Product+Service_AP_201_As_n_When.xlsx" (Data Files/Direct LOA Open/Open_Direct_LOA_As and When_Product Plus Service) not found under C:\Users\hadishafiq\Desktop\Data Prep Excel AP 201; using test case defaults
+[11:46:34] dloa-open-schedule-product-services/01_KAT-016: Live dates: FileReference1=Test1216114634, StartMonth=12, StartYear=1, EndMonth=12, EndYear=1, StartMonth2=1, StartYear2=2, EndMonth2=1, EndYear2=2
+[11:46:34] dloa-open-schedule-product-services/01_KAT-016: Flow inputs: SupplierName=AINHALIM ENTERPRISE, TitleLetterofAcceptance=WIP_JGNUSIK_28370 _51_DLOA _AINHALIM, LOASigner=Loa Contract Signer 24010301, ContractType=2, ProcurementTypeCategory=2, ProcurementMethod=2, QuotationTenderType=2, FulfilmentType=3, ContractPeriod=12, LOAOfferedPrice=100000, PerformanceBond=2, Agreement=1, RequiredOnlineVerification=1, ProductQuaty=10, ProductUnitPrice=1000, ServiceQty=10, ServiceUnitPrice=100, FreqperUOM=1, CheckpointStatus=62501
+[11:46:34] dloa-open-schedule-product-services/01_KAT-016: Flow login: officer 100000000021 (shared officer password)
+[11:46:40] dloa-open-schedule-product-services/01_KAT-016: Closed the TERKINI announcement
+[11:46:52] dloa-open-schedule-product-services/01_KAT-016: Closed the TERKINI announcement
+[11:47:41] dloa-open-schedule-product-services/01_KAT-016: Final File Reference No_1 = Test1216114634
+[11:47:51] dloa-open-schedule-product-services/01_KAT-016: Final LOA Offered Price = 100,000.00
+[11:47:55] dloa-open-schedule-product-services/01_KAT-016: Final Sales Tax / Service Tax (RM) = 0.00
+[11:47:58] dloa-open-schedule-product-services/01_KAT-016: Performance Bond set to No (radio 0=false 1=true)
+[11:48:06] dloa-open-schedule-product-services/01_KAT-016: Final Month Period / Duration = 12
+[11:48:09] dloa-open-schedule-product-services/01_KAT-016: Agreement = No, skip upload button.
+[11:48:22] dloa-open-schedule-product-services/01_KAT-016: Zone Location = No. Skip zonal coverage and zone locality section.
+[11:48:24] dloa-open-schedule-product-services/01_KAT-016: Loop #1 of 2
+[11:51:06] dloa-open-schedule-product-services/01_KAT-016: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-016 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/01_KAT-016 @KAT-016 (4.6m)
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/03_KAT-009 @KAT-009
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/04_KAT-010 @KAT-010
+
+
+  1) [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-016 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/01_KAT-016 @KAT-016 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('//textarea[contains(@id,\':questionTbl:\') and substring(@id, string-length(@id) - string-length(\':itemName\') + 1) = \':itemName\']').first()
+
+
+       at ..\support\katalon\runtime.ts:418
+
+      416 |     return step(`click ${name(obj)}`, fh, undefined, async () => {
+      417 |       await guardTaskRow(obj);
+    > 418 |       await likeSelenium(() => loc(obj).click({ timeout: DEFAULT_TIMEOUT * 1000 }));
+          |                                         ^
+      419 |     });
+      420 |   },
+      421 |   async enhancedClick(obj: TestObject, fh?: FH) {
+        at action (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:418:41)
+        at likeSelenium (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:286:11)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:418:13
+        at step (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\runtime.ts:298:12)
+        at Module.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\katalon\steps\KAT-016.ts:726:5)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:790:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\direct-loa.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-16_114631\flows-en-direct-loa.flow-d-b1041-dule---Product-Plus-Service-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-16_114631\flows-en-direct-loa.flow-d-b1041-dule---Product-Plus-Service-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-016 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/01_KAT-016 @KAT-016 
+  3 did not run
+
+Running 4 tests using 1 worker
+
+[11:52:15] dloa-open-schedule-product-services/01_KAT-016: BLOCKED: KAT-016 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run dloa-open-schedule-product-services_20261216-114631 --step KAT-016
+  -  1 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 01 KAT-016 Create Direct LOA: Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/01_KAT-016 @KAT-016
+  -  2 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 02 LA-APPROVE Approve the Direct LOA (only when SIT asks for approval) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/02_LA-APPROVE @LA-APPROVE
+  -  3 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 03 KAT-009 Supplier acknowledges Direct LOA - Global (product + services) @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/03_KAT-009 @KAT-009
+  -  4 [flows] › tests\flows\en\direct-loa.flow.spec.ts:12:7 › dloa-open-schedule-product-services [EN] Direct LOA Open Open Direct LOA Agreement_Periodic (As And When or Schedule) - Product Plus Service → supplier → DO verify › 04 KAT-010 Desk Officer verifies the LOA @flow-dloa-open-schedule-product-services @module-direct-loa @lang-en @FLOW @dloa-open-schedule-product-services/04_KAT-010 @KAT-010
+
+  4 skipped

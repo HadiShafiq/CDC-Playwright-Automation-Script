@@ -1,0 +1,60 @@
+{
+  "flowRunId": "la-resubmit_20261216-102452",
+  "flowId": "la-resubmit",
+  "module": "direct-loa",
+  "env": "SIT",
+  "tester": "hadishafiq",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-16T10:24:52+08:00",
+  "updatedAt": "2026-12-16T10:25:24+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "LA": "LA260000000004452"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "LA-RESUBMIT": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-16_102453",
+          "startedAt": "2026-12-16T10:25:04+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\la-resubmit\\01_LA-RESUBMIT\\2026-12-16_102453",
+          "dbBefore": {
+            "kind": "LA",
+            "docNo": "LA260000000004452",
+            "statusId": 62502
+          },
+          "endedAt": "2026-12-16T10:25:24+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004452 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 100000000021: BPM task \"Revise Manual LOA\" of LA260000000004452 is ASSIGNED to 100000000021 (SIT WFTASK)",
+      "checkpoint": "LA_REVISION_SUBMITTED",
+      "db": {
+        "kind": "LA",
+        "docNo": "LA260000000004452",
+        "expected": 62508,
+        "statusId": 62508,
+        "en": "Pending Letter of Acceptance Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula Surat Setuju Terima",
+        "at": "2026-12-16 10:25:18",
+        "ok": true,
+        "checkedAt": "2026-12-16T10:25:24+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}
