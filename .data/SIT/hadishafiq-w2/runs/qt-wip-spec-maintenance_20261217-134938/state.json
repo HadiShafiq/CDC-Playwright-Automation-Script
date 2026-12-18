@@ -1,0 +1,97 @@
+{
+  "flowRunId": "qt-wip-spec-maintenance_20261217-134938",
+  "flowId": "qt-wip-spec-maintenance",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-17T13:49:38+08:00",
+  "updatedAt": "2026-12-17T13:52:45+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004897"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-SE": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-17_134938_hadishafiq-w2",
+          "startedAt": "2026-12-17T13:49:46+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-spec-maintenance\\01_QT-WIP-SE\\2026-12-17_134938_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SE",
+            "docNo": "QT260000000004897",
+            "statusId": null
+          },
+          "endedAt": "2026-12-17T13:51:57+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification, Checklist and Scoring For QT260000000004897 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_SE_SUBMITTED",
+      "db": {
+        "kind": "QT:SE",
+        "docNo": "QT260000000004897",
+        "expected": 63551,
+        "statusId": 63551,
+        "en": "Pending Specification Endorsement",
+        "bm": "Menunggu Pengesahan Spesifikasi",
+        "at": "2026-12-17 13:51:49",
+        "ok": true,
+        "checkedAt": "2026-12-17T13:51:57+08:00"
+      }
+    },
+    "QT-WIP-SE2": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-17_134938_hadishafiq-w2",
+          "startedAt": "2026-12-17T13:51:59+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-spec-maintenance\\02_QT-WIP-SE2\\2026-12-17_134938_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SE",
+            "docNo": "QT260000000004897",
+            "statusId": 63551
+          },
+          "endedAt": "2026-12-17T13:52:45+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification, Checklist and Scoring For QT260000000004897 is successfully endorsed."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_SE_ENDORSED",
+      "db": {
+        "kind": "QT:SE",
+        "docNo": "QT260000000004897",
+        "expected": 63552,
+        "statusId": 63552,
+        "en": "Pending Specification Sign Off",
+        "bm": "Menunggu Perakuan Spesifikasi",
+        "at": "2026-12-17 13:52:41",
+        "ok": true,
+        "checkedAt": "2026-12-17T13:52:45+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

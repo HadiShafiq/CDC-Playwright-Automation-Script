@@ -1,0 +1,49 @@
+
+Running 5 tests using 1 worker
+
+[13:23:20] qt-loa-no-loi/01_QT-024: QT-024 Award without a Letter of Intent: LOI Required = No — role Desk Officer, login: Katalon default account of the step
+[13:23:20] qt-loa-no-loi/01_QT-024: QT-024: login 881204115188 (role user)
+[13:23:23] qt-loa-no-loi/01_QT-024: QT-024: Logged in as 881204115188
+[13:23:32] qt-loa-no-loi/01_QT-024: QT-024: LOI required = No; save: Quotation/Tender QT260000000004908 is saved.
+[13:23:34] qt-loa-no-loi/01_QT-024: QT-024: submit: Quotation/Tender QT260000000004908 is submitted successfully.
+[13:23:39] qt-loa-no-loi/01_QT-024: Closed the TERKINI announcement
+[13:23:41] qt-loa-no-loi/01_QT-024: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 01 QT-024 Award without a Letter of Intent: LOI Required = No @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/01_QT-024 @QT-024 (22.4s)
+[13:23:43] qt-loa-no-loi/02_QT-021: QT-021 Prepare the Letter of Acceptance and submit it — role Desk Officer, login: Katalon default account of the step
+[13:23:43] qt-loa-no-loi/02_QT-021: QT-021: login 881204115188 (role user)
+[13:23:45] qt-loa-no-loi/02_QT-021: QT-021: Logged in as 881204115188
+[13:23:57] qt-loa-no-loi/02_QT-021: QT-021: LOA save: Letter of Acceptance (LOA) LA260000000004506 has been successfully saved. Further action needs to be taken through Task List.
+[13:24:07] qt-loa-no-loi/02_QT-021: QT-021: LOA signer: A Test 24022026 (pendidik)
+[13:24:09] qt-loa-no-loi/02_QT-021: QT-021: Surat Setuju Terima uploaded: Surat Setuju Terima (termasuk Lampiran A) * ui-button File_pdf_for_testing.pdf
+[13:24:12] qt-loa-no-loi/02_QT-021: QT-021: LOA save (signer + letter): Letter of Acceptance (LOA) LA260000000004506 is successfully saved.
+[13:24:18] qt-loa-no-loi/02_QT-021: Closed the TERKINI announcement
+[13:24:19] qt-loa-no-loi/02_QT-021: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 02 QT-021 Prepare the Letter of Acceptance and submit it @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/02_QT-021 @QT-021 (38.3s)
+  -  3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 03 QT-025 Approve the QT Letter of Acceptance (only when SIT asks for approval) @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/03_QT-025 @QT-025
+[13:24:22] qt-loa-no-loi/04_QT-022: QT-022 Supplier accepts the Letter of Acceptance — role Supplier (company admin), login: Katalon default account of the step
+[13:24:25] qt-loa-no-loi/04_QT-022: QT-022: Accept LOA LA260000000004506 -> firstallied123
+[13:24:28] qt-loa-no-loi/04_QT-022: Closed the TERKINI announcement
+[13:24:28] qt-loa-no-loi/04_QT-022: QT-022: login firstallied123
+[13:24:30] qt-loa-no-loi/04_QT-022: QT-022: Logged in as firstallied123
+[13:24:36] qt-loa-no-loi/04_QT-022: QT-022: Accept LOA form: Letter Of Acceptance Acknowledgement - ePerolehan | buttons: View LOA, Save, Accept, Reject, ui-button, ui-button
+[13:24:50] qt-loa-no-loi/04_QT-022: QT-022: item codes assigned: 441217030000000500 - PEN DAKWAT MM; 441217030000000500 - PEN DAKWAT MM
+[13:24:53] qt-loa-no-loi/04_QT-022: QT-022: Perakuan Penerimaan: uploaded
+[13:24:56] qt-loa-no-loi/04_QT-022: QT-022: Lampiran 7: uploaded
+[13:24:58] qt-loa-no-loi/04_QT-022: QT-022: Lampiran C: uploaded
+[13:25:00] qt-loa-no-loi/04_QT-022: QT-022: supplier dates filled: 1
+[13:25:00] qt-loa-no-loi/04_QT-022: QT-022: accountNoId: 564548117277 / MALAYAN BANKING BERHAD
+[13:25:00] qt-loa-no-loi/04_QT-022: QT-022: dialog: "Confirmation Are you sure to accept this Letter of Acceptance? Yes No" -> Yes
+[13:25:01] qt-loa-no-loi/04_QT-022: QT-022: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[13:25:06] qt-loa-no-loi/04_QT-022: Closed the TERKINI announcement
+[13:25:08] qt-loa-no-loi/04_QT-022: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 04 QT-022 Supplier accepts the Letter of Acceptance @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/04_QT-022 @QT-022 (47.1s)
+[13:25:09] qt-loa-no-loi/05_QT-023: QT-023 Desk Officer verifies the accepted Letter of Acceptance — role Desk Officer, login: Katalon default account of the step
+[13:25:12] qt-loa-no-loi/05_QT-023: QT-023: Verify LOA LA260000000004506 -> 881204115188
+[13:25:14] qt-loa-no-loi/05_QT-023: Closed the TERKINI announcement
+[13:25:14] qt-loa-no-loi/05_QT-023: QT-023: login 881204115188
+[13:25:16] qt-loa-no-loi/05_QT-023: QT-023: Logged in as 881204115188
+[13:27:37] qt-loa-no-loi/05_QT-023: Signed out (SSO logout)
+  ✓  5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 05 QT-023 Desk Officer verifies the accepted Letter of Acceptance @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/05_QT-023 @QT-023 (2.5m)
+
+  1 skipped
+  4 passed (4.5m)

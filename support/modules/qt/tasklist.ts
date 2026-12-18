@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { pfIdle, settledEval } from './pf';
+import { scanTypes, typeScanOn } from './type-scan';
 
 /**
  * Task List (/web/epapp/task-list): find a document's task in My Task or Group Task (paging both), claim a group task
@@ -81,9 +82,24 @@ export async function openTask(page: Page, baseURL: string, docNo: string, log: 
   }
   if (hit?.claimId) throw new Error(`Could not claim ${docNo} from the task list`);
   if (!hit?.linkId) throw new Error(`Task for ${docNo} not found after claiming`);
-  await settledEval(page, (id: string) => (document.getElementById(id) as HTMLElement).click(), hit.linkId);
-  await page.waitForURL((u) => !/\/task-list/.test(u.pathname), { timeout: 45_000 });
-  await page.waitForLoadState('networkidle').catch(() => {});
-  await pfIdle(page);
-  return hit;
+  // SIT sometimes opens a task with an empty form (title only, still logged in; QT260000000004875 / 4876, 2026-12-16).
+  // Nothing has been entered or sent yet, so the task is simply opened again.
+  for (let i = 1; ; i++) {
+    await settledEval(page, (id: string) => (document.getElementById(id) as HTMLElement).click(), hit.linkId!);
+    // a slow SIT (2026-12-17 afternoon): the task page opens but its load event comes late: wait for the navigation, then up to 2 min for the load
+    await page.waitForURL((u) => !/\/task-list/.test(u.pathname), { timeout: 45_000, waitUntil: 'commit' });
+    await page.waitForLoadState('load', { timeout: 120_000 }).catch(() => log(`${docNo}: task page still loading after 2 min, continuing`));
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await pfIdle(page);
+    const shown = await page.locator('#main-content button:visible').first().waitFor({ timeout: 10_000 }).then(() => true, () => false);
+    if (shown || i >= 3) {
+      if (typeScanOn()) await scanTypes(page, docNo, 'task opened');
+      return hit;
+    }
+    log(`${docNo}: SIT opened an empty task form; opening it again (${i}/2)`);
+    await page.waitForTimeout(5000);
+    const again = await findTask(page, baseURL, docNo, 20, status);
+    if (!again?.linkId) throw new Error(`${docNo} is no longer in My Task after an empty form (no result)`);
+    hit = again;
+  }
 }

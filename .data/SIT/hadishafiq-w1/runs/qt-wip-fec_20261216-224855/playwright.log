@@ -1,0 +1,31 @@
+
+Running 1 test using 1 worker
+
+[22:49:04] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC Stop at Pending Financial Proposal Evaluation — role TEC Chair / Members, login: Katalon default account of the step
+[22:49:04] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: login 740217035890 (role user)
+[22:49:07] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Logged in as 740217035890
+[22:49:09] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Assign FEC Committee -> 881204115188
+[22:49:14] qt-wip-fec/01_QT-WIP-FEC: Closed the TERKINI announcement
+[22:49:14] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: login 881204115188 (switch)
+[22:49:15] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Logged in as 881204115188
+[22:49:23] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Financial Evaluation Committee: 740217035890 already in committee
+[22:49:23] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Financial Evaluation Committee: 780517025690 already in committee
+[22:49:23] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Financial Evaluation Committee: 770714025664 already in committee
+[22:49:23] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Financial Evaluation Committee: 770714025666 already in committee
+[22:49:32] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Approve Committee -> 580401035583
+[22:49:33] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: login 580401035583 (switch)
+[22:49:34] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Logged in as 580401035583
+[22:49:45] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[22:55:01] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Coordinate FEC Meeting -> 780517025690
+[22:55:03] qt-wip-fec/01_QT-WIP-FEC: Closed the TERKINI announcement
+[22:55:03] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: login 780517025690 (switch)
+[22:55:04] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: Logged in as 780517025690
+[22:55:16] qt-wip-fec/01_QT-WIP-FEC: QT-WIP-FEC: dialog: "Confirmation Are you sure to send the meeting invitation for document compliance review/proposal evaluation to the appoi" -> Yes
+[22:55:19] qt-wip-fec/01_QT-WIP-FEC: Closed the TERKINI announcement
+[22:55:21] qt-wip-fec/01_QT-WIP-FEC: DB status QT:FEC QT260000000004876: 62151 Pending Financial Proposal Evaluation / Menunggu Penilaian Cadangan Kewangan (expected 62151, OK)
+[22:55:22] qt-wip-fec/01_QT-WIP-FEC: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-fec [EN] WIP: QT after the technical evaluation to FEC 62151 › 01 QT-WIP-FEC Stop at Pending Financial Proposal Evaluation @flow-qt-wip-fec @module-qt @lang-en @FLOW @qt-wip-fec/01_QT-WIP-FEC @QT-WIP-FEC (6.3m)
+
+  Slow test file: [flows] › tests\flows\en\qt.flow.spec.ts (6.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (6.4m)

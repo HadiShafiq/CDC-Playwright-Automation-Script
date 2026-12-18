@@ -1,0 +1,95 @@
+
+Running 1 test using 1 worker
+
+[13:01:58] qt-wip-resched/01_QT-WIP-RESCHED: Assigned officer not found in BPM: several or group BPM tasks are open for QT260000000004887: "Approve BPK" → 610232045147/110000000065/100000000065/930120105618/800912129080/700304038900/191011145001/220701145000/200204145001/660000000009/660000000008/100000000165/750926145514/811227065519/760703075087/151515151515
+[13:02:09] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED BPK decides Re-Schedule — role BPK Approver, login: officer 800912129080 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)
+[13:02:09] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: login 800912129080 (BPM assignee)
+[13:02:28] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: Logged in as 800912129080
+[13:02:38] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: claimed QT260000000004887: now in My Task
+[13:03:12] qt-wip-resched/01_QT-WIP-RESCHED: Closed the TERKINI announcement
+[13:03:23] qt-wip-resched/01_QT-WIP-RESCHED: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK decides Re-Schedule @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED (1.6m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK decides Re-Schedule @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED 
+
+    Error: No decision matching /Re-?\s?Schedul|Penjadualan/i offered: - Select One - | Approved | Rejected | Revised
+
+       at ..\support\modules\qt\docprep.ts:203
+
+      201 |   for (const s of sels) {
+      202 |     const opt = s.opts.find((o) => decision.test(o));
+    > 203 |     if (!opt) throw new Error(`No decision matching ${decision} offered: ${s.opts.join(' | ')}`);
+          |                     ^
+      204 |     await pfSelect(page, s.id, opt);
+      205 |   }
+      206 |   await page.waitForTimeout(2000);
+        at bpkApprove (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\docprep.ts:203:21)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-17_130141_hadishafiq-w3\flows-en-qt.flow-qt-wip-re-43324-HED-BPK-decides-Re-Schedule-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-17_130141_hadishafiq-w3\flows-en-qt.flow-qt-wip-re-43324-HED-BPK-decides-Re-Schedule-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK decides Re-Schedule @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED 
+
+Running 1 test using 1 worker
+
+[13:04:33] qt-wip-resched/01_QT-WIP-RESCHED: SELF-HEAL QT-WIP-RESCHED: retry once — the SIT DB still shows QT260000000004887 at 60030 Pending BPK Approval, as before the attempt
+[13:04:43] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED BPK decides Re-Schedule — role BPK Approver, login: officer 800912129080: BPM task "Approve BPK" of QT260000000004887 is ASSIGNED to 800912129080 (SIT WFTASK)
+[13:04:43] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: login 800912129080 (BPM assignee)
+[13:05:00] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: Logged in as 800912129080
+[13:05:40] qt-wip-resched/01_QT-WIP-RESCHED: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK decides Re-Schedule @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED (1.2m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK decides Re-Schedule @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED 
+
+    Error: No decision matching /Re-?\s?Schedul|Penjadualan/i offered: - Select One - | Approved | Rejected | Revised
+
+       at ..\support\modules\qt\docprep.ts:203
+
+      201 |   for (const s of sels) {
+      202 |     const opt = s.opts.find((o) => decision.test(o));
+    > 203 |     if (!opt) throw new Error(`No decision matching ${decision} offered: ${s.opts.join(' | ')}`);
+          |                     ^
+      204 |     await pfSelect(page, s.id, opt);
+      205 |   }
+      206 |   await page.waitForTimeout(2000);
+        at bpkApprove (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\docprep.ts:203:21)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-17_130425_hadishafiq-w3\flows-en-qt.flow-qt-wip-re-43324-HED-BPK-decides-Re-Schedule-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-17_130425_hadishafiq-w3\flows-en-qt.flow-qt-wip-re-43324-HED-BPK-decides-Re-Schedule-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK decides Re-Schedule @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED 
+
+Running 1 test using 1 worker
+
+[13:16:20] qt-wip-resched/01_QT-WIP-RESCHED: BLOCKED: QT-WIP-RESCHED failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-resched_20261217-130141 --step QT-WIP-RESCHED
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK approves after the notice publish date has come (gives Pending Reschedule) @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED
+
+  1 skipped
+
+Running 1 test using 1 worker
+
+[13:17:30] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED BPK approves after the notice publish date has come (gives Pending Reschedule) — role BPK Approver, login: officer 800912129080: BPM task "Approve BPK" of QT260000000004887 is ASSIGNED to 800912129080 (SIT WFTASK)
+[13:17:30] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: login 800912129080 (BPM assignee)
+[13:17:33] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: Logged in as 800912129080
+[13:17:52] qt-wip-resched/01_QT-WIP-RESCHED: Closed the TERKINI announcement
+[13:17:53] qt-wip-resched/01_QT-WIP-RESCHED: DB status QT QT260000000004887: 60031 Pending Reschedule / Menunggu Penjadualan Semula (expected 60031, OK)
+[13:17:54] qt-wip-resched/01_QT-WIP-RESCHED: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK approves after the notice publish date has come (gives Pending Reschedule) @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED (26.1s)
+
+  1 passed (32.6s)

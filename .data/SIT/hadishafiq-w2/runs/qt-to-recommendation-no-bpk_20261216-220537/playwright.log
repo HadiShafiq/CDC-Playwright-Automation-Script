@@ -1,0 +1,473 @@
+
+Running 14 tests using 1 worker
+
+[22:05:42] qt-to-recommendation-no-bpk/01_QT-001: QT-001 Create the Quotation / Tender draft (General Information, Save) — role Desk Officer, login: Katalon default account of the step
+[22:05:42] qt-to-recommendation-no-bpk/01_QT-001: QT-001: login 881204115188 (role user)
+[22:05:48] qt-to-recommendation-no-bpk/01_QT-001: QT-001: Logged in as 881204115188
+[22:05:53] qt-to-recommendation-no-bpk/01_QT-001: QT-001: before Save: price + Procurement Method = "100,000.00 / Quotation"
+[22:06:05] qt-to-recommendation-no-bpk/01_QT-001: QT-001: QT draft saved: QT260000000004875
+[22:06:09] qt-to-recommendation-no-bpk/01_QT-001: Closed the TERKINI announcement
+[22:06:10] qt-to-recommendation-no-bpk/01_QT-001: DB status QT QT260000000004875: 60002 Pending Quotation / Tender Submission / Menunggu Penyerahan Sebut Harga / Tender (expected 60002, OK)
+[22:06:11] qt-to-recommendation-no-bpk/01_QT-001: Signed out (SSO logout)
+  ✓   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 01 QT-001 Create the Quotation / Tender draft (General Information, Save) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/01_QT-001 @QT-001 (29.2s)
+[22:06:13] qt-to-recommendation-no-bpk/02_QT-002: QT-002 Complete the QT tabs and Submit — role Desk Officer, login: officer 881204115188: BPM task "Submit Quotation Tender" of QT260000000004875 is ASSIGNED to 881204115188 (SIT WFTASK)
+[22:06:13] qt-to-recommendation-no-bpk/02_QT-002: QT-002: login 881204115188 (BPM assignee)
+[22:06:17] qt-to-recommendation-no-bpk/02_QT-002: QT-002: Logged in as 881204115188
+[22:06:41] qt-to-recommendation-no-bpk/02_QT-002: QT-002: category: added
+[22:06:47] qt-to-recommendation-no-bpk/02_QT-002: QT-002: committee: 711105085487 added as Chairperson
+[22:06:52] qt-to-recommendation-no-bpk/02_QT-002: QT-002: committee: 810626015517 added as Secretary
+[22:06:57] qt-to-recommendation-no-bpk/02_QT-002: QT-002: committee: 770614135921 added as Member
+[22:07:00] qt-to-recommendation-no-bpk/02_QT-002: QT-002: committee: 770614135925 added as Member
+[22:07:07] qt-to-recommendation-no-bpk/02_QT-002: QT-002: approver: Hashmuddin selected
+[22:07:14] qt-to-recommendation-no-bpk/02_QT-002: QT-002: save: Quotation/Tender QT260000000004875 has been successfully saved.
+[22:07:14] qt-to-recommendation-no-bpk/02_QT-002: QT-002: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[22:07:25] qt-to-recommendation-no-bpk/02_QT-002: Closed the TERKINI announcement
+[22:07:26] qt-to-recommendation-no-bpk/02_QT-002: DB status QT QT260000000004875: 60024 Pending Quotation / Tender Approval / Menunggu Kelulusan Sebut Harga / Tender (expected 60024, OK)
+[22:07:27] qt-to-recommendation-no-bpk/02_QT-002: Signed out (SSO logout)
+  ✓   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 02 QT-002 Complete the QT tabs and Submit @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/02_QT-002 @QT-002 (1.3m)
+[22:07:29] qt-to-recommendation-no-bpk/03_QT-003: QT-003 Approve the QT and its committee formation — role Committee Approver, login: officer 580401035583: BPM task "Approve Committee" of QT260000000004875 is ASSIGNED to 580401035583 (SIT WFTASK)
+[22:07:29] qt-to-recommendation-no-bpk/03_QT-003: QT-003: login 580401035583 (BPM assignee)
+[22:07:36] qt-to-recommendation-no-bpk/03_QT-003: QT-003: Logged in as 580401035583
+[22:08:00] qt-to-recommendation-no-bpk/03_QT-003: QT-003: QT260000000004875 not on this user's task list yet: waiting up to 8 min
+[22:08:38] qt-to-recommendation-no-bpk/03_QT-003: QT-003: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[22:08:46] qt-to-recommendation-no-bpk/03_QT-003: Closed the TERKINI announcement
+[22:08:47] qt-to-recommendation-no-bpk/03_QT-003: DB status QT QT260000000004875: 60003 Pending Specification Preparation / Menunggu Penyediaan Spesifikasi (expected 60003, OK)
+[22:08:48] qt-to-recommendation-no-bpk/03_QT-003: Signed out (SSO logout)
+  ✓   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 03 QT-003 Approve the QT and its committee formation @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/03_QT-003 @QT-003 (1.4m)
+[22:08:49] qt-to-recommendation-no-bpk/04_QT-004: BPM task "Finalize Scoring" of QT260000000004875 is open (assigned to 810626015517)
+[22:08:51] qt-to-recommendation-no-bpk/04_QT-004: QT-004 Prepare the specification — role SC Secretary, login: officer 810626015517: BPM task "Finalize Scoring" of QT260000000004875 is ASSIGNED to 810626015517 (SIT WFTASK)
+[22:08:51] qt-to-recommendation-no-bpk/04_QT-004: QT-004: login 810626015517 (BPM assignee)
+[22:08:54] qt-to-recommendation-no-bpk/04_QT-004: QT-004: Logged in as 810626015517
+[22:09:07] qt-to-recommendation-no-bpk/04_QT-004: QT-004: qtContractDuration = 12
+[22:09:07] qt-to-recommendation-no-bpk/04_QT-004: QT-004: justificationProcValueId_2 = QA automation test data.
+[22:09:14] qt-to-recommendation-no-bpk/04_QT-004: QT-004: save: Specification Details for QT260000000004875 is successfully saved.
+[22:09:36] qt-to-recommendation-no-bpk/04_QT-004: QT-004: template save: Template Specification is successfully saved.
+[22:10:00] qt-to-recommendation-no-bpk/04_QT-004: QT-004: template: template completed
+[22:10:34] qt-to-recommendation-no-bpk/04_QT-004: QT-004: price: price completed
+[22:10:37] qt-to-recommendation-no-bpk/04_QT-004: QT-004: Technical Checklist: Bilangan Kakitangan: unticked
+[22:10:42] qt-to-recommendation-no-bpk/04_QT-004: QT-004: Financial Checklist: Penyata bank untuk tiga bulan: unticked; Aset dan Liabiliti (Dari Kunci Kira-kira): unticked; Kemudahan Kredit (Overdraf, Pinjaman Bank): unticked; Pengalaman Syarikat Dengan Kerajaan Persekutuan: unticked; Pengalaman Syarikat Dengan Bukan Kerajaan Persekutuan: unticked
+[22:10:48] qt-to-recommendation-no-bpk/04_QT-004: QT-004: delivery: first PTJ address added
+[22:10:51] qt-to-recommendation-no-bpk/04_QT-004: QT-004: Technical Checklist uploads: none pending
+[22:10:57] qt-to-recommendation-no-bpk/04_QT-004: QT-004: Financial Checklist uploads: DOCUMENT NAME PNA BI
+[22:11:16] qt-to-recommendation-no-bpk/04_QT-004: QT-004: forms: Bilangan Kakitangan: Scores is successfully saved.; bank statement: Scores is successfully saved.; Pengalaman Syarikat Dengan Kerajaan: Scores is successfully saved.; Pengalaman Syarikat Dengan Bukan: Scores is successfully saved.
+[22:11:20] qt-to-recommendation-no-bpk/04_QT-004: QT-004: Technical Scoring schema: schema uploaded
+[22:11:23] qt-to-recommendation-no-bpk/04_QT-004: QT-004: Financial Scoring schema: schema uploaded
+[22:11:28] qt-to-recommendation-no-bpk/04_QT-004: QT-004: save: Specification Details for QT260000000004875 is successfully saved.
+[22:11:35] qt-to-recommendation-no-bpk/04_QT-004: QT-004: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[22:11:53] qt-to-recommendation-no-bpk/04_QT-004: Closed the TERKINI announcement
+[22:11:54] qt-to-recommendation-no-bpk/04_QT-004: DB status QT QT260000000004875: 60025 Pending Specification Endorsement / Menunggu Pengesahan Spesifikasi (expected 60025, OK)
+[22:11:54] qt-to-recommendation-no-bpk/04_QT-004: Signed out (SSO logout)
+  ✓   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 04 QT-004 Prepare the specification @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/04_QT-004 @QT-004 (3.1m)
+[22:11:56] qt-to-recommendation-no-bpk/05_QT-005: Assigned officer not found in BPM: several or group BPM tasks are open for QT260000000004875: "Endorse Scoring" → 770614135921; "Endorse Scoring" → ?; "Endorse Scoring" → 770614135925
+[22:11:56] qt-to-recommendation-no-bpk/05_QT-005: Waiting for memory before QT-005: 1.1 GB free, need 1.2 GB
+[22:12:27] qt-to-recommendation-no-bpk/05_QT-005: QT-005 Every Specification Committee member endorses — role SC Member, login: officer 770614135921 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)
+[22:12:27] qt-to-recommendation-no-bpk/05_QT-005: QT-005: login 770614135921 (BPM assignee)
+[22:12:29] qt-to-recommendation-no-bpk/05_QT-005: QT-005: Logged in as 770614135921
+[22:13:01] qt-to-recommendation-no-bpk/05_QT-005: Closed the TERKINI announcement
+[22:13:01] qt-to-recommendation-no-bpk/05_QT-005: QT-005: login 770614135925 (switch)
+[22:13:03] qt-to-recommendation-no-bpk/05_QT-005: QT-005: Logged in as 770614135925
+[22:13:24] qt-to-recommendation-no-bpk/05_QT-005: DB status QT QT260000000004875: 60026 Pending Specification Sign Off / Menunggu Perakuan Spesifikasi (expected 60026, OK)
+[22:13:25] qt-to-recommendation-no-bpk/05_QT-005: Signed out (SSO logout)
+  ✓   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 05 QT-005 Every Specification Committee member endorses @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/05_QT-005 @QT-005 (1.5m)
+[22:13:26] qt-to-recommendation-no-bpk/06_QT-006: Waiting for memory before QT-006: 1.2 GB free, need 1.2 GB
+[22:13:58] qt-to-recommendation-no-bpk/06_QT-006: QT-006 Specification Committee chair signs off — role SC Chair, login: officer 711105085487: BPM task "SignOff Scoring" of QT260000000004875 is ASSIGNED to 711105085487 (SIT WFTASK)
+[22:13:58] qt-to-recommendation-no-bpk/06_QT-006: QT-006: login 711105085487 (BPM assignee)
+[22:14:00] qt-to-recommendation-no-bpk/06_QT-006: QT-006: Logged in as 711105085487
+[22:14:17] qt-to-recommendation-no-bpk/06_QT-006: QT-006: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[22:14:31] qt-to-recommendation-no-bpk/06_QT-006: Closed the TERKINI announcement
+[22:14:32] qt-to-recommendation-no-bpk/06_QT-006: DB status QT QT260000000004875: 60004 Pending Document Preparation / Menunggu Penyediaan Dokumen (expected 60004, OK)
+[22:14:33] qt-to-recommendation-no-bpk/06_QT-006: Signed out (SSO logout)
+  ✓   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 06 QT-006 Specification Committee chair signs off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/06_QT-006 @QT-006 (1.1m)
+[22:14:35] qt-to-recommendation-no-bpk/07_QT-107: QT-107 Prepare the QT documents and submit (no BPK needed) — role Desk Officer, login: officer 881204115188: BPM task "Prepare QT Schedule" of QT260000000004875 is ASSIGNED to 881204115188 (SIT WFTASK)
+[22:14:35] qt-to-recommendation-no-bpk/07_QT-107: QT-107: login 881204115188 (BPM assignee)
+[22:14:42] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Logged in as 881204115188
+[22:15:06] qt-to-recommendation-no-bpk/07_QT-107: QT-107: QT260000000004875 not on this user's task list yet: waiting up to 8 min
+[22:17:04] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Opening Committee: 780513015364 added as Chairperson
+[22:17:10] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Opening Committee: 840404085154 added as Secretary
+[22:17:15] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Opening Committee: 770614135921 added as Member
+[22:17:20] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Opening Committee: 840506145824 added as Member
+[22:17:23] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Technical Evaluation Committee: 661027035165 added as Chairperson
+[22:17:27] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Technical Evaluation Committee: 840202015713 added as Secretary
+[22:17:31] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Technical Evaluation Committee: 760901017398 added as Member
+[22:17:34] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Technical Evaluation Committee: 770614135921 added as Member
+[22:17:40] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Financial Evaluation Committee: 740217035890 added as Chairperson
+[22:17:43] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Financial Evaluation Committee: 780517025690 added as Secretary
+[22:17:47] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Financial Evaluation Committee: 770714025664 added as Member
+[22:17:52] qt-to-recommendation-no-bpk/07_QT-107: QT-107: Financial Evaluation Committee: 770714025666 added as Member
+[22:17:54] qt-to-recommendation-no-bpk/07_QT-107: QT-107: publication approver: Hashmuddin selected
+[22:17:58] qt-to-recommendation-no-bpk/07_QT-107: QT-107: validity: validity 90 days
+[22:18:02] qt-to-recommendation-no-bpk/07_QT-107: QT-107: scope: open for Bumiputra, locality State, all locations, save: Quotation/Tender QT260000000004875 has been successfully saved.
+[22:18:03] qt-to-recommendation-no-bpk/07_QT-107: QT-107: schedule: publish 17/12/2026, closing 24/12/2026 12:00 PM
+[22:18:03] qt-to-recommendation-no-bpk/07_QT-107: QT-107: contact: contact person present
+[22:18:05] qt-to-recommendation-no-bpk/07_QT-107: QT-107: save: Quotation/Tender QT260000000004875 has been successfully saved.
+[22:18:05] qt-to-recommendation-no-bpk/07_QT-107: QT-107: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[22:18:36] qt-to-recommendation-no-bpk/07_QT-107: Closed the TERKINI announcement
+[22:18:37] qt-to-recommendation-no-bpk/07_QT-107: DB status QT QT260000000004875: 60005 Pending Document Approval for Publication / Menunggu Kelulusan Dokumen untuk Pengiklanan (expected 60005, OK)
+[22:18:38] qt-to-recommendation-no-bpk/07_QT-107: Signed out (SSO logout)
+  ✓   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 07 QT-107 Prepare the QT documents and submit (no BPK needed) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/07_QT-107 @QT-107 (4.1m)
+[22:18:40] qt-to-recommendation-no-bpk/08_QT-009: QT-009 Approve the documents for publication — role Publication Approver, login: officer 580401035583: BPM task "Approve Publication" of QT260000000004875 is ASSIGNED to 580401035583 (SIT WFTASK)
+[22:18:40] qt-to-recommendation-no-bpk/08_QT-009: QT-009: login 580401035583 (BPM assignee)
+[22:18:46] qt-to-recommendation-no-bpk/08_QT-009: QT-009: Logged in as 580401035583
+[22:19:04] qt-to-recommendation-no-bpk/08_QT-009: QT-009: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[22:19:19] qt-to-recommendation-no-bpk/08_QT-009: Closed the TERKINI announcement
+[22:19:20] qt-to-recommendation-no-bpk/08_QT-009: DB status QT QT260000000004875: 60007 Pending Notice Publishing / Menunggu Notis Pengiklanan (expected 60007, OK)
+[22:19:21] qt-to-recommendation-no-bpk/08_QT-009: Signed out (SSO logout)
+  ✓   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 08 QT-009 Approve the documents for publication @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/08_QT-009 @QT-009 (42.3s)
+[22:19:23] qt-to-recommendation-no-bpk/09_QT-010: QT-010 Publish the notice — role Tech Support, login: Katalon default account of the step
+[22:19:23] qt-to-recommendation-no-bpk/09_QT-010: QT-010: login 830830112233 (role user)
+[22:19:28] qt-to-recommendation-no-bpk/09_QT-010: QT-010: Logged in as 830830112233
+[22:19:43] qt-to-recommendation-no-bpk/09_QT-010: QT-010: technical support Publish: Pending Notice Publishing → Pending Proposal Preparation QT260000000004875 Publishing Started. Please wait a while for QT publishing.
+[22:19:48] qt-to-recommendation-no-bpk/09_QT-010: Closed the TERKINI announcement
+[22:19:49] qt-to-recommendation-no-bpk/09_QT-010: DB status QT QT260000000004875: 60009 Pending Proposal Preparation / Menunggu Penyediaan Cadangan (expected 60009, OK)
+[22:19:50] qt-to-recommendation-no-bpk/09_QT-010: Signed out (SSO logout)
+  ✓   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 09 QT-010 Publish the notice @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/09_QT-010 @QT-010 (29.1s)
+[22:19:52] qt-to-recommendation-no-bpk/10_QT-011: QT-011 Suppliers submit proposals; the QT closes — role Supplier / Tech Support, login: Katalon default account of the step
+[22:19:52] qt-to-recommendation-no-bpk/10_QT-011: QT-011: login firstallied1234 (role user)
+[22:19:56] qt-to-recommendation-no-bpk/10_QT-011: QT-011: Logged in as firstallied1234
+[22:20:53] qt-to-recommendation-no-bpk/10_QT-011: QT-011: technical: QA AUTO SPEC ALATULIS Click "P: ; Bilangan Kakitangan Click "Pre: ; Jadual Pelaksanaan Click the a: uploaded
+[22:22:38] qt-to-recommendation-no-bpk/10_QT-011: QT-011: financial: QA AUTO SPEC ALATULIS Click "P: done; Penyata bank untuk tiga bulan : done; Aset dan Liabiliti (Dari Kunci: done; Kemudahan Kredit (Overdraf, Pi: done; Pengesahan dari Institusi Kewa: uploaded
+[22:22:44] qt-to-recommendation-no-bpk/10_QT-011: QT-011: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[22:22:46] qt-to-recommendation-no-bpk/10_QT-011: QT-011: supplier firstallied1234 submitted
+[22:22:58] qt-to-recommendation-no-bpk/10_QT-011: Closed the TERKINI announcement
+[22:22:58] qt-to-recommendation-no-bpk/10_QT-011: QT-011: login mahmood84 (switch)
+[22:23:01] qt-to-recommendation-no-bpk/10_QT-011: QT-011: Logged in as mahmood84
+[22:24:03] qt-to-recommendation-no-bpk/10_QT-011: QT-011: technical: QA AUTO SPEC ALATULIS Click "P: ; Bilangan Kakitangan Click "Pre: ; Jadual Pelaksanaan Click the a: uploaded
+[22:25:46] qt-to-recommendation-no-bpk/10_QT-011: QT-011: financial: QA AUTO SPEC ALATULIS Click "P: done; Penyata bank untuk tiga bulan : done; Aset dan Liabiliti (Dari Kunci: done; Kemudahan Kredit (Overdraf, Pi: done; Pengesahan dari Institusi Kewa: uploaded
+[22:25:49] qt-to-recommendation-no-bpk/10_QT-011: QT-011: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[22:25:52] qt-to-recommendation-no-bpk/10_QT-011: QT-011: supplier mahmood84 submitted
+[22:25:53] qt-to-recommendation-no-bpk/10_QT-011: Closed the TERKINI announcement
+[22:25:53] qt-to-recommendation-no-bpk/10_QT-011: QT-011: login 830830112233 (switch)
+[22:25:55] qt-to-recommendation-no-bpk/10_QT-011: QT-011: Logged in as 830830112233
+[22:26:04] qt-to-recommendation-no-bpk/10_QT-011: QT-011: technical support Close: Pending Proposal Preparation → Quotation / Tender Closed QT260000000004875 Closing Started. Please wait a while for QT closing.
+[22:26:07] qt-to-recommendation-no-bpk/10_QT-011: Closed the TERKINI announcement
+[22:26:09] qt-to-recommendation-no-bpk/10_QT-011: DB status QT QT260000000004875: 60022 Quotation / Tender Closed / Sebut Harga / Tender Ditutup (expected 60022, OK)
+[22:26:10] qt-to-recommendation-no-bpk/10_QT-011: Signed out (SSO logout)
+  ✓  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 10 QT-011 Suppliers submit proposals; the QT closes @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/10_QT-011 @QT-011 (6.3m)
+[22:26:15] qt-to-recommendation-no-bpk/11_QT-012: QT-012 Opening committee formed and approved — role Desk Officer / Committee Approver, login: Katalon default account of the step
+[22:26:15] qt-to-recommendation-no-bpk/11_QT-012: QT-012: login 881204115188 (role user)
+[22:26:25] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Logged in as 881204115188
+[22:26:27] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Assign EC/OC Committee -> 881204115188
+[22:26:34] qt-to-recommendation-no-bpk/11_QT-012: Closed the TERKINI announcement
+[22:26:34] qt-to-recommendation-no-bpk/11_QT-012: QT-012: login 881204115188 (switch)
+[22:26:35] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Logged in as 881204115188
+[22:27:00] qt-to-recommendation-no-bpk/11_QT-012: Signed out (SSO logout)
+  ✘  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 11 QT-012 Opening committee formed and approved @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/11_QT-012 @QT-012 (50.1s)
+  -  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 12 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/12_QT-013 @QT-013
+  -  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 13 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/13_QT-014 @QT-014
+  -  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 14 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/14_QT-015 @QT-015
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 11 QT-012 Opening committee formed and approved @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/11_QT-012 @QT-012 
+
+    Error: Button "Submit" not found
+
+       at ..\support\modules\qt\pf.ts:106
+
+      104 |     { label, inDialog },
+      105 |   );
+    > 106 |   if (!ok) throw new Error(`Button "${label}" not found${inDialog ? ` in ${inDialog}` : ''}`);
+          |                  ^
+      107 |   // a modal overlay can keep Playwright's actionability check waiting on a visible dialog button (Review RA reject
+      108 |   // confirmation, SIT 2026-11-29): after 10 s click the same button through the DOM
+      109 |   await page
+        at clickButton (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:106:18)
+        at pressAndConfirm (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\pf.ts:119:3)
+        at Array.assignCommittee (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:300:16)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:595:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-16_220538\flows-en-qt.flow-qt-to-rec-b7fea-mmittee-formed-and-approved-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-16_220538\flows-en-qt.flow-qt-to-rec-b7fea-mmittee-formed-and-approved-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 11 QT-012 Opening committee formed and approved @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/11_QT-012 @QT-012 
+  3 did not run
+  10 passed (21.4m)
+
+Running 14 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 01 QT-001 Create the Quotation / Tender draft (General Information, Save) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/01_QT-001 @QT-001
+  -   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 02 QT-002 Complete the QT tabs and Submit @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/02_QT-002 @QT-002
+  -   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 03 QT-003 Approve the QT and its committee formation @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/03_QT-003 @QT-003
+  -   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 04 QT-004 Prepare the specification @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/04_QT-004 @QT-004
+  -   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 05 QT-005 Every Specification Committee member endorses @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/05_QT-005 @QT-005
+  -   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 06 QT-006 Specification Committee chair signs off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/06_QT-006 @QT-006
+  -   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 07 QT-107 Prepare the QT documents and submit (no BPK needed) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/07_QT-107 @QT-107
+  -   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 08 QT-009 Approve the documents for publication @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/08_QT-009 @QT-009
+  -   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 09 QT-010 Publish the notice @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/09_QT-010 @QT-010
+  -  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 10 QT-011 Suppliers submit proposals; the QT closes @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/10_QT-011 @QT-011
+[22:28:14] qt-to-recommendation-no-bpk/11_QT-012: SELF-HEAL QT-012: retry once — the SIT DB still shows QT260000000004875 at 60022 Quotation / Tender Closed, as before the attempt
+[22:28:16] qt-to-recommendation-no-bpk/11_QT-012: QT-012 Opening committee formed and approved — role Desk Officer / Committee Approver, login: Katalon default account of the step
+[22:28:16] qt-to-recommendation-no-bpk/11_QT-012: QT-012: login 881204115188 (role user)
+[22:28:23] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Logged in as 881204115188
+[22:28:25] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Assign EC/OC Committee -> 881204115188
+[22:28:33] qt-to-recommendation-no-bpk/11_QT-012: Closed the TERKINI announcement
+[22:28:33] qt-to-recommendation-no-bpk/11_QT-012: QT-012: login 881204115188 (switch)
+[22:28:34] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Logged in as 881204115188
+[22:28:48] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Technical Evaluation Committee: 661027035165 already in committee
+[22:28:48] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Technical Evaluation Committee: 840202015713 already in committee
+[22:28:48] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Technical Evaluation Committee: 760901017398 already in committee
+[22:28:48] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Technical Evaluation Committee: 770614135921 already in committee
+[22:28:48] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Financial Evaluation Committee: 740217035890 already in committee
+[22:28:48] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Financial Evaluation Committee: 780517025690 already in committee
+[22:28:48] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Financial Evaluation Committee: 770714025664 already in committee
+[22:28:48] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Financial Evaluation Committee: 770714025666 already in committee
+[22:28:49] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Opening Committee: 780513015364 already in committee
+[22:28:49] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Opening Committee: 840404085154 already in committee
+[22:28:49] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Opening Committee: 770614135921 already in committee
+[22:28:49] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Opening Committee: 840506145824 already in committee
+[22:28:53] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Approve Committee -> 580401035583
+[22:28:54] qt-to-recommendation-no-bpk/11_QT-012: QT-012: login 580401035583 (switch)
+[22:28:55] qt-to-recommendation-no-bpk/11_QT-012: QT-012: Logged in as 580401035583
+[22:29:20] qt-to-recommendation-no-bpk/11_QT-012: QT-012: QT260000000004875 not on this user's task list yet: waiting up to 8 min
+[22:29:55] qt-to-recommendation-no-bpk/11_QT-012: QT-012: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[22:35:14] qt-to-recommendation-no-bpk/11_QT-012: DB status QT QT260000000004875: 60010 Pending Proposal Evaluation / Menunggu Penilaian Cadangan (expected 60010, OK)
+[22:35:15] qt-to-recommendation-no-bpk/11_QT-012: Signed out (SSO logout)
+  ✓  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 11 QT-012 Opening committee formed and approved @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/11_QT-012 @QT-012 (7.0m)
+  -  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 12 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/12_QT-013 @QT-013
+  -  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 13 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/13_QT-014 @QT-014
+  -  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 14 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/14_QT-015 @QT-015
+
+  Slow test file: [flows] › tests\flows\en\qt.flow.spec.ts (7.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  13 skipped
+  1 passed (7.2m)
+
+Running 14 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 01 QT-001 Create the Quotation / Tender draft (General Information, Save) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/01_QT-001 @QT-001
+  -   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 02 QT-002 Complete the QT tabs and Submit @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/02_QT-002 @QT-002
+  -   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 03 QT-003 Approve the QT and its committee formation @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/03_QT-003 @QT-003
+  -   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 04 QT-004 Prepare the specification @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/04_QT-004 @QT-004
+  -   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 05 QT-005 Every Specification Committee member endorses @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/05_QT-005 @QT-005
+  -   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 06 QT-006 Specification Committee chair signs off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/06_QT-006 @QT-006
+  -   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 07 QT-107 Prepare the QT documents and submit (no BPK needed) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/07_QT-107 @QT-107
+  -   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 08 QT-009 Approve the documents for publication @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/08_QT-009 @QT-009
+  -   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 09 QT-010 Publish the notice @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/09_QT-010 @QT-010
+  -  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 10 QT-011 Suppliers submit proposals; the QT closes @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/10_QT-011 @QT-011
+  -  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 11 QT-012 Opening committee formed and approved @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/11_QT-012 @QT-012
+[22:35:43] qt-to-recommendation-no-bpk/12_QT-013: QT-013 Opening committee: compliance verification, endorse, sign off — role OC Chair / Members, login: Katalon default account of the step
+[22:35:43] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840404085154 (role user)
+[22:35:49] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Logged in as 840404085154
+[22:35:51] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Coordinate OC Meeting -> 840404085154
+[22:36:01] qt-to-recommendation-no-bpk/12_QT-013: Closed the TERKINI announcement
+[22:36:01] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840404085154 (switch)
+[22:36:06] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840404085154 is in use by the other worker: waiting for it to sign out
+[22:36:20] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840404085154 is free after 14 s
+[22:36:21] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Logged in as 840404085154
+[22:36:32] qt-to-recommendation-no-bpk/12_QT-013: QT-013: dialog: "Confirmation Are you sure to send the meeting invitation for document compliance review/proposal evaluation to the appoi" -> Yes
+[22:37:42] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Finalize OC Evaluation -> 840404085154
+[22:37:43] qt-to-recommendation-no-bpk/12_QT-013: Closed the TERKINI announcement
+[22:37:43] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840404085154 (switch)
+[22:37:43] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840404085154 is in use by the other worker: waiting for it to sign out
+[22:37:53] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840404085154 is free after 10 s
+[22:37:55] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Logged in as 840404085154
+[22:38:48] qt-to-recommendation-no-bpk/12_QT-013: Closed the TERKINI announcement
+[22:38:50] qt-to-recommendation-no-bpk/12_QT-013: Signed out (SSO logout)
+  ✘  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 12 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/12_QT-013 @QT-013 (3.2m)
+  -  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 13 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/13_QT-014 @QT-014
+  -  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 14 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/14_QT-015 @QT-015
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 12 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/12_QT-013 @QT-013 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByText(/^\s*(Evaluation|Opening|Technical( Evaluation)?|Financial( Evaluation)?) Committee\s*$/).first()
+
+
+       at ..\support\modules\qt\ecphase.ts:91
+
+      89 |
+      90 | async function markAttendance(page: Page) {
+    > 91 |   await page.getByText(/^\s*(Evaluation|Opening|Technical( Evaluation)?|Financial( Evaluation)?) Committee\s*$/).first().click();
+         |                                                                                                                          ^
+      92 |   await page.waitForLoadState('networkidle').catch(() => {});
+      93 |   await pfIdle(page);
+      94 |   const boxes = page.locator('tr:visible .ui-chkbox-box:not(.ui-state-active)');
+        at markAttendance (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:91:122)
+        at Array.finalizeEvaluation (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:187:29)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:597:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-16_223534_hadishafiq-w2\flows-en-qt.flow-qt-to-rec-b058f-rification-endorse-sign-off-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-16_223534_hadishafiq-w2\flows-en-qt.flow-qt-to-rec-b058f-rification-endorse-sign-off-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 12 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/12_QT-013 @QT-013 
+  11 skipped
+  2 did not run
+
+Running 14 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 01 QT-001 Create the Quotation / Tender draft (General Information, Save) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/01_QT-001 @QT-001
+  -   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 02 QT-002 Complete the QT tabs and Submit @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/02_QT-002 @QT-002
+  -   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 03 QT-003 Approve the QT and its committee formation @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/03_QT-003 @QT-003
+  -   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 04 QT-004 Prepare the specification @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/04_QT-004 @QT-004
+  -   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 05 QT-005 Every Specification Committee member endorses @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/05_QT-005 @QT-005
+  -   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 06 QT-006 Specification Committee chair signs off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/06_QT-006 @QT-006
+  -   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 07 QT-107 Prepare the QT documents and submit (no BPK needed) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/07_QT-107 @QT-107
+  -   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 08 QT-009 Approve the documents for publication @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/08_QT-009 @QT-009
+  -   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 09 QT-010 Publish the notice @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/09_QT-010 @QT-010
+  -  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 10 QT-011 Suppliers submit proposals; the QT closes @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/10_QT-011 @QT-011
+  -  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 11 QT-012 Opening committee formed and approved @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/11_QT-012 @QT-012
+[22:40:03] qt-to-recommendation-no-bpk/12_QT-013: BLOCKED: QT-013 failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-to-recommendation-no-bpk_20261216-220537 --step QT-013
+  -  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 12 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/12_QT-013 @QT-013
+  -  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 13 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/13_QT-014 @QT-014
+  -  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 14 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/14_QT-015 @QT-015
+
+  14 skipped
+
+Running 14 tests using 1 worker
+
+  -   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 01 QT-001 Create the Quotation / Tender draft (General Information, Save) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/01_QT-001 @QT-001
+  -   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 02 QT-002 Complete the QT tabs and Submit @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/02_QT-002 @QT-002
+  -   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 03 QT-003 Approve the QT and its committee formation @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/03_QT-003 @QT-003
+  -   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 04 QT-004 Prepare the specification @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/04_QT-004 @QT-004
+  -   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 05 QT-005 Every Specification Committee member endorses @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/05_QT-005 @QT-005
+  -   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 06 QT-006 Specification Committee chair signs off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/06_QT-006 @QT-006
+  -   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 07 QT-107 Prepare the QT documents and submit (no BPK needed) @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/07_QT-107 @QT-107
+  -   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 08 QT-009 Approve the documents for publication @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/08_QT-009 @QT-009
+  -   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 09 QT-010 Publish the notice @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/09_QT-010 @QT-010
+  -  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 10 QT-011 Suppliers submit proposals; the QT closes @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/10_QT-011 @QT-011
+  -  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 11 QT-012 Opening committee formed and approved @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/11_QT-012 @QT-012
+[22:40:56] qt-to-recommendation-no-bpk/12_QT-013: QT-013 Opening committee: compliance verification, endorse, sign off — role OC Chair / Members, login: Katalon default account of the step
+[22:40:56] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840404085154 (role user)
+[22:40:59] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Logged in as 840404085154
+[22:41:01] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Finalize OC Evaluation -> 840404085154
+[22:41:04] qt-to-recommendation-no-bpk/12_QT-013: Closed the TERKINI announcement
+[22:41:04] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840404085154 (switch)
+[22:41:06] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Logged in as 840404085154
+[22:41:15] qt-to-recommendation-no-bpk/12_QT-013: QT-013: attendance: Proposal Evaluation QT260000000004875 is successfully saved.
+[22:41:19] qt-to-recommendation-no-bpk/12_QT-013: QT-013: meeting: Proposal Evaluation QT260000000004875 is successfully saved.
+[22:41:23] qt-to-recommendation-no-bpk/12_QT-013: QT-013: technical compliance: 1 saved
+[22:41:31] qt-to-recommendation-no-bpk/12_QT-013: QT-013: financial compliance: 6 saved
+[22:41:43] qt-to-recommendation-no-bpk/12_QT-013: QT-013: compliance summary: summary 2/2
+[22:41:45] qt-to-recommendation-no-bpk/12_QT-013: QT-013: dialog: "Confirmation Have the committee members been updated based on attendance? Yes No" -> Yes
+[22:41:50] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Endorse OC Evaluation -> 770614135921
+[22:41:50] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 770614135921 (switch)
+[22:41:52] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Logged in as 770614135921
+[22:42:07] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Endorse OC Evaluation: no user assignee yet (none), waiting
+[22:42:07] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Endorse OC Evaluation -> 840506145824
+[22:42:08] qt-to-recommendation-no-bpk/12_QT-013: Closed the TERKINI announcement
+[22:42:08] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 840506145824 (switch)
+[22:42:09] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Logged in as 840506145824
+[22:42:21] qt-to-recommendation-no-bpk/12_QT-013: QT-013: SignOff OC Evaluation -> 780513015364
+[22:42:22] qt-to-recommendation-no-bpk/12_QT-013: Closed the TERKINI announcement
+[22:42:22] qt-to-recommendation-no-bpk/12_QT-013: QT-013: login 780513015364 (switch)
+[22:42:23] qt-to-recommendation-no-bpk/12_QT-013: QT-013: Logged in as 780513015364
+[22:42:30] qt-to-recommendation-no-bpk/12_QT-013: QT-013: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[22:42:34] qt-to-recommendation-no-bpk/12_QT-013: Closed the TERKINI announcement
+[22:42:35] qt-to-recommendation-no-bpk/12_QT-013: DB status QT:OC QT260000000004875: 62004 Compliance Verification Completed / Pengesahan Pematuhan Telah Selesai (expected 62004, OK)
+[22:42:36] qt-to-recommendation-no-bpk/12_QT-013: Signed out (SSO logout)
+  ✓  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 12 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/12_QT-013 @QT-013 (1.7m)
+[22:42:38] qt-to-recommendation-no-bpk/13_QT-014: QT-014 Technical evaluation committee: evaluate, endorse, sign off — role TEC Chair / Members, login: Katalon default account of the step
+[22:42:38] qt-to-recommendation-no-bpk/13_QT-014: QT-014: login 661027035165 (role user)
+[22:42:45] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Logged in as 661027035165
+[22:42:47] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Assign TEC Committee -> 881204115188
+[22:42:54] qt-to-recommendation-no-bpk/13_QT-014: Closed the TERKINI announcement
+[22:42:54] qt-to-recommendation-no-bpk/13_QT-014: QT-014: login 881204115188 (switch)
+[22:42:56] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Logged in as 881204115188
+[22:43:05] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Technical Evaluation Committee: 661027035165 already in committee
+[22:43:05] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Technical Evaluation Committee: 840202015713 already in committee
+[22:43:05] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Technical Evaluation Committee: 760901017398 already in committee
+[22:43:05] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Technical Evaluation Committee: 770614135921 already in committee
+[22:43:05] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Financial Evaluation Committee: 740217035890 already in committee
+[22:43:05] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Financial Evaluation Committee: 780517025690 already in committee
+[22:43:05] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Financial Evaluation Committee: 770714025664 already in committee
+[22:43:05] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Financial Evaluation Committee: 770714025666 already in committee
+[22:43:10] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Approve Committee -> 580401035583
+[22:43:11] qt-to-recommendation-no-bpk/13_QT-014: QT-014: login 580401035583 (switch)
+[22:43:12] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Logged in as 580401035583
+[22:43:36] qt-to-recommendation-no-bpk/13_QT-014: QT-014: QT260000000004875 not on this user's task list yet: waiting up to 8 min
+[22:44:06] qt-to-recommendation-no-bpk/13_QT-014: QT-014: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[22:44:12] qt-to-recommendation-no-bpk/13_QT-014: Closed the TERKINI announcement
+[22:49:23] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Coordinate TEC Meeting -> 840202015713
+[22:49:24] qt-to-recommendation-no-bpk/13_QT-014: Closed the TERKINI announcement
+[22:49:24] qt-to-recommendation-no-bpk/13_QT-014: QT-014: login 840202015713 (switch)
+[22:49:30] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Logged in as 840202015713
+[22:49:38] qt-to-recommendation-no-bpk/13_QT-014: QT-014: dialog: "Confirmation Are you sure to send the meeting invitation for document compliance review/proposal evaluation to the appoi" -> Yes
+[22:49:43] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Finalize TEC Evaluation -> 840202015713
+[22:49:52] qt-to-recommendation-no-bpk/13_QT-014: QT-014: attendance: Proposal Evaluation QT260000000004875 is successfully saved.
+[22:49:56] qt-to-recommendation-no-bpk/13_QT-014: QT-014: meeting: Proposal Evaluation QT260000000004875 is successfully saved.
+[22:50:05] qt-to-recommendation-no-bpk/13_QT-014: QT-014: technical scores: Proposal Evaluation Scores is successfully saved.; Proposal Evaluation Scores is successfully saved.
+[22:50:25] qt-to-recommendation-no-bpk/13_QT-014: QT-014: technical summary: PENSEL KAYU 2B BERPEMADAM 2/2; PEN BOLA (BALL POINT) DAK 2/2
+[22:50:35] qt-to-recommendation-no-bpk/13_QT-014: QT-014: dialog: "Confirmation Have the committee members been updated based on attendance? Yes No" -> Yes
+[22:50:39] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Endorse TEC Evaluation -> 760901017398
+[22:50:40] qt-to-recommendation-no-bpk/13_QT-014: Closed the TERKINI announcement
+[22:50:40] qt-to-recommendation-no-bpk/13_QT-014: QT-014: login 760901017398 (switch)
+[22:50:41] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Logged in as 760901017398
+[22:50:51] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Endorse TEC Evaluation: no user assignee yet (none), waiting
+[22:50:51] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Endorse TEC Evaluation -> 770614135921
+[22:50:52] qt-to-recommendation-no-bpk/13_QT-014: Closed the TERKINI announcement
+[22:50:52] qt-to-recommendation-no-bpk/13_QT-014: QT-014: login 770614135921 (switch)
+[22:50:53] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Logged in as 770614135921
+[22:51:06] qt-to-recommendation-no-bpk/13_QT-014: QT-014: SignOff TEC Evaluation -> 661027035165
+[22:51:06] qt-to-recommendation-no-bpk/13_QT-014: Closed the TERKINI announcement
+[22:51:06] qt-to-recommendation-no-bpk/13_QT-014: QT-014: login 661027035165 (switch)
+[22:51:08] qt-to-recommendation-no-bpk/13_QT-014: QT-014: Logged in as 661027035165
+[22:51:16] qt-to-recommendation-no-bpk/13_QT-014: QT-014: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[22:51:20] qt-to-recommendation-no-bpk/13_QT-014: Closed the TERKINI announcement
+[22:51:21] qt-to-recommendation-no-bpk/13_QT-014: DB status QT:TEC QT260000000004875: 62105 Technical Proposal Evaluation Completed / Penilaian Cadangan Teknikal Telah Selesai (expected 62105, OK)
+[22:51:22] qt-to-recommendation-no-bpk/13_QT-014: Signed out (SSO logout)
+  ✓  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 13 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/13_QT-014 @QT-014 (8.8m)
+[22:51:24] qt-to-recommendation-no-bpk/14_QT-015: QT-015 Financial evaluation committee: evaluate, endorse, sign off — role FEC Chair / Members, login: Katalon default account of the step
+[22:51:24] qt-to-recommendation-no-bpk/14_QT-015: QT-015: login 740217035890 (role user)
+[22:51:28] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Logged in as 740217035890
+[22:51:30] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Assign FEC Committee -> 881204115188
+[22:51:36] qt-to-recommendation-no-bpk/14_QT-015: Closed the TERKINI announcement
+[22:51:36] qt-to-recommendation-no-bpk/14_QT-015: QT-015: login 881204115188 (switch)
+[22:51:39] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Logged in as 881204115188
+[22:51:47] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Financial Evaluation Committee: 740217035890 already in committee
+[22:51:47] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Financial Evaluation Committee: 780517025690 already in committee
+[22:51:47] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Financial Evaluation Committee: 770714025664 already in committee
+[22:51:47] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Financial Evaluation Committee: 770714025666 already in committee
+[22:51:54] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Approve Committee -> 580401035583
+[22:51:54] qt-to-recommendation-no-bpk/14_QT-015: QT-015: login 580401035583 (switch)
+[22:51:56] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Logged in as 580401035583
+[22:52:06] qt-to-recommendation-no-bpk/14_QT-015: QT-015: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[22:52:11] qt-to-recommendation-no-bpk/14_QT-015: Closed the TERKINI announcement
+[22:57:22] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Coordinate FEC Meeting -> 780517025690
+[22:57:23] qt-to-recommendation-no-bpk/14_QT-015: Closed the TERKINI announcement
+[22:57:23] qt-to-recommendation-no-bpk/14_QT-015: QT-015: login 780517025690 (switch)
+[22:57:25] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Logged in as 780517025690
+[22:57:32] qt-to-recommendation-no-bpk/14_QT-015: QT-015: dialog: "Confirmation Are you sure to send the meeting invitation for document compliance review/proposal evaluation to the appoi" -> Yes
+[22:57:37] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Finalize FEC Evaluation -> 780517025690
+[22:57:46] qt-to-recommendation-no-bpk/14_QT-015: QT-015: attendance: Proposal Evaluation QT260000000004875 is successfully saved.
+[22:57:50] qt-to-recommendation-no-bpk/14_QT-015: QT-015: meeting: Proposal Evaluation QT260000000004875 is successfully saved.
+[22:57:56] qt-to-recommendation-no-bpk/14_QT-015: QT-015: financial scores: all already saved (DB), skipped
+[22:59:18] qt-to-recommendation-no-bpk/14_QT-015: QT-015: financial summary: PENSEL KAYU 2B BERPEMADAM 2/2; PEN BOLA (BALL POINT) DAK 2/2
+[22:59:30] qt-to-recommendation-no-bpk/14_QT-015: QT-015: dialog: "Confirmation Have the committee members been updated based on attendance? Yes No" -> Yes
+[22:59:34] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Endorse FEC Evaluation -> 770714025666
+[22:59:35] qt-to-recommendation-no-bpk/14_QT-015: Closed the TERKINI announcement
+[22:59:35] qt-to-recommendation-no-bpk/14_QT-015: QT-015: login 770714025666 (switch)
+[22:59:37] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Logged in as 770714025666
+[22:59:50] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Endorse FEC Evaluation -> 770714025664
+[22:59:51] qt-to-recommendation-no-bpk/14_QT-015: Closed the TERKINI announcement
+[22:59:51] qt-to-recommendation-no-bpk/14_QT-015: QT-015: login 770714025664 (switch)
+[22:59:52] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Logged in as 770714025664
+[23:00:06] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Endorse FEC Evaluation: no user assignee yet (none), waiting
+[23:00:08] qt-to-recommendation-no-bpk/14_QT-015: QT-015: SignOff FEC Evaluation -> 740217035890
+[23:00:09] qt-to-recommendation-no-bpk/14_QT-015: Closed the TERKINI announcement
+[23:00:09] qt-to-recommendation-no-bpk/14_QT-015: QT-015: login 740217035890 (switch)
+[23:00:10] qt-to-recommendation-no-bpk/14_QT-015: QT-015: Logged in as 740217035890
+[23:00:22] qt-to-recommendation-no-bpk/14_QT-015: QT-015: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[23:00:26] qt-to-recommendation-no-bpk/14_QT-015: Closed the TERKINI announcement
+[23:00:27] qt-to-recommendation-no-bpk/14_QT-015: DB status QT QT260000000004875: 60023 Pending Recommendation / Menunggu Pengesyoran (expected 60023, OK)
+[23:00:28] qt-to-recommendation-no-bpk/14_QT-015: Signed out (SSO logout)
+  ✓  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-to-recommendation-no-bpk [EN] Quotation / Tender without BPK to Pending Recommendation › 14 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-to-recommendation-no-bpk @module-qt @lang-en @FLOW @qt-to-recommendation-no-bpk/14_QT-015 @QT-015 (9.1m)
+
+  Slow test file: [flows] › tests\flows\en\qt.flow.spec.ts (19.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  11 skipped
+  3 passed (19.7m)

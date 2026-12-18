@@ -994,6 +994,1358 @@
           "evidence": "LA-APPROVE (direct-loa) 62501 → 62504, LA260000000004238 2026-11-24"
         }
       }
+    },
+    "QT-WIP-FEC": {
+      "title": "Stop at Pending Financial Proposal Evaluation",
+      "role": "TEC Chair / Members",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack 2026-12-16)",
+      "instructions": "Stop at Pending Financial Proposal Evaluation",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_FEC_EVALUATION",
+        "description": "FEC at 62151 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:FEC",
+          "statusId": 62151,
+          "en": "Pending Financial Proposal Evaluation",
+          "bm": null,
+          "evidence": "SIT DB status history since 2024, read 2026-12-16",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-SF": {
+      "title": "Stop at Pending Supplier Finalization Decision",
+      "role": "Desk Officer / FC Chair / Members",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack 2026-12-16)",
+      "instructions": "Stop at Pending Supplier Finalization Decision",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SF_DECISION",
+        "description": "SF at 62201 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62201,
+          "en": "Pending Supplier Finalization Decision",
+          "bm": null,
+          "evidence": "SIT DB status history since 2024, read 2026-12-16",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-LOI": {
+      "title": "Prepare the Letter of Intent and only Save it",
+      "role": "Desk Officer",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack 2026-12-16)",
+      "instructions": "Prepare the Letter of Intent and only Save it",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_LOI_DRAFT",
+        "description": "LOI (LI) at 62400 Pending Letter Of Intent Submission (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loi l on l.loi_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = l.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LI' and w.status_id = 62400 and q.qt_no = '{QT}'"
+      }
+    },
+    "QT-WIP-BID": {
+      "title": "Finalization decision with method Bidding",
+      "role": "FC Secretary",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack 2026-12-16)",
+      "instructions": "Finalization decision with method Bidding",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SF_BIDDING",
+        "description": "SF at 62204 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62204,
+          "en": "Pending Bidding Coordination",
+          "bm": null,
+          "evidence": "SIT DB status history since 2024, read 2026-12-16",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-SE": {
+      "title": "Submit a Specification Maintenance",
+      "role": "SC Secretary",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack 2026-12-16)",
+      "instructions": "Submit a Specification Maintenance",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SE_SUBMITTED",
+        "description": "SE at 63551 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SE",
+          "statusId": 63551,
+          "en": "Pending Specification Endorsement",
+          "bm": null,
+          "evidence": "SIT DB status history since 2024, read 2026-12-16",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-SE2": {
+      "title": "Every member endorses the Specification Maintenance",
+      "role": "SC Member",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack 2026-12-16)",
+      "instructions": "Every member endorses the Specification Maintenance",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SE_ENDORSED",
+        "description": "SE at 63552 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SE",
+          "statusId": 63552,
+          "en": "Pending Specification Sign Off",
+          "bm": null,
+          "evidence": "SIT DB status history since 2024, read 2026-12-16",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-EC": {
+      "title": "Evaluate a 1 tier QT up to the Evaluation Committee sign-off",
+      "role": "Evaluation Committee",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack 2026-12-16)",
+      "instructions": "Evaluate a 1 tier QT up to the Evaluation Committee sign-off",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_EC_SIGNOFF",
+        "description": "EC at 62054 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:EC",
+          "statusId": 62054,
+          "en": "Pending Proposal Evaluation Sign Off",
+          "bm": null,
+          "evidence": "SIT DB status history since 2024, read 2026-12-16",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62000": {
+      "title": "Stop at Pending Confirmation Opening Committee",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Confirmation Opening Committee",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_OC_62000",
+        "description": "OC at 62000 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:OC",
+          "statusId": 62000,
+          "en": "Pending Confirmation Opening Committee",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62001": {
+      "title": "Stop at Pending Compliance Verification",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Compliance Verification",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_OC_62001",
+        "description": "OC at 62001 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:OC",
+          "statusId": 62001,
+          "en": "Pending Compliance Verification",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62002": {
+      "title": "Stop at Pending Compliance Verification Endorsement",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Compliance Verification Endorsement",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_OC_62002",
+        "description": "OC at 62002 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:OC",
+          "statusId": 62002,
+          "en": "Pending Compliance Verification Endorsement",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62003": {
+      "title": "Stop at Pending Compliance Verification Sign Off",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Compliance Verification Sign Off",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_OC_62003",
+        "description": "OC at 62003 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:OC",
+          "statusId": 62003,
+          "en": "Pending Compliance Verification Sign Off",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62050": {
+      "title": "Stop at Pending Confirmation Evaluation Committee",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Confirmation Evaluation Committee",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_EC_62050",
+        "description": "EC at 62050 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:EC",
+          "statusId": 62050,
+          "en": "Pending Confirmation Evaluation Committee",
+          "bm": null,
+          "evidence": "SIT DB status history (EC rows of 1 tier QTs), read 2026-12-16",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62051": {
+      "title": "Stop at Pending Document Compliance and Proposal Evaluation",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Document Compliance and Proposal Evaluation",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_EC_62051",
+        "description": "EC at 62051 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:EC",
+          "statusId": 62051,
+          "en": "Pending Document Compliance and Proposal Evaluation",
+          "bm": null,
+          "evidence": "SIT DB status history (EC rows of 1 tier QTs), read 2026-12-16",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62053": {
+      "title": "Stop at Pending Proposal Evaluation Endorsement",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Proposal Evaluation Endorsement",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_EC_62053",
+        "description": "EC at 62053 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:EC",
+          "statusId": 62053,
+          "en": "Pending Proposal Evaluation Endorsement",
+          "bm": null,
+          "evidence": "SIT DB status history (EC rows of 1 tier QTs), read 2026-12-16",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62100": {
+      "title": "Stop at Pending Confirmation Technical Evaluation Committee",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Confirmation Technical Evaluation Committee",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_TEC_62100",
+        "description": "TEC at 62100 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:TEC",
+          "statusId": 62100,
+          "en": "Pending Confirmation Technical Evaluation Committee",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62101": {
+      "title": "Stop at Pending Technical Proposal Evaluation",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Technical Proposal Evaluation",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_TEC_62101",
+        "description": "TEC at 62101 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:TEC",
+          "statusId": 62101,
+          "en": "Pending Technical Proposal Evaluation",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62103": {
+      "title": "Stop at Pending Technical Proposal Evaluation Endorsement",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Technical Proposal Evaluation Endorsement",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_TEC_62103",
+        "description": "TEC at 62103 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:TEC",
+          "statusId": 62103,
+          "en": "Pending Technical Proposal Evaluation Endorsement",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62104": {
+      "title": "Stop at Pending Technical Proposal Evaluation Sign Off",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Technical Proposal Evaluation Sign Off",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_TEC_62104",
+        "description": "TEC at 62104 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:TEC",
+          "statusId": 62104,
+          "en": "Pending Technical Proposal Evaluation Sign Off",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62150": {
+      "title": "Stop at Pending Confirmation Financial Evaluation Committee",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Confirmation Financial Evaluation Committee",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_FEC_62150",
+        "description": "FEC at 62150 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:FEC",
+          "statusId": 62150,
+          "en": "Pending Confirmation Financial Evaluation Committee",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62152": {
+      "title": "Stop at Pending Financial Proposal Evaluation Endorsement",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Financial Proposal Evaluation Endorsement",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_FEC_62152",
+        "description": "FEC at 62152 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:FEC",
+          "statusId": 62152,
+          "en": "Pending Financial Proposal Evaluation Endorsement",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62153": {
+      "title": "Stop at Pending Financial Proposal Evaluation Sign Off",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Financial Proposal Evaluation Sign Off",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_FEC_62153",
+        "description": "FEC at 62153 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:FEC",
+          "statusId": 62153,
+          "en": "Pending Financial Proposal Evaluation Sign Off",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62200": {
+      "title": "Stop at Pending Confirmation Finalization Committee",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Confirmation Finalization Committee",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SF_62200",
+        "description": "SF at 62200 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62200,
+          "en": "Pending Confirmation Finalization Committee",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62210": {
+      "title": "Stop at Pending Supplier Finalization Endorsement",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Supplier Finalization Endorsement",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SF_62210",
+        "description": "SF at 62210 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62210,
+          "en": "Pending Supplier Finalization Endorsement",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62211": {
+      "title": "Stop at Pending Supplier Finalization Sign Off",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Supplier Finalization Sign Off",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SF_62211",
+        "description": "SF at 62211 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62211,
+          "en": "Pending Supplier Finalization Sign Off",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-CMT": {
+      "title": "Form and approve the next evaluation committee",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Form and approve the next evaluation committee",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_CMT_APPROVED",
+        "description": "CMT at 60202 again (committee approved)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:CMT",
+          "statusId": 60202,
+          "en": "Committee Formation Completed",
+          "bm": null,
+          "evidence": "SIT DB status path of QT260000000004878, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-RESCHED": {
+      "title": "BPK approves after the notice publish date has come (gives Pending Reschedule)",
+      "role": "BPK Approver",
+      "stateChanging": true,
+      "login": "assignedOfficer",
+      "automation": "module",
+      "source": "support/modules (WIP pack V4, 2026-12-17)",
+      "instructions": "BPK approves after the notice publish date has come (gives Pending Reschedule)",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_RESCHEDULE",
+        "description": "QT at 60031 Pending Reschedule",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "execution",
+        "evidence": "SIT 2026-12-18: QT260000000004887 BPK Approve after publish date 18/12 12:00 → QT 60031 Pending Reschedule, BPK 60151 (run qt-wip-resched_20261217-130141, lane w3)",
+        "db": {
+          "kind": "QT",
+          "statusId": 60031,
+          "en": "Pending Reschedule",
+          "bm": "Menunggu Penjadualan Semula",
+          "evidence": "SIT DB BPK 60151 + QT 60031 at the approval, publish date passed: QT260000000004614, 4707 (read 2026-12-17)",
+          "waitSec": 120
+        }
+      }
+    },
+    "QT-RV-CMT": {
+      "title": "Committee Appointment Approver revises the committee",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "Committee Appointment Approver revises the committee",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RV_CMT",
+        "description": "QT:CMT at 60203 Pending Committee Formation Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:CMT",
+          "statusId": 60203,
+          "en": "Pending Committee Formation Revision",
+          "bm": null,
+          "evidence": "SIT DB status paths + WFTASK outcomes, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-RS-CMT": {
+      "title": "Desk Officer submits the committee revision",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "Desk Officer submits the committee revision",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RS_CMT",
+        "description": "QT:CMT at 60204 Pending Committee Formation Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:CMT",
+          "statusId": 60204,
+          "en": "Pending Committee Formation Revision Approval",
+          "bm": null,
+          "evidence": "SIT DB status paths + WFTASK outcomes, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-RV-SPEC": {
+      "title": "Specification Committee member revises the specification",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "Specification Committee member revises the specification",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RV_SPEC",
+        "description": "QT at 60027 Pending Specification Preparation (Revision)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT",
+          "statusId": 60027,
+          "en": "Pending Specification Preparation (Revision)",
+          "bm": null,
+          "evidence": "SIT DB status paths + WFTASK outcomes, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-RV-OC": {
+      "title": "Opening Committee member revises the compliance verification",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "Opening Committee member revises the compliance verification",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RV_OC",
+        "description": "QT:OC at 62008 Pending Compliance Verification (Revision)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:OC",
+          "statusId": 62008,
+          "en": "Pending Compliance Verification (Revision)",
+          "bm": null,
+          "evidence": "SIT DB status paths + WFTASK outcomes, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-RV-TEC": {
+      "title": "TEC member revises the technical evaluation",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "TEC member revises the technical evaluation",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RV_TEC",
+        "description": "QT:TEC at 62109 Pending Technical Proposal Evaluation (Revision)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:TEC",
+          "statusId": 62109,
+          "en": "Pending Technical Proposal Evaluation (Revision)",
+          "bm": null,
+          "evidence": "SIT DB status paths + WFTASK outcomes, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-RV-FEC": {
+      "title": "FEC member revises the financial evaluation",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "FEC member revises the financial evaluation",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RV_FEC",
+        "description": "QT:FEC at 62158 Pending Financial Proposal Evaluation (Revision)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:FEC",
+          "statusId": 62158,
+          "en": "Pending Financial Proposal Evaluation (Revision)",
+          "bm": null,
+          "evidence": "SIT DB status paths + WFTASK outcomes, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-RV-FC": {
+      "title": "Finalization Committee member revises the supplier finalization",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "Finalization Committee member revises the supplier finalization",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RV_FC",
+        "description": "QT:SF at 62229 Pending Supplier Finalization Decision (Revision)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62229,
+          "en": "Pending Supplier Finalization Decision (Revision)",
+          "bm": null,
+          "evidence": "SIT DB status paths + WFTASK outcomes, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-RV-LOI": {
+      "title": "LOI approver revises the LOI",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "LOI approver revises the LOI",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RV_LOI",
+        "description": "LI at 62402 Pending Letter Of Intent Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loi l on l.loi_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = l.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LI' and w.status_id = 62402 and w.is_current = 1 and q.qt_no = '{QT}'"
+      }
+    },
+    "QT-RS-LOI": {
+      "title": "Desk Officer submits the LOI revision",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "Desk Officer submits the LOI revision",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RS_LOI",
+        "description": "LI at 62407 Pending Letter Of Intent Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loi l on l.loi_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = l.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LI' and w.status_id = 62407 and w.is_current = 1 and q.qt_no = '{QT}'"
+      }
+    },
+    "QT-RV-LOA": {
+      "title": "LOA approver revises the LOA",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "LOA approver revises the LOA",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RV_LOA",
+        "description": "LA at 62502 Pending Letter of Acceptance Revision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loa a on a.loa_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = a.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LA' and w.status_id = 62502 and w.is_current = 1 and q.qt_no = '{QT}'"
+      }
+    },
+    "QT-RS-LOA": {
+      "title": "Desk Officer submits the LOA revision",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "Desk Officer submits the LOA revision",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_RS_LOA",
+        "description": "LA at 62508 Pending Letter of Acceptance Revision Approval",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loa a on a.loa_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = a.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LA' and w.status_id = 62508 and w.is_current = 1 and q.qt_no = '{QT}'"
+      }
+    },
+    "QT-LOA-SAVE": {
+      "title": "Prepare the LOA and only Save it",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/wip-actions.ts (WIP pack V4, 2026-12-17)",
+      "instructions": "Prepare the LOA and only Save it",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_LOA_SAVE",
+        "description": "LA at 62500 Pending Letter Of Acceptance Submission",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loa a on a.loa_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = a.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LA' and w.status_id = 62500 and w.is_current = 1 and q.qt_no = '{QT}'"
+      }
+    },
+    "QT-WIP-60206": {
+      "title": "Stop at Pending Finalization Committee Formation",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP data prep pack V4, 2026-12-17)",
+      "instructions": "Stop at Pending Finalization Committee Formation",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_CMT_60206",
+        "description": "CMT at 60206 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:CMT",
+          "statusId": 60206,
+          "en": "Pending Finalization Committee Formation",
+          "bm": null,
+          "evidence": "SIT DB CMT 60205 → 60206 paths, read 2026-12-17",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-CANCEL": {
+      "title": "Desk Officer requests the QT cancellation",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP pack V4, 2026-12-17)",
+      "instructions": "Desk Officer requests the QT cancellation",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_WIP_CANCEL",
+        "description": "QT:QC at 63450 Pending Cancellation",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:QC",
+          "statusId": 63450,
+          "en": "Pending Cancellation",
+          "bm": null,
+          "evidence": "SIT run 2026-12-07 QT260000000004711 (QC 63450)",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-BSV": {
+      "title": "Technical Support publishes a QT with a Briefing / Site Visit",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP pack V4, 2026-12-17)",
+      "instructions": "Technical Support publishes a QT with a Briefing / Site Visit",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_WIP_BSV",
+        "description": "QT at 60008 Pending Briefing / Site Visit Registration",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT",
+          "statusId": 60008,
+          "en": "Pending Briefing / Site Visit Registration",
+          "bm": null,
+          "evidence": "SIT run 2026-12-07 QT260000000004538 (QT 60008)",
+          "waitSec": 300
+        }
+      }
     }
   },
   "flows": [
@@ -1190,6 +2542,407 @@
         "QT-025",
         "QT-022",
         "QT-023"
+      ]
+    },
+    {
+      "id": "qt-wip-fec",
+      "submodule": "award",
+      "title": "WIP: QT after the technical evaluation to FEC 62151",
+      "verification": "unverified",
+      "notes": "WIP data prep pack 2026-12-16.",
+      "steps": [
+        "QT-WIP-FEC"
+      ]
+    },
+    {
+      "id": "qt-wip-sf-decision",
+      "submodule": "award",
+      "title": "WIP: QT at 60023 to SF 62201",
+      "verification": "unverified",
+      "notes": "WIP data prep pack 2026-12-16.",
+      "steps": [
+        "QT-WIP-SF"
+      ]
+    },
+    {
+      "id": "qt-wip-loi-draft",
+      "submodule": "award",
+      "title": "WIP: QT at SF 62213 to LOI draft (LI 62400)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack 2026-12-16.",
+      "steps": [
+        "QT-WIP-LOI"
+      ]
+    },
+    {
+      "id": "qt-wip-bidding",
+      "submodule": "award",
+      "title": "WIP: QT at SF 62201 to SF 62204 (Bidding)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack 2026-12-16.",
+      "steps": [
+        "QT-WIP-BID"
+      ]
+    },
+    {
+      "id": "qt-wip-spec-maintenance",
+      "submodule": "quotation-tender",
+      "title": "WIP: QT at 60005 to SE 63552 (Specification Maintenance)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack 2026-12-16.",
+      "steps": [
+        "QT-WIP-SE",
+        "QT-WIP-SE2"
+      ]
+    },
+    {
+      "id": "qt-wip-ec-signoff",
+      "submodule": "award",
+      "title": "WIP: closed 1 tier QT to EC 62054",
+      "verification": "unverified",
+      "notes": "WIP data prep pack 2026-12-16.",
+      "steps": [
+        "QT-WIP-EC"
+      ]
+    },
+    {
+      "id": "qt-wip-62000",
+      "submodule": "award",
+      "title": "WIP: stop at OC 62000 Pending Confirmation Opening Committee",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62000"
+      ]
+    },
+    {
+      "id": "qt-wip-62001",
+      "submodule": "award",
+      "title": "WIP: stop at OC 62001 Pending Compliance Verification",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62001"
+      ]
+    },
+    {
+      "id": "qt-wip-62002",
+      "submodule": "award",
+      "title": "WIP: stop at OC 62002 Pending Compliance Verification Endorsement",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62002"
+      ]
+    },
+    {
+      "id": "qt-wip-62003",
+      "submodule": "award",
+      "title": "WIP: stop at OC 62003 Pending Compliance Verification Sign Off",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62003"
+      ]
+    },
+    {
+      "id": "qt-wip-62050",
+      "submodule": "award",
+      "title": "WIP: stop at EC 62050 Pending Confirmation Evaluation Committee",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62050"
+      ]
+    },
+    {
+      "id": "qt-wip-62051",
+      "submodule": "award",
+      "title": "WIP: stop at EC 62051 Pending Document Compliance and Proposal Evaluation",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62051"
+      ]
+    },
+    {
+      "id": "qt-wip-62053",
+      "submodule": "award",
+      "title": "WIP: stop at EC 62053 Pending Proposal Evaluation Endorsement",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62053"
+      ]
+    },
+    {
+      "id": "qt-wip-62100",
+      "submodule": "award",
+      "title": "WIP: stop at TEC 62100 Pending Confirmation Technical Evaluation Committee",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62100"
+      ]
+    },
+    {
+      "id": "qt-wip-62101",
+      "submodule": "award",
+      "title": "WIP: stop at TEC 62101 Pending Technical Proposal Evaluation",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62101"
+      ]
+    },
+    {
+      "id": "qt-wip-62103",
+      "submodule": "award",
+      "title": "WIP: stop at TEC 62103 Pending Technical Proposal Evaluation Endorsement",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62103"
+      ]
+    },
+    {
+      "id": "qt-wip-62104",
+      "submodule": "award",
+      "title": "WIP: stop at TEC 62104 Pending Technical Proposal Evaluation Sign Off",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62104"
+      ]
+    },
+    {
+      "id": "qt-wip-62150",
+      "submodule": "award",
+      "title": "WIP: stop at FEC 62150 Pending Confirmation Financial Evaluation Committee",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62150"
+      ]
+    },
+    {
+      "id": "qt-wip-62152",
+      "submodule": "award",
+      "title": "WIP: stop at FEC 62152 Pending Financial Proposal Evaluation Endorsement",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62152"
+      ]
+    },
+    {
+      "id": "qt-wip-62153",
+      "submodule": "award",
+      "title": "WIP: stop at FEC 62153 Pending Financial Proposal Evaluation Sign Off",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62153"
+      ]
+    },
+    {
+      "id": "qt-wip-62200",
+      "submodule": "award",
+      "title": "WIP: stop at SF 62200 Pending Confirmation Finalization Committee",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62200"
+      ]
+    },
+    {
+      "id": "qt-wip-62210",
+      "submodule": "award",
+      "title": "WIP: stop at SF 62210 Pending Supplier Finalization Endorsement",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62210"
+      ]
+    },
+    {
+      "id": "qt-wip-62211",
+      "submodule": "award",
+      "title": "WIP: stop at SF 62211 Pending Supplier Finalization Sign Off",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-62211"
+      ]
+    },
+    {
+      "id": "qt-wip-cmt",
+      "submodule": "award",
+      "title": "WIP: next evaluation committee formed and approved (CMT 60202)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-CMT"
+      ]
+    },
+    {
+      "id": "qt-wip-resched",
+      "submodule": "revision",
+      "title": "WIP: QT at BPK approval (60030) to Pending Reschedule (60031)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-RESCHED"
+      ]
+    },
+    {
+      "id": "qt-wip-rv-cmt",
+      "submodule": "award",
+      "title": "WIP: Committee Appointment Approver revises the committee (QT:CMT 60203)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RV-CMT"
+      ]
+    },
+    {
+      "id": "qt-wip-rs-cmt",
+      "submodule": "award",
+      "title": "WIP: Desk Officer submits the committee revision (QT:CMT 60204)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RS-CMT"
+      ]
+    },
+    {
+      "id": "qt-wip-rv-spec",
+      "submodule": "award",
+      "title": "WIP: Specification Committee member revises the specification (QT 60027)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RV-SPEC"
+      ]
+    },
+    {
+      "id": "qt-wip-rv-oc",
+      "submodule": "award",
+      "title": "WIP: Opening Committee member revises the compliance verification (QT:OC 62008)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RV-OC"
+      ]
+    },
+    {
+      "id": "qt-wip-rv-tec",
+      "submodule": "award",
+      "title": "WIP: TEC member revises the technical evaluation (QT:TEC 62109)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RV-TEC"
+      ]
+    },
+    {
+      "id": "qt-wip-rv-fec",
+      "submodule": "award",
+      "title": "WIP: FEC member revises the financial evaluation (QT:FEC 62158)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RV-FEC"
+      ]
+    },
+    {
+      "id": "qt-wip-rv-fc",
+      "submodule": "award",
+      "title": "WIP: Finalization Committee member revises the supplier finalization (QT:SF 62229)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RV-FC"
+      ]
+    },
+    {
+      "id": "qt-wip-rv-loi",
+      "submodule": "award",
+      "title": "WIP: LOI approver revises the LOI (LI 62402)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RV-LOI"
+      ]
+    },
+    {
+      "id": "qt-wip-rs-loi",
+      "submodule": "award",
+      "title": "WIP: Desk Officer submits the LOI revision (LI 62407)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RS-LOI"
+      ]
+    },
+    {
+      "id": "qt-wip-rv-loa",
+      "submodule": "award",
+      "title": "WIP: LOA approver revises the LOA (LA 62502)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RV-LOA"
+      ]
+    },
+    {
+      "id": "qt-wip-rs-loa",
+      "submodule": "award",
+      "title": "WIP: Desk Officer submits the LOA revision (LA 62508)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-RS-LOA"
+      ]
+    },
+    {
+      "id": "qt-wip-loa-save",
+      "submodule": "award",
+      "title": "WIP: Prepare the LOA and only Save it (LA 62500)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-LOA-SAVE"
+      ]
+    },
+    {
+      "id": "qt-wip-60206",
+      "submodule": "award",
+      "title": "WIP: stop at CMT 60206 Pending Finalization Committee Formation",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-60206"
+      ]
+    },
+    {
+      "id": "qt-wip-cancel",
+      "submodule": "award",
+      "title": "WIP: Desk Officer requests the QT cancellation (QT:QC 63450)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-CANCEL"
+      ]
+    },
+    {
+      "id": "qt-wip-bsv",
+      "submodule": "award",
+      "title": "WIP: Technical Support publishes a QT with a Briefing / Site Visit (QT 60008)",
+      "verification": "unverified",
+      "notes": "WIP data prep pack V4 2026-12-17.",
+      "steps": [
+        "QT-WIP-BSV"
       ]
     }
   ]

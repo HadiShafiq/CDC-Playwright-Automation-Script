@@ -4,7 +4,7 @@ Statuses SIT reaches on screens that are proven only by simulation. Goal (user 2
 with a registry flow, and record every condition (branch) met on the way. Edit `registry/ui-backlog.json` (state, flow,
 conditions, notes), then `node scripts/ui-backlog.mjs`. Recount first: `QA_TOOL=coverage` coverage tool.
 
-Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 42 (Reached through the UI (run))
+Source: 2026-12-18T13:30:39+08:00. **TODO** 174 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 43 (Reached through the UI (run))
 
 
 ## CM / CE
@@ -144,7 +144,7 @@ Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 41510 | Pending Partial Fulfilment | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
+| 41510 | Pending Partial Fulfilment | UI_NO_FLOW | DONE_UI | fl-sd-reject / fl-contract-inv-maint (fl) with a partial delivery | CO260000000006653 | Supplier delivers part of the CO (--var KAT-060.DeliveryQuantity=2 --var KAT-060.DeliveryAmount=60000), Receiving Officer submits and approver approves the FRN (KAT-061/062) > 41510; Reached via UI 2026-12-14: CO260000000007049 41505 > 41510 after FN260000000006207 43010 (run fl-contract-inv-maint_20261214-162402) |
 | 41517 | Pending Revision (Invoice Cancellation) | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
 | 41520 | Pending Debit Note Approval | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
 | 41527 | Pending Payment Instruction Query Verification | UI_NO_FLOW | TODO |  | CO260000000006653 |  |
@@ -237,9 +237,9 @@ Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 47000 | Pending Submission | UI_NO_FLOW | TODO |  | SD260000000002802 |  |
-| 47810 | Rejected | UI_NO_FLOW | TODO |  | SD260000000002802 |  |
-| 47900 | Cancelled | UI_NO_FLOW | TODO |  | SD260000000002802 |  |
+| 47000 | Pending Submission | UI_NO_FLOW | DONE_UI | fl-sd-cancel (fl) | SD260000000002802 | Order at Pending Partial Fulfilment (PO 41010 / CO 41510); Supplier: Fulfilment Maintenance > P1/P2, Document Type Purchase Order > order > Option > Stop Delivery Instruction > Justification > Save; SIT DB: created at 47000 106x; reached via UI 2026-12-14: SD260000000003401 on CO260000000007049 (run fl-sd-cancel_20261214-165124) |
+| 47810 | Rejected | UI_NO_FLOW | DONE_UI | fl-sd-reject (fl) | SD260000000002802 | Supplier Stop Fulfilment > Sign (47005); approver task Review SD (Save / Approve / Reject) > Reject; SIT DB: 47005 > 47810 15x; reached via UI 2026-12-14: SD260000000003402 (run fl-sd-reject_20261214-165240) |
+| 47900 | Cancelled | UI_NO_FLOW | DONE_UI | fl-sd-cancel (fl) | SD260000000002802 | From 47000: the supplier task of the SD (Save / Submit / Cancel) > Cancel; SIT DB: 47000 > 47900 17x; reached via UI 2026-12-14: SD260000000003401 (run fl-sd-cancel_20261214-165124) |
 
 ## SC / BPK
 
@@ -251,8 +251,8 @@ Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 60203 | Pending Committee Formation Revision | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
-| 60204 | Pending Committee Formation Revision Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60203 | Pending Committee Formation Revision | FLOW | TODO |  | QT260000000004524 |  |
+| 60204 | Pending Committee Formation Revision Approval | FLOW | TODO |  | QT260000000004524 |  |
 | 60209 | Proceed Manual Due To PTJ Code Changed | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60212 | Pending Committee Formation Update Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60213 | Pending Committee Formation Update (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
@@ -268,16 +268,22 @@ Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 62158 | Pending Financial Proposal Evaluation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62158 | Pending Financial Proposal Evaluation (Revision) | FLOW | TODO |  | QT260000000004524 |  |
 
 ## SC / LA
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 62520 | Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action) | UI_NO_FLOW | DONE_UI | dloa-return-supplier (direct-loa) | LA260000000004238 | SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG); PR LOA at 62505: Desk Officer task Verify LOA sends it back to the supplier -> 62520; supplier Accept LOA again -> 62505; Verify -> 62506 (SIT LA260000000004158, 2026-11-18; 64 PR LOAs); QT LOA (LA260000000004376, 2026-12-13): Verify LOA screen has only Verify (enabled after download) and a disabled Verification And Approval tab: no return to supplier; DONE 2026-12-13 via UI on our PR LOA LA260000000004377: Verify LOA > Supplier Action (62520) > supplier Re-Submit (62505) > KAT-027 Verify (62506); runs dloa-return-supplier_20261213-083350, dloa-return-supplier_20261213-084334 |
-| 62521 | Pending Cancellation Letter of Acceptance | FLOW | DONE_UI | dloa-cancel-reject / dloa-cancel-approve (direct-loa) | LA260000000004238 | SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG); PR LOA at 62500/62501/62502 -> 62521, BPM task Approve Cancellation to the LOA approver (SIT LA260000000001483 from 62500, LA260000000003780 from 62501, LA260000000002938 from 62502); the second 62521 row is written by the LOA creator; a draft 62500 cancelled by its creator usually goes straight to 62509 (26 LOAs since 2025-11, e.g. our WIP LA260000000004372-4374, flow la-cancel); what makes SIT ask for approval is still open; QT LOA LA260000000004376 at 62504: Quotation/Tender Maintenance (doc type LOA) Option = View only; reached via UI 2026-12-13: LA260000000004378 Option > Cancel (Prepared By officer, attachment mandatory) (runs dloa-cancel-reject_20261213-095034, dloa-cancel-approve_20261213-095258) |
-| 62522 | Letter of Acceptance Cancellation Approved | FLOW_MANUAL | DONE_UI | dloa-cancel-approve (direct-loa) | LA260000000004238 | SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG); approver (e.g. 580401035583) task Approve Cancellation: Approve -> 62522 -> 62509; reached via UI 2026-12-13: approver Approve > 62522 > 62509 (run dloa-cancel-approve_20261213-095258) |
-| 62523 | Letter of Acceptance Cancellation Rejected | FLOW_MANUAL | DONE_UI | dloa-cancel-reject (direct-loa) | LA260000000004238 | SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG); approver task Approve Cancellation: Reject -> 62523, then back to the status before the request (LA250000000006134/6153: 62523 -> 62500; last 2025-11-17); reached via UI 2026-12-13: approver Reject > 62523 > back to 62500 in 5 s (run dloa-cancel-reject_20261213-095034) |
+| 62500 | Pending Letter Of Acceptance Submission | FLOW | TODO |  | LA260000000004238 |  |
+| 62501 | Pending Letter Of Acceptance Approval | UI_NO_FLOW | TODO |  | LA260000000004238 |  |
+| 62502 | Pending Letter of Acceptance Revision | FLOW | TODO |  | LA260000000004238 |  |
+| 62507 | Letter of Acceptance Rejected | FLOW | TODO |  | LA260000000004238 |  |
+| 62508 | Pending Letter of Acceptance Revision Approval | FLOW | TODO |  | LA260000000004238 |  |
+| 62509 | Cancelled | FLOW | TODO |  | LA260000000004238 |  |
+| 62520 | Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action) | FLOW | TODO | dloa-return-supplier (direct-loa) | LA260000000004238 | SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG); PR LOA at 62505: Desk Officer task Verify LOA sends it back to the supplier -> 62520; supplier Accept LOA again -> 62505; Verify -> 62506 (SIT LA260000000004158, 2026-11-18; 64 PR LOAs); QT LOA (LA260000000004376, 2026-12-13): Verify LOA screen has only Verify (enabled after download) and a disabled Verification And Approval tab: no return to supplier; DONE 2026-12-13 via UI on our PR LOA LA260000000004377: Verify LOA > Supplier Action (62520) > supplier Re-Submit (62505) > KAT-027 Verify (62506); runs dloa-return-supplier_20261213-083350, dloa-return-supplier_20261213-084334 |
+| 62521 | Pending Cancellation Letter of Acceptance | FLOW | TODO | dloa-cancel-reject / dloa-cancel-approve (direct-loa) | LA260000000004238 | SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG); PR LOA at 62500/62501/62502 -> 62521, BPM task Approve Cancellation to the LOA approver (SIT LA260000000001483 from 62500, LA260000000003780 from 62501, LA260000000002938 from 62502); the second 62521 row is written by the LOA creator; a draft 62500 cancelled by its creator usually goes straight to 62509 (26 LOAs since 2025-11, e.g. our WIP LA260000000004372-4374, flow la-cancel); what makes SIT ask for approval is still open; QT LOA LA260000000004376 at 62504: Quotation/Tender Maintenance (doc type LOA) Option = View only; reached via UI 2026-12-13: LA260000000004378 Option > Cancel (Prepared By officer, attachment mandatory) (runs dloa-cancel-reject_20261213-095034, dloa-cancel-approve_20261213-095258) |
+| 62522 | Letter of Acceptance Cancellation Approved | FLOW_MANUAL | TODO | dloa-cancel-approve (direct-loa) | LA260000000004238 | SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG); approver (e.g. 580401035583) task Approve Cancellation: Approve -> 62522 -> 62509; reached via UI 2026-12-13: approver Approve > 62522 > 62509 (run dloa-cancel-approve_20261213-095258) |
+| 62523 | Letter of Acceptance Cancellation Rejected | FLOW_MANUAL | TODO | dloa-cancel-reject (direct-loa) | LA260000000004238 | SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG); approver task Approve Cancellation: Reject -> 62523, then back to the status before the request (LA250000000006134/6153: 62523 -> 62500; last 2025-11-17); reached via UI 2026-12-13: approver Reject > 62523 > back to 62500 in 5 s (run dloa-cancel-reject_20261213-095034) |
 
 ## SC / LI
 
@@ -292,7 +298,7 @@ Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 62008 | Pending Compliance Verification (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62008 | Pending Compliance Verification (Revision) | FLOW | TODO |  | QT260000000004524 |  |
 
 ## SC / PCB
 
@@ -322,7 +328,7 @@ Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0
 |---|---|---|---|---|---|---|
 | 60016 | Pending Proposal Re-Evaluation | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60017 | Re-Finalization | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
-| 60027 | Pending Specification Preparation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 60027 | Pending Specification Preparation (Revision) | FLOW | TODO |  | QT260000000004524 |  |
 | 60028 | Pending Specification Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60029 | Pending Procurement Board Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60033 | Pending Reform New Committee | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
@@ -353,7 +359,7 @@ Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
 | 62202 | Pending Escalation to BPK | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
-| 62204 | Pending Bidding Coordination | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62204 | Pending Bidding Coordination | UI_NO_FLOW | DONE_UI |  | QT260000000004524 |  |
 | 62205 | Pending Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62206 | Pending Bidding Escalation | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62207 | Pending Confirmation Finalization Committee After Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
@@ -363,7 +369,7 @@ Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0
 | 62218 | Supplier Finalization Preparation (Reverse LOI Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62221 | Pending Confirmation Finalization Committee (Reverse LOA Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62222 | Supplier Finalization Preparation (Reverse LOA Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
-| 62229 | Pending Supplier Finalization Decision (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62229 | Pending Supplier Finalization Decision (Revision) | FLOW | TODO |  | QT260000000004524 |  |
 | 62230 | Pending Supplier Finalization After Bidding (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62231 | Pending Multiple LOI Recommendation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
@@ -378,7 +384,7 @@ Source: 2026-12-14T16:16:51+08:00. **TODO** 169 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 62109 | Pending Technical Proposal Evaluation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62109 | Pending Technical Proposal Evaluation (Revision) | FLOW | TODO |  | QT260000000004524 |  |
 | 62110 | Pending Technical Proposal Evaluation (Presentation / Demonstration) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62111 | Pending Technical Proposal Evaluation Endorsement (Presentation / Demonstration) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62112 | Pending Technical Proposal Evaluation Sign Off (Presentation / Demonstration) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |

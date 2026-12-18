@@ -1,0 +1,32 @@
+{
+  "id": "QT-WIP-073",
+  "target": "LA 62504",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261217-145043",
+      "minutes": 16.4,
+      "at": "2026-12-17T07:07:04.754Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261217-152146",
+      "minutes": 5.1,
+      "at": "2026-12-17T07:26:50.733Z"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000004911",
+  "readyAt": 1797492710733,
+  "failed": {
+    "key": "oc",
+    "flow": "qt-to-recommendation-no-bpk",
+    "run": "qt-to-recommendation-no-bpk_20261217-154208",
+    "runLane": "w1",
+    "lane": "w1",
+    "minutes": 4.5,
+    "at": "2026-12-17T07:46:36.677Z"
+  }
+}

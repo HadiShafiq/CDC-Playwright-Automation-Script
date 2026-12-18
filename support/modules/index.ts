@@ -1,3 +1,5 @@
+import { sitQuery } from '../core/sit-db';
+import { currentStatus } from '../core/doc-status';
 import { ackNotification, createTemporaryCode, extensionTask, probeCatalogue, probeReview, requestExtensionCode, requestItemCode, reviewItemCode } from './cm/code-request';
 import type { Page } from '@playwright/test';
 import type { DocType } from '../core/documents';
@@ -11,10 +13,12 @@ import { approveTask, completeAndSubmit, createDraft, QT_SIT, reviseTask } from 
 import { prepareSpec } from './qt/spec';
 import { bpkApprove, prepareDocuments } from './qt/docprep';
 import { submitProposal, techAction } from './qt/supplier';
+import { submitSpecMaintenance } from './qt/spec-maint';
 import { ecPhase } from './qt/ecphase';
 import { mofFinalization } from './qt/mof';
-import { acceptLoi, approveLoi, loiNotRequired, negotiateLoi, prepareLoi } from './qt/loi';
-import { acceptLoa, prepareLoa, verifyLoa } from './qt/loa';
+import { acceptLoi, approveLoi, loiNotRequired, loiOf, negotiateLoi, prepareLoi } from './qt/loi';
+import { requestCancellation, taskOn } from './qt/wip-actions';
+import { acceptLoa, loaOf, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { laCancel, laResubmit, laReturnToSupplier, laRevise, laSupplierReject, laSupplierResubmit, laCancelApprove, laCancelReject } from './la/actions';
 import { laMaintenanceCancel } from './la/cancel';
@@ -105,6 +109,36 @@ function circularSteps(wf: 'CQ' | 'PQ', base: 300 | 400): Record<string, ModuleS
     [id(20)]: { loginAs: ADM, run: async (ctx) => circularTask(ctx, tc(ctx), wf, 'Cancel', s(0)) },
   };
 }
+
+/** Every Specification Committee member endorses, each as themselves (QT-005, and the maintenance QT-WIP-SE2). */
+async function endorseSpec(ctx: ModuleCtx): Promise<ModuleResult> {
+  const messages: string[] = [];
+  for (const [i, user] of [QT_SIT.users.SC_MEMBER1, QT_SIT.users.SC_MEMBER2].entries()) {
+    if (i > 0) await ctx.as(user);
+    try {
+      messages.push(...(await approveTask(ctx, need(ctx, 'QT'), { button: 'Endorsement', remark: 'Endorsed (QA automation)' })).messages);
+    } catch (e) {
+      if (!/is not in this account's My Task/.test(String((e as Error).message))) throw e;
+      ctx.log(`${user}: no endorsement task (already endorsed?)`);
+    }
+  }
+  return { messages };
+}
+
+// Open For: QA_QT_OPENFOR = "Bumi" (Bumiputera) | an exact label ("All"); otherwise the step's own default
+const RV = /success|revis|returned|sent back|submitted/i;
+const RS = /success|submitted/i;
+const qtOpenFor = (def: string | RegExp) => (process.env.QA_QT_OPENFOR === 'Bumi' ? /Bumi/i : process.env.QA_QT_OPENFOR || def);
+
+// WIP pack V4 (2026-12-17): stop a QT exactly at one of these evaluation / finalization statuses (steps QT-WIP-<id>)
+const WIP_STOPS: [string, number][] = [
+  ...[62000, 62001, 62002, 62003].map((id): [string, number] => ['OC', id]),
+  ...[62050, 62051, 62053].map((id): [string, number] => ['EC', id]),
+  ...[62100, 62101, 62103, 62104].map((id): [string, number] => ['TEC', id]),
+  ...[62150, 62152, 62153].map((id): [string, number] => ['FEC', id]),
+  ...[62200, 62210, 62211].map((id): [string, number] => ['SF', id]),
+  ['CMT', 60206], // Tender: FC secretary assigned, Finalization Committee not formed yet
+];
 
 export const MODULE_STEPS: Record<string, ModuleStep> = {
   // Direct LOA approval (62501) when SIT asks for it — generic approve by the BPM assignee
@@ -216,7 +250,7 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'QT-001': {
     loginAs: QT_SIT.users.DESK_OFFICER,
     run: async (ctx) => {
-      const title = `QA AUTO QT ${new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 16).replace('T', ' ')}`;
+      const title = `${process.env.QA_QT_TITLE ?? 'QA AUTO QT'} ${new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 16).replace('T', ' ')}`;
       const r = await createDraft(ctx, title);
       return { outputs: { QT: r.QT }, messages: r.messages };
     },
@@ -226,7 +260,7 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'QT-001C': {
     loginAs: QT_SIT.users.DESK_OFFICER,
     run: async (ctx) => {
-      const title = `QA AUTO QT CENTRAL ${new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 16).replace('T', ' ')}`;
+      const title = `${process.env.QA_QT_TITLE ?? 'QA AUTO QT CENTRAL'} ${new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 16).replace('T', ' ')}`;
       const r = await createDraft(ctx, title, { contractType: 'Central' });
       return { outputs: { QT: r.QT }, messages: r.messages };
     },
@@ -235,27 +269,24 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'QT-003': { loginAs: QT_SIT.users.COMMITTEE_APPROVER, run: async (ctx) => approveTask(ctx, need(ctx, 'QT')) },
   'QT-004': { loginAs: QT_SIT.users.SC_SECRETARY, run: async (ctx) => prepareSpec(ctx, need(ctx, 'QT')) },
   // 60025: every Specification Committee member endorses, each as themselves (ngep-runner endorseAll)
-  'QT-005': {
-    loginAs: QT_SIT.users.SC_MEMBER1,
-    run: async (ctx) => {
-      const messages: string[] = [];
-      for (const [i, user] of [QT_SIT.users.SC_MEMBER1, QT_SIT.users.SC_MEMBER2].entries()) {
-        if (i > 0) await ctx.as(user);
-        try {
-          messages.push(...(await approveTask(ctx, need(ctx, 'QT'), { button: 'Endorsement', remark: 'Endorsed (QA automation)' })).messages);
-        } catch (e) {
-          if (!/is not in this account's My Task/.test(String((e as Error).message))) throw e;
-          ctx.log(`${user}: no endorsement task (already endorsed?)`);
-        }
-      }
-      return { messages };
-    },
-  },
-  'QT-007': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => prepareDocuments(ctx, need(ctx, 'QT')) },
+  'QT-005': { loginAs: QT_SIT.users.SC_MEMBER1, run: async (ctx) => endorseSpec(ctx) },
+  'QT-007': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => prepareDocuments(ctx, need(ctx, 'QT'), { openFor: qtOpenFor('All') }) },
   // No BPK: Open For = Bumiputera (SC_QT.OPEN_FOR = B, as QT260000000004373) instead of All (A → BPK approval 60030)
-  'QT-107': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => prepareDocuments(ctx, need(ctx, 'QT'), { openFor: /Bumi/i }) },
+  'QT-107': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => prepareDocuments(ctx, need(ctx, 'QT'), { openFor: qtOpenFor(/Bumi/i) }) },
   'QT-008': { loginAs: QT_SIT.users.BPK_APPROVER, run: async (ctx) => bpkApprove(ctx, need(ctx, 'QT')) },
   'QT-009': { loginAs: QT_SIT.users.PUBLICATION_APPROVER, run: async (ctx) => approveTask(ctx, need(ctx, 'QT')) },
+  // 60030 → 60031: BPK Approves AFTER the notice publish date has come (SIT: QT260000000004614 published 30/11, approved
+  // 30/11 15:14 → 60031; QT260000000004707 published 5/12, approved 6/12 → 60031; approved before the date → 60005).
+  // Refused before anything is done while the publish date is still ahead. The BPK decisions are Approved | Rejected | Revised.
+  'QT-WIP-RESCHED': {
+    loginAs: QT_SIT.users.BPK_APPROVER,
+    run: async (ctx) => {
+      const qt = need(ctx, 'QT');
+      const due = sitQuery(`select case when trunc(publish_date) <= trunc(sysdate) then 'due' else to_char(publish_date, 'DD/MM/YYYY') end from ngep_sit.sc_qt where qt_no = '${qt}'`)[0]?.[0];
+      if (due !== 'due') throw new Error(`${qt}: publish date ${due ?? '?'} has not come yet; BPK approval now would give 60005, not 60031 (nothing done)`);
+      return bpkApprove(ctx, qt);
+    },
+  },
   'QT-108': { loginAs: QT_SIT.users.BPK_APPROVER, run: async (ctx) => bpkApprove(ctx, need(ctx, 'QT'), /Revis|Kaji Semula|Return/i) },
   'QT-109': { loginAs: QT_SIT.users.PUBLICATION_APPROVER, run: async (ctx) => reviseTask(ctx, need(ctx, 'QT')) },
   // 60007 → 60009: Technical Support publishes the notice now (instead of waiting for the publish date)
@@ -293,6 +324,55 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'QT-016C': { loginAs: QT_SIT.users.FEC_CHAIR, run: async (ctx) => ecPhase(ctx, need(ctx, 'QT'), { kind: 'QT:SF', statusId: 62228 }) },
   // central-contract QT: MOF Finalization (730205016543 on the reference QT260000000004535), exploration first
   'QT-016M': { loginAs: '730205016543', run: async (ctx) => mofFinalization(ctx, need(ctx, 'QT')) },
+  // WIP data prep (pack of 2026-12-16): stop exactly at a status inside the evaluation / finalization / LOI stages
+  // 1 tier only (EC instead of OC/TEC/FEC): committee formation → evaluation → endorsements, stop before the chair signs off
+  'QT-WIP-EC': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => ecPhase(ctx, need(ctx, 'QT'), { kind: 'QT:EC', statusId: 62054 }) },
+  ...Object.fromEntries(WIP_STOPS.map(([wf, id]) => [`QT-WIP-${id}`, { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx: ModuleCtx) => ecPhase(ctx, need(ctx, 'QT'), { kind: `QT:${wf}`, statusId: id }) }])),
+  // the next evaluation committee (OC / EC / TEC / FEC) is formed and approved; SIT opens its evaluation 5 minutes later
+  'QT-WIP-CMT': {
+    loginAs: QT_SIT.users.DESK_OFFICER,
+    run: async (ctx) => {
+      const qt = need(ctx, 'QT');
+      // the previous committee is also at 60202: wait for the new formation (60200) to open before looking for "approved"
+      for (let i = 0; i < 24 && currentStatus('QT:CMT', qt)?.statusId === 60202; i++) await ctx.page.waitForTimeout(5000);
+      if (currentStatus('QT:CMT', qt)?.statusId === 60202) throw new Error(`${qt}: no new committee formation opened (CMT still 60202); nothing done`);
+      return ecPhase(ctx, qt, { kind: 'QT:CMT', statusId: 60202 });
+    },
+  },
+  // WIP pack V4: revisions (taskOn: the task's assignee presses the button; the button must be there, or nothing is pressed)
+  'QT-RV-CMT': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Approve Committee$/, 'Revise', RV) },
+  'QT-RS-CMT': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Revise Committee$/, 'Submit', RS, { remark: 'Revised (QA automation)' }) },
+  'QT-RV-SPEC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /Endorse|Scoring|Spec/i, 'Revise', RV) },
+  'QT-RV-OC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Endorse OC Evaluation$/, 'Revise', RV, { next: true }) },
+  'QT-RV-TEC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Endorse TEC Evaluation$/, 'Revise', RV, { next: true }) },
+  'QT-RV-FEC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Endorse FEC Evaluation$/, 'Revise', RV, { next: true }) },
+  'QT-RV-FC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Endorse FC Selection$/, 'Revise', RV, { next: true }) },
+  'QT-RV-LOI': { selfLogin: true, run: async (ctx) => taskOn(ctx, loiOf(need(ctx, 'QT')), /^Approve LOI$/, 'Revise', RV) },
+  'QT-RS-LOI': { selfLogin: true, run: async (ctx) => taskOn(ctx, loiOf(need(ctx, 'QT')), /^Revise LOI$/, 'Submit', RS, { remark: 'Revised (QA automation)' }) },
+  'QT-RV-LOA': { selfLogin: true, run: async (ctx) => taskOn(ctx, loaOf(need(ctx, 'QT')), /^Approve LOA$/, 'Revise', RV) },
+  'QT-RS-LOA': { selfLogin: true, run: async (ctx) => taskOn(ctx, loaOf(need(ctx, 'QT')), /^Revise LOA$/, 'Submit', RS, { remark: 'Revised (QA automation)' }) },
+  'QT-WIP-CANCEL': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => requestCancellation(ctx, need(ctx, 'QT')) },
+  // a QT with a Briefing / Site Visit: publishing gives 60008 Pending Briefing / Site Visit Registration
+  'QT-WIP-BSV': { loginAs: QT_SIT.users.TECH_SUPPORT, run: async (ctx) => techAction(ctx, need(ctx, 'QT'), 'Publish') },
+  'QT-LOA-SAVE': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => prepareLoa(ctx, need(ctx, 'QT'), true) },
+  'QT-WIP-FEC': { loginAs: QT_SIT.users.FEC_CHAIR, run: async (ctx) => ecPhase(ctx, need(ctx, 'QT'), { kind: 'QT:FEC', statusId: 62151 }) },
+  'QT-WIP-SF': { loginAs: QT_SIT.users.FEC_CHAIR, run: async (ctx) => ecPhase(ctx, need(ctx, 'QT'), { kind: 'QT:SF', statusId: 62201 }) },
+  // FC decision with Supplier Finalization Method "Bidding" → SF 62204 Pending Bidding Coordination
+  'QT-WIP-BID': {
+    loginAs: QT_SIT.users.FEC_CHAIR,
+    run: async (ctx) => {
+      process.env.QA_FC_METHOD = 'Bidding';
+      try {
+        return await ecPhase(ctx, need(ctx, 'QT'), { kind: 'QT:SF', statusId: 62204 });
+      } finally {
+        delete process.env.QA_FC_METHOD;
+      }
+    },
+  },
+  // Specification Maintenance (SE): the secretary submits it → 63551; every member endorses → 63552 (SIT QT4712, 2026-12-07)
+  'QT-WIP-SE': { loginAs: QT_SIT.users.SC_SECRETARY, run: async (ctx) => submitSpecMaintenance(ctx, need(ctx, 'QT')) },
+  'QT-WIP-SE2': { loginAs: QT_SIT.users.SC_MEMBER1, run: async (ctx) => endorseSpec(ctx) },
+  'QT-WIP-LOI': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => prepareLoi(ctx, need(ctx, 'QT'), true) },
   'QT-017': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => prepareLoi(ctx, need(ctx, 'QT')) },
   'QT-018': { selfLogin: true, run: async (ctx) => approveLoi(ctx, need(ctx, 'QT')) },
   'QT-019': { selfLogin: true, run: async (ctx) => acceptLoi(ctx, need(ctx, 'QT'), async (u) => !!(await loadPasswordFor(ctx.env.name, u))) },

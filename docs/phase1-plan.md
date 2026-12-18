@@ -590,3 +590,11 @@ SC sub-workflows (48).
 - **2026-12-03 night:** PTJ 25160104 activated for eP by sys (Organisation Profile Maintenance, "PTJ identified for Procurement"; DB IS_EP_PTJ=1) → its 3 staff created + first login → **273/282**. 29110200, 32010106, 50010201: Update refused (mandatory address/contact empty): waiting for the user on dummy SIT address data.
 - **2026-12-04:** 29110200, 32010106, 50010201 activated for eP (dummy SIT office address/contact filled; `org-profile-probe.tool.spec.ts` QA_SET_EP_PTJ=1 QA_FILL_ADDR=1) → their 9 staff created + first login. **PTJ staff complete: 282/282** (114 Excel role, 168 Common User until appointed to a committee).
 - **2026-12-04 committee roles:** `QA_QT_PTJ=<PTJ>` runs the QT flow with the Excel staff of that PTJ. SC roles for all 7 QT PTJ (QT260000000004686–4692); PTJ 25010101 also OC/TEC/FEC (QT-012..015) and QC (QT-016, new handler "Assign FC Member") → QT 60012 / SF 62213. Open: EC (1-Tier QT), PB members (tender-value QT), the other 6 PTJ.
+
+### WIP Normal QT pack V4 — paused 2026-12-17 16:20
+- 18/83 at target (`node scripts/wip-qt.mjs --list`). Results `.data/SIT/wip-qt-v4/`. Stopped, run records ready to resume:
+  022, 036, 063, 064, 068, 073, 074, 077; 016 waits for 18/12 (BPK Approve after the publish date → 60031).
+- Scripts added today: revision steps (`support/modules/qt/wip-actions.ts`: taskOn, requestCancellation), LOA draft
+  (prepareLoa saveOnly), CMT 60206 stop, Site Visit (QA_QT_BRIEFING), Closed/Central/Sabah/Sarawak rows. Untested on SIT.
+- Not built: 050–052 (Create Bidding Details), 060 (Multiple LOI), 075 (Re-Finalization), 076 (system status).
+- Slow SIT fixes: task page and SSO login wait up to 2 min (`qt/tasklist.ts`, `mof/sso.ts`).

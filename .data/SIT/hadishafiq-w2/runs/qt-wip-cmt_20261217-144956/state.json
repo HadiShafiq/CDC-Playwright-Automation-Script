@@ -1,0 +1,83 @@
+{
+  "flowRunId": "qt-wip-cmt_20261217-144956",
+  "flowId": "qt-wip-cmt",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-17T14:49:56+08:00",
+  "updatedAt": "2026-12-17T15:37:54+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004909"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-CMT": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-17_144956_hadishafiq-w2",
+          "startedAt": "2026-12-17T14:50:02+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-cmt\\01_QT-WIP-CMT\\2026-12-17_144956_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000004909",
+            "statusId": 60200
+          },
+          "endedAt": "2026-12-17T14:51:49+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004909 is successfully submitted."
+            }
+          ],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "page.waitForURL: Timeout 45000ms exceeded."
+        },
+        {
+          "runId": "2026-12-17_152804_hadishafiq-w2",
+          "startedAt": "2026-12-17T15:28:44+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-cmt\\01_QT-WIP-CMT\\2026-12-17_152804_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000004909",
+            "statusId": 60201
+          },
+          "endedAt": "2026-12-17T15:31:06+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Login as 881204115188 failed: still on the SSO page (wrong password, or the account is not active yet)"
+        },
+        {
+          "runId": "2026-12-17_153242_hadishafiq-w2",
+          "startedAt": "2026-12-17T15:33:14+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-cmt\\01_QT-WIP-CMT\\2026-12-17_153242_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000004909",
+            "statusId": 60201
+          },
+          "selfHeal": "the SIT DB still shows QT260000000004909 at 60201 Pending Committee Formation Approval, as before the attempt",
+          "endedAt": "2026-12-17T15:37:54+08:00",
+          "messages": [],
+          "classification": "ENVIRONMENT (medium): network/VPN or server problem",
+          "error": "page.goto: Timeout 60000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [
+    "QT-WIP-CMT"
+  ],
+  "vars": {},
+  "status": "in-progress"
+}

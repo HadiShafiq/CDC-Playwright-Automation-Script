@@ -1,0 +1,57 @@
+{
+  "flowRunId": "qt-to-recommendation-no-bpk_20261217-135247",
+  "flowId": "qt-to-recommendation-no-bpk",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-17T13:52:47+08:00",
+  "updatedAt": "2026-12-17T13:53:14+08:00",
+  "from": null,
+  "to": "QT-001",
+  "docs": {
+    "QT": "QT260000000004899"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-001": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-17_135247_hadishafiq-w2",
+          "startedAt": "2026-12-17T13:52:50+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\01_QT-001\\2026-12-17_135247_hadishafiq-w2",
+          "endedAt": "2026-12-17T13:53:14+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004899 has been successfully saved. Further action needs to be taken through Task List."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "QT": "QT260000000004899"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_DRAFT",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004899",
+        "expected": 60002,
+        "statusId": 60002,
+        "en": "Pending Quotation / Tender Submission",
+        "bm": "Menunggu Penyerahan Sebut Harga / Tender",
+        "at": "2026-12-17 13:53:07",
+        "ok": true,
+        "checkedAt": "2026-12-17T13:53:14+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

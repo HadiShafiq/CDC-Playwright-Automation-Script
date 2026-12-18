@@ -88,7 +88,7 @@ async function negotiation(page: Page, log: (m: string) => void) {
 }
 
 /** QT-017: Prepare LOI → LOI Required = Yes → Prepare Letter Of Intent → fill the four tabs → Save → Submit. Returns the LI number. */
-export async function prepareLoi(ctx: StageCtx, qt: string): Promise<{ messages: string[] }> {
+export async function prepareLoi(ctx: StageCtx, qt: string, saveOnly = false): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   await openTask(page, ctx.baseURL, qt, log);
   const existing = loiOf(qt);
@@ -134,6 +134,11 @@ export async function prepareLoi(ctx: StageCtx, qt: string): Promise<{ messages:
   await clickButton(page, 'Save');
   const saved = (await pageMessages(page)).join(' | ');
   log(`LOI save: ${saved || 'no message'}`);
+  if (saveOnly) {
+    const li = loiOf(qt);
+    if (!li) throw new Error(`LOI draft of ${qt} not found after Save: ${saved || 'no message'}`);
+    return { messages: [saved, `LOI ${li} saved as a draft at ${await waitLoiStatus(page, li, 62400)}`] };
+  }
   const msgs = await pressAndConfirm(page, 'Submit', log);
   const all = [saved, ...msgs].join(' | ');
   if (!msgs.some((m) => /success|submitted/i.test(m))) throw new Error(`LOI submit: ${msgs.join(' | ') || 'no message'}`);

@@ -40,17 +40,22 @@ export const QT_SIT = {
     OC: ['780513015364', '840404085154', '770614135921', '840506145824'],
     TEC: ['661027035165', '840202015713', '760901017398', '770614135921'],
     FEC: ['740217035890', '780517025690', '770714025664', '770714025666'],
-    EC: ['780513015364', '840404085154', '840506145824', '760901017398'],
+    // PTJ 24010101's own staff (pack V4 roster + SIT roles, read 2026-12-17; user: every officer belongs to the QT's PTJ)
+    EC: ['740810105351', '770424136069', '650531015373', '650531015370'],
+    QC: ['700704085936', '180220145443', '800101085644', '800101085646'],
+    PB: ['551228095043', '841016115379', '811216035052', '811216035050'],
   } as Record<string, string[]>,
   contractType: 'Ministry',
   procCategory: 'Security',
   fulfilment: 'Periodic (Schedule)',
   procTypeCategory: 'Supply of Goods',
   categoryCode: '220801', // Kawalan Keselamatan
+  duration: '', // contract duration in months; '' = left as the form shows it
   price: '100000', // quotation range (≤ RM500,000)
   tier: 2, // SIT QT260000000004342 ran 2 Tier
   // Finalization Committee secretary to pick in "Assign FC Secretary" (QA_QT_PTJ; otherwise the first one offered)
-  fcSecretaryNames: {} as Record<string, string>,
+  // PTJ 24010101 (2026-12-17): without it SIT's first secretary was taken, a Kuching officer (111020145651)
+  fcSecretaryNames: { QC: 'Ralizacdc', PB: 'Amry Shahrizat' } as Record<string, string>,
 };
 
 /**
@@ -61,12 +66,14 @@ export const QT_SIT = {
 function applyPtjTeam(ptj: string) {
   const fs = require('node:fs') as typeof import('node:fs');
   const path = require('node:path') as typeof import('node:path');
-  const staff = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', '.data', 'SIT', 'ptj-staff.json'), 'utf8')) as { ptj: string; login: string; name: string; roleEn: string }[];
+  // ptj-staff-extra.json: Kuching 24010301 and Sabah 42140301 (pack V4 roster, names and roles only)
+  const staff = ['ptj-staff.json', 'ptj-staff-extra.json'].flatMap((f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', '.data', 'SIT', f), 'utf8')) as { ptj: string; login: string; name: string; roleEn: string }[]);
   const mine = staff.filter((s) => s.ptj === ptj);
   if (!mine.length) throw new Error(`QA_QT_PTJ=${ptj}: no staff for this PTJ in ptj-staff.json`);
   const norm = (r: string) => r.toUpperCase().replace(/\s+/g, ' ').trim();
   const one = (role: string) => {
-    const s = mine.find((x) => norm(x.roleEn) === role);
+    // the Kuching / Sabah rosters name some roles per committee A / B
+    const s = [role, `${role} A`, `${role} B`, role.replace(/ B$/, '')].map((r) => mine.find((x) => norm(x.roleEn) === r)).find(Boolean);
     if (!s) throw new Error(`QA_QT_PTJ=${ptj}: no "${role}" in the Excel`);
     return s;
   };
@@ -90,13 +97,14 @@ function applyPtjTeam(ptj: string) {
   ];
   // Finalization Committee (formed by its secretary = the Excel "Desk Officer QC / PB"): chair, secretary, 2 members.
   // SIT gives QQC_MEMBER / PPB_MEMBER when the formation completes (CMT 60202; seen 2026-11-27 on QT260000000004592).
-  const fc = (chair: string, secretary: string, member: string) => [one(chair).login, one(secretary).login, ...mine.filter((x) => norm(x.roleEn) === member).map((x) => x.login).slice(0, 2)];
+  const fc = (chair: string, secretary: string, member: string) => [one(chair).login, one(secretary).login, ...mine.filter((x) => [member, member.replace(/ MEMBER$/, ' A MEMBER')].includes(norm(x.roleEn))).map((x) => x.login).slice(0, 2)];
+  const hasPb = mine.some((x) => norm(x.roleEn) === 'PROCUREMENT BOARD CHAIRPERSON'); // Sabah 42140301 uses the Federal Procurement Board
   QT_SIT.committees = {
     OC: team('OPENING'), TEC: team('TECHNICAL EVALUATION'), FEC: team('FINANCIAL EVALUATION'), EC: team('EVALUATION'),
-    QC: fc('QUOTATION COMMITTEE CHAIRPERSON', 'DESK OFFICER QUOTATION COMMITTEE', 'QUOTATION COMMITTEE MEMBER'),
-    PB: fc('PROCUREMENT BOARD CHAIRPERSON', 'DESK OFFICER PROCUREMENT BOARD B', 'PROCUREMENT BOARD MEMBER'),
+    QC: fc(mine.some((x) => norm(x.roleEn) === 'QUOTATION COMMITTEE CHAIRPERSON') ? 'QUOTATION COMMITTEE CHAIRPERSON' : 'QUOTATION COMMITTEE A CHAIRPERSON', 'DESK OFFICER QUOTATION COMMITTEE', 'QUOTATION COMMITTEE MEMBER'),
+    ...(hasPb ? { PB: fc('PROCUREMENT BOARD CHAIRPERSON', 'DESK OFFICER PROCUREMENT BOARD B', 'PROCUREMENT BOARD MEMBER') } : {}),
   };
-  QT_SIT.fcSecretaryNames = { QC: one('DESK OFFICER QUOTATION COMMITTEE').name, PB: one('DESK OFFICER PROCUREMENT BOARD B').name };
+  QT_SIT.fcSecretaryNames = { QC: one('DESK OFFICER QUOTATION COMMITTEE').name, ...(hasPb ? { PB: one('DESK OFFICER PROCUREMENT BOARD B').name } : {}) };
   Object.assign(QT_SIT.users, { OC_CHAIR: QT_SIT.committees.OC[0], OC_SECRETARY: QT_SIT.committees.OC[1], TEC_CHAIR: QT_SIT.committees.TEC[0], FEC_CHAIR: QT_SIT.committees.FEC[0] });
   QT_SIT.approver = approver.name;
   QT_SIT.publicationApprover = one('PUBLICATION APPROVER').name;
@@ -105,6 +113,11 @@ if (process.env.QA_QT_PTJ) applyPtjTeam(process.env.QA_QT_PTJ);
 // user 2026-12-04: 1 Tier + tender value (> RM500,000) QT to appoint the EC and the Procurement Board members
 if (process.env.QA_QT_TIER) QT_SIT.tier = Number(process.env.QA_QT_TIER);
 if (process.env.QA_QT_PRICE) QT_SIT.price = process.env.QA_QT_PRICE;
+// PP FULLBLOWN Normal QT WIP pack (user 2026-12-16): fulfilment type and contract duration (months) per scenario
+if (process.env.QA_QT_FULFIL) QT_SIT.fulfilment = process.env.QA_QT_FULFIL;
+if (process.env.QA_QT_DURATION) QT_SIT.duration = process.env.QA_QT_DURATION;
+// pack V4 (user 2026-12-17): Procurement Type Category per scenario ("Supply of Goods" | "Services")
+if (process.env.QA_QT_CATEGORY) QT_SIT.procTypeCategory = process.env.QA_QT_CATEGORY;
 
 export interface StageCtx {
   page: Page;
@@ -140,6 +153,15 @@ export async function createDraft({ page, baseURL, log }: StageCtx, title: strin
   await pfIdle(page);
   await pfSelect(page, `${NS}contractType`, o.contractType);
   await pfSelect(page, `${NS}fulfilId`, o.fulfilment);
+  if (o.duration) {
+    const d = page.locator(`[id="${NS}qtContractDuration"]`);
+    await d.click();
+    await d.pressSequentially(o.duration);
+    await d.press('Tab');
+    await pfIdle(page);
+    const got = (await d.inputValue()).replace(/_/g, '').trim();
+    if (got !== o.duration) throw new Error(`Contract Duration shows "${got}", wanted ${o.duration} (nothing saved)`);
+  }
   const just = await page.evaluate(() => {
     const label = [...document.querySelectorAll('label, td, span')].find((e) => (e as HTMLElement).offsetWidth && /Procurement Justification/i.test(e.textContent ?? '') && (e.textContent ?? '').length < 200);
     let box = label as HTMLElement | null | undefined;

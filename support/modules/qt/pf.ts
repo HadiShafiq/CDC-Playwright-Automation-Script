@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { scanTypes, typeScanOn } from './type-scan';
 
 /**
  * PrimeFaces helpers for the QT screens, ported from ngep-runner (QT_Tender-DirectLOA.zip, lib/session.mjs and
@@ -155,6 +156,11 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 
 /** Click a side-menu tab and wait until it is active (an AJAX round trip). */
 export async function openTab(page: Page, label: string, retry = true): Promise<void> {
+  await openTabOnly(page, label, retry);
+  if (retry && typeScanOn()) await scanTypes(page, '', `tab ${label}`);
+}
+
+async function openTabOnly(page: Page, label: string, retry: boolean): Promise<void> {
   const item = page.locator('li.ui-tabmenuitem:visible', { hasText: new RegExp(`^\\s*${escapeRe(label)}\\s*$`) }).first();
   if (!(await item.count())) {
     await page.locator('a:visible, span:visible', { hasText: new RegExp(`^\\s*${escapeRe(label)}\\s*$`) }).first().click({ force: true });

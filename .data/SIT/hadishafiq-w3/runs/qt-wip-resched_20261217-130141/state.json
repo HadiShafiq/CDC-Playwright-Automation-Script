@@ -1,0 +1,91 @@
+{
+  "flowRunId": "qt-wip-resched_20261217-130141",
+  "flowId": "qt-wip-resched",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w3",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-17T13:01:41+08:00",
+  "updatedAt": "2026-12-18T13:17:53+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004887"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-RESCHED": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-17_130141_hadishafiq-w3",
+          "startedAt": "2026-12-17T13:01:58+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-resched\\01_QT-WIP-RESCHED\\2026-12-17_130141_hadishafiq-w3",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004887",
+            "statusId": 60030
+          },
+          "endedAt": "2026-12-17T13:03:12+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "No decision matching /Re-?\\s?Schedul|Penjadualan/i offered: - Select One - | Approved | Rejected | Revised"
+        },
+        {
+          "runId": "2026-12-17_130425_hadishafiq-w3",
+          "startedAt": "2026-12-17T13:04:39+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-resched\\01_QT-WIP-RESCHED\\2026-12-17_130425_hadishafiq-w3",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004887",
+            "statusId": 60030
+          },
+          "selfHeal": "the SIT DB still shows QT260000000004887 at 60030 Pending BPK Approval, as before the attempt",
+          "endedAt": "2026-12-17T13:05:21+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "No decision matching /Re-?\\s?Schedul|Penjadualan/i offered: - Select One - | Approved | Rejected | Revised"
+        },
+        {
+          "runId": "2026-12-18_131721_hadishafiq-w3",
+          "startedAt": "2026-12-18T13:17:29+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-resched\\01_QT-WIP-RESCHED\\2026-12-18_131721_hadishafiq-w3",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004887",
+            "statusId": 60030
+          },
+          "endedAt": "2026-12-18T13:17:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004887 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "officer 800912129080: BPM task \"Approve BPK\" of QT260000000004887 is ASSIGNED to 800912129080 (SIT WFTASK)",
+      "checkpoint": "WIP_RESCHEDULE",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004887",
+        "expected": 60031,
+        "statusId": 60031,
+        "en": "Pending Reschedule",
+        "bm": "Menunggu Penjadualan Semula",
+        "at": "2026-12-18 13:17:48",
+        "ok": true,
+        "checkedAt": "2026-12-18T13:17:53+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

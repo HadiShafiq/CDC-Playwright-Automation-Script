@@ -1,0 +1,32 @@
+{
+  "id": "QT-WIP-068",
+  "target": "QT 60013",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261217-145303",
+      "minutes": 3.5,
+      "at": "2026-12-17T07:25:04.599Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261217-152504",
+      "minutes": 1.5,
+      "at": "2026-12-17T07:26:32.249Z"
+    }
+  ],
+  "lane": "w2",
+  "qt": "QT260000000004912",
+  "readyAt": 1797492692249,
+  "failed": {
+    "key": "oc",
+    "flow": "qt-to-recommendation-no-bpk",
+    "run": "qt-to-recommendation-no-bpk_20261217-153819",
+    "runLane": "w2",
+    "lane": "w2",
+    "minutes": 4,
+    "at": "2026-12-17T07:42:18.945Z"
+  }
+}

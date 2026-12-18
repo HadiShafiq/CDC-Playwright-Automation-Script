@@ -177,6 +177,8 @@ export async function prepareDocuments(ctx: StageCtx, qt: string, { openFor = 'A
   log(`scope: ${await setQualificationScope(page, QT_SIT.categoryCode, openFor)}`);
   log(`schedule: ${await setPublishDate(page, 1)}`);
   log(`contact: ${await ensureContactPerson(page)}`);
+  // WIP 019 (pack V4): Site Visit = Yes → a Briefing / Site Visit row (QT 60008 after publishing)
+  if (process.env.QA_QT_BRIEFING === '1') log(await addBriefing(page, 3));
   await clickButton(page, 'Save');
   await page.waitForTimeout(1000);
   log(`save: ${(await pageMessages(page)).join(' | ')}`);

@@ -1,0 +1,64 @@
+{
+  "flowRunId": "qt-wip-bidding_20261216-235923",
+  "flowId": "qt-wip-bidding",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-16T23:59:23+08:00",
+  "updatedAt": "2026-12-17T00:02:01+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004878"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-BID": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-16_235924_hadishafiq-w2",
+          "startedAt": "2026-12-16T23:59:32+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-bidding\\01_QT-WIP-BID\\2026-12-16_235924_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004878",
+            "statusId": 62201
+          },
+          "endedAt": "2026-12-17T00:02:01+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004878 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004878 is successfully finalized and submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_SF_BIDDING",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000004878",
+        "expected": 62204,
+        "statusId": 62204,
+        "en": "Pending Bidding Coordination",
+        "bm": "Menunggu Perancangan Pelaksanaan Bidaan",
+        "at": "2026-12-17 00:00:57",
+        "ok": true,
+        "checkedAt": "2026-12-17T00:02:01+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

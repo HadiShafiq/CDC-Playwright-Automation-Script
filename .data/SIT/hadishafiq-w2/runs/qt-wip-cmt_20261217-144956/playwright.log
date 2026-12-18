@@ -1,0 +1,167 @@
+
+Running 1 test using 1 worker
+
+[14:50:04] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT Form and approve the next evaluation committee — role BPM assignees of each task, login: Katalon default account of the step
+[14:50:04] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 (role user)
+[14:50:06] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 is in use by the other worker: waiting for it to sign out
+[14:50:20] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 is free after 14 s
+[14:50:27] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 881204115188
+[14:50:35] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Assign EC/OC Committee -> 881204115188
+[14:50:36] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 (switch)
+[14:50:39] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 881204115188
+[14:50:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Technical Evaluation Committee: 661027035165 already in committee
+[14:50:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Technical Evaluation Committee: 840202015713 already in committee
+[14:50:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Technical Evaluation Committee: 760901017398 already in committee
+[14:50:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Technical Evaluation Committee: 770614135921 already in committee
+[14:50:47] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 740217035890 already in committee
+[14:50:47] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 780517025690 already in committee
+[14:50:47] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 770714025664 already in committee
+[14:50:47] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 770714025666 already in committee
+[14:50:47] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Opening Committee: 780513015364 already in committee
+[14:50:47] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Opening Committee: 840404085154 already in committee
+[14:50:47] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Opening Committee: 770614135921 already in committee
+[14:50:47] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Opening Committee: 840506145824 already in committee
+[14:50:54] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Approve Committee -> 580401035583
+[14:50:55] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 580401035583 (switch)
+[14:50:56] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 580401035583
+[14:51:56] qt-wip-cmt/01_QT-WIP-CMT: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT (2.0m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+    TimeoutError: page.waitForURL: Timeout 45000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+      navigated to "http://ngepsit.eperolehan.com.my/web/epapp/qtapprovals?taskId=52d4dc32-c075-4786-9dda-8707fe096f45&claim=true&docNo=QT260000000004909"
+      "domcontentloaded" event fired
+    ============================================================
+
+       at ..\support\modules\qt\tasklist.ts:89
+
+      87 |   for (let i = 1; ; i++) {
+      88 |     await settledEval(page, (id: string) => (document.getElementById(id) as HTMLElement).click(), hit.linkId!);
+    > 89 |     await page.waitForURL((u) => !/\/task-list/.test(u.pathname), { timeout: 45_000 });
+         |                ^
+      90 |     await page.waitForLoadState('networkidle').catch(() => {});
+      91 |     await pfIdle(page);
+      92 |     const shown = await page.locator('#main-content button:visible').first().waitFor({ timeout: 10_000 }).then(() => true, () => false);
+        at openTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\tasklist.ts:89:16)
+        at Array.approveCommittee (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:567:3)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:613:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-17_144956_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-17_144956_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+Running 1 test using 1 worker
+
+[14:53:02] qt-wip-cmt/01_QT-WIP-CMT: BLOCKED: QT-WIP-CMT failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-cmt_20261217-144956 --step QT-WIP-CMT
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT
+
+  1 skipped
+
+Running 1 test using 1 worker
+
+[15:26:37] qt-wip-cmt/01_QT-WIP-CMT: BLOCKED: QT-WIP-CMT failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-cmt_20261217-144956 --step QT-WIP-CMT
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT
+
+  1 skipped
+
+Running 1 test using 1 worker
+
+[15:26:57] qt-wip-cmt/01_QT-WIP-CMT: BLOCKED: QT-WIP-CMT failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-cmt_20261217-144956 --step QT-WIP-CMT
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT
+
+  1 skipped
+
+Running 1 test using 1 worker
+
+[15:28:14] qt-wip-cmt/01_QT-WIP-CMT: Waiting for memory before QT-WIP-CMT: 0.9 GB free, need 1.2 GB
+[15:28:53] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT Form and approve the next evaluation committee — role BPM assignees of each task, login: Katalon default account of the step
+[15:28:53] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 (role user)
+[15:31:33] qt-wip-cmt/01_QT-WIP-CMT: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT (3.5m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+    Error: Login as 881204115188 failed: still on the SSO page (wrong password, or the account is not active yet)
+
+       at ..\support\mof\sso.ts:30
+
+      28 |     await page.getByRole('button', { name: /^(Log Masuk|Login)$/ }).click();
+      29 |     const ok = await page.waitForURL((u) => !onLogin(u, env), { timeout: 120_000 }).then(() => true, () => false);
+    > 30 |     if (!ok) throw new Error(`Login as ${username} failed: still on the SSO page (wrong password, or the account is not active yet)`);
+         |                    ^
+      31 |     await waitForAjaxIdle(page);
+      32 |     await closeAnnouncement(page);
+      33 |     if (/^\/web\/epapp\//.test(new URL(page.url()).pathname)) {
+        at ssoLogin (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\mof\sso.ts:30:20)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:766:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-17_152804_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-17_152804_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+Running 1 test using 1 worker
+
+[15:33:06] qt-wip-cmt/01_QT-WIP-CMT: SELF-HEAL QT-WIP-CMT: retry once — the SIT DB still shows QT260000000004909 at 60201 Pending Committee Formation Approval, as before the attempt
+[15:33:36] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT Form and approve the next evaluation committee — role BPM assignees of each task, login: Katalon default account of the step
+[15:33:36] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 (role user)
+[15:34:00] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 881204115188
+[15:34:51] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Approve Committee -> 580401035583
+[15:35:51] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 580401035583 (switch)
+[15:37:54] qt-wip-cmt/01_QT-WIP-CMT: Closed the TERKINI announcement
+[15:38:18] qt-wip-cmt/01_QT-WIP-CMT: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT (5.5m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+    TimeoutError: page.goto: Timeout 60000ms exceeded.
+    Call log:
+      - navigating to "http://ngepsit.eperolehan.com.my/web/epapp/dashboard", waiting until "load"
+
+
+       at ..\support\mof\sso.ts:14
+
+      12 | export async function ssoLogin(page: Page, env: EnvConfig, username: string, password: string, log: (m: string) => void) {
+      13 |   for (let attempt = 1; attempt <= 3; attempt++) {
+    > 14 |     await page.goto(`${env.baseURL}/web/epapp/dashboard`);
+         |                ^
+      15 |     await waitForAjaxIdle(page);
+      16 |     if (!onLogin(new URL(page.url()), env)) {
+      17 |       // Someone else's session is still open in this browser: end it first.
+        at ssoLogin (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\mof\sso.ts:14:16)
+        at Object.as (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:774:17)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:610:9)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-17_153242_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-17_153242_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\error-context.md
+
+  Slow test file: [flows] › tests\flows\en\qt.flow.spec.ts (5.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 

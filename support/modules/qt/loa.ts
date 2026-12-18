@@ -82,7 +82,8 @@ async function loaSignerAndLetter(page: Page, log: (m: string) => void) {
 }
 
 /** QT-021: Prepare LOA → Prepare Letter Of Acceptance → General Information (file reference, effective date) → Save → Submit. */
-export async function prepareLoa(ctx: StageCtx, qt: string): Promise<{ messages: string[] }> {
+/** saveOnly (WIP pack V4, 2026-12-17): stop after the first Save, the LA draft at 62500 Pending Letter Of Acceptance Submission. */
+export async function prepareLoa(ctx: StageCtx, qt: string, saveOnly = false): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   await openTask(page, ctx.baseURL, qt, log);
   const existing = loaOf(qt);
@@ -115,6 +116,7 @@ export async function prepareLoa(ctx: StageCtx, qt: string): Promise<{ messages:
   const saved = (await pageMessages(page)).join(' | ');
   log(`LOA save: ${saved || 'no message'}`);
   if (/mandatory|ERR-/i.test(saved) && !/success/i.test(saved)) throw new Error(`LOA save refused: ${saved}`);
+  if (saveOnly) return { messages: [saved, `LOA draft ${loaOf(qt) || '(number not found)'}`] };
   if (!existing) {
     // a brand-new LA leaves the form after its first Save: come back to it through the task
     await openTask(page, ctx.baseURL, qt, log);

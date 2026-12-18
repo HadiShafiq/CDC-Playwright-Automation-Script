@@ -1,3 +1,4 @@
+import { acquireLogin, releaseLogin } from '../core/login-lock';
 import { expect, type Page } from '@playwright/test';
 import type { EnvConfig } from '../../config/environments';
 import { waitForAjaxIdle } from '../primefaces';
@@ -10,12 +11,16 @@ const onLogin = (u: URL, env: EnvConfig) => u.host === env.ssoHost || u.pathname
  */
 export async function ssoLogin(page: Page, env: EnvConfig, username: string, password: string, log: (m: string) => void) {
   for (let attempt = 1; attempt <= 3; attempt++) {
-    await page.goto(`${env.baseURL}/web/epapp/dashboard`);
+    await page.goto(`${env.baseURL}/web/epapp/dashboard`, { waitUntil: 'domcontentloaded', timeout: 120_000 }); // slow SIT: the form is usable before load
     await waitForAjaxIdle(page);
     if (!onLogin(new URL(page.url()), env)) {
       // Someone else's session is still open in this browser: end it first.
       await ssoLogout(page, env);
-      await page.goto(`${env.baseURL}/web/epapp/dashboard`);
+      await page.goto(`${env.baseURL}/web/epapp/dashboard`, { waitUntil: 'domcontentloaded', timeout: 120_000 }); // slow SIT: the form is usable before load
+      await waitForAjaxIdle(page);
+    }
+    if (await acquireLogin(username, log)) {
+      await page.goto(`${env.baseURL}/web/epapp/dashboard`, { waitUntil: 'domcontentloaded', timeout: 120_000 }); // slow SIT: the form is usable before load
       await waitForAjaxIdle(page);
     }
     await page.getByRole('textbox', { name: /ID Log Masuk|Login ID/ }).fill(username);
@@ -41,6 +46,7 @@ export async function ssoLogout(page: Page, env: EnvConfig) {
   const back = encodeURIComponent(`${env.baseURL}/c/portal/logout`);
   await page.goto(`http://${env.ssoHost}/oam/server/logout?end_url=${back}`).catch(() => {});
   await waitForAjaxIdle(page);
+  releaseLogin();
 }
 
 /** The TERKINI announcement modal that SIT shows after login. */

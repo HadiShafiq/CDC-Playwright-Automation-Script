@@ -1,10 +1,12 @@
 import path from 'node:path';
 import type { Page } from '@playwright/test';
+import { getEnv } from '../../../config/environments';
 import { openTasks } from '../../core/bpm-tasks';
 import { currentStatus } from '../../core/doc-status';
 import { sitQuery } from '../../core/sit-db';
 import { clickButton, openTab, pageMessages, pfIdle, pfSelect, pressAndConfirm, settledEval } from './pf';
 import { addCommitteeMember, QT_SIT, type StageCtx } from './stages';
+import { ssoLogout } from '../../mof/sso';
 import { openTask } from './tasklist';
 
 const clean = (t: string) => t.replace(/\s+/g, ' ').trim();
@@ -378,6 +380,8 @@ async function assignFcSecretary(ctx: EcCtx, qt: string) {
         const o = (prefer && real.find((x) => x.text.trim().toUpperCase().includes(prefer.toUpperCase()))) || real[0];
         return el && o ? { id: el.id.replace(/_input$/, ''), text: o.text.trim(), all: real.map((x) => x.text.trim()) } : null;
       }, { e: end, prefer });
+      // every officer must belong to the QT's PTJ (user 2026-12-17): never take somebody else's secretary
+      if (sel && process.env.QA_QT_OWN_PTJ === '1' && end === 'secretaryId' && !(prefer && sel.text.toUpperCase().includes(prefer.toUpperCase()))) throw new Error(`Assign FC Secretary: "${prefer ?? '?'}" not offered (nothing submitted); offered: ${sel.all.join(' | ')}`);
       if (sel && prefer && !sel.text.toUpperCase().includes(prefer.toUpperCase())) log(`${end}: "${prefer}" not offered (${sel.all.join(' | ')}); using ${sel.text}`);
       if (sel) { await pfSelect(page, sel.id, sel.text); await pfIdle(page); return sel.text; }
       await page.waitForTimeout(500);
@@ -403,6 +407,9 @@ async function assignFcSecretary(ctx: EcCtx, qt: string) {
  */
 async function finalizeFcSelection(ctx: EcCtx, qt: string) {
   const { page, log } = ctx;
+  // Supplier Finalization Method: Award (default) | Bidding (→ SF 62204). Bidding read on SIT 2026-12-16 (QT260000000004878):
+  // a confirmation resets the selection, then every qualified supplier is ticked and locked by SIT
+  const bidding = process.env.QA_FC_METHOD === 'Bidding';
   await openTask(page, ctx.baseURL, qt, log);
   const selectWith = async (option: string) => {
     const id = await page.evaluate((o) => {
@@ -425,16 +432,26 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
   await openTab(page, 'Meeting Decision');
   await pfIdle(page);
   await selectWith('Supplier Finalization');
-  await selectWith('Award');
-  const radio = page.locator('[id$="supplierListTblSingle"] tbody tr, table:visible').filter({ has: page.locator('input[name$="supplierListTblSingle_radio"]') }).locator('.ui-radiobutton-box').first();
-  await radio.click();
-  await pfIdle(page);
+  if (bidding) {
+    await selectWith('Bidding');
+    const yes = page.locator('.ui-dialog:visible, .ui-confirm-dialog:visible').filter({ hasText: 'previous Supplier Finalization Method' }).getByRole('button', { name: 'Yes', exact: true });
+    if (await yes.isVisible().catch(() => false)) await yes.click();
+    await pfIdle(page);
+    const ticked = page.locator('[id*="supplierListTblMultiple"] .ui-chkbox-box.ui-state-active');
+    await ticked.first().waitFor({ timeout: 20_000 });
+    if ((await ticked.count()) < 2) throw new Error('Bidding: fewer than two suppliers are selected (nothing saved)');
+  } else {
+    await selectWith('Award');
+    const radio = page.locator('[id$="supplierListTblSingle"] tbody tr, table:visible').filter({ has: page.locator('input[name$="supplierListTblSingle_radio"]') }).locator('.ui-radiobutton-box').first();
+    await radio.click();
+    await pfIdle(page);
+  }
   await settledEval(page, (r: string) => document.querySelectorAll('textarea').forEach((t) => {
     const ta = t as HTMLTextAreaElement;
     if (ta.offsetWidth && !ta.disabled && !ta.readOnly && !ta.value && !ta.closest('.ui-dialog')) { ta.value = r; ta.dispatchEvent(new Event('change', { bubbles: true })); }
   }), 'Keputusan mesyuarat: ujian automasi QA');
   await clickButton(page, 'Save');
-  log(`decision Supplier Finalization / Award / rank-1 supplier; save: ${(await pageMessages(page)).join(' | ') || 'no message'}`);
+  log(`decision Supplier Finalization / ${bidding ? 'Bidding / every qualified supplier' : 'Award / rank-1 supplier'}; save: ${(await pageMessages(page)).join(' | ') || 'no message'}`);
   await fillBriefing(page, log);
   await clickButton(page, 'Save');
   // Endorsement Report tab (ERR-770271 "Please upload the endorsement report signed by the committee members"):
@@ -442,7 +459,8 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
   // through endorseReportUploadBtnId → "Choose Files" dialog (file input) → Close. SIT 2026-11-25.
   await openTab(page, 'Endorsement Report');
   await pfIdle(page);
-  await selectWith('Lowest offered price');
+  if (bidding) await selectWith('Lowest offered price').catch(() => log('endorsement report: no justification menu for Bidding'));
+  else await selectWith('Lowest offered price');
   // a Tender (Procurement Board) has no upload button on this tab (SIT QT260000000004708, 2026-12-07): the members
   // endorse in "Supplier Finalization Report Endorsement Status" instead
   if (!(await page.locator('[id$="endorseReportUploadBtnIdBtn"]').count())) {
@@ -597,7 +615,14 @@ export async function ecPhase(ctx: EcCtx, qt: string, target: { kind: string; st
       done.add(t.taskId);
       acted = true;
     }
-    if (!acted) await ctx.page.waitForTimeout(60_000); // BPM spawns the next task ~1-5 min later
+    if (!acted) {
+      // two workers: free the login while only waiting for BPM, so the other worker can use it
+      if (process.env.QA_LOGIN_LOCK === '1' && current) {
+        await ssoLogout(ctx.page, getEnv()).catch(() => {});
+        current = '';
+      }
+      await ctx.page.waitForTimeout(60_000); // BPM spawns the next task ~1-5 min later
+    }
   }
   throw new Error(`${qt} did not reach ${target.kind} ${target.statusId} in ${maxMinutes} min`);
 }

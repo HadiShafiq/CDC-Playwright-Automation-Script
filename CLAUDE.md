@@ -5,7 +5,9 @@ Read `docs/phase1-plan.md` first: it is the live plan (stage, done, open, blocke
 
 ## Safety rules (non-negotiable)
 - **SIT only.** `--env`/`TEST_ENV` is always explicit; never fall back between SIT and UAT; production is not configured.
-  UAT has no credentials yet and is unverified.
+  **UAT exception (user, 2026-12-16): read-only evidence checks only**, such as `tests/cr-suites/29560/uat-checks` (search,
+  Check Qualification, open an invitation). On UAT never submit, approve, save, or prepare data. The UAT database may be read (SELECT only, DBeaver connection "UAT") for UAT evidence work.
+  The login comes from `E2E_USERNAME` / `E2E_PASSWORD` in the shell; never save UAT passwords in this repo (it is public).
 - **Never repeat a state-changing step blindly** (Submit, Approve, Acknowledge, Verify, Declare…). `retries: 0`, one worker.
   **Self-heal** (runner, on evidence only, max 1 automatic retry per step and run, `QA_SELF_HEAL=0` = off): the SIT DB
   shows the checkpoint reached → recorded as done; the DB shows the status unchanged since before the attempt, or the

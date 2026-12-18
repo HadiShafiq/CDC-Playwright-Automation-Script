@@ -14,3 +14,6 @@ sqlnet.log
 
 # scratch output of local runs and probes (logs, one-off scripts); never needed by the framework
 .tmp/
+
+# per-login locks of two parallel workers
+.data/SIT/locks/

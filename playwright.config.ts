@@ -24,7 +24,9 @@ if (process.env.WORKERS && workers < Number(process.env.WORKERS) && !process.env
 // Run ID in Malaysia time, e.g. 2026-10-28_153000
 const runId =
   process.env.RUN_ID ??
-  new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Kuala_Lumpur', hour12: false }).replace(' ', '_').replace(/:/g, '');
+  new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Kuala_Lumpur', hour12: false }).replace(' ', '_').replace(/:/g, '') +
+  // two workers (QA_TESTER lanes) started in the same second must not share one evidence folder (2026-12-16)
+  (process.env.QA_LOGIN_LOCK === '1' && process.env.QA_TESTER ? `_${process.env.QA_TESTER.replace(/\W+/g, '-')}` : '');
 process.env.RUN_ID = runId; // shared with workers so all evidence lands in one run folder
 
 export default defineConfig({
