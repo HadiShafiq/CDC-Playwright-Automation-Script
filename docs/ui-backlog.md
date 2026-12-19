@@ -4,7 +4,7 @@ Statuses SIT reaches on screens that are proven only by simulation. Goal (user 2
 with a registry flow, and record every condition (branch) met on the way. Edit `registry/ui-backlog.json` (state, flow,
 conditions, notes), then `node scripts/ui-backlog.mjs`. Recount first: `QA_TOOL=coverage` coverage tool.
 
-Source: 2026-12-18T13:30:39+08:00. **TODO** 174 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 43 (Reached through the UI (run))
+Source: 2026-12-20T01:37:24+08:00. **TODO** 167 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 50 (Reached through the UI (run))
 
 
 ## CM / CE
@@ -251,8 +251,8 @@ Source: 2026-12-18T13:30:39+08:00. **TODO** 174 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 60203 | Pending Committee Formation Revision | FLOW | TODO |  | QT260000000004524 |  |
-| 60204 | Pending Committee Formation Revision Approval | FLOW | TODO |  | QT260000000004524 |  |
+| 60203 | Pending Committee Formation Revision | FLOW | DONE_UI |  | QT260000000004524 |  |
+| 60204 | Pending Committee Formation Revision Approval | FLOW | DONE_UI |  | QT260000000004524 |  |
 | 60209 | Proceed Manual Due To PTJ Code Changed | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60212 | Pending Committee Formation Update Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60213 | Pending Committee Formation Update (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
@@ -268,7 +268,7 @@ Source: 2026-12-18T13:30:39+08:00. **TODO** 174 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 62158 | Pending Financial Proposal Evaluation (Revision) | FLOW | TODO |  | QT260000000004524 |  |
+| 62158 | Pending Financial Proposal Evaluation (Revision) | FLOW | DONE_UI |  | QT260000000004524 |  |
 
 ## SC / LA
 
@@ -289,16 +289,16 @@ Source: 2026-12-18T13:30:39+08:00. **TODO** 174 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 62402 | Pending Letter Of Intent Revision | UI_NO_FLOW | TODO |  | QT260000000004539 |  |
+| 62402 | Pending Letter Of Intent Revision | UI_NO_FLOW | DONE_UI |  | QT260000000004539 |  |
 | 62406 | Letter of Intent Rejected | UI_NO_FLOW | TODO |  | QT260000000004539 |  |
-| 62407 | Pending Letter Of Intent Revision Approval | UI_NO_FLOW | TODO |  | QT260000000004539 |  |
+| 62407 | Pending Letter Of Intent Revision Approval | UI_NO_FLOW | DONE_UI |  | QT260000000004539 |  |
 | 62408 | Cancelled | UI_NO_FLOW | TODO |  | QT260000000004539 |  |
 
 ## SC / OC
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 62008 | Pending Compliance Verification (Revision) | FLOW | TODO |  | QT260000000004524 |  |
+| 62008 | Pending Compliance Verification (Revision) | FLOW | DONE_UI |  | QT260000000004524 |  |
 
 ## SC / PCB
 
@@ -384,7 +384,7 @@ Source: 2026-12-18T13:30:39+08:00. **TODO** 174 (Not started) · **EXPLORING** 0
 
 | Status | EN | Class | State | Flow | Simulated on | Conditions / notes |
 |---|---|---|---|---|---|---|
-| 62109 | Pending Technical Proposal Evaluation (Revision) | FLOW | TODO |  | QT260000000004524 |  |
+| 62109 | Pending Technical Proposal Evaluation (Revision) | FLOW | DONE_UI |  | QT260000000004524 |  |
 | 62110 | Pending Technical Proposal Evaluation (Presentation / Demonstration) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62111 | Pending Technical Proposal Evaluation Endorsement (Presentation / Demonstration) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62112 | Pending Technical Proposal Evaluation Sign Off (Presentation / Demonstration) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |

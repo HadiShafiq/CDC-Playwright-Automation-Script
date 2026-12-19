@@ -1,0 +1,76 @@
+{
+  "flowRunId": "qt-to-recommendation-no-bpk_20261218-171815",
+  "flowId": "qt-to-recommendation-no-bpk",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-18T17:18:15+08:00",
+  "updatedAt": "2026-12-18T17:20:19+08:00",
+  "from": "QT-015",
+  "to": "QT-015",
+  "docs": {
+    "QT": "QT260000000004939"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-015": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-18_171815_hadishafiq-w1",
+          "startedAt": "2026-12-18T17:18:25+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\14_QT-015\\2026-12-18_171815_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004939",
+            "statusId": 60010
+          },
+          "endedAt": "2026-12-18T17:20:19+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000004939 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000004939 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004939 is submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004939 is successfully endorsed."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004939 is successfully signed off."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "PENDING_RECOMMENDATION",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004939",
+        "expected": 60023,
+        "statusId": 60023,
+        "en": "Pending Recommendation",
+        "bm": "Menunggu Pengesyoran",
+        "at": "2026-12-18 17:20:15",
+        "ok": true,
+        "checkedAt": "2026-12-18T17:20:19+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

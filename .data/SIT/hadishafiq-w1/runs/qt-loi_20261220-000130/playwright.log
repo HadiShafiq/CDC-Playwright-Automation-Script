@@ -1,0 +1,23 @@
+
+Running 4 tests using 1 worker
+
+[00:01:38] qt-loi/01_QT-017: QT-017 Prepare the Letter of Intent and submit it for approval — role Desk Officer, login: Katalon default account of the step
+[00:01:38] qt-loi/01_QT-017: QT-017: login 881204115188 (role user)
+[00:01:41] qt-loi/01_QT-017: QT-017: Logged in as 881204115188
+[00:01:48] qt-loi/01_QT-017: QT-017: LOI required = Yes; save: Quotation/Tender QT260000000004977 is saved.
+[00:01:52] qt-loi/01_QT-017: QT-017: Letter Of Intent: contractSigner = A test 24022026
+[00:01:55] qt-loi/01_QT-017: QT-017: negotiation: location row 1, 8 term checkbox(es) ticked
+[00:01:55] qt-loi/01_QT-017: QT-017: Negotiation Terms: negLocId filled
+[00:01:56] qt-loi/01_QT-017: QT-017: Negotiation Terms: remarksId filled
+[00:01:56] qt-loi/01_QT-017: QT-017: Verification And Approval: loiApprover = APPROVERTESTER1
+[00:01:56] qt-loi/01_QT-017: QT-017: Verification And Approval: j_idt428 filled
+[00:01:59] qt-loi/01_QT-017: QT-017: LOI save: Letter of Intent (LOI) LI260000000000828 is successfully saved.
+[00:02:11] qt-loi/01_QT-017: Closed the TERKINI announcement
+[00:02:13] qt-loi/01_QT-017: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 01 QT-017 Prepare the Letter of Intent and submit it for approval @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/01_QT-017 @QT-017 (36.3s)
+  -  2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 02 QT-018 LOI approver approves the Letter of Intent @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/02_QT-018 @QT-018
+  -  3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 03 QT-019 Supplier accepts the Letter of Intent @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/03_QT-019 @QT-019
+  -  4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 04 QT-020 Desk Officer records the LOI negotiation result @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/04_QT-020 @QT-020
+
+  3 skipped
+  1 passed (43.5s)

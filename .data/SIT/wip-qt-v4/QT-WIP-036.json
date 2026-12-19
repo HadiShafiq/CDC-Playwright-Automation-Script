@@ -1,15 +1,58 @@
 {
   "id": "QT-WIP-036",
   "target": "FEC 62150",
-  "done": [],
-  "lane": "w2",
-  "failed": {
-    "key": "qt-to-recommendation-no-bpk",
-    "flow": "qt-to-recommendation-no-bpk",
-    "run": "qt-to-recommendation-no-bpk_20261217-154219",
-    "runLane": "w2",
-    "lane": "w2",
-    "minutes": 2.4,
-    "at": "2026-12-17T07:44:45.071Z"
-  }
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261217-154219",
+      "minutes": 13.8,
+      "at": "2026-12-18T06:37:48.007Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261218-144819",
+      "minutes": 1.1,
+      "at": "2026-12-18T06:49:24.155Z"
+    },
+    {
+      "key": "oc",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261218-150157",
+      "minutes": 2.2,
+      "at": "2026-12-18T07:04:07.645Z"
+    },
+    {
+      "key": "cmt-TEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261218-150407",
+      "minutes": 0.9,
+      "at": "2026-12-18T07:05:04.258Z"
+    },
+    {
+      "key": "tec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261218-153731",
+      "minutes": 2.7,
+      "at": "2026-12-18T07:40:14.874Z"
+    },
+    {
+      "key": "cmt-FEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261218-154015",
+      "minutes": 1.2,
+      "at": "2026-12-18T07:41:24.820Z"
+    },
+    {
+      "key": "qt-wip-62150",
+      "flow": "qt-wip-62150",
+      "run": "qt-wip-62150_20261218-155123",
+      "minutes": 0.1,
+      "at": "2026-12-18T07:54:07.268Z",
+      "note": "reconciled: FEC 62150 read from the SIT DB (login cut off after the status was reached)"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000004938"
 }

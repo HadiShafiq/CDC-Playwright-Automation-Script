@@ -1,0 +1,64 @@
+
+Running 1 test using 1 worker
+
+[15:51:28] qt-wip-62150/01_QT-WIP-62150: QT-WIP-62150 Stop at Pending Confirmation Financial Evaluation Committee — role BPM assignees of each task, login: Katalon default account of the step
+[15:51:29] qt-wip-62150/01_QT-WIP-62150: QT-WIP-62150: login 881204115188 (role user)
+[15:51:32] qt-wip-62150/01_QT-WIP-62150: Closed the TERKINI announcement
+[15:51:32] qt-wip-62150/01_QT-WIP-62150: QT-WIP-62150: SIT ended the new session of 881204115188 straight away; signing out of SSO and retrying (1/3)
+[15:51:33] qt-wip-62150/01_QT-WIP-62150: Closed the TERKINI announcement
+[15:51:34] qt-wip-62150/01_QT-WIP-62150: Closed the TERKINI announcement
+[15:51:34] qt-wip-62150/01_QT-WIP-62150: QT-WIP-62150: SIT ended the new session of 881204115188 straight away; signing out of SSO and retrying (2/3)
+[15:51:35] qt-wip-62150/01_QT-WIP-62150: Closed the TERKINI announcement
+[15:51:36] qt-wip-62150/01_QT-WIP-62150: Closed the TERKINI announcement
+[15:51:36] qt-wip-62150/01_QT-WIP-62150: QT-WIP-62150: SIT ended the new session of 881204115188 straight away; signing out of SSO and retrying (3/3)
+[15:51:36] qt-wip-62150/01_QT-WIP-62150: Closed the TERKINI announcement
+[15:51:40] qt-wip-62150/01_QT-WIP-62150: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62150 [EN] WIP: stop at FEC 62150 Pending Confirmation Financial Evaluation Committee › 01 QT-WIP-62150 Stop at Pending Confirmation Financial Evaluation Committee @flow-qt-wip-62150 @module-qt @lang-en @FLOW @qt-wip-62150/01_QT-WIP-62150 @QT-WIP-62150 (13.9s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62150 [EN] WIP: stop at FEC 62150 Pending Confirmation Financial Evaluation Committee › 01 QT-WIP-62150 Stop at Pending Confirmation Financial Evaluation Committee @flow-qt-wip-62150 @module-qt @lang-en @FLOW @qt-wip-62150/01_QT-WIP-62150 @QT-WIP-62150 
+
+    Error: SIT keeps ending the 881204115188 session right after login
+
+       at ..\support\mof\sso.ts:41
+
+      39 |     await ssoLogout(page, env);
+      40 |   }
+    > 41 |   throw new Error(`SIT keeps ending the ${username} session right after login`);
+         |         ^
+      42 | }
+      43 |
+      44 | /** Ends the SSO session (not just the portal one), so the next login starts clean. */
+        at ssoLogin (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\mof\sso.ts:41:9)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:766:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-18_155123_hadishafiq-w1\flows-en-qt.flow-qt-wip-62-4b99e-ancial-Evaluation-Committee-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-18_155123_hadishafiq-w1\flows-en-qt.flow-qt-wip-62-4b99e-ancial-Evaluation-Committee-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62150 [EN] WIP: stop at FEC 62150 Pending Confirmation Financial Evaluation Committee › 01 QT-WIP-62150 Stop at Pending Confirmation Financial Evaluation Committee @flow-qt-wip-62150 @module-qt @lang-en @FLOW @qt-wip-62150/01_QT-WIP-62150 @QT-WIP-62150 
+
+Running 1 test using 1 worker
+
+[15:52:45] qt-wip-62150/01_QT-WIP-62150: BLOCKED: QT-WIP-62150 failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-62150_20261218-155123 --step QT-WIP-62150
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62150 [EN] WIP: stop at FEC 62150 Pending Confirmation Financial Evaluation Committee › 01 QT-WIP-62150 Stop at Pending Confirmation Financial Evaluation Committee @flow-qt-wip-62150 @module-qt @lang-en @FLOW @qt-wip-62150/01_QT-WIP-62150 @QT-WIP-62150
+
+  1 skipped
+
+Running 1 test using 1 worker
+
+[15:53:36] qt-wip-62150/01_QT-WIP-62150: DB status QT:FEC QT260000000004938: 62150 Pending Confirmation Financial Evaluation Committee / Menunggu Pengesahan Jawatankuasa Penilaian Kewangan (expected 62150, OK)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62150 [EN] WIP: stop at FEC 62150 Pending Confirmation Financial Evaluation Committee › 01 QT-WIP-62150 Stop at Pending Confirmation Financial Evaluation Committee @flow-qt-wip-62150 @module-qt @lang-en @FLOW @qt-wip-62150/01_QT-WIP-62150 @QT-WIP-62150 (3.5s)
+
+  1 passed (9.8s)
+
+Running 1 test using 1 worker
+
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62150 [EN] WIP: stop at FEC 62150 Pending Confirmation Financial Evaluation Committee › 01 QT-WIP-62150 Stop at Pending Confirmation Financial Evaluation Committee @flow-qt-wip-62150 @module-qt @lang-en @FLOW @qt-wip-62150/01_QT-WIP-62150 @QT-WIP-62150
+
+  1 skipped

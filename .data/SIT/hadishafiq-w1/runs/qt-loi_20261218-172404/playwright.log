@@ -1,0 +1,31 @@
+
+Running 4 tests using 1 worker
+
+[17:24:12] qt-loi/01_QT-017: QT-017 Prepare the Letter of Intent and submit it for approval — role Desk Officer, login: Katalon default account of the step
+[17:24:12] qt-loi/01_QT-017: QT-017: login 881204115188 (role user)
+[17:24:14] qt-loi/01_QT-017: QT-017: Logged in as 881204115188
+[17:24:20] qt-loi/01_QT-017: QT-017: LOI required = Yes; save: Quotation/Tender QT260000000004939 is saved.
+[17:24:24] qt-loi/01_QT-017: QT-017: Letter Of Intent: contractSigner = A test 24022026
+[17:24:27] qt-loi/01_QT-017: QT-017: negotiation: location row 1, 8 term checkbox(es) ticked
+[17:24:27] qt-loi/01_QT-017: QT-017: Negotiation Terms: negLocId filled
+[17:24:27] qt-loi/01_QT-017: QT-017: Negotiation Terms: remarksId filled
+[17:24:28] qt-loi/01_QT-017: QT-017: Verification And Approval: loiApprover = APPROVERTESTER1
+[17:24:28] qt-loi/01_QT-017: QT-017: Verification And Approval: j_idt591 filled
+[17:24:31] qt-loi/01_QT-017: QT-017: LOI save: Letter of Intent (LOI) LI260000000000826 is successfully saved.
+[17:24:42] qt-loi/01_QT-017: Closed the TERKINI announcement
+[17:24:44] qt-loi/01_QT-017: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 01 QT-017 Prepare the Letter of Intent and submit it for approval @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/01_QT-017 @QT-017 (33.7s)
+[17:24:45] qt-loi/02_QT-018: QT-018 LOI approver approves the Letter of Intent — role LOI Approver, login: Katalon default account of the step
+[17:24:47] qt-loi/02_QT-018: QT-018: Approve LOI LI260000000000826 -> 770912129890
+[17:24:50] qt-loi/02_QT-018: Closed the TERKINI announcement
+[17:24:50] qt-loi/02_QT-018: QT-018: login 770912129890
+[17:24:52] qt-loi/02_QT-018: QT-018: Logged in as 770912129890
+[17:24:58] qt-loi/02_QT-018: QT-018: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[17:25:04] qt-loi/02_QT-018: Closed the TERKINI announcement
+[17:25:06] qt-loi/02_QT-018: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 02 QT-018 LOI approver approves the Letter of Intent @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/02_QT-018 @QT-018 (21.9s)
+  -  3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 03 QT-019 Supplier accepts the Letter of Intent @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/03_QT-019 @QT-019
+  -  4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 04 QT-020 Desk Officer records the LOI negotiation result @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/04_QT-020 @QT-020
+
+  2 skipped
+  2 passed (1.0m)

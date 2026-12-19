@@ -1,0 +1,79 @@
+
+Running 1 test using 1 worker
+
+[21:17:08] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL Desk Officer requests the QT cancellation — role BPM assignees of each task, login: Katalon default account of the step
+[21:17:08] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL: login 881204115188 (role user)
+[21:17:11] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL: Logged in as 881204115188
+[21:17:20] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL: dialog: "Cancel Confirmation All data will be cancelled. Are you sure to proceed? Yes No" -> Yes
+[21:17:42] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL: cancel: 
+[21:18:04] qt-wip-cancel/01_QT-WIP-CANCEL: Closed the TERKINI announcement
+[21:18:08] qt-wip-cancel/01_QT-WIP-CANCEL: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cancel [EN] WIP: Desk Officer requests the QT cancellation (QT:QC 63450) › 01 QT-WIP-CANCEL Desk Officer requests the QT cancellation @flow-qt-wip-cancel @module-qt @lang-en @FLOW @qt-wip-cancel/01_QT-WIP-CANCEL @QT-WIP-CANCEL (1.0m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cancel [EN] WIP: Desk Officer requests the QT cancellation (QT:QC 63450) › 01 QT-WIP-CANCEL Desk Officer requests the QT cancellation @flow-qt-wip-cancel @module-qt @lang-en @FLOW @qt-wip-cancel/01_QT-WIP-CANCEL @QT-WIP-CANCEL 
+
+    Error: Cancellation request not confirmed: Finalization Committee is mandatory. (ERR-100022) | Finalization Committee is mandatory. (ERR-100022)
+
+       at ..\support\modules\qt\wip-actions.ts:98
+
+       96 |   await pfIdle(page).catch(() => {});
+       97 |   const all = [...msgs, ...(await pageMessages(page))];
+    >  98 |   if (!all.some((m) => /success|submitted/i.test(m))) throw new Error(`Cancellation request not confirmed: ${all.join(' | ') || 'no message'}`);
+          |                                                             ^
+       99 |   return { messages: all };
+      100 | }
+      101 |
+        at requestCancellation (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\wip-actions.ts:98:61)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-19_211700_hadishafiq-w1\flows-en-qt.flow-qt-wip-ca-a789e-equests-the-QT-cancellation-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-19_211700_hadishafiq-w1\flows-en-qt.flow-qt-wip-ca-a789e-equests-the-QT-cancellation-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cancel [EN] WIP: Desk Officer requests the QT cancellation (QT:QC 63450) › 01 QT-WIP-CANCEL Desk Officer requests the QT cancellation @flow-qt-wip-cancel @module-qt @lang-en @FLOW @qt-wip-cancel/01_QT-WIP-CANCEL @QT-WIP-CANCEL 
+
+Running 1 test using 1 worker
+
+[21:19:13] qt-wip-cancel/01_QT-WIP-CANCEL: SELF-HEAL QT-WIP-CANCEL: retry once — the SIT DB still shows QT260000000004973 at null , as before the attempt
+[21:19:15] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL Desk Officer requests the QT cancellation — role BPM assignees of each task, login: Katalon default account of the step
+[21:19:15] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL: login 881204115188 (role user)
+[21:19:18] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL: Logged in as 881204115188
+[21:19:27] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL: dialog: "Cancel Confirmation All data will be cancelled. Are you sure to proceed? Yes No" -> Yes
+[21:19:49] qt-wip-cancel/01_QT-WIP-CANCEL: QT-WIP-CANCEL: cancel: 
+[21:19:56] qt-wip-cancel/01_QT-WIP-CANCEL: Closed the TERKINI announcement
+[21:20:09] qt-wip-cancel/01_QT-WIP-CANCEL: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cancel [EN] WIP: Desk Officer requests the QT cancellation (QT:QC 63450) › 01 QT-WIP-CANCEL Desk Officer requests the QT cancellation @flow-qt-wip-cancel @module-qt @lang-en @FLOW @qt-wip-cancel/01_QT-WIP-CANCEL @QT-WIP-CANCEL (57.3s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cancel [EN] WIP: Desk Officer requests the QT cancellation (QT:QC 63450) › 01 QT-WIP-CANCEL Desk Officer requests the QT cancellation @flow-qt-wip-cancel @module-qt @lang-en @FLOW @qt-wip-cancel/01_QT-WIP-CANCEL @QT-WIP-CANCEL 
+
+    Error: Cancellation request not confirmed: Finalization Committee is mandatory. (ERR-100022) | Finalization Committee is mandatory. (ERR-100022)
+
+       at ..\support\modules\qt\wip-actions.ts:98
+
+       96 |   await pfIdle(page).catch(() => {});
+       97 |   const all = [...msgs, ...(await pageMessages(page))];
+    >  98 |   if (!all.some((m) => /success|submitted/i.test(m))) throw new Error(`Cancellation request not confirmed: ${all.join(' | ') || 'no message'}`);
+          |                                                             ^
+       99 |   return { messages: all };
+      100 | }
+      101 |
+        at requestCancellation (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\wip-actions.ts:98:61)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-19_211909_hadishafiq-w1\flows-en-qt.flow-qt-wip-ca-a789e-equests-the-QT-cancellation-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-19_211909_hadishafiq-w1\flows-en-qt.flow-qt-wip-ca-a789e-equests-the-QT-cancellation-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cancel [EN] WIP: Desk Officer requests the QT cancellation (QT:QC 63450) › 01 QT-WIP-CANCEL Desk Officer requests the QT cancellation @flow-qt-wip-cancel @module-qt @lang-en @FLOW @qt-wip-cancel/01_QT-WIP-CANCEL @QT-WIP-CANCEL 

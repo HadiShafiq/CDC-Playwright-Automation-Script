@@ -165,3 +165,19 @@ Running 1 test using 1 worker
   Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
   1 failed
     [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+Running 1 test using 1 worker
+
+[14:23:23] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT Form and approve the next evaluation committee — role BPM assignees of each task, login: Katalon default account of the step
+[14:23:23] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 (role user)
+[14:23:26] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 881204115188
+[14:23:31] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Approve Committee -> 580401035583
+[14:23:34] qt-wip-cmt/01_QT-WIP-CMT: Closed the TERKINI announcement
+[14:23:34] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 580401035583 (switch)
+[14:23:35] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 580401035583
+[14:23:50] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[14:23:56] qt-wip-cmt/01_QT-WIP-CMT: DB status QT:CMT QT260000000004909: 60202 Committee Formation Completed / Pembentukan Jawatankuasa Telah Selesai (expected 60202, OK)
+[14:23:57] qt-wip-cmt/01_QT-WIP-CMT: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT (36.2s)
+
+  1 passed (38.9s)

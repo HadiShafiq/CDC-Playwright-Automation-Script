@@ -1,0 +1,81 @@
+
+Running 1 test using 1 worker
+
+[23:00:04] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC Finalization Committee member revises the supplier finalization — role Assignee of the BPM task, login: Katalon default account of the step
+[23:00:05] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC: Endorse FC Selection (QT260000000004975) -> 811216035052
+[23:00:08] qt-wip-rv-fc/01_QT-RV-FC: Closed the TERKINI announcement
+[23:00:08] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC: login 811216035052
+[23:00:10] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC: Logged in as 811216035052
+[23:00:17] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC: buttons: Endorsement | Revise
+[23:00:22] qt-wip-rv-fc/01_QT-RV-FC: Closed the TERKINI announcement
+[23:00:26] qt-wip-rv-fc/01_QT-RV-FC: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-fc [EN] WIP: Finalization Committee member revises the supplier finalization (QT:SF 62229) › 01 QT-RV-FC Finalization Committee member revises the supplier finalization @flow-qt-wip-rv-fc @module-qt @lang-en @FLOW @qt-wip-rv-fc/01_QT-RV-FC @QT-RV-FC (25.0s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-fc [EN] WIP: Finalization Committee member revises the supplier finalization (QT:SF 62229) › 01 QT-RV-FC Finalization Committee member revises the supplier finalization @flow-qt-wip-rv-fc @module-qt @lang-en @FLOW @qt-wip-rv-fc/01_QT-RV-FC @QT-RV-FC 
+
+    Error: Revise on Endorse FC Selection of QT260000000004975 not confirmed: Remarks is Mandatory. (ERR-775152)
+
+       at ..\support\modules\qt\wip-actions.ts:65
+
+      63 |     msgs.push(...(await pageMessages(page)));
+      64 |   }
+    > 65 |   if (!msgs.some((m) => ok.test(m))) throw new Error(`${label} on ${task.activity} of ${doc} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                            ^
+      66 |   return { messages: [...msgs, `${task.activity} → ${label} by ${user}`] };
+      67 | }
+      68 |
+        at taskOn (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\wip-actions.ts:65:44)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-19_225955_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-462e1-s-the-supplier-finalization-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-19_225955_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-462e1-s-the-supplier-finalization-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-fc [EN] WIP: Finalization Committee member revises the supplier finalization (QT:SF 62229) › 01 QT-RV-FC Finalization Committee member revises the supplier finalization @flow-qt-wip-rv-fc @module-qt @lang-en @FLOW @qt-wip-rv-fc/01_QT-RV-FC @QT-RV-FC 
+
+Running 1 test using 1 worker
+
+[23:01:32] qt-wip-rv-fc/01_QT-RV-FC: SELF-HEAL QT-RV-FC: retry once — the SIT DB still shows QT260000000004975 at 62210 Pending Supplier Finalization Endorsement, as before the attempt
+[23:01:34] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC Finalization Committee member revises the supplier finalization — role Assignee of the BPM task, login: Katalon default account of the step
+[23:01:35] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC: Endorse FC Selection (QT260000000004975) -> 811216035050
+[23:01:38] qt-wip-rv-fc/01_QT-RV-FC: Closed the TERKINI announcement
+[23:01:38] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC: login 811216035050
+[23:01:41] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC: Logged in as 811216035050
+[23:01:48] qt-wip-rv-fc/01_QT-RV-FC: QT-RV-FC: buttons: Endorsement | Revise
+[23:01:54] qt-wip-rv-fc/01_QT-RV-FC: Closed the TERKINI announcement
+[23:01:57] qt-wip-rv-fc/01_QT-RV-FC: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-fc [EN] WIP: Finalization Committee member revises the supplier finalization (QT:SF 62229) › 01 QT-RV-FC Finalization Committee member revises the supplier finalization @flow-qt-wip-rv-fc @module-qt @lang-en @FLOW @qt-wip-rv-fc/01_QT-RV-FC @QT-RV-FC (26.8s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-fc [EN] WIP: Finalization Committee member revises the supplier finalization (QT:SF 62229) › 01 QT-RV-FC Finalization Committee member revises the supplier finalization @flow-qt-wip-rv-fc @module-qt @lang-en @FLOW @qt-wip-rv-fc/01_QT-RV-FC @QT-RV-FC 
+
+    Error: Revise on Endorse FC Selection of QT260000000004975 not confirmed: Remarks is Mandatory. (ERR-775152)
+
+       at ..\support\modules\qt\wip-actions.ts:65
+
+      63 |     msgs.push(...(await pageMessages(page)));
+      64 |   }
+    > 65 |   if (!msgs.some((m) => ok.test(m))) throw new Error(`${label} on ${task.activity} of ${doc} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                            ^
+      66 |   return { messages: [...msgs, `${task.activity} → ${label} by ${user}`] };
+      67 | }
+      68 |
+        at taskOn (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\wip-actions.ts:65:44)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-19_230128_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-462e1-s-the-supplier-finalization-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-19_230128_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-462e1-s-the-supplier-finalization-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-fc [EN] WIP: Finalization Committee member revises the supplier finalization (QT:SF 62229) › 01 QT-RV-FC Finalization Committee member revises the supplier finalization @flow-qt-wip-rv-fc @module-qt @lang-en @FLOW @qt-wip-rv-fc/01_QT-RV-FC @QT-RV-FC 

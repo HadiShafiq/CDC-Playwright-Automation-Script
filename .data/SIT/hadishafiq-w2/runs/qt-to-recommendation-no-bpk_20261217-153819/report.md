@@ -8,11 +8,9 @@
 | Tester | hadishafiq-w2 |
 | Language | EN |
 | CR | - |
-| Status | **BLOCKED** |
-| Started / updated | 2026-12-17T15:38:19+08:00 / 2026-12-17T15:42:17+08:00 |
+| Status | **COMPLETED** |
+| Started / updated | 2026-12-17T15:38:19+08:00 / 2026-12-18T13:53:06+08:00 |
 | Documents | QT QT260000000004912 |
-
-**Waiting for:** QT-012 failed in an earlier attempt (ENVIRONMENT (medium): network/VPN or server problem). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-to-recommendation-no-bpk_20261217-153819 --step QT-012
 
 ## Items
 
@@ -28,12 +26,22 @@
 | 8 | QT-009 Approve the documents for publication | not run |  |  |  |   |
 | 9 | QT-010 Publish the notice | not run |  |  |  |   |
 | 10 | QT-011 Suppliers submit proposals; the QT closes | not run |  |  |  |   |
-| 11 | QT-012 Opening committee formed and approved | FAILED |  |  | Katalon default account of the step | ENVIRONMENT (medium): network/VPN or server problem <br>page.goto: Timeout 60000ms exceeded. |
-| 12 | QT-013 Opening committee: compliance verification, endorse, sign off | not run |  |  |  |   |
+| 11 | QT-012 Opening committee formed and approved | COMPLETED-UNVERIFIED (2 attempts) | OC_FORMED |  | Katalon default account of the step |   |
+| 12 | QT-013 Opening committee: compliance verification, endorse, sign off | VERIFIED | OC_COMPLETED |  | Katalon default account of the step |   |
 | 13 | QT-014 Technical evaluation committee: evaluate, endorse, sign off | not run |  |  |  |   |
 | 14 | QT-015 Financial evaluation committee: evaluate, endorse, sign off | not run |  |  |  |   |
 
 ## Application messages per step
 
 **QT-012** attempt 2026-12-17T15:38:32+08:00 → failed · evidence `evidence\SIT\FLOW\qt-to-recommendation-no-bpk\11_QT-012\2026-12-17_153820_hadishafiq-w2`
+
+**QT-012** attempt 2026-12-18T13:51:05+08:00 → completed-unverified · evidence `evidence\SIT\FLOW\qt-to-recommendation-no-bpk\11_QT-012\2026-12-18_135058_hadishafiq-w2`
+
+**QT-013** attempt 2026-12-18T13:51:15+08:00 → verified · evidence `evidence\SIT\FLOW\qt-to-recommendation-no-bpk\12_QT-013\2026-12-18_135058_hadishafiq-w2`
+- info: Confirmation committee member and meeting schedule for QT260000000004912 is successfully submitted.
+- info: Proposal Evaluation QT260000000004912 is successfully saved.
+- info: Proposal Evaluation Compliance is successfully saved.
+- info: Proposal Evaluation for QT260000000004912 is submitted successfully.
+- info: Proposal Evaluation for QT260000000004912 is successfully endorsed.
+- info: Proposal Evaluation for QT260000000004912 is successfully signed off.
 

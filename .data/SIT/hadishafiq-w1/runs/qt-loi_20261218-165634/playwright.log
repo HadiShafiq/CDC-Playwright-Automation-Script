@@ -1,0 +1,22 @@
+
+Running 4 tests using 1 worker
+
+[16:56:39] qt-loi/01_QT-017: QT-017 Prepare the Letter of Intent and submit it for approval — role Desk Officer, login: Katalon default account of the step
+[16:56:39] qt-loi/01_QT-017: QT-017: login 881204115188 (role user)
+[16:56:45] qt-loi/01_QT-017: QT-017: Logged in as 881204115188
+[16:56:51] qt-loi/01_QT-017: QT-017: LOI required = Yes; save: Quotation/Tender QT260000000004943 is saved.
+[16:56:55] qt-loi/01_QT-017: QT-017: Letter Of Intent: contractSigner = A test 24022026
+[16:56:58] qt-loi/01_QT-017: QT-017: negotiation: location row 1, 8 term checkbox(es) ticked
+[16:56:58] qt-loi/01_QT-017: QT-017: Negotiation Terms: negLocId filled
+[16:56:58] qt-loi/01_QT-017: QT-017: Negotiation Terms: remarksId filled
+[16:56:59] qt-loi/01_QT-017: QT-017: Verification And Approval: loiApprover = APPROVERTESTER1
+[16:56:59] qt-loi/01_QT-017: QT-017: Verification And Approval: j_idt591 filled
+[16:57:02] qt-loi/01_QT-017: QT-017: LOI save: Letter of Intent (LOI) LI260000000000825 is successfully saved.
+[16:57:46] qt-loi/01_QT-017: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 01 QT-017 Prepare the Letter of Intent and submit it for approval @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/01_QT-017 @QT-017 (1.1m)
+  -  2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 02 QT-018 LOI approver approves the Letter of Intent @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/02_QT-018 @QT-018
+  -  3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 03 QT-019 Supplier accepts the Letter of Intent @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/03_QT-019 @QT-019
+  -  4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 04 QT-020 Desk Officer records the LOI negotiation result @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/04_QT-020 @QT-020
+
+  3 skipped
+  1 passed (1.2m)

@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 363 of our documents, 443 simulations. Do not edit by hand.
+Generated 2026-12-20T01:37:24+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 405 of our documents, 443 simulations. Do not edit by hand.
 
-**Proven: 677/804 (84.2%)** = 341 real runs + 336 simulated.
+**Proven: 677/804 (84.2%)** = 348 real runs + 329 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 61 | 78 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 118 | 135 | 3 | 2 | 10 | 40 | 0 |
+| SC | 308 | 125 | 128 | 3 | 2 | 10 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 341 | 336 | 3 | 2 | 16 | 103 | 3 |
+| **All** | 804 | 348 | 329 | 3 | 2 | 16 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -319,7 +319,7 @@ Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CR | 40510 | Pending Approval | RUN | CR260000000006652 |
 | CR | 40515 | Pending Revision | RUN | CR260000000006649 |
 | CR | 40520 | Pending Revision Approval | RUN | CR260000000006649 |
-| CR | 40600 | Awaiting iGFMAS Response | RUN | CR260000000006649 |
+| CR | 40600 | Awaiting iGFMAS Response | RUN | CR260000000006652 |
 | CR | 40610 | Pending CR Review from iGFMAS | RUN | CR260000000006066 |
 | CR | 40620 | Pending Query Verification | SIMULATED | CR260000000006054 |
 | CR | 40800 | Contract Request Approved | RUN | CR260000000006652 |
@@ -511,8 +511,8 @@ Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CMT | 60200 | Pending Committee Formation Submission | RUN | QT260000000004539 |
 | CMT | 60201 | Pending Committee Formation Approval | RUN | QT260000000004536 |
 | CMT | 60202 | Committee Formation Completed | RUN | QT260000000004524 |
-| CMT | 60203 | Pending Committee Formation Revision | SIMULATED | QT260000000004524 |
-| CMT | 60204 | Pending Committee Formation Revision Approval | SIMULATED | QT260000000004524 |
+| CMT | 60203 | Pending Committee Formation Revision | RUN | QT260000000004959 |
+| CMT | 60204 | Pending Committee Formation Revision Approval | RUN | QT260000000004960 |
 | CMT | 60205 | Pending Appoint Finalization Committee Secretary | RUN | QT260000000004539 |
 | CMT | 60206 | Pending Finalization Committee Formation | RUN | QT260000000004686 |
 | CMT | 60207 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
@@ -551,7 +551,7 @@ Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FEC | 62154 | Financial Proposal Evaluation Completed | RUN | QT260000000004524 |
 | FEC | 62155 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | FEC | 62157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
-| FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | SIMULATED | QT260000000004524 |
+| FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | RUN | QT260000000004972 |
 | LA | 62500 | Pending Letter Of Acceptance Submission | SIMULATED | LA260000000004238 |
 | LA | 62501 | Pending Letter Of Acceptance Approval | SIMULATED | LA260000000004238 |
 | LA | 62502 | Pending Letter of Acceptance Revision | SIMULATED | LA260000000004238 |
@@ -574,14 +574,14 @@ Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | LA | 62602 | Letter of Acceptance Verified | SIMULATED | LA260000000004238 |
 | LA | 62604 | QT Cancellation Request From User Approved By BPK,MoF | SIMULATED | LA260000000004238 |
 | LA | 62605 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | SIMULATED | LA260000000004238 |
-| LI | 62400 | Pending Letter Of Intent Submission | RUN | QT260000000004875 |
-| LI | 62401 | Pending Letter Of Intent Approval | RUN | LI260000000000781 |
-| LI | 62402 | Pending Letter Of Intent Revision | SIMULATED | QT260000000004539 |
-| LI | 62403 | Pending Supplier Acknowledgement | RUN | LI260000000000781 |
+| LI | 62400 | Pending Letter Of Intent Submission | RUN | QT260000000004921 |
+| LI | 62401 | Pending Letter Of Intent Approval | RUN | QT260000000004921 |
+| LI | 62402 | Pending Letter Of Intent Revision | RUN | QT260000000004978 |
+| LI | 62403 | Pending Supplier Acknowledgement | RUN | QT260000000004940 |
 | LI | 62404 | Pending Letter Of Intent Negotiation | RUN | LI260000000000781 |
 | LI | 62405 | Letter Of Intent Completed | RUN | QT260000000004539 |
 | LI | 62406 | Letter of Intent Rejected | SIMULATED | QT260000000004539 |
-| LI | 62407 | Pending Letter Of Intent Revision Approval | SIMULATED | QT260000000004539 |
+| LI | 62407 | Pending Letter Of Intent Revision Approval | RUN | QT260000000004978 |
 | LI | 62408 | Cancelled | SIMULATED | QT260000000004539 |
 | LI | 62409 | Proceed Manual Due To Ministry Restructuring | SIMULATED | QT260000000004539 |
 | LI | 62411 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004539 |
@@ -599,7 +599,7 @@ Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | OC | 62004 | Compliance Verification Completed | RUN | QT260000000004524 |
 | OC | 62005 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | OC | 62007 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
-| OC | 62008 | Pending Compliance Verification (Revision) | SIMULATED | QT260000000004524 |
+| OC | 62008 | Pending Compliance Verification (Revision) | RUN | QT260000000004966 |
 | PCB | 60250 | Pending Procurement Board Approval | SIMULATED | QT260000000004735 |
 | PCB | 60251 | Procurement Board Approval Approved | SIMULATED | QT260000000004735 |
 | PCB | 60252 | Procurement Board Approval Rejected | CANNOT_NEVER_USED |  |
@@ -729,7 +729,7 @@ Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62201 | Pending Supplier Finalization Decision | RUN | QT260000000004539 |
 | SF | 62202 | Pending Escalation to BPK | SIMULATED | QT260000000004524 |
 | SF | 62203 | Supplier Finalization Completed | RUN | QT260000000004524 |
-| SF | 62204 | Pending Bidding Coordination | RUN | QT260000000004878 |
+| SF | 62204 | Pending Bidding Coordination | RUN | QT260000000004948 |
 | SF | 62205 | Pending Bidding | SIMULATED | QT260000000004524 |
 | SF | 62206 | Pending Bidding Escalation | SIMULATED | QT260000000004524 |
 | SF | 62207 | Pending Confirmation Finalization Committee After Bidding | SIMULATED | QT260000000004524 |
@@ -758,8 +758,8 @@ Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | RUN | SQ260000000002415 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
-| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
+| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002402 |
 | SQ | 60853 | Completed | RUN | SQ260000000002413 |
 | SQ | 60854 | Cancelled | RUN | SQ260000000002415 |
 | SQ | 60855 | Cancelled due to Purchase in Default validity period is expired (60 days). | SIMULATED | SQ260000000002371 |
@@ -777,7 +777,7 @@ Generated 2026-12-18T13:30:39+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | TEC | 62105 | Technical Proposal Evaluation Completed | RUN | QT260000000004524 |
 | TEC | 62106 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | TEC | 62108 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
-| TEC | 62109 | Pending Technical Proposal Evaluation (Revision) | SIMULATED | QT260000000004524 |
+| TEC | 62109 | Pending Technical Proposal Evaluation (Revision) | RUN | QT260000000004971 |
 | TEC | 62110 | Pending Technical Proposal Evaluation (Presentation / Demonstration) | SIMULATED | QT260000000004524 |
 | TEC | 62111 | Pending Technical Proposal Evaluation Endorsement (Presentation / Demonstration) | SIMULATED | QT260000000004524 |
 | TEC | 62112 | Pending Technical Proposal Evaluation Sign Off (Presentation / Demonstration) | SIMULATED | QT260000000004524 |

@@ -398,18 +398,18 @@
     "env": "SIT",
     "tester": "hadishafiq-w1",
     "module": "qt",
-    "checkpoint": "WIP_CMT_APPROVED",
-    "verification": "completed-unverified",
+    "checkpoint": "QT_LOA_SUBMITTED",
+    "verification": "verified",
     "createdBy": {
       "flowRunId": "qt-to-recommendation-no-bpk_20261217-145043",
       "stepId": "QT-001"
     },
     "lastStep": {
-      "flowRunId": "qt-wip-cmt_20261217-152146",
-      "stepId": "QT-WIP-CMT"
+      "flowRunId": "qt-loa-no-loi_20261218-144401",
+      "stepId": "QT-021"
     },
     "createdAt": "2026-12-17T14:51:23+08:00",
-    "lastVerifiedAt": "2026-12-17T15:26:48+08:00",
+    "lastVerifiedAt": "2026-12-18T14:45:08+08:00",
     "parents": [],
     "reuse": "available",
     "cr": null,
@@ -421,18 +421,18 @@
     "env": "SIT",
     "tester": "hadishafiq-w1",
     "module": "qt",
-    "checkpoint": "NOTICE_PUBLISHED",
-    "verification": "verified",
+    "checkpoint": "WIP_EC_62050",
+    "verification": "completed-unverified",
     "createdBy": {
       "flowRunId": "qt-to-recommendation-no-bpk_20261217-152658",
       "stepId": "QT-001"
     },
     "lastStep": {
-      "flowRunId": "qt-to-recommendation-no-bpk_20261217-152658",
-      "stepId": "QT-010"
+      "flowRunId": "qt-wip-62050_20261218-134952",
+      "stepId": "QT-WIP-62050"
     },
     "createdAt": "2026-12-17T15:27:30+08:00",
-    "lastVerifiedAt": "2026-12-18T13:30:02+08:00",
+    "lastVerifiedAt": "2026-12-18T13:50:08+08:00",
     "parents": [],
     "reuse": "available",
     "cr": null,
@@ -459,6 +459,1030 @@
     "parents": [
       "QT260000000004908"
     ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004921",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "LOI_SUBMITTED",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "qt-loi_20261218-142120",
+      "stepId": "QT-017"
+    },
+    "createdAt": "2026-12-18T13:50:56+08:00",
+    "lastVerifiedAt": "2026-12-18T14:22:01+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004912",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "LOI_NOT_REQUIRED",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "qt-loa-no-loi_20261218-142203",
+      "stepId": "QT-024"
+    },
+    "createdAt": "2026-12-18T13:53:55+08:00",
+    "lastVerifiedAt": "2026-12-18T14:22:27+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "LA260000000004507",
+    "docType": "LA",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "QT_LOA_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-loa-no-loi_20261218-144401",
+      "stepId": "QT-021"
+    },
+    "lastStep": {
+      "flowRunId": "qt-loa-no-loi_20261218-144401",
+      "stepId": "QT-021"
+    },
+    "createdAt": "2026-12-18T14:45:08+08:00",
+    "lastVerifiedAt": "2026-12-18T14:45:08+08:00",
+    "parents": [
+      "QT260000000004911"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004909",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "QT_LOA_ACCEPTED",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "qt-loa-no-loi_20261218-153451",
+      "stepId": "QT-022"
+    },
+    "createdAt": "2026-12-18T14:45:30+08:00",
+    "lastVerifiedAt": "2026-12-18T15:37:27+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004938",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_FEC_62150",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "qt-wip-62150_20261218-155123",
+      "stepId": "QT-WIP-62150"
+    },
+    "createdAt": "2026-12-18T14:49:22+08:00",
+    "lastVerifiedAt": "2026-12-18T15:53:36+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004940",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "LOI_APPROVED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-150504",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-loi_20261218-162350",
+      "stepId": "QT-018"
+    },
+    "createdAt": "2026-12-18T15:05:28+08:00",
+    "lastVerifiedAt": "2026-12-18T16:24:53+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "LA260000000004509",
+    "docType": "LA",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "QT_LOA_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-loa-no-loi_20261218-153451",
+      "stepId": "QT-021"
+    },
+    "lastStep": {
+      "flowRunId": "qt-loa-no-loi_20261218-153451",
+      "stepId": "QT-021"
+    },
+    "createdAt": "2026-12-18T15:36:15+08:00",
+    "lastVerifiedAt": "2026-12-18T15:36:15+08:00",
+    "parents": [
+      "QT260000000004909"
+    ],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004943",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "LOI_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-154246",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-loi_20261218-165634",
+      "stepId": "QT-017"
+    },
+    "createdAt": "2026-12-18T15:43:21+08:00",
+    "lastVerifiedAt": "2026-12-18T16:57:44+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004939",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "LOI_APPROVED",
+    "verification": "verified",
+    "createdBy": null,
+    "lastStep": {
+      "flowRunId": "qt-loi_20261218-172404",
+      "stepId": "QT-018"
+    },
+    "createdAt": "2026-12-18T16:28:46+08:00",
+    "lastVerifiedAt": "2026-12-18T17:25:05+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004946",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_LOI_DRAFT",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-162849",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-loi-draft_20261218-174931",
+      "stepId": "QT-WIP-LOI"
+    },
+    "createdAt": "2026-12-18T16:29:12+08:00",
+    "lastVerifiedAt": "2026-12-18T17:50:03+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004948",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_SF_BIDDING",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-170409",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-bidding_20261218-183326",
+      "stepId": "QT-WIP-BID"
+    },
+    "createdAt": "2026-12-18T17:04:34+08:00",
+    "lastVerifiedAt": "2026-12-18T18:35:28+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004949",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_SF_62211",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-172853",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62211_20261219-174407",
+      "stepId": "QT-WIP-62211"
+    },
+    "createdAt": "2026-12-18T17:29:18+08:00",
+    "lastVerifiedAt": "2026-12-19T17:48:29+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004950",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_SF_62210",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-175347",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62210_20261218-190334",
+      "stepId": "QT-WIP-62210"
+    },
+    "createdAt": "2026-12-18T17:54:10+08:00",
+    "lastVerifiedAt": "2026-12-18T19:06:40+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004951",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_SF_DECISION",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-181500",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-sf-decision_20261218-192922",
+      "stepId": "QT-WIP-SF"
+    },
+    "createdAt": "2026-12-18T18:15:24+08:00",
+    "lastVerifiedAt": "2026-12-18T19:31:35+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004952",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_SF_62200",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-183919",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62200_20261218-195155",
+      "stepId": "QT-WIP-62200"
+    },
+    "createdAt": "2026-12-18T18:39:44+08:00",
+    "lastVerifiedAt": "2026-12-18T19:54:10+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004953",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "PENDING_RECOMMENDATION",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-191253",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-203450",
+      "stepId": "QT-015"
+    },
+    "createdAt": "2026-12-18T19:13:17+08:00",
+    "lastVerifiedAt": "2026-12-18T20:37:12+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004954",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_FEC_62153",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-193536",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62153_20261218-205524",
+      "stepId": "QT-WIP-62153"
+    },
+    "createdAt": "2026-12-18T19:36:01+08:00",
+    "lastVerifiedAt": "2026-12-18T20:57:20+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004955",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_FEC_62152",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-195802",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62152_20261219-173402",
+      "stepId": "QT-WIP-62152"
+    },
+    "createdAt": "2026-12-18T19:58:28+08:00",
+    "lastVerifiedAt": "2026-12-19T17:35:33+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004956",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_FEC_EVALUATION",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-202011",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-fec_20261219-172217",
+      "stepId": "QT-WIP-FEC"
+    },
+    "createdAt": "2026-12-18T20:20:36+08:00",
+    "lastVerifiedAt": "2026-12-19T17:22:48+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004957",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_TEC_62104",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-204103",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62104_20261219-171404",
+      "stepId": "QT-WIP-62104"
+    },
+    "createdAt": "2026-12-18T20:41:27+08:00",
+    "lastVerifiedAt": "2026-12-19T17:15:57+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004958",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_TEC_62103",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261218-210109",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62103_20261219-171953",
+      "stepId": "QT-WIP-62103"
+    },
+    "createdAt": "2026-12-18T21:01:37+08:00",
+    "lastVerifiedAt": "2026-12-19T17:21:17+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004959",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_QT_RV_CMT",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-172348",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-rv-cmt_20261219-172829",
+      "stepId": "QT-RV-CMT"
+    },
+    "createdAt": "2026-12-19T17:24:26+08:00",
+    "lastVerifiedAt": "2026-12-19T17:28:56+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004960",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_QT_RS_CMT",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-173227",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-rs-cmt_20261219-173606",
+      "stepId": "QT-RS-CMT"
+    },
+    "createdAt": "2026-12-19T17:32:56+08:00",
+    "lastVerifiedAt": "2026-12-19T17:36:32+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004961",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "SPEC_PREPARED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-173634",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-173634",
+      "stepId": "QT-004"
+    },
+    "createdAt": "2026-12-19T17:36:58+08:00",
+    "lastVerifiedAt": "2026-12-19T17:41:44+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004962",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_QT_WIP_BSV",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-175046",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-bsv_20261219-175917",
+      "stepId": "QT-WIP-BSV"
+    },
+    "createdAt": "2026-12-19T17:51:13+08:00",
+    "lastVerifiedAt": "2026-12-19T17:59:44+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004963",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_EC_62051",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-175946",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62051_20261219-182820",
+      "stepId": "QT-WIP-62051"
+    },
+    "createdAt": "2026-12-19T18:00:11+08:00",
+    "lastVerifiedAt": "2026-12-19T18:28:58+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004964",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_EC_62053",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-181425",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62053_20261219-184344",
+      "stepId": "QT-WIP-62053"
+    },
+    "createdAt": "2026-12-19T18:14:54+08:00",
+    "lastVerifiedAt": "2026-12-19T18:46:00+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004965",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_EC_SIGNOFF",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-182958",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-ec-signoff_20261219-190108",
+      "stepId": "QT-WIP-EC"
+    },
+    "createdAt": "2026-12-19T18:30:23+08:00",
+    "lastVerifiedAt": "2026-12-19T19:03:51+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004966",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_QT_RV_OC",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-184650",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-rv-oc_20261219-192034",
+      "stepId": "QT-RV-OC"
+    },
+    "createdAt": "2026-12-19T18:47:13+08:00",
+    "lastVerifiedAt": "2026-12-19T19:21:02+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004967",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_OC_62002",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-190442",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62002_20261219-193631",
+      "stepId": "QT-WIP-62002"
+    },
+    "createdAt": "2026-12-19T19:05:06+08:00",
+    "lastVerifiedAt": "2026-12-19T19:37:47+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004968",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_OC_62003",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-192155",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62003_20261219-195329",
+      "stepId": "QT-WIP-62003"
+    },
+    "createdAt": "2026-12-19T19:22:20+08:00",
+    "lastVerifiedAt": "2026-12-19T19:55:22+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004969",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_TEC_62100",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-193838",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62100_20261219-203259",
+      "stepId": "QT-WIP-62100"
+    },
+    "createdAt": "2026-12-19T19:39:03+08:00",
+    "lastVerifiedAt": "2026-12-19T20:33:16+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004970",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_TEC_62101",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-195614",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62101_20261219-205200",
+      "stepId": "QT-WIP-62101"
+    },
+    "createdAt": "2026-12-19T19:56:39+08:00",
+    "lastVerifiedAt": "2026-12-19T20:52:38+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004971",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_QT_RV_TEC",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-201821",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-rv-tec_20261219-211330",
+      "stepId": "QT-RV-TEC"
+    },
+    "createdAt": "2026-12-19T20:18:46+08:00",
+    "lastVerifiedAt": "2026-12-19T21:14:02+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004972",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_QT_RV_FEC",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-203711",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-rv-fec_20261219-215502",
+      "stepId": "QT-RV-FEC"
+    },
+    "createdAt": "2026-12-19T20:37:35+08:00",
+    "lastVerifiedAt": "2026-12-19T21:55:31+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004973",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "QT_CLOSED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-205637",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-205637",
+      "stepId": "QT-011"
+    },
+    "createdAt": "2026-12-19T20:57:01+08:00",
+    "lastVerifiedAt": "2026-12-19T21:11:29+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004974",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "PENDING_RECOMMENDATION",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-212010",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-222257",
+      "stepId": "QT-015"
+    },
+    "createdAt": "2026-12-19T21:20:35+08:00",
+    "lastVerifiedAt": "2026-12-19T22:25:12+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004975",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_SF_62210",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-213812",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-62210_20261219-225622",
+      "stepId": "QT-WIP-62210"
+    },
+    "createdAt": "2026-12-19T21:38:46+08:00",
+    "lastVerifiedAt": "2026-12-19T22:59:53+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004976",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "SF_LOI_PREPARATION",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-215946",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-supplier-finalization_20261219-232252",
+      "stepId": "QT-016"
+    },
+    "createdAt": "2026-12-19T22:00:17+08:00",
+    "lastVerifiedAt": "2026-12-19T23:26:56+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004977",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "LOI_SUBMITTED",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-223918",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-loi_20261220-000130",
+      "stepId": "QT-017"
+    },
+    "createdAt": "2026-12-19T22:39:43+08:00",
+    "lastVerifiedAt": "2026-12-20T00:02:12+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004978",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_QT_RS_LOI",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-230557",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-rs-loi_20261220-003500",
+      "stepId": "QT-RS-LOI"
+    },
+    "createdAt": "2026-12-19T23:06:27+08:00",
+    "lastVerifiedAt": "2026-12-20T00:35:30+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004979",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "SF_LOI_PREPARATION",
+    "verification": "verified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261219-233107",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-supplier-finalization_20261220-005708",
+      "stepId": "QT-016"
+    },
+    "createdAt": "2026-12-19T23:31:32+08:00",
+    "lastVerifiedAt": "2026-12-20T01:01:24+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004980",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_LOI_DRAFT",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261220-001101",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-loi-draft_20261220-013525",
+      "stepId": "QT-WIP-LOI"
+    },
+    "createdAt": "2026-12-20T00:11:28+08:00",
+    "lastVerifiedAt": "2026-12-20T01:35:56+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004981",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_CMT_APPROVED",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261220-003946",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-cmt_20261220-012522",
+      "stepId": "QT-WIP-CMT"
+    },
+    "createdAt": "2026-12-20T00:40:18+08:00",
+    "lastVerifiedAt": "2026-12-20T01:26:15+08:00",
+    "parents": [],
+    "reuse": "available",
+    "cr": null,
+    "notes": []
+  },
+  {
+    "ref": "QT260000000004982",
+    "docType": "QT",
+    "env": "SIT",
+    "tester": "hadishafiq-w1",
+    "module": "qt",
+    "checkpoint": "WIP_CMT_APPROVED",
+    "verification": "completed-unverified",
+    "createdBy": {
+      "flowRunId": "qt-to-recommendation-no-bpk_20261220-010547",
+      "stepId": "QT-001"
+    },
+    "lastStep": {
+      "flowRunId": "qt-wip-cmt_20261220-012617",
+      "stepId": "QT-WIP-CMT"
+    },
+    "createdAt": "2026-12-20T01:06:12+08:00",
+    "lastVerifiedAt": "2026-12-20T01:27:09+08:00",
+    "parents": [],
     "reuse": "available",
     "cr": null,
     "notes": []

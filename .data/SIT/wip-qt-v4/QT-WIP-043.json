@@ -1,0 +1,67 @@
+{
+  "id": "QT-WIP-043",
+  "target": "CMT 60206",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-212010",
+      "minutes": 14.1,
+      "at": "2026-12-19T13:34:16.027Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261219-213723",
+      "minutes": 0.8,
+      "at": "2026-12-19T13:38:11.823Z"
+    },
+    {
+      "key": "oc",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-215533",
+      "minutes": 2.2,
+      "at": "2026-12-19T13:57:44.838Z"
+    },
+    {
+      "key": "cmt-TEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261219-215745",
+      "minutes": 1,
+      "at": "2026-12-19T13:58:45.224Z"
+    },
+    {
+      "key": "tec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-221437",
+      "minutes": 2.5,
+      "at": "2026-12-19T14:17:05.654Z"
+    },
+    {
+      "key": "cmt-FEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261219-221705",
+      "minutes": 0.8,
+      "at": "2026-12-19T14:17:55.542Z"
+    },
+    {
+      "key": "fec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-222257",
+      "minutes": 2.3,
+      "at": "2026-12-19T14:25:14.254Z"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000004974",
+  "failed": {
+    "key": "qt-wip-60206",
+    "flow": "qt-wip-60206",
+    "run": "qt-wip-60206_20261219-222514",
+    "runLane": "w1",
+    "lane": "w1",
+    "minutes": 7.6,
+    "at": "2026-12-19T14:32:51.807Z",
+    "note": "PAST TARGET: on PTJ 24010101 Assign FC Secretary took CMT 60205 -> 60202 directly (no Assign FC Member task, no 60206); flow ran on to QT 60012 Prepare LOI. QT260000000004974 is spent for 043; needs a new QT + a path that gives 60206. Do not resume."
+  }
+}

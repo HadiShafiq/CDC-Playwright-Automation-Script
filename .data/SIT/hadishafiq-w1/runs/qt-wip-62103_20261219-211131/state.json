@@ -1,0 +1,72 @@
+{
+  "flowRunId": "qt-wip-62103_20261219-211131",
+  "flowId": "qt-wip-62103",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-19T21:11:31+08:00",
+  "updatedAt": "2026-12-19T21:13:28+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004971"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-62103": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-19_211132_hadishafiq-w1",
+          "startedAt": "2026-12-19T21:11:39+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62103\\01_QT-WIP-62103\\2026-12-19_211132_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:TEC",
+            "docNo": "QT260000000004971",
+            "statusId": 62100
+          },
+          "endedAt": "2026-12-19T21:13:28+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000004971 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000004971 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Scores is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004971 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_TEC_62103",
+      "db": {
+        "kind": "QT:TEC",
+        "docNo": "QT260000000004971",
+        "expected": 62103,
+        "statusId": 62103,
+        "en": "Pending Technical Proposal Evaluation Endorsement",
+        "bm": "Menunggu Pengesahan Penilaian Cadangan Teknikal",
+        "at": "2026-12-19 21:13:24",
+        "ok": true,
+        "checkedAt": "2026-12-19T21:13:28+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

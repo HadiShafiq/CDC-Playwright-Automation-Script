@@ -1,0 +1,79 @@
+
+Running 1 test using 1 worker
+
+[00:02:25] qt-wip-rv-loi/01_QT-RV-LOI: QT-RV-LOI LOI approver revises the LOI — role Assignee of the BPM task, login: Katalon default account of the step
+[00:02:32] qt-wip-rv-loi/01_QT-RV-LOI: Closed the TERKINI announcement
+[00:02:36] qt-wip-rv-loi/01_QT-RV-LOI: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-loi [EN] WIP: LOI approver revises the LOI (LI 62402) › 01 QT-RV-LOI LOI approver revises the LOI @flow-qt-wip-rv-loi @module-qt @lang-en @FLOW @qt-wip-rv-loi/01_QT-RV-LOI @QT-RV-LOI (11.8s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-loi [EN] WIP: LOI approver revises the LOI (LI 62402) › 01 QT-RV-LOI LOI approver revises the LOI @flow-qt-wip-rv-loi @module-qt @lang-en @FLOW @qt-wip-rv-loi/01_QT-RV-LOI @QT-RV-LOI 
+
+    Error: bpm-tasks: "LI260000000000828" is not a document number
+
+       at ..\support\core\bpm-tasks.ts:23
+
+      21 |
+      22 | function checkNo(no: string) {
+    > 23 |   if (!DOC_TYPES.some((t) => looksLike(t, no))) throw new Error(`bpm-tasks: "${no}" is not a document number`);
+         |                                                       ^
+      24 | }
+      25 |
+      26 | /** Every task of a document (oldest first), any state. */
+        at checkNo (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\bpm-tasks.ts:23:55)
+        at bpmTasks (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\bpm-tasks.ts:28:3)
+        at openTasks (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\bpm-tasks.ts:46:10)
+        at taskOn (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\wip-actions.ts:22:14)
+        at Object.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\index.ts:359:55)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:31)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-20_000216_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-d8bc3-OI-approver-revises-the-LOI-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-20_000216_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-d8bc3-OI-approver-revises-the-LOI-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-loi [EN] WIP: LOI approver revises the LOI (LI 62402) › 01 QT-RV-LOI LOI approver revises the LOI @flow-qt-wip-rv-loi @module-qt @lang-en @FLOW @qt-wip-rv-loi/01_QT-RV-LOI @QT-RV-LOI 
+
+Running 1 test using 1 worker
+
+[00:03:47] qt-wip-rv-loi/01_QT-RV-LOI: SELF-HEAL QT-RV-LOI: retry once — the step's proof query finds nothing in the SIT DB (select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loi l on l.l…)
+[00:03:48] qt-wip-rv-loi/01_QT-RV-LOI: QT-RV-LOI LOI approver revises the LOI — role Assignee of the BPM task, login: Katalon default account of the step
+[00:03:55] qt-wip-rv-loi/01_QT-RV-LOI: Closed the TERKINI announcement
+[00:03:59] qt-wip-rv-loi/01_QT-RV-LOI: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-loi [EN] WIP: LOI approver revises the LOI (LI 62402) › 01 QT-RV-LOI LOI approver revises the LOI @flow-qt-wip-rv-loi @module-qt @lang-en @FLOW @qt-wip-rv-loi/01_QT-RV-LOI @QT-RV-LOI (13.5s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-loi [EN] WIP: LOI approver revises the LOI (LI 62402) › 01 QT-RV-LOI LOI approver revises the LOI @flow-qt-wip-rv-loi @module-qt @lang-en @FLOW @qt-wip-rv-loi/01_QT-RV-LOI @QT-RV-LOI 
+
+    Error: bpm-tasks: "LI260000000000828" is not a document number
+
+       at ..\support\core\bpm-tasks.ts:23
+
+      21 |
+      22 | function checkNo(no: string) {
+    > 23 |   if (!DOC_TYPES.some((t) => looksLike(t, no))) throw new Error(`bpm-tasks: "${no}" is not a document number`);
+         |                                                       ^
+      24 | }
+      25 |
+      26 | /** Every task of a document (oldest first), any state. */
+        at checkNo (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\bpm-tasks.ts:23:55)
+        at bpmTasks (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\bpm-tasks.ts:28:3)
+        at openTasks (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\bpm-tasks.ts:46:10)
+        at taskOn (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\wip-actions.ts:22:14)
+        at Object.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\index.ts:359:55)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:31)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-20_000337_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-d8bc3-OI-approver-revises-the-LOI-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-20_000337_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-d8bc3-OI-approver-revises-the-LOI-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-loi [EN] WIP: LOI approver revises the LOI (LI 62402) › 01 QT-RV-LOI LOI approver revises the LOI @flow-qt-wip-rv-loi @module-qt @lang-en @FLOW @qt-wip-rv-loi/01_QT-RV-LOI @QT-RV-LOI 

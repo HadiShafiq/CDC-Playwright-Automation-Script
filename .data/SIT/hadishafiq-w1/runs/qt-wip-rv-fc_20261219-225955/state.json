@@ -1,0 +1,73 @@
+{
+  "flowRunId": "qt-wip-rv-fc_20261219-225955",
+  "flowId": "qt-wip-rv-fc",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-19T22:59:55+08:00",
+  "updatedAt": "2026-12-19T23:01:54+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004975"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-RV-FC": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-19_225955_hadishafiq-w1",
+          "startedAt": "2026-12-19T23:00:03+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-fc\\01_QT-RV-FC\\2026-12-19_225955_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004975",
+            "statusId": 62210
+          },
+          "endedAt": "2026-12-19T23:00:22+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Remarks is Mandatory. (ERR-775152)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-775152: Remarks is Mandatory. (ERR-775152)",
+          "error": "Revise on Endorse FC Selection of QT260000000004975 not confirmed: Remarks is Mandatory. (ERR-775152)"
+        },
+        {
+          "runId": "2026-12-19_230128_hadishafiq-w1",
+          "startedAt": "2026-12-19T23:01:33+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-fc\\01_QT-RV-FC\\2026-12-19_230128_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004975",
+            "statusId": 62210
+          },
+          "selfHeal": "the SIT DB still shows QT260000000004975 at 62210 Pending Supplier Finalization Endorsement, as before the attempt",
+          "endedAt": "2026-12-19T23:01:54+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Remarks is Mandatory. (ERR-775152)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-775152: Remarks is Mandatory. (ERR-775152)",
+          "error": "Revise on Endorse FC Selection of QT260000000004975 not confirmed: Remarks is Mandatory. (ERR-775152)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [
+    "QT-RV-FC"
+  ],
+  "vars": {},
+  "status": "in-progress"
+}

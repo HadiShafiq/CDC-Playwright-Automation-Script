@@ -1,5 +1,5 @@
 import { openTasks } from '../../core/bpm-tasks';
-import { clickButton, pageMessages, pfIdle, pressAndConfirm } from './pf';
+import { clickButton, openTab, pageMessages, pfIdle, pfSelect, pressAndConfirm } from './pf';
 import type { EcCtx } from './ecphase';
 import { openTask } from './tasklist';
 
@@ -16,7 +16,7 @@ export async function taskOn(
   activity: RegExp,
   button: string,
   ok: RegExp,
-  { next = false, remark = 'Please revise (QA automation, WIP data prep)', waitMin = 6 } = {},
+  { next = false, remark = 'Please revise (QA automation, WIP data prep)', waitMin = 6, tab = '' } = {},
 ): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   let task = openTasks(doc).find((t) => activity.test(t.activity) && (t.claimedBy || t.assignees[0]));
@@ -41,6 +41,8 @@ export async function taskOn(
   log(`buttons: ${visible.join(' | ')}`);
   const label = visible.find((v) => v.toLowerCase() === button.toLowerCase());
   if (!label) throw new Error(`No "${button}" button on ${task.activity} of ${doc} (nothing pressed). Buttons: ${visible.join(' | ')}`);
+  // the remark box can live on another menu of the form (Specification Endorsement Status on Endorse Scoring)
+  if (tab) await openTab(page, tab, false);
   await page.evaluate((r) => {
     for (const t of document.querySelectorAll('textarea')) {
       const ta = t as HTMLTextAreaElement;
@@ -86,6 +88,25 @@ export async function requestCancellation(ctx: EcCtx, qt: string): Promise<{ mes
   if (!visible.includes('Cancel')) throw new Error(`No Cancel button on the maintenance form of ${qt} (nothing pressed). Buttons: ${visible.join(' | ')}`);
   log(`cancel: ${(await pressAndConfirm(page, 'Cancel', log)).join(' | ')}`);
   await pfIdle(page).catch(() => {});
+  // Approver Selection (SIT 2026-12-19, QT260000000004973): Finalization Committee, then Secretary Name (filled by AJAX
+  // after the committee). Both are mandatory (ERR-100022); the first option is taken and every option is logged.
+  for (let i = 0; i < 4; i++) {
+    const pick = await page.evaluate(() => {
+      for (const sel of document.querySelectorAll('select')) {
+        const s = sel as HTMLSelectElement;
+        const box = s.closest('.ui-selectonemenu') as HTMLElement | null;
+        if (!box || !box.offsetWidth || s.disabled) continue;
+        if (s.selectedIndex > 0 && !/select one/i.test(s.options[s.selectedIndex]?.text ?? '')) continue;
+        const opt = [...s.options].find((o) => o.value && o.text.trim() && !/select one/i.test(o.text));
+        if (opt) return { id: box.id, label: opt.text.trim(), all: [...s.options].map((o) => o.text.trim()).filter((x) => x && !/select one/i.test(x)) };
+      }
+      return null;
+    });
+    if (!pick) break;
+    log(`approver: ${pick.id} = ${pick.label} (options: ${pick.all.join(' / ')})`);
+    await pfSelect(page, pick.id, pick.label);
+    await pfIdle(page);
+  }
   await page.evaluate((r) => document.querySelectorAll('textarea').forEach((t) => {
     const ta = t as HTMLTextAreaElement;
     if (ta.offsetWidth && !ta.disabled && !ta.readOnly && !ta.value && !ta.closest('.ui-dialog')) { ta.value = r; ta.dispatchEvent(new Event('change', { bubbles: true })); }

@@ -8,6 +8,11 @@
 // Values come from the pack (.data/SIT/wip-qt-v4/pack-v4.json, no passwords). A scenario continues from the flows already
 // completed (results file). A failed flow is continued once per call, never started again; two failures in a row stop the lane.
 // The 7 QTs of pack V2 (.data/SIT/wip-qt/backup-v2) are backup: never used here.
+// "Boleh sambung selepas" (user 2026-12-19): a scenario that must wait for a date (e.g. 016: BPK Approve only gives 60031
+// after the notice publish date) carries notBefore in its results file. A lane skips it until then (not a failure) and
+// continues it afterwards. Set by the runner when a step refuses with "publish date … has not come yet" (that refusal
+// changed nothing, so the step is allowed once more at once); by hand:
+//   node scripts/wip-qt.mjs --not-before 16=2026-12-18T12:05     (several: 16=…,43=…; "16=" clears it)
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -101,6 +106,9 @@ const M = {
   72: ['LA 62508', [...REC, SF, ['qt-loa-no-loi', 'QT-021'], ['qt-wip-rv-loa'], ['qt-wip-rs-loa']]],
   73: ['LA 62504', [...REC, SF, ['qt-loa-no-loi', 'QT-021']]],
   74: ['LA 62505', [...REC, SF, ['qt-loa-no-loi', 'QT-022']]],
+  // 076 (user 2026-12-20): the validity-expiry cancel is a scheduler status. UI to QT 60011 / SF 62201 (as the real SIT case
+  // QT260000000003175, 03/08/2026), then simulated like that case: QT 60045 + SF 62216 (qa simulate --run, audited)
+  76: ['QT 60045 / SF 62216', [...REC, ['qt-wip-sf-decision']], 'UI at QT 60011 / SF 62201: simulate QT 60045 + SF 62216 next (qa simulate --run, --type SF)'],
   77: ['QT 60014', [...REC, SF, ['qt-loa-no-loi']]],
   // Closed (QC) = a Quotation closed, (PB) = a Tender closed; 080 / 081 the same on the Sabah / Sarawak PTJ
   78: ['QT 60022', to('QT-011')],
@@ -113,12 +121,26 @@ const M = {
 const idOf = (no) => `QT-WIP-${String(no).padStart(3, '0')}`;
 const fileOf = (no) => path.join(dir, `${idOf(no)}.json`);
 const read = (no) => (fs.existsSync(fileOf(no)) ? JSON.parse(fs.readFileSync(fileOf(no), 'utf8')) : null);
+const waiting = (r) => !!r?.notBefore && Date.parse(r.notBefore) > Date.now();
+const fmt = (iso) => new Date(iso).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+if (arg('not-before')) {
+  for (const kv of arg('not-before').split(',')) {
+    const [no, when] = kv.split('=');
+    const r = read(Number(no));
+    if (!r) throw new Error(`${idOf(Number(no))}: no results file`);
+    if (when && Number.isNaN(Date.parse(when))) throw new Error(`${kv}: not a date (use 2026-12-20T12:05)`);
+    if (when) r.notBefore = new Date(when).toISOString(); else delete r.notBefore;
+    fs.writeFileSync(fileOf(Number(no)), JSON.stringify(r, null, 2) + '\n');
+    console.log(`${r.id}: ${when ? `continues after ${fmt(r.notBefore)}` : 'no wait date'}`);
+  }
+  process.exit(0);
+}
 if (process.argv.includes('--list')) {
   const by = {};
   for (const s of pack) {
     const r = read(s.no);
-    const k = !M[s.no] ? 'NOT_BUILT' : r?.failed ? 'FAILED' : r?.done?.length === M[s.no][1].length ? (M[s.no][2] ? 'WAITING_FOR_SIT' : 'AT_TARGET') : r ? 'IN_PROGRESS' : 'NOT_RUN';
-    (by[k] ??= []).push(r?.qt && k !== 'NOT_RUN' ? `${s.no}:${r.qt.slice(-4)}` : s.no);
+    const k = !M[s.no] ? 'NOT_BUILT' : waiting(r) ? 'WAITING_DATE' : r?.failed ? 'FAILED' : r?.done?.length === M[s.no][1].length ? (M[s.no][2] ? 'WAITING_FOR_SIT' : 'AT_TARGET') : r ? 'IN_PROGRESS' : 'NOT_RUN';
+    (by[k] ??= []).push((r?.qt && k !== 'NOT_RUN' ? `${s.no}:${r.qt.slice(-4)}` : s.no) + (k === 'WAITING_DATE' ? `(after ${fmt(r.notBefore)})` : ''));
   }
   for (const [k, v] of Object.entries(by)) console.log(`${k} ${v.length}: ${v.join(' ')}`);
   process.exit(0);
@@ -157,6 +179,8 @@ const step = (no) => {
   const save = () => fs.writeFileSync(fileOf(no), JSON.stringify(r, null, 2) + '\n');
   const i = r.done.length;
   if (i >= parts.length) return 'done';
+  if (waiting(r)) { say(`${id}: waits for its date, continues after ${fmt(r.notBefore)} (${r.qt ?? 'no QT'})`); return 'wait'; }
+  if (r.notBefore) { delete r.notBefore; save(); }
   if (r.done.some((d, k) => (d.key ?? d.flow) !== keyOf(parts[k]))) throw new Error(`${id}: the parts done do not match the plan`);
   const [flow, stop, from] = parts[i];
   r.lane = lane;
@@ -188,7 +212,22 @@ const step = (no) => {
   const run = out.match(/runs[\\/]([\w.-]+)[\\/]report/)?.[1];
   const ok = [...out.matchAll(/Result ([A-Z]+)/g)].at(-1)?.[1] === 'COMPLETED';
   const minutes = +((Date.now() - t0) / 60000).toFixed(1);
-  if (!ok) { r.failed = { key: keyOf(parts[i]), flow, run: run ?? r.failed?.run, runLane, lane, minutes, at: new Date().toISOString() }; save(); say(`${id}: STOPPED in ${keyOf(parts[i])} (${r.qt ?? 'no QT'}, run ${run})`); return 'failed'; }
+  if (!ok) {
+    r.failed = { key: keyOf(parts[i]), flow, run: run ?? r.failed?.run, runLane, lane, minutes, at: new Date().toISOString() };
+    // a date guard refused before doing anything: wait for the date (5 min past it), allow that step once more, not a failure
+    const due = out.match(/publish date (\d\d)\/(\d\d)\/(\d{4})(?: (\d\d):(\d\d))? has not come yet/);
+    const failedStep = [...out.matchAll(/✖ FAILED (\S+)/g)].at(-1)?.[1];
+    if (due && failedStep && r.failed.run) {
+      const [, d, m, y, hh = '00', mm = '00'] = due;
+      r.notBefore = new Date(Date.parse(`${y}-${m}-${d}T${hh}:${mm}:00+08:00`) + 5 * 60_000).toISOString();
+      const g = spawnSync(process.execPath, ['cli/qa.mjs', 'retry', '--env', 'sit', '--run', r.failed.run, '--step', failedStep], { cwd: root, env, encoding: 'utf8' });
+      r.failed.note = `date guard: ${failedStep} refused, nothing done; retry ${g.status === 0 ? 'granted' : 'NOT granted (grant it by hand)'}`;
+      save();
+      say(`${id}: ${failedStep} must wait for the publish date; continues after ${fmt(r.notBefore)} (${r.qt}, run ${r.failed.run})`);
+      return 'wait';
+    }
+    save(); say(`${id}: STOPPED in ${keyOf(parts[i])} (${r.qt ?? 'no QT'}, run ${run})`); return 'failed';
+  }
   delete r.failed;
   r.done.push({ key: keyOf(parts[i]), flow, run, minutes, at: new Date().toISOString() });
   if (flow === 'qt-wip-cmt') r.readyAt = Date.now() + 5 * 60_000; else delete r.readyAt;
@@ -224,6 +263,7 @@ while (queue.length || open.length) {
   }
   const res = step(no);
   if (res !== 'more') { open.splice(open.indexOf(no), 1); release(no); }
+  if (res === 'wait') continue; // waits for a date: neither a failure nor a success
   bad = res === 'failed' ? bad + 1 : 0;
   if (bad === 2) { say(`two failures in a row: lane stopped (open: ${open.join(', ') || 'none'})`); open.forEach(release); process.exit(1); }
 }

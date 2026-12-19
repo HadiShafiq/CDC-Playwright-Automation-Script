@@ -1,0 +1,60 @@
+
+Running 1 test using 1 worker
+
+[20:19:27] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT Form and approve the next evaluation committee — role BPM assignees of each task, login: Katalon default account of the step
+[20:19:27] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 (role user)
+[20:19:30] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 881204115188
+[20:19:36] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Assign EC/OC Committee -> 881204115188
+[20:19:36] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 (switch)
+[20:19:38] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 881204115188
+[20:19:45] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Technical Evaluation Committee: 661027035165 already in committee
+[20:19:45] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Technical Evaluation Committee: 840202015713 already in committee
+[20:19:45] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Technical Evaluation Committee: 760901017398 already in committee
+[20:19:45] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Technical Evaluation Committee: 770614135921 already in committee
+[20:19:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 740217035890 already in committee
+[20:19:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 780517025690 already in committee
+[20:19:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 770714025664 already in committee
+[20:19:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 770714025666 already in committee
+[20:19:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Opening Committee: 780513015364 already in committee
+[20:19:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Opening Committee: 840404085154 already in committee
+[20:19:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Opening Committee: 770614135921 already in committee
+[20:19:46] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Opening Committee: 840506145824 already in committee
+[20:19:51] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Approve Committee -> 580401035583
+[20:19:52] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 580401035583 (switch)
+[20:19:53] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 580401035583
+[20:20:03] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[20:20:09] qt-wip-cmt/01_QT-WIP-CMT: DB status QT:CMT QT260000000004955: 60202 Committee Formation Completed / Pembentukan Jawatankuasa Telah Selesai (expected 60202, OK)
+[20:20:10] qt-wip-cmt/01_QT-WIP-CMT: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT (45.2s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+    Error: EPERM: operation not permitted, rename 'C:\Users\hadishafiq\CDC-Playwright-Automation-Script\.data\SIT\hadishafiq-w1\runs\qt-wip-cmt_20261218-201922\state.json.16260.tmp' -> 'C:\Users\hadishafiq\CDC-Playwright-Automation-Script\.data\SIT\hadishafiq-w1\runs\qt-wip-cmt_20261218-201922\state.json'
+
+       at ..\support\core\json-file.ts:15
+
+      13 |   const tmp = `${file}.${process.pid}.tmp`;
+      14 |   fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n');
+    > 15 |   fs.renameSync(tmp, file);
+         |      ^
+      16 | }
+      17 |
+      18 | /** Read-modify-write under a local lock (one machine only; see support/data-lock.ts). */
+        at writeJson (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\json-file.ts:15:6)
+        at fn (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\json-file.ts:23:5)
+        at withDataLock (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\data-lock.ts:25:18)
+        at updateJson (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\json-file.ts:20:10)
+        at updateRunState (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\run-state.ts:105:10)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:870:11)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-18_201923_hadishafiq-w1\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-18_201923_hadishafiq-w1\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 

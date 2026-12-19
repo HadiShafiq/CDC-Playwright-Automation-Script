@@ -7,7 +7,7 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-12-17T14:49:56+08:00",
-  "updatedAt": "2026-12-17T15:37:54+08:00",
+  "updatedAt": "2026-12-18T14:23:56+08:00",
   "from": null,
   "to": null,
   "docs": {
@@ -17,7 +17,7 @@
   "gates": {},
   "steps": {
     "QT-WIP-CMT": {
-      "state": "failed",
+      "state": "completed-unverified",
       "attempts": [
         {
           "runId": "2026-12-17_144956_hadishafiq-w2",
@@ -69,15 +69,43 @@
           "messages": [],
           "classification": "ENVIRONMENT (medium): network/VPN or server problem",
           "error": "page.goto: Timeout 60000ms exceeded."
+        },
+        {
+          "runId": "2026-12-18_142318_hadishafiq-w2",
+          "startedAt": "2026-12-18T14:23:22+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-cmt\\01_QT-WIP-CMT\\2026-12-18_142318_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000004909",
+            "statusId": 60201
+          },
+          "endedAt": "2026-12-18T14:23:56+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004909 is approved."
+            }
+          ]
         }
       ],
       "outputs": {},
-      "login": "Katalon default account of the step"
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_CMT_APPROVED",
+      "db": {
+        "kind": "QT:CMT",
+        "docNo": "QT260000000004909",
+        "expected": 60202,
+        "statusId": 60202,
+        "en": "Committee Formation Completed",
+        "bm": "Pembentukan Jawatankuasa Telah Selesai",
+        "at": "2026-12-18 14:23:51",
+        "ok": true,
+        "checkedAt": "2026-12-18T14:23:56+08:00"
+      }
     }
   },
-  "allowRerun": [
-    "QT-WIP-CMT"
-  ],
+  "allowRerun": [],
   "vars": {},
-  "status": "in-progress"
+  "status": "completed"
 }

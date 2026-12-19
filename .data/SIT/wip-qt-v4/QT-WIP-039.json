@@ -1,0 +1,58 @@
+{
+  "id": "QT-WIP-039",
+  "target": "FEC 62152",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261218-195802",
+      "minutes": 15.2,
+      "at": "2026-12-18T12:13:13.473Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261218-201922",
+      "minutes": 0.8,
+      "at": "2026-12-18T12:21:45.414Z",
+      "note": "reconciled: CMT 60202 at 20:20:05 read from the SIT DB (state.json rename EPERM after the approval)"
+    },
+    {
+      "key": "oc",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-171654",
+      "minutes": 2.2,
+      "at": "2026-12-19T09:19:03.658Z"
+    },
+    {
+      "key": "cmt-TEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261219-171903",
+      "minutes": 0.8,
+      "at": "2026-12-19T09:19:53.327Z"
+    },
+    {
+      "key": "tec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-172529",
+      "minutes": 2.1,
+      "at": "2026-12-19T09:27:35.382Z"
+    },
+    {
+      "key": "cmt-FEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261219-172735",
+      "minutes": 0.9,
+      "at": "2026-12-19T09:28:28.917Z"
+    },
+    {
+      "key": "qt-wip-62152",
+      "flow": "qt-wip-62152",
+      "run": "qt-wip-62152_20261219-173402",
+      "minutes": 1.6,
+      "at": "2026-12-19T09:35:35.578Z"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000004955"
+}

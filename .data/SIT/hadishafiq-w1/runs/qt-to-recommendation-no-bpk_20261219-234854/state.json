@@ -1,0 +1,112 @@
+{
+  "flowRunId": "qt-to-recommendation-no-bpk_20261219-234854",
+  "flowId": "qt-to-recommendation-no-bpk",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-19T23:48:54+08:00",
+  "updatedAt": "2026-12-19T23:51:14+08:00",
+  "from": "QT-012",
+  "to": "QT-013",
+  "docs": {
+    "QT": "QT260000000004978"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-012": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-19_234855_hadishafiq-w1",
+          "startedAt": "2026-12-19T23:49:02+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\11_QT-012\\2026-12-19_234855_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004978",
+            "statusId": 60010
+          },
+          "endedAt": "2026-12-19T23:49:10+08:00",
+          "messages": []
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "OC_FORMED",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004978",
+        "expected": 60010,
+        "statusId": 60010,
+        "en": "Pending Proposal Evaluation",
+        "bm": "Menunggu Penilaian Cadangan",
+        "at": "2026-12-19 23:36:00",
+        "ok": true,
+        "checkedAt": "2026-12-19T23:49:10+08:00"
+      }
+    },
+    "QT-013": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-19_234855_hadishafiq-w1",
+          "startedAt": "2026-12-19T23:49:12+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\12_QT-013\\2026-12-19_234855_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:OC",
+            "docNo": "QT260000000004978",
+            "statusId": 62000
+          },
+          "endedAt": "2026-12-19T23:51:14+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000004978 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000004978 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Compliance is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004978 is submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004978 is successfully endorsed."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004978 is successfully signed off."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "OC_COMPLETED",
+      "db": {
+        "kind": "QT:OC",
+        "docNo": "QT260000000004978",
+        "expected": 62004,
+        "statusId": 62004,
+        "en": "Compliance Verification Completed",
+        "bm": "Pengesahan Pematuhan Telah Selesai",
+        "at": "2026-12-19 23:51:10",
+        "ok": true,
+        "checkedAt": "2026-12-19T23:51:14+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

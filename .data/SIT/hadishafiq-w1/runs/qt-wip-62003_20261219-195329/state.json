@@ -1,0 +1,76 @@
+{
+  "flowRunId": "qt-wip-62003_20261219-195329",
+  "flowId": "qt-wip-62003",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-19T19:53:29+08:00",
+  "updatedAt": "2026-12-19T19:55:22+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004968"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-62003": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-19_195330_hadishafiq-w1",
+          "startedAt": "2026-12-19T19:53:37+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62003\\01_QT-WIP-62003\\2026-12-19_195330_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:OC",
+            "docNo": "QT260000000004968",
+            "statusId": 62000
+          },
+          "endedAt": "2026-12-19T19:55:22+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000004968 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000004968 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Compliance is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004968 is submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004968 is successfully endorsed."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_OC_62003",
+      "db": {
+        "kind": "QT:OC",
+        "docNo": "QT260000000004968",
+        "expected": 62003,
+        "statusId": 62003,
+        "en": "Pending Compliance Verification Sign Off",
+        "bm": "Menunggu Perakuan Pengesahan Pematuhan",
+        "at": "2026-12-19 19:55:18",
+        "ok": true,
+        "checkedAt": "2026-12-19T19:55:22+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

@@ -1,0 +1,80 @@
+{
+  "flowRunId": "qt-to-recommendation-no-bpk_20261218-160543",
+  "flowId": "qt-to-recommendation-no-bpk",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-18T16:05:43+08:00",
+  "updatedAt": "2026-12-18T16:07:57+08:00",
+  "from": "QT-014",
+  "to": "QT-014",
+  "docs": {
+    "QT": "QT260000000004940"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-014": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-18_160544_hadishafiq-w1",
+          "startedAt": "2026-12-18T16:05:53+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\13_QT-014\\2026-12-18_160544_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:TEC",
+            "docNo": "QT260000000004940",
+            "statusId": 62100
+          },
+          "endedAt": "2026-12-18T16:07:57+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000004940 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000004940 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Scores is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004940 is submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004940 is successfully endorsed."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000004940 is successfully signed off."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "TEC_COMPLETED",
+      "db": {
+        "kind": "QT:TEC",
+        "docNo": "QT260000000004940",
+        "expected": 62105,
+        "statusId": 62105,
+        "en": "Technical Proposal Evaluation Completed",
+        "bm": "Penilaian Cadangan Teknikal Telah Selesai",
+        "at": "2026-12-18 16:07:53",
+        "ok": true,
+        "checkedAt": "2026-12-18T16:07:57+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

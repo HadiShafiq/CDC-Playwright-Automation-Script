@@ -1,0 +1,81 @@
+
+Running 1 test using 1 worker
+
+[17:48:40] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC Specification Committee member revises the specification — role Assignee of the BPM task, login: Katalon default account of the step
+[17:48:41] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC: Endorse Scoring (QT260000000004961) -> 770614135925
+[17:48:44] qt-wip-rv-spec/01_QT-RV-SPEC: Closed the TERKINI announcement
+[17:48:44] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC: login 770614135925
+[17:48:46] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC: Logged in as 770614135925
+[17:48:58] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC: buttons: Endorsement | Revise
+[17:49:05] qt-wip-rv-spec/01_QT-RV-SPEC: Closed the TERKINI announcement
+[17:49:08] qt-wip-rv-spec/01_QT-RV-SPEC: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-spec [EN] WIP: Specification Committee member revises the specification (QT 60027) › 01 QT-RV-SPEC Specification Committee member revises the specification @flow-qt-wip-rv-spec @module-qt @lang-en @FLOW @qt-wip-rv-spec/01_QT-RV-SPEC @QT-RV-SPEC (31.1s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-spec [EN] WIP: Specification Committee member revises the specification (QT 60027) › 01 QT-RV-SPEC Specification Committee member revises the specification @flow-qt-wip-rv-spec @module-qt @lang-en @FLOW @qt-wip-rv-spec/01_QT-RV-SPEC @QT-RV-SPEC 
+
+    Error: Revise on Endorse Scoring of QT260000000004961 not confirmed: Remarks is mandatory. (ERR-100022)
+
+       at ..\support\modules\qt\wip-actions.ts:63
+
+      61 |     msgs.push(...(await pageMessages(page)));
+      62 |   }
+    > 63 |   if (!msgs.some((m) => ok.test(m))) throw new Error(`${label} on ${task.activity} of ${doc} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                            ^
+      64 |   return { messages: [...msgs, `${task.activity} → ${label} by ${user}`] };
+      65 | }
+      66 |
+        at taskOn (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\wip-actions.ts:63:44)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-19_174832_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-ce37c-r-revises-the-specification-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-19_174832_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-ce37c-r-revises-the-specification-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-spec [EN] WIP: Specification Committee member revises the specification (QT 60027) › 01 QT-RV-SPEC Specification Committee member revises the specification @flow-qt-wip-rv-spec @module-qt @lang-en @FLOW @qt-wip-rv-spec/01_QT-RV-SPEC @QT-RV-SPEC 
+
+Running 1 test using 1 worker
+
+[17:50:14] qt-wip-rv-spec/01_QT-RV-SPEC: SELF-HEAL QT-RV-SPEC: retry once — the SIT DB still shows QT260000000004961 at 60025 Pending Specification Endorsement, as before the attempt
+[17:50:17] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC Specification Committee member revises the specification — role Assignee of the BPM task, login: Katalon default account of the step
+[17:50:18] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC: Endorse Scoring (QT260000000004961) -> 770614135925
+[17:50:21] qt-wip-rv-spec/01_QT-RV-SPEC: Closed the TERKINI announcement
+[17:50:21] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC: login 770614135925
+[17:50:23] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC: Logged in as 770614135925
+[17:50:34] qt-wip-rv-spec/01_QT-RV-SPEC: QT-RV-SPEC: buttons: Endorsement | Revise
+[17:50:42] qt-wip-rv-spec/01_QT-RV-SPEC: Closed the TERKINI announcement
+[17:50:45] qt-wip-rv-spec/01_QT-RV-SPEC: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-spec [EN] WIP: Specification Committee member revises the specification (QT 60027) › 01 QT-RV-SPEC Specification Committee member revises the specification @flow-qt-wip-rv-spec @module-qt @lang-en @FLOW @qt-wip-rv-spec/01_QT-RV-SPEC @QT-RV-SPEC (32.3s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-spec [EN] WIP: Specification Committee member revises the specification (QT 60027) › 01 QT-RV-SPEC Specification Committee member revises the specification @flow-qt-wip-rv-spec @module-qt @lang-en @FLOW @qt-wip-rv-spec/01_QT-RV-SPEC @QT-RV-SPEC 
+
+    Error: Revise on Endorse Scoring of QT260000000004961 not confirmed: Remarks is mandatory. (ERR-100022)
+
+       at ..\support\modules\qt\wip-actions.ts:63
+
+      61 |     msgs.push(...(await pageMessages(page)));
+      62 |   }
+    > 63 |   if (!msgs.some((m) => ok.test(m))) throw new Error(`${label} on ${task.activity} of ${doc} not confirmed: ${msgs.join(' | ') || 'no message'}`);
+         |                                            ^
+      64 |   return { messages: [...msgs, `${task.activity} → ${label} by ${user}`] };
+      65 | }
+      66 |
+        at taskOn (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\wip-actions.ts:63:44)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-19_175010_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-ce37c-r-revises-the-specification-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-19_175010_hadishafiq-w1\flows-en-qt.flow-qt-wip-rv-ce37c-r-revises-the-specification-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-rv-spec [EN] WIP: Specification Committee member revises the specification (QT 60027) › 01 QT-RV-SPEC Specification Committee member revises the specification @flow-qt-wip-rv-spec @module-qt @lang-en @FLOW @qt-wip-rv-spec/01_QT-RV-SPEC @QT-RV-SPEC 

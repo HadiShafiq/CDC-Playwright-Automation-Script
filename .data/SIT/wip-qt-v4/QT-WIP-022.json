@@ -1,17 +1,29 @@
 {
   "id": "QT-WIP-022",
   "target": "EC 62050",
-  "done": [],
-  "lane": "w2",
-  "qt": "QT260000000004917",
-  "failed": {
-    "key": "qt-to-recommendation-no-bpk",
-    "flow": "qt-to-recommendation-no-bpk",
-    "run": "qt-to-recommendation-no-bpk_20261217-152658",
-    "runLane": "w1",
-    "lane": "w2",
-    "minutes": 10.2,
-    "at": "2026-12-17T08:06:38.344Z"
-  },
-  "readyAt": 1797493605075
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261217-152658",
+      "minutes": 8,
+      "at": "2026-12-18T05:35:40.813Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261218-133541",
+      "minutes": 0.9,
+      "at": "2026-12-18T05:36:32.969Z"
+    },
+    {
+      "key": "qt-wip-62050",
+      "flow": "qt-wip-62050",
+      "run": "qt-wip-62050_20261218-134952",
+      "minutes": 0.3,
+      "at": "2026-12-18T05:50:09.823Z"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000004917"
 }

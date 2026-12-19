@@ -1,0 +1,60 @@
+{
+  "flowRunId": "qt-wip-rv-oc_20261219-192034",
+  "flowId": "qt-wip-rv-oc",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-19T19:20:34+08:00",
+  "updatedAt": "2026-12-19T19:21:02+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004966"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-RV-OC": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-19_192034_hadishafiq-w1",
+          "startedAt": "2026-12-19T19:20:38+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-oc\\01_QT-RV-OC\\2026-12-19_192034_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:OC",
+            "docNo": "QT260000000004966",
+            "statusId": 62002
+          },
+          "endedAt": "2026-12-19T19:21:02+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation / Tender QT260000000004966 has sent back to Committee Secretary."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_QT_RV_OC",
+      "db": {
+        "kind": "QT:OC",
+        "docNo": "QT260000000004966",
+        "expected": 62008,
+        "statusId": 62008,
+        "en": "Pending Compliance Verification (Revision)",
+        "bm": "Menunggu Pengesahan Pematuhan (Kaji Semula)",
+        "at": "2026-12-19 19:20:57",
+        "ok": true,
+        "checkedAt": "2026-12-19T19:21:02+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

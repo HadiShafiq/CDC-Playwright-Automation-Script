@@ -282,7 +282,7 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
     loginAs: QT_SIT.users.BPK_APPROVER,
     run: async (ctx) => {
       const qt = need(ctx, 'QT');
-      const due = sitQuery(`select case when trunc(publish_date) <= trunc(sysdate) then 'due' else to_char(publish_date, 'DD/MM/YYYY') end from ngep_sit.sc_qt where qt_no = '${qt}'`)[0]?.[0];
+      const due = sitQuery(`select case when publish_date <= sysdate then 'due' else to_char(publish_date, 'DD/MM/YYYY HH24:MI') end from ngep_sit.sc_qt where qt_no = '${qt}'`)[0]?.[0];
       if (due !== 'due') throw new Error(`${qt}: publish date ${due ?? '?'} has not come yet; BPK approval now would give 60005, not 60031 (nothing done)`);
       return bpkApprove(ctx, qt);
     },
@@ -299,6 +299,15 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
       const messages: string[] = [];
       let submitted = 0;
       for (const [i, user] of QT_SIT.suppliers.entries()) {
+        // resume safety: a supplier whose proposal is already submitted (SIT DB) is not asked to submit again
+        if (/^QT\d{12,15}$/.test(qt) && /^[\w.@-]+$/.test(String(user)) && Number(sitQuery(`select count(*) from ngep_sit.sc_qt_proposal p
+            join ngep_sit.sc_qt_supplier s on s.qt_supplier_id = p.qt_supplier_id join ngep_sit.sc_qt q on q.qt_id = s.qt_id
+            join ngep_sit.pm_user_org o on o.org_profile_id = s.supplier_id and o.record_status = 1 join ngep_sit.pm_user u on u.user_id = o.user_id
+            where q.qt_no = '${qt}' and p.is_submitted = 1 and upper(u.login_id) = '${String(user).toUpperCase()}'`)[0]?.[0] ?? 0) > 0) {
+          submitted++;
+          ctx.log(`supplier ${user} already submitted (SIT DB): skipped`);
+          continue;
+        }
         if (i > 0) await ctx.as(user);
         try {
           messages.push(...(await submitProposal(ctx, qt)));
@@ -342,11 +351,11 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   // WIP pack V4: revisions (taskOn: the task's assignee presses the button; the button must be there, or nothing is pressed)
   'QT-RV-CMT': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Approve Committee$/, 'Revise', RV) },
   'QT-RS-CMT': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Revise Committee$/, 'Submit', RS, { remark: 'Revised (QA automation)' }) },
-  'QT-RV-SPEC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /Endorse|Scoring|Spec/i, 'Revise', RV) },
+  'QT-RV-SPEC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /Endorse|Scoring|Spec/i, 'Revise', RV, { tab: 'Specification Endorsement Status' }) },
   'QT-RV-OC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Endorse OC Evaluation$/, 'Revise', RV, { next: true }) },
   'QT-RV-TEC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Endorse TEC Evaluation$/, 'Revise', RV, { next: true }) },
   'QT-RV-FEC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Endorse FEC Evaluation$/, 'Revise', RV, { next: true }) },
-  'QT-RV-FC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Endorse FC Selection$/, 'Revise', RV, { next: true }) },
+  'QT-RV-FC': { selfLogin: true, run: async (ctx) => taskOn(ctx, need(ctx, 'QT'), /^Endorse FC Selection$/, 'Revise', RV, { next: true, tab: 'Meeting Decision' }) },
   'QT-RV-LOI': { selfLogin: true, run: async (ctx) => taskOn(ctx, loiOf(need(ctx, 'QT')), /^Approve LOI$/, 'Revise', RV) },
   'QT-RS-LOI': { selfLogin: true, run: async (ctx) => taskOn(ctx, loiOf(need(ctx, 'QT')), /^Revise LOI$/, 'Submit', RS, { remark: 'Revised (QA automation)' }) },
   'QT-RV-LOA': { selfLogin: true, run: async (ctx) => taskOn(ctx, loaOf(need(ctx, 'QT')), /^Approve LOA$/, 'Revise', RV) },

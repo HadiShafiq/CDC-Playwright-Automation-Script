@@ -12,7 +12,18 @@ export function writeJson(file: string, data: unknown) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n');
-  fs.renameSync(tmp, file);
+  // Windows: a virus scanner / indexer reading the file makes rename fail with EPERM/EBUSY for a moment
+  // (2026-12-18, qt-wip-cmt_20261218-201922): try again for up to ~3 s before giving up
+  for (let i = 0; ; i++) {
+    try {
+      fs.renameSync(tmp, file);
+      return;
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (i >= 15 || !['EPERM', 'EBUSY', 'EACCES'].includes(code ?? '')) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200);
+    }
+  }
 }
 
 /** Read-modify-write under a local lock (one machine only; see support/data-lock.ts). */

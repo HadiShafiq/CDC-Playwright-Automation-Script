@@ -20,7 +20,8 @@ export interface BpmTask {
 }
 
 function checkNo(no: string) {
-  if (!DOC_TYPES.some((t) => looksLike(t, no))) throw new Error(`bpm-tasks: "${no}" is not a document number`);
+  // LI = Letter of Intent (QT LOI, not a DOC_TYPE of its own): its BPM tasks carry the LI number (WIP V4 057, 2026-12-20)
+  if (!/^LI\d{15}$/.test(no) && !DOC_TYPES.some((t) => looksLike(t, no))) throw new Error(`bpm-tasks: "${no}" is not a document number`);
 }
 
 /** Every task of a document (oldest first), any state. */

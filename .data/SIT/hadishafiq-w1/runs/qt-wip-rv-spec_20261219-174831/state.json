@@ -1,0 +1,73 @@
+{
+  "flowRunId": "qt-wip-rv-spec_20261219-174831",
+  "flowId": "qt-wip-rv-spec",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-19T17:48:31+08:00",
+  "updatedAt": "2026-12-19T17:50:42+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004961"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-RV-SPEC": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-19_174832_hadishafiq-w1",
+          "startedAt": "2026-12-19T17:48:39+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-spec\\01_QT-RV-SPEC\\2026-12-19_174832_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004961",
+            "statusId": 60025
+          },
+          "endedAt": "2026-12-19T17:49:05+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Remarks is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Remarks is mandatory. (ERR-100022)",
+          "error": "Revise on Endorse Scoring of QT260000000004961 not confirmed: Remarks is mandatory. (ERR-100022)"
+        },
+        {
+          "runId": "2026-12-19_175010_hadishafiq-w1",
+          "startedAt": "2026-12-19T17:50:16+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-spec\\01_QT-RV-SPEC\\2026-12-19_175010_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004961",
+            "statusId": 60025
+          },
+          "selfHeal": "the SIT DB still shows QT260000000004961 at 60025 Pending Specification Endorsement, as before the attempt",
+          "endedAt": "2026-12-19T17:50:42+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Remarks is mandatory. (ERR-100022)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Remarks is mandatory. (ERR-100022)",
+          "error": "Revise on Endorse Scoring of QT260000000004961 not confirmed: Remarks is mandatory. (ERR-100022)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [
+    "QT-RV-SPEC"
+  ],
+  "vars": {},
+  "status": "in-progress"
+}

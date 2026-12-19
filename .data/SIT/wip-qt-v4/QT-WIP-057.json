@@ -1,0 +1,80 @@
+{
+  "id": "QT-WIP-057",
+  "target": "LI 62402",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-223918",
+      "minutes": 14.7,
+      "at": "2026-12-19T14:54:03.574Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261219-230505",
+      "minutes": 0.9,
+      "at": "2026-12-19T15:05:57.285Z"
+    },
+    {
+      "key": "oc",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-232658",
+      "minutes": 2.3,
+      "at": "2026-12-19T15:29:18.215Z"
+    },
+    {
+      "key": "cmt-TEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261219-232918",
+      "minutes": 0.8,
+      "at": "2026-12-19T15:30:09.022Z"
+    },
+    {
+      "key": "tec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-234542",
+      "minutes": 2.3,
+      "at": "2026-12-19T15:48:03.346Z"
+    },
+    {
+      "key": "cmt-FEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261219-234803",
+      "minutes": 0.9,
+      "at": "2026-12-19T15:48:54.569Z"
+    },
+    {
+      "key": "fec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261219-235355",
+      "minutes": 2.5,
+      "at": "2026-12-19T15:56:23.632Z"
+    },
+    {
+      "key": "qt-supplier-finalization",
+      "flow": "qt-supplier-finalization",
+      "run": "qt-supplier-finalization_20261219-235623",
+      "minutes": 5.1,
+      "at": "2026-12-19T16:01:30.098Z"
+    },
+    {
+      "key": "qt-loi",
+      "flow": "qt-loi",
+      "run": "qt-loi_20261220-000130",
+      "minutes": 0.8,
+      "at": "2026-12-19T16:02:15.264Z"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000004977",
+  "failed": {
+    "key": "qt-wip-rv-loi",
+    "flow": "qt-wip-rv-loi",
+    "run": "qt-wip-rv-loi_20261220-000215",
+    "runLane": "w1",
+    "lane": "w1",
+    "minutes": 1.7,
+    "at": "2026-12-19T16:04:00.263Z"
+  }
+}

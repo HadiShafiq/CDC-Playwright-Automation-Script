@@ -1,0 +1,66 @@
+{
+  "flowRunId": "qt-wip-62150_20261218-155123",
+  "flowId": "qt-wip-62150",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-18T15:51:23+08:00",
+  "updatedAt": "2026-12-18T15:53:53+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004938"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-62150": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-18_155123_hadishafiq-w1",
+          "startedAt": "2026-12-18T15:51:27+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62150\\01_QT-WIP-62150\\2026-12-18_155123_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:FEC",
+            "docNo": "QT260000000004938",
+            "statusId": 62150
+          },
+          "endedAt": "2026-12-18T15:51:36+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "SIT keeps ending the 881204115188 session right after login",
+          "reconciled": {
+            "by": "hadishafiq-w1",
+            "at": "2026-12-18T15:53:23+08:00",
+            "decision": "went through",
+            "values": {
+              "QT": "QT260000000004938"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "QT": "QT260000000004938"
+      },
+      "login": "Katalon default account of the step",
+      "db": {
+        "kind": "QT:FEC",
+        "docNo": "QT260000000004938",
+        "expected": 62150,
+        "statusId": 62150,
+        "en": "Pending Confirmation Financial Evaluation Committee",
+        "bm": "Menunggu Pengesahan Jawatankuasa Penilaian Kewangan",
+        "at": "2026-12-18 15:46:13",
+        "ok": true,
+        "checkedAt": "2026-12-18T15:53:36+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "in-progress"
+}
