@@ -1,0 +1,102 @@
+{
+  "flowRunId": "qt-wip-sf-decision_20261222-171922",
+  "flowId": "qt-wip-sf-decision",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-22T17:19:22+08:00",
+  "updatedAt": "2026-12-22T18:05:00+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005033"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-SF": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-22_171923_hadishafiq-w2",
+          "startedAt": "2026-12-22T17:19:27+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-sf-decision\\01_QT-WIP-SF\\2026-12-22_171923_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": null
+          },
+          "endedAt": "2026-12-22T17:20:36+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005033 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Desk Officer recommendation for Quotation/Tender QT260000000005033 has been submitted successfully."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Assign FC Secretary: no option in finalizationCommittesId"
+        },
+        {
+          "runId": "2026-12-22_172143_hadishafiq-w2",
+          "startedAt": "2026-12-22T17:21:50+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-sf-decision\\01_QT-WIP-SF\\2026-12-22_172143_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": null
+          },
+          "selfHeal": "the SIT DB still shows QT260000000005033 at null , as before the attempt",
+          "endedAt": "2026-12-22T17:22:22+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Assign FC Secretary: no option in finalizationCommittesId"
+        },
+        {
+          "runId": "2026-12-22_174853_hadishafiq-w2",
+          "startedAt": "2026-12-22T17:49:02+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-sf-decision\\01_QT-WIP-SF\\2026-12-22_174853_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": null
+          },
+          "endedAt": "2026-12-22T17:49:50+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.waitFor: Timeout 15000ms exceeded."
+        },
+        {
+          "runId": "2026-12-22_180309_hadishafiq-w2",
+          "startedAt": "2026-12-22T18:03:14+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-sf-decision\\01_QT-WIP-SF\\2026-12-22_180309_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": null
+          },
+          "endedAt": "2026-12-22T18:03:47+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Add Secretary: 180220145443 not in the table after OK (no message)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [
+    "QT-WIP-SF"
+  ],
+  "vars": {},
+  "status": "in-progress"
+}

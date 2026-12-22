@@ -1,0 +1,28 @@
+
+Running 15 tests using 1 worker
+
+[15:45:30] qt-central-to-recommendation/01_QT-001C: QT-001C Create the Quotation / Tender draft for a CENTRAL contract (contract type Central, Save) — role Desk Officer, login: Katalon default account of the step
+[15:45:30] qt-central-to-recommendation/01_QT-001C: QT-001C: login 881204115188 (role user)
+[15:45:33] qt-central-to-recommendation/01_QT-001C: QT-001C: Logged in as 881204115188
+[15:45:38] qt-central-to-recommendation/01_QT-001C: QT-001C: before Save: price + Procurement Method = "600,000.00 / Tender"
+[15:45:53] qt-central-to-recommendation/01_QT-001C: QT-001C: QT draft saved: QT260000000004994
+[15:45:55] qt-central-to-recommendation/01_QT-001C: DB status QT QT260000000004994: 60002 Pending Quotation / Tender Submission / Menunggu Penyerahan Sebut Harga / Tender (expected 60002, OK)
+[15:45:56] qt-central-to-recommendation/01_QT-001C: Signed out (SSO logout)
+  ✓   1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 01 QT-001C Create the Quotation / Tender draft for a CENTRAL contract (contract type Central, Save) @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/01_QT-001C @QT-001C (26.8s)
+  -   2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 02 QT-002 Complete the QT tabs and Submit @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/02_QT-002 @QT-002
+  -   3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 03 QT-003 Approve the QT and its committee formation @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/03_QT-003 @QT-003
+  -   4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 04 QT-004 Prepare the specification @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/04_QT-004 @QT-004
+  -   5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 05 QT-005 Every Specification Committee member endorses @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/05_QT-005 @QT-005
+  -   6 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 06 QT-006 Specification Committee chair signs off @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/06_QT-006 @QT-006
+  -   7 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 07 QT-007 Prepare the QT documents and submit @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/07_QT-007 @QT-007
+  -   8 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 08 QT-008 BPK approves @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/08_QT-008 @QT-008
+  -   9 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 09 QT-009 Approve the documents for publication @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/09_QT-009 @QT-009
+  -  10 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 10 QT-010 Publish the notice @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/10_QT-010 @QT-010
+  -  11 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 11 QT-011 Suppliers submit proposals; the QT closes @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/11_QT-011 @QT-011
+  -  12 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 12 QT-012 Opening committee formed and approved @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/12_QT-012 @QT-012
+  -  13 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 13 QT-013 Opening committee: compliance verification, endorse, sign off @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/13_QT-013 @QT-013
+  -  14 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 14 QT-014 Technical evaluation committee: evaluate, endorse, sign off @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/14_QT-014 @QT-014
+  -  15 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-central-to-recommendation [EN] Central-contract QT from draft to recommendation (60023) › 15 QT-015 Financial evaluation committee: evaluate, endorse, sign off @flow-qt-central-to-recommendation @module-qt @lang-en @FLOW @qt-central-to-recommendation/15_QT-015 @QT-015
+
+  14 skipped
+  1 passed (32.2s)

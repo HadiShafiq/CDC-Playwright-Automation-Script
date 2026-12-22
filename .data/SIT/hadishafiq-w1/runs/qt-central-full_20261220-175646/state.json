@@ -1,0 +1,188 @@
+{
+  "flowRunId": "qt-central-full_20261220-175646",
+  "flowId": "qt-central-full",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-20T17:56:46+08:00",
+  "updatedAt": "2026-12-20T18:02:48+08:00",
+  "from": "QT-016C",
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004995",
+    "LA": "LA260000000004514"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-016C": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-20_175646_hadishafiq-w1",
+          "startedAt": "2026-12-20T17:56:53+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\16_QT-016C\\2026-12-20_175646_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004995",
+            "statusId": null
+          },
+          "endedAt": "2026-12-20T17:57:29+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004995 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Desk Officer recommendation for Quotation/Tender QT260000000004995 has been submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "SF_PENDING_MOF",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000004995",
+        "expected": 62228,
+        "statusId": 62228,
+        "en": "Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision",
+        "bm": "Menunggu Keputusan Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia",
+        "at": "2026-12-20 17:57:25",
+        "ok": true,
+        "checkedAt": "2026-12-20T17:57:29+08:00"
+      }
+    },
+    "QT-016M": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-20_175646_hadishafiq-w1",
+          "startedAt": "2026-12-20T17:57:31+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\17_QT-016M\\2026-12-20_175646_hadishafiq-w1",
+          "endedAt": "2026-12-20T17:58:21+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004995 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000004995 is successfully finalized and submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "SF_MOF_DECIDED"
+    },
+    "QT-024": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-20_175646_hadishafiq-w1",
+          "startedAt": "2026-12-20T17:58:24+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\18_QT-024\\2026-12-20_175646_hadishafiq-w1",
+          "endedAt": "2026-12-20T17:58:43+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004995 is saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004995 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "LOI_NOT_REQUIRED"
+    },
+    "QT-021": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-20_175646_hadishafiq-w1",
+          "startedAt": "2026-12-20T17:58:45+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\19_QT-021\\2026-12-20_175646_hadishafiq-w1",
+          "endedAt": "2026-12-20T17:59:25+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004514 has been successfully saved. Further action needs to be taken through Task List."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004514 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004514 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004514"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_SUBMITTED"
+    },
+    "QT-022": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-20_175646_hadishafiq-w1",
+          "startedAt": "2026-12-20T17:59:28+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\21_QT-022\\2026-12-20_175646_hadishafiq-w1",
+          "endedAt": "2026-12-20T18:00:17+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter Of Acceptance LA260000000004514 is accepted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_ACCEPTED"
+    },
+    "QT-023": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-20_175646_hadishafiq-w1",
+          "startedAt": "2026-12-20T18:00:19+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\22_QT-023\\2026-12-20_175646_hadishafiq-w1",
+          "endedAt": "2026-12-20T18:02:48+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004514 is completed."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_VERIFIED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

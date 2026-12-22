@@ -1,0 +1,67 @@
+{
+  "id": "QT-WIP-052",
+  "target": "SF 62208",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261222-162256",
+      "minutes": 15.6,
+      "at": "2026-12-22T08:38:31.935Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261222-163832",
+      "minutes": 1,
+      "at": "2026-12-22T08:39:32.785Z"
+    },
+    {
+      "key": "oc",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261222-165354",
+      "minutes": 2.2,
+      "at": "2026-12-22T08:56:07.219Z"
+    },
+    {
+      "key": "cmt-TEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261222-165607",
+      "minutes": 0.9,
+      "at": "2026-12-22T08:57:01.206Z"
+    },
+    {
+      "key": "tec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261222-170204",
+      "minutes": 2.4,
+      "at": "2026-12-22T09:04:28.853Z"
+    },
+    {
+      "key": "cmt-FEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261222-170429",
+      "minutes": 0.8,
+      "at": "2026-12-22T09:05:18.574Z"
+    },
+    {
+      "key": "fec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261222-171655",
+      "minutes": 2.4,
+      "at": "2026-12-22T09:19:22.351Z"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000005033",
+  "failed": {
+    "key": "qt-wip-sf-decision",
+    "flow": "qt-wip-sf-decision",
+    "run": "qt-wip-sf-decision_20261222-171922",
+    "runLane": "w2",
+    "lane": "w1",
+    "minutes": 1.9,
+    "at": "2026-12-22T10:05:01.687Z"
+  },
+  "readyAt": 1797934348909
+}

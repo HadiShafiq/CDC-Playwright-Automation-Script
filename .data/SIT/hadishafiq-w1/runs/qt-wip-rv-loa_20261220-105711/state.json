@@ -1,0 +1,51 @@
+{
+  "flowRunId": "qt-wip-rv-loa_20261220-105711",
+  "flowId": "qt-wip-rv-loa",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-20T10:57:11+08:00",
+  "updatedAt": "2026-12-20T11:12:13+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004987"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-RV-LOA": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-20_105712_hadishafiq-w1",
+          "startedAt": "2026-12-20T10:57:19+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-loa\\01_QT-RV-LOA\\2026-12-20_105712_hadishafiq-w1",
+          "endedAt": "2026-12-20T11:04:08+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "LA260000000004512: no open task matching /^Approve LOA$/ after 6 min (open: Accept LOA); nothing done"
+        },
+        {
+          "runId": "2026-12-20_110513_hadishafiq-w1",
+          "startedAt": "2026-12-20T11:05:22+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-loa\\01_QT-RV-LOA\\2026-12-20_110513_hadishafiq-w1",
+          "selfHeal": "the step's proof query finds nothing in the SIT DB (select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loa a on a.l…)",
+          "endedAt": "2026-12-20T11:12:13+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "LA260000000004512: no open task matching /^Approve LOA$/ after 6 min (open: Accept LOA); nothing done"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

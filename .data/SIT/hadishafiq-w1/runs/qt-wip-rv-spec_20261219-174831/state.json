@@ -7,7 +7,7 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-12-19T17:48:31+08:00",
-  "updatedAt": "2026-12-19T17:50:42+08:00",
+  "updatedAt": "2026-12-20T11:45:38+08:00",
   "from": null,
   "to": null,
   "docs": {
@@ -17,7 +17,7 @@
   "gates": {},
   "steps": {
     "QT-RV-SPEC": {
-      "state": "failed",
+      "state": "completed-unverified",
       "attempts": [
         {
           "runId": "2026-12-19_174832_hadishafiq-w1",
@@ -59,15 +59,43 @@
           ],
           "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Remarks is mandatory. (ERR-100022)",
           "error": "Revise on Endorse Scoring of QT260000000004961 not confirmed: Remarks is mandatory. (ERR-100022)"
+        },
+        {
+          "runId": "2026-12-20_114458_hadishafiq-w1",
+          "startedAt": "2026-12-20T11:45:04+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-spec\\01_QT-RV-SPEC\\2026-12-20_114458_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000004961",
+            "statusId": 60025
+          },
+          "endedAt": "2026-12-20T11:45:38+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Specification, Checklist and Scoring For QT260000000004961 is revised."
+            }
+          ]
         }
       ],
       "outputs": {},
-      "login": "Katalon default account of the step"
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_QT_RV_SPEC",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000004961",
+        "expected": 60027,
+        "statusId": 60027,
+        "en": "Pending Specification Preparation (Revision)",
+        "bm": "Menunggu Penyediaan Spesifikasi (Kaji Semula)",
+        "at": "2026-12-20 11:45:32",
+        "ok": true,
+        "checkedAt": "2026-12-20T11:45:38+08:00"
+      }
     }
   },
-  "allowRerun": [
-    "QT-RV-SPEC"
-  ],
+  "allowRerun": [],
   "vars": {},
-  "status": "in-progress"
+  "status": "completed"
 }

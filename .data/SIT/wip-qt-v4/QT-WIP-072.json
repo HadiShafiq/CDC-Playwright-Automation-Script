@@ -1,0 +1,80 @@
+{
+  "id": "QT-WIP-072",
+  "target": "LA 62508",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261220-041921",
+      "minutes": 15,
+      "at": "2026-12-19T20:34:23.693Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261220-044114",
+      "minutes": 0.9,
+      "at": "2026-12-19T20:42:06.548Z"
+    },
+    {
+      "key": "oc",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261220-045443",
+      "minutes": 2.1,
+      "at": "2026-12-19T20:56:52.208Z"
+    },
+    {
+      "key": "cmt-TEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261220-045652",
+      "minutes": 1.1,
+      "at": "2026-12-19T20:57:57.856Z"
+    },
+    {
+      "key": "tec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261220-111218",
+      "minutes": 2.3,
+      "at": "2026-12-20T03:14:35.583Z"
+    },
+    {
+      "key": "cmt-FEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261220-111435",
+      "minutes": 0.9,
+      "at": "2026-12-20T03:15:31.384Z"
+    },
+    {
+      "key": "fec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261220-112139",
+      "minutes": 2.4,
+      "at": "2026-12-20T03:24:00.871Z"
+    },
+    {
+      "key": "qt-supplier-finalization",
+      "flow": "qt-supplier-finalization",
+      "run": "qt-supplier-finalization_20261220-112401",
+      "minutes": 4.7,
+      "at": "2026-12-20T03:28:42.766Z"
+    },
+    {
+      "key": "qt-loa-no-loi",
+      "flow": "qt-loa-no-loi",
+      "run": "qt-loa-no-loi_20261220-112843",
+      "minutes": 1.2,
+      "at": "2026-12-20T03:29:52.373Z"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000004988",
+  "failed": {
+    "key": "qt-wip-rv-loa",
+    "flow": "qt-wip-rv-loa",
+    "run": "qt-wip-rv-loa_20261220-112952",
+    "runLane": "w1",
+    "lane": "w1",
+    "minutes": 15.1,
+    "at": "2026-12-20T03:44:57.413Z"
+  }
+}

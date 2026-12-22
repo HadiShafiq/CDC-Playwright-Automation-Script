@@ -1,0 +1,96 @@
+{
+  "flowRunId": "qt-to-recommendation-no-bpk_20261222-172212",
+  "flowId": "qt-to-recommendation-no-bpk",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-22T17:22:12+08:00",
+  "updatedAt": "2026-12-22T17:53:04+08:00",
+  "from": "QT-014",
+  "to": "QT-014",
+  "docs": {
+    "QT": "QT260000000005034"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-014": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-22_172213_hadishafiq-w1",
+          "startedAt": "2026-12-22T17:22:23+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\13_QT-014\\2026-12-22_172213_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:TEC",
+            "docNo": "QT260000000005034",
+            "statusId": 62100
+          },
+          "endedAt": "2026-12-22T17:32:46+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000005034 is successfully submitted."
+            }
+          ],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-22_175102_hadishafiq-w1",
+          "startedAt": "2026-12-22T17:51:08+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\13_QT-014\\2026-12-22_175102_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:TEC",
+            "docNo": "QT260000000005034",
+            "statusId": 62101
+          },
+          "endedAt": "2026-12-22T17:53:04+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000005034 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Scores is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000005034 is submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000005034 is successfully endorsed."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000005034 is successfully signed off."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "TEC_COMPLETED",
+      "db": {
+        "kind": "QT:TEC",
+        "docNo": "QT260000000005034",
+        "expected": 62105,
+        "statusId": 62105,
+        "en": "Technical Proposal Evaluation Completed",
+        "bm": "Penilaian Cadangan Teknikal Telah Selesai",
+        "at": "2026-12-22 17:52:59",
+        "ok": true,
+        "checkedAt": "2026-12-22T17:53:04+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

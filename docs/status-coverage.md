@@ -23,7 +23,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FL | 165 | 35 | 11 | 49 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
-| SC | 308 | 75 | 2 | 114 | 53 | 64 |
+| SC | 308 | 78 | 2 | 111 | 53 | 64 |
 | SM | 74 | 7 | 10 | 11 | 11 | 35 |
 
 ## CD
@@ -732,10 +732,10 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | SF | 62202 | Pending Escalation to BPK | Menunggu Keputusan BPK | 166 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62202-Pending-Escalation-to-BPK.spec.ts) |
 | SF | 62203 | Supplier Finalization Completed | Pemilihan Akhir Pembekal Telah Selesai | 3816 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62203-Supplier-Finalization-Completed.spec.ts) |
 | SF | 62204 | Pending Bidding Coordination | Menunggu Perancangan Pelaksanaan Bidaan | 485 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62204-Pending-Bidding-Coordination.spec.ts) |
-| SF | 62205 | Pending Bidding | Menunggu Bidaan Pembekal | 411 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62205-Pending-Bidding.spec.ts) |
+| SF | 62205 | Pending Bidding | Menunggu Bidaan Pembekal | 411 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62205-Pending-Bidding.spec.ts) |
 | SF | 62206 | Pending Bidding Escalation | Menunggu Keputusan Bidaan Secara Edaran | 7 (2026-04-30) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62206-Pending-Bidding-Escalation.spec.ts) |
-| SF | 62207 | Pending Confirmation Finalization Committee After Bidding | Menunggu Pengesahan Jawatankuasa Pemilihan Akhir Selepas Bidaan | 341 (2026-11-17) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62207-Pending-Confirmation-Finalization-Committee-After-Bidding.spec.ts) |
-| SF | 62208 | Pending Supplier Finalization After Bidding | Menunggu Pemilihan Akhir Pembekal Selepas Bidaan | 287 (2026-11-17) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62208-Pending-Supplier-Finalization-After-Bidding.spec.ts) |
+| SF | 62207 | Pending Confirmation Finalization Committee After Bidding | Menunggu Pengesahan Jawatankuasa Pemilihan Akhir Selepas Bidaan | 341 (2026-11-17) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62207-Pending-Confirmation-Finalization-Committee-After-Bidding.spec.ts) |
+| SF | 62208 | Pending Supplier Finalization After Bidding | Menunggu Pemilihan Akhir Pembekal Selepas Bidaan | 287 (2026-11-17) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62208-Pending-Supplier-Finalization-After-Bidding.spec.ts) |
 | SF | 62209 | Pending Multiple LOI Recommendation | Menunggu Pengesyoran Lebih Dari Satu Surat Niat | 372 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62209-Pending-Multiple-LOI-Recommendation.spec.ts) |
 | SF | 62210 | Pending Supplier Finalization Endorsement | Menunggu Pengesahan Pemilihan Akhir Pembekal | 6534 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62210-Pending-Supplier-Finalization-Endorsement.spec.ts) |
 | SF | 62211 | Pending Supplier Finalization Sign Off | Menunggu Perakuan Pemilihan Akhir Pembekal | 4981 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62211-Pending-Supplier-Finalization-Sign-Off.spec.ts) |

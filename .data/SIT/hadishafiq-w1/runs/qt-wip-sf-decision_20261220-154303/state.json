@@ -1,0 +1,76 @@
+{
+  "flowRunId": "qt-wip-sf-decision_20261220-154303",
+  "flowId": "qt-wip-sf-decision",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-20T15:43:03+08:00",
+  "updatedAt": "2026-12-20T15:45:25+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000004990"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-SF": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-20_154304_hadishafiq-w1",
+          "startedAt": "2026-12-20T15:43:08+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-sf-decision\\01_QT-WIP-SF\\2026-12-20_154304_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004990",
+            "statusId": null
+          },
+          "endedAt": "2026-12-20T15:45:25+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004990 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Desk Officer recommendation for Quotation/Tender QT260000000004990 has been submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004990 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004990 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Meeting details and Authorized Authority for Quotation/Tender QT260000000004990 has been submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_SF_DECISION",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000004990",
+        "expected": 62201,
+        "statusId": 62201,
+        "en": "Pending Supplier Finalization Decision",
+        "bm": "Menunggu Keputusan Pemilihan Akhir Pembekal",
+        "at": "2026-12-20 15:45:20",
+        "ok": true,
+        "checkedAt": "2026-12-20T15:45:25+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

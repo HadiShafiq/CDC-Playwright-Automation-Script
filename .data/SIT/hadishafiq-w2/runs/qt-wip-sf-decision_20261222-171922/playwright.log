@@ -1,0 +1,198 @@
+
+Running 1 test using 1 worker
+
+[17:19:28] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[17:19:28] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 740217035890 (role user)
+[17:19:31] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 740217035890
+[17:19:34] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Consolidate Report -> 881204115188
+[17:19:37] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[17:19:37] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 881204115188 (switch)
+[17:19:39] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 881204115188
+[17:19:52] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: item "PENSEL KAYU 2B BERPEMADAM": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005033 is successfully saved.
+[17:19:56] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: item "PEN BOLA (BALL POINT) DAKWAT BIRU": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005033 is successfully saved.
+[17:19:57] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: consolidation: 2 supplier(s) ranked; save: Quotation/Tender QT260000000005033 is successfully saved.
+[17:20:00] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[17:20:04] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[17:20:05] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[17:20:07] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[17:20:08] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: dialog: "Submit Confirmation Are you sure with your recommendation(s)? Yes No" -> Yes
+[17:20:16] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 881204115188
+[17:20:22] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Quotation Committee Secretary
+[17:20:42] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (1.3m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+    Error: Assign FC Secretary: no option in finalizationCommittesId
+
+       at ..\support\modules\qt\ecphase.ts:389
+
+      387 |       await page.waitForTimeout(500);
+      388 |     }
+    > 389 |     throw new Error(`Assign FC Secretary: no option in ${end}`);
+          |           ^
+      390 |   };
+      391 |   // QA_FC_COMMITTEE (user 2026-12-04): e.g. "Procurement Board" to appoint the PB members; default = first option
+      392 |   const committee = await pick('finalizationCommittesId', process.env.QA_FC_COMMITTEE);
+        at pick (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:389:11)
+        at Array.assignFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:392:21)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:632:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-22_171923_hadishafiq-w2\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-22_171923_hadishafiq-w2\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+Running 1 test using 1 worker
+
+[17:21:48] qt-wip-sf-decision/01_QT-WIP-SF: SELF-HEAL QT-WIP-SF: retry once — the SIT DB still shows QT260000000005033 at null , as before the attempt
+[17:21:51] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[17:21:51] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 740217035890 (role user)
+[17:21:54] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 740217035890
+[17:21:57] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 881204115188
+[17:22:00] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[17:22:00] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 881204115188 (switch)
+[17:22:01] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 881204115188
+[17:22:08] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Quotation Committee Secretary
+[17:22:26] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (39.6s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+    Error: Assign FC Secretary: no option in finalizationCommittesId
+
+       at ..\support\modules\qt\ecphase.ts:389
+
+      387 |       await page.waitForTimeout(500);
+      388 |     }
+    > 389 |     throw new Error(`Assign FC Secretary: no option in ${end}`);
+          |           ^
+      390 |   };
+      391 |   // QA_FC_COMMITTEE (user 2026-12-04): e.g. "Procurement Board" to appoint the PB members; default = first option
+      392 |   const committee = await pick('finalizationCommittesId', process.env.QA_FC_COMMITTEE);
+        at pick (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:389:11)
+        at Array.assignFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:392:21)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:632:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-22_172143_hadishafiq-w2\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-22_172143_hadishafiq-w2\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+Running 1 test using 1 worker
+
+[17:49:03] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[17:49:03] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 740217035890 (role user)
+[17:49:06] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 740217035890
+[17:49:09] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 881204115188
+[17:49:12] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[17:49:12] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 881204115188 (switch)
+[17:49:13] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 881204115188
+[17:49:20] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Quotation Committee Secretary
+[17:49:54] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (54.8s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+    TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('[id="_scQTReview_WAR_NGePportlet_:form:newspecificationcommitteeid"]').getByText('Identification Type').first() to be visible
+
+
+       at ..\support\modules\qt\stages.ts:237
+
+      235 |   const open = await page.evaluate((d) => getComputedStyle(document.getElementById(d)!).display !== 'none' && document.getElementById(d)!.getAttribute('aria-hidden') !== 'true', dlgId);
+      236 |   if (!open) await clickButton(page, 'Add');
+    > 237 |   await page.locator(`[id="${dlgId}"]`).getByText('Identification Type').first().waitFor({ timeout: 15_000 });
+          |                                                                                  ^
+      238 |   const ids = await page.evaluate((d) => [...document.getElementById(d)!.querySelectorAll('input[type=text],select')].map((e) => e.id), dlgId);
+      239 |   const idType = ids.find((i) => i.endsWith('_input') && !/ministryDD|PtjGroupDD|PtjDD/.test(i))!.replace(/_input$/, '');
+      240 |   await pfSelect(page, idType, 'Identification Card');
+        at addCommitteeMember (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\stages.ts:237:82)
+        at Array.assignFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:398:51)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:646:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-22_174853_hadishafiq-w2\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-22_174853_hadishafiq-w2\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+Running 1 test using 1 worker
+
+[17:51:00] qt-wip-sf-decision/01_QT-WIP-SF: BLOCKED: QT-WIP-SF failed in an earlier attempt (LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-sf-decision_20261222-171922 --step QT-WIP-SF
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF
+
+  1 skipped
+
+Running 1 test using 1 worker
+
+[18:03:15] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[18:03:15] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 740217035890 (role user)
+[18:03:18] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 740217035890
+[18:03:21] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 881204115188
+[18:03:22] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 881204115188 (switch)
+[18:03:23] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 881204115188
+[18:03:30] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Quotation Committee Secretary
+[18:03:51] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (39.4s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+    Error: Add Secretary: 180220145443 not in the table after OK (no message)
+
+       at ..\support\modules\qt\ecphase.ts:455
+
+      453 |   await clickButton(page, 'OK', { inDialog: dlgId });
+      454 |   const after = await committeeRowsText(page);
+    > 455 |   if (!after.includes(ic)) throw new Error(`Add Secretary: ${ic} not in the table after OK (${(await pageMessages(page)).join(' | ') || 'no message'})`);
+          |                                  ^
+      456 |   log(`secretary ${ic} (${name ?? '?'}) added`);
+      457 |   return `${ic} added as secretary`;
+      458 | }
+        at addFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:455:34)
+        at Array.assignFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:398:51)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:693:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-22_180309_hadishafiq-w2\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-22_180309_hadishafiq-w2\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+Running 1 test using 1 worker
+
+[18:05:00] qt-wip-sf-decision/01_QT-WIP-SF: BLOCKED: QT-WIP-SF failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-sf-decision_20261222-171922 --step QT-WIP-SF
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF
+
+  1 skipped

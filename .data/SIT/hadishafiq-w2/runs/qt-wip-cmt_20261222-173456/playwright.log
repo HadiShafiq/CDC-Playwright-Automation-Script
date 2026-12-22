@@ -1,0 +1,43 @@
+
+Running 1 test using 1 worker
+
+[17:35:01] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT Form and approve the next evaluation committee — role BPM assignees of each task, login: Katalon default account of the step
+[17:35:01] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 881204115188 (role user)
+[17:35:04] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 881204115188
+[17:37:40] qt-wip-cmt/01_QT-WIP-CMT: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT (2.7m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+    Error: QT260000000005035: no new committee formation opened (CMT still 60202); nothing done
+
+       at ..\support\modules\index.ts:349
+
+      347 |       // the previous committee is also at 60202: wait for the new formation (60200) to open before looking for "approved"
+      348 |       for (let i = 0; i < 24 && currentStatus('QT:CMT', qt)?.statusId === 60202; i++) await ctx.page.waitForTimeout(5000);
+    > 349 |       if (currentStatus('QT:CMT', qt)?.statusId === 60202) throw new Error(`${qt}: no new committee formation opened (CMT still 60202); nothing done`);
+          |                                                                  ^
+      350 |       return ecPhase(ctx, qt, { kind: 'QT:CMT', statusId: 60202 });
+      351 |     },
+      352 |   },
+        at Object.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\index.ts:349:66)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-22_173456_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-22_173456_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+Running 1 test using 1 worker
+
+[17:38:45] qt-wip-cmt/01_QT-WIP-CMT: BLOCKED: QT-WIP-CMT failed in an earlier attempt (ENVIRONMENT (medium): network/VPN or server problem). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-cmt_20261222-173456 --step QT-WIP-CMT
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT
+
+  1 skipped

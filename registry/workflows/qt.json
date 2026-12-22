@@ -2346,6 +2346,143 @@
           "waitSec": 300
         }
       }
+    },
+    "QT-WIP-BIDSCHED": {
+      "title": "FC secretary creates the bidding schedule (Create Bidding Details)",
+      "role": "Assignee of the BPM task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/bidding.ts (WIP pack V4 050, 2026-12-20)",
+      "instructions": "Task Create Bidding Details: Bidding Start (live date + QA_BID_DAYS), Duration, Min. Decrement Block per item, Contact Person, Submit",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_BD_PENDING",
+        "description": "Bid schedule at 63350 Pending Online Bidding (SF 62205 Pending Bidding)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62205,
+          "en": "Pending Bidding",
+          "bm": null,
+          "evidence": "SIT history QT260000000004937 (18/12/2026): 62204 -> 62205 on the bidding schedule submit",
+          "waitSec": 120
+        },
+        "proofSql": "select count(*) from ngep_sit.sc_bid b join ngep_sit.sc_bid_schedule s on s.bid_id = b.bid_id where b.doc_no = '{QT}' and s.status_id = 63350 and s.record_status = 1"
+      }
+    },
+    "QT-WIP-62207": {
+      "title": "Stop at Pending Confirmation Finalization Committee After Bidding",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP pack V4, 2026-12-22)",
+      "instructions": "Stop at Pending Confirmation Finalization Committee After Bidding",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SF_62207",
+        "description": "SF at 62207 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62207,
+          "en": "Pending Confirmation Finalization Committee After Bidding",
+          "bm": null,
+          "evidence": "SIT history QT260000000004937: 62205 -> 62207 at the bidding end (19/12/2026 01:00, scheduler)",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-62208": {
+      "title": "Stop at Pending Supplier Finalization After Bidding",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP pack V4, 2026-12-22)",
+      "instructions": "Stop at Pending Supplier Finalization After Bidding",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SF_62208",
+        "description": "SF at 62208 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62208,
+          "en": "Pending Supplier Finalization After Bidding",
+          "bm": null,
+          "evidence": "SIT history QT260000000004937: 62207 -> 62208 on Coordinate FC Meeting SUBMIT (21/12/2026 09:14)",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-MLOI": {
+      "title": "Finalization decision with method Multiple Loi",
+      "role": "FC Secretary",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/ecphase.ts (WIP pack V4 060, 2026-12-22)",
+      "instructions": "Finalization decision with method Multiple Loi",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SF_MLOI",
+        "description": "SF at 62213 after a Multiple Loi decision",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62213,
+          "en": "Pending LOI Preparation / Acknowledgement or Negotiation",
+          "bm": null,
+          "evidence": "SIT history QT260000000005003 (21/12/2026): Finalize FC Selection SUBMIT -> 62213, two SC_LOI_LOA rows",
+          "waitSec": 300
+        }
+      }
     }
   },
   "flows": [
@@ -2585,6 +2722,26 @@
       ]
     },
     {
+      "id": "qt-wip-mloi",
+      "submodule": "award",
+      "title": "WIP: QT at SF 62201 to SF 62213 (Multiple Loi)",
+      "verification": "unverified",
+      "notes": "WIP pack V4 060 (2026-12-22).",
+      "steps": [
+        "QT-WIP-MLOI"
+      ]
+    },
+    {
+      "id": "qt-wip-bid-schedule",
+      "submodule": "award",
+      "title": "WIP: QT at SF 62204 to bid schedule 63350 Pending Online Bidding",
+      "verification": "unverified",
+      "notes": "WIP pack V4 050 (2026-12-20).",
+      "steps": [
+        "QT-WIP-BIDSCHED"
+      ]
+    },
+    {
       "id": "qt-wip-spec-maintenance",
       "submodule": "quotation-tender",
       "title": "WIP: QT at 60005 to SE 63552 (Specification Maintenance)",
@@ -2753,6 +2910,26 @@
       "notes": "WIP data prep pack V4 2026-12-17.",
       "steps": [
         "QT-WIP-62200"
+      ]
+    },
+    {
+      "id": "qt-wip-62208",
+      "submodule": "award",
+      "title": "WIP: stop at SF 62208 Pending Supplier Finalization After Bidding",
+      "verification": "unverified",
+      "notes": "WIP pack V4 2026-12-22.",
+      "steps": [
+        "QT-WIP-62208"
+      ]
+    },
+    {
+      "id": "qt-wip-62207",
+      "submodule": "award",
+      "title": "WIP: stop at SF 62207 Pending Confirmation Finalization Committee After Bidding",
+      "verification": "unverified",
+      "notes": "WIP pack V4 2026-12-22.",
+      "steps": [
+        "QT-WIP-62207"
       ]
     },
     {

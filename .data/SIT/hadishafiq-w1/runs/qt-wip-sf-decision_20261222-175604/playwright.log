@@ -1,0 +1,121 @@
+
+Running 1 test using 1 worker
+
+[17:56:12] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[17:56:12] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 740217035890 (role user)
+[17:56:15] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 740217035890
+[17:56:18] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Consolidate Report -> 881204115188
+[17:56:20] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[17:56:20] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 881204115188 (switch)
+[17:56:22] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 881204115188
+[17:56:33] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: item "PENSEL KAYU 2B BERPEMADAM": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005036 is successfully saved.
+[17:56:36] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: item "PEN BOLA (BALL POINT) DAKWAT BIRU": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005036 is successfully saved.
+[17:56:37] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: consolidation: 2 supplier(s) ranked; save: Quotation/Tender QT260000000005036 is successfully saved.
+[17:56:38] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[17:56:39] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[17:56:40] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[17:56:41] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[17:56:42] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: dialog: "Submit Confirmation Are you sure with your recommendation(s)? Yes No" -> Yes
+[17:56:51] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 881204115188
+[17:56:57] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Quotation Committee Secretary
+[17:57:19] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (1.2m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+    Error: Add Secretary: 180220145443 not in the table after OK (no message)
+
+       at ..\support\modules\qt\ecphase.ts:455
+
+      453 |   await clickButton(page, 'OK', { inDialog: dlgId });
+      454 |   const after = await committeeRowsText(page);
+    > 455 |   if (!after.includes(ic)) throw new Error(`Add Secretary: ${ic} not in the table after OK (${(await pageMessages(page)).join(' | ') || 'no message'})`);
+          |                                  ^
+      456 |   log(`secretary ${ic} (${name ?? '?'}) added`);
+      457 |   return `${ic} added as secretary`;
+      458 | }
+        at addFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:455:34)
+        at Array.assignFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:398:51)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:693:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-22_175605_hadishafiq-w1\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-22_175605_hadishafiq-w1\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+Running 1 test using 1 worker
+
+[17:58:27] qt-wip-sf-decision/01_QT-WIP-SF: SELF-HEAL QT-WIP-SF: retry once — the SIT DB still shows QT260000000005036 at null , as before the attempt
+[17:58:30] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[17:58:30] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 740217035890 (role user)
+[17:58:33] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 740217035890
+[17:58:35] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 881204115188
+[17:58:38] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[17:58:38] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 881204115188 (switch)
+[17:58:39] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 881204115188
+[17:58:46] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Quotation Committee Secretary
+[17:59:07] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (42.2s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+    Error: Add Secretary: 180220145443 not in the table after OK (no message)
+
+       at ..\support\modules\qt\ecphase.ts:455
+
+      453 |   await clickButton(page, 'OK', { inDialog: dlgId });
+      454 |   const after = await committeeRowsText(page);
+    > 455 |   if (!after.includes(ic)) throw new Error(`Add Secretary: ${ic} not in the table after OK (${(await pageMessages(page)).join(' | ') || 'no message'})`);
+          |                                  ^
+      456 |   log(`secretary ${ic} (${name ?? '?'}) added`);
+      457 |   return `${ic} added as secretary`;
+      458 | }
+        at addFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:455:34)
+        at Array.assignFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:398:51)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:693:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-22_175820_hadishafiq-w1\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-22_175820_hadishafiq-w1\flows-en-qt.flow-qt-wip-sf-266bd-plier-Finalization-Decision-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF 
+
+Running 1 test using 1 worker
+
+[18:07:16] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[18:07:16] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 740217035890 (role user)
+[18:07:19] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 740217035890
+[18:07:22] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 881204115188
+[18:07:25] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[18:07:25] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 881204115188 (switch)
+[18:07:26] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 881204115188
+[18:07:33] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Quotation Committee Secretary
+[18:07:47] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: secretary 180220145443 (Ralizacdc) added
+[18:07:47] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization secretary (member table): 180220145443 added as secretary
+[18:07:50] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: save: Quotation/Tender QT260000000005036 has been successfully saved.
+[18:09:00] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Coordinate FC Meeting -> 180220145443
+[18:09:01] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[18:09:01] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 180220145443 (switch)
+[18:09:02] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 180220145443
+[18:09:11] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: dialog: "Confirmation Are you sure to send meeting and invitation for supplier finalization decision to this committee member? Ye" -> Yes
+[18:09:15] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[18:09:17] qt-wip-sf-decision/01_QT-WIP-SF: DB status QT:SF QT260000000005036: 62201 Pending Supplier Finalization Decision / Menunggu Keputusan Pemilihan Akhir Pembekal (expected 62201, OK)
+[18:09:17] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (2.1m)
+
+  1 passed (2.1m)

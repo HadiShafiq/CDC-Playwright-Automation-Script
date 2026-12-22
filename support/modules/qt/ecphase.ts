@@ -388,6 +388,20 @@ async function assignFcSecretary(ctx: EcCtx, qt: string) {
     }
     throw new Error(`Assign FC Secretary: no option in ${end}`);
   };
+  // a second form of this tab (SIT 2026-12-22, QT260000000005033, Quotation 2 tier): no committee / secretary menus but a
+  // member table with Add, as the other committee tabs: add the PTJ's FC secretary (Desk Officer QC / PB) with role Secretary
+  for (let i = 0; i < 20 && !(await page.locator('select[id$="finalizationCommittesId_input"]').count()); i++) await page.waitForTimeout(500);
+  if (!(await page.locator('select[id$="finalizationCommittesId_input"]').count())) {
+    const key = tab === 'Procurement Board Secretary' ? 'PB' : 'QC';
+    const secretary = QT_SIT.committees[key]?.[1];
+    if (!secretary) throw new Error(`Assign FC Secretary: no ${key} secretary configured for this PTJ (nothing submitted)`);
+    log(`finalization secretary (member table): ${await addFcSecretary(page, secretary, log)}`);
+    await clickButton(page, 'Save');
+    log(`save: ${(await pageMessages(page)).join(' | ') || 'no message'}`);
+    const m = await pressAndConfirm(page, 'Submit', log);
+    if (!m.some((x) => /success|submitted/i.test(x))) throw new Error(`Assign FC Secretary submit: ${m.join(' | ') || 'no message'}`);
+    return;
+  }
   // QA_FC_COMMITTEE (user 2026-12-04): e.g. "Procurement Board" to appoint the PB members; default = first option
   const committee = await pick('finalizationCommittesId', process.env.QA_FC_COMMITTEE);
   log(`finalization committee options: ${await page.evaluate(() => [...((document.querySelector('select[id$="finalizationCommittesId_input"]') as HTMLSelectElement | null)?.options ?? [])].map((x) => x.text.trim()).join(' | '))}`);
@@ -400,6 +414,54 @@ async function assignFcSecretary(ctx: EcCtx, qt: string) {
 }
 
 /**
+ * Dialog "Add Quotation Committee Secretary" / "Add Procurement Board Secretary" (SIT 2026-12-22, QT260000000005033):
+ * Finalization Committee (radio), Ministry / PTJ Group / PTJ (preset), Name, Identification Type, Identification No.,
+ * Search → result rows (Name, Identification No., …, Role) → tick the row → OK.
+ */
+async function addFcSecretary(page: Page, ic: string, log: (m: string) => void): Promise<string> {
+  // the member table shows the name, not the identification number (SIT 2026-12-22)
+  const name = sitQuery(`select user_name from ngep_sit.pm_user where login_id = '${ic.replace(/\D/g, '')}'`)[0]?.[0] ?? ic;
+  const has = (t: string) => t.includes(ic) || t.toUpperCase().includes(name.toUpperCase());
+  if (has(await committeeRowsText(page))) return `${ic} (${name}) already in the table`;
+  await clickButton(page, 'Add');
+  const dlg = page.locator('.ui-dialog:visible').filter({ hasText: /Add .*Secretary/ }).first();
+  await dlg.waitFor({ timeout: 20_000 });
+  const dlgId = (await dlg.getAttribute('id'))!;
+  const radio = dlg.locator('.ui-radiobutton-box').first();
+  if ((await radio.count()) && !/ui-state-active/.test((await radio.getAttribute('class')) ?? '')) { await radio.click(); await pfIdle(page); }
+  const idType = await page.evaluate((d) => {
+    const s = [...document.getElementById(d)!.querySelectorAll('select')].find((x) => [...x.options].some((o) => o.text.trim() === 'Identification Card'));
+    return s ? s.id.replace(/_input$/, '') : '';
+  }, dlgId);
+  if (!idType) throw new Error('Add Secretary dialog: no Identification Type menu (nothing added)');
+  await pfSelect(page, idType, 'Identification Card');
+  await dlg.locator('xpath=.//*[starts-with(normalize-space(text()),"Identification No")]/following::input[@type="text"][1]').first().fill(ic);
+  if (name !== ic) await dlg.locator('xpath=.//*[normalize-space(text())="Name"]/following::input[@type="text"][1]').first().fill(name.split(' ').slice(0, 2).join(' '));
+  await clickButton(page, 'Search', { inDialog: dlgId });
+  const row = dlg.locator('tbody tr').filter({ hasText: ic }).first();
+  await row.waitFor({ timeout: 30_000 }).catch(() => { throw new Error(`Add Secretary dialog: ${ic} not found by the search (nothing added)`); });
+  const pick = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+  if (await pick.count()) await pick.click(); else await row.click();
+  await pfIdle(page);
+  const role = await row.evaluate((r) => {
+    const s = r.querySelector('select');
+    return s ? { id: s.id.replace(/_input$/, ''), opts: [...s.options].map((o) => o.text.trim()) } : null;
+  });
+  if (role) {
+    const want = role.opts.find((o) => /^Secretary/i.test(o));
+    if (want) await pfSelect(page, role.id, want);
+  }
+  await clickButton(page, 'OK', { inDialog: dlgId });
+  const after = await committeeRowsText(page);
+  if (!has(after)) throw new Error(`Add Secretary: ${ic} not in the table after OK (${(await pageMessages(page)).join(' | ') || 'no message'})`);
+  log(`secretary ${ic} (${name}) added`);
+  return `${ic} added as secretary`;
+}
+
+const committeeRowsText = (page: Page) =>
+  page.evaluate(() => [...document.querySelectorAll('table')].filter((t) => (t as HTMLElement).offsetWidth && !t.closest('.ui-dialog') && /Role/.test(t.tHead?.innerText || '')).map((t) => (t as HTMLElement).innerText).join(' '));
+
+/**
  * "Finalize FC Selection" (FC secretary/Desk Officer, SF 62201 Pending Supplier Finalization Decision): Meeting Decision
  * screen. Meeting Details status → Done; Quotation Committee → tick every member's attendance; tab Meeting Decision →
  * Meeting Decision "Supplier Finalization", Packaged Wise, method "Award", LOI/LOA by Desk Officer, the rank-1 supplier;
@@ -410,6 +472,9 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
   // Supplier Finalization Method: Award (default) | Bidding (→ SF 62204). Bidding read on SIT 2026-12-16 (QT260000000004878):
   // a confirmation resets the selection, then every qualified supplier is ticked and locked by SIT
   const bidding = process.env.QA_FC_METHOD === 'Bidding';
+  // "Multiple Loi" (WIP 060, 2026-12-22; offered next to Award / Bidding on QT260000000004951): every qualified supplier
+  // gets an LOI; SIT QT260000000005003 then went 62213 → 62209 Pending Multiple LOI Recommendation (Recommend MA Supplier)
+  const multiLoi = process.env.QA_FC_METHOD === 'Multiple Loi';
   await openTask(page, ctx.baseURL, qt, log);
   const selectWith = async (option: string) => {
     const id = await page.evaluate((o) => {
@@ -440,6 +505,22 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
     const ticked = page.locator('[id*="supplierListTblMultiple"] .ui-chkbox-box.ui-state-active');
     await ticked.first().waitFor({ timeout: 20_000 });
     if ((await ticked.count()) < 2) throw new Error('Bidding: fewer than two suppliers are selected (nothing saved)');
+  } else if (multiLoi) {
+    await selectWith('Multiple Loi');
+    const yes = page.locator('.ui-dialog:visible, .ui-confirm-dialog:visible').filter({ hasText: /previous Supplier Finalization Method/i }).getByRole('button', { name: 'Yes', exact: true });
+    if (await yes.isVisible().catch(() => false)) await yes.click();
+    await pfIdle(page);
+    // tick every supplier of the multiple-selection list that SIT has not ticked (and locked) itself
+    const boxes = page.locator('[id*="supplierListTblMultiple"] tbody .ui-chkbox-box');
+    await boxes.first().waitFor({ timeout: 20_000 }).catch(() => {});
+    const n = await boxes.count();
+    for (let i = 0; i < n; i++) {
+      const cls = (await boxes.nth(i).getAttribute('class')) ?? '';
+      if (!/ui-state-active|ui-state-disabled/.test(cls)) { await boxes.nth(i).click(); await pfIdle(page); }
+    }
+    const ticked = await page.locator('[id*="supplierListTblMultiple"] tbody .ui-chkbox-box.ui-state-active').count();
+    if (ticked < 2) throw new Error(`Multiple Loi: ${ticked} supplier(s) selected, two or more needed (nothing saved)`);
+    log(`Multiple Loi: ${ticked} suppliers selected`);
   } else {
     await selectWith('Award');
     const radio = page.locator('[id$="supplierListTblSingle"] tbody tr, table:visible').filter({ has: page.locator('input[name$="supplierListTblSingle_radio"]') }).locator('.ui-radiobutton-box').first();
@@ -451,7 +532,7 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
     if (ta.offsetWidth && !ta.disabled && !ta.readOnly && !ta.value && !ta.closest('.ui-dialog')) { ta.value = r; ta.dispatchEvent(new Event('change', { bubbles: true })); }
   }), 'Keputusan mesyuarat: ujian automasi QA');
   await clickButton(page, 'Save');
-  log(`decision Supplier Finalization / ${bidding ? 'Bidding / every qualified supplier' : 'Award / rank-1 supplier'}; save: ${(await pageMessages(page)).join(' | ') || 'no message'}`);
+  log(`decision Supplier Finalization / ${bidding ? 'Bidding / every qualified supplier' : multiLoi ? 'Multiple Loi / every qualified supplier' : 'Award / rank-1 supplier'}; save: ${(await pageMessages(page)).join(' | ') || 'no message'}`);
   await fillBriefing(page, log);
   await clickButton(page, 'Save');
   // Endorsement Report tab (ERR-770271 "Please upload the endorsement report signed by the committee members"):
@@ -459,7 +540,7 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
   // through endorseReportUploadBtnId → "Choose Files" dialog (file input) → Close. SIT 2026-11-25.
   await openTab(page, 'Endorsement Report');
   await pfIdle(page);
-  if (bidding) await selectWith('Lowest offered price').catch(() => log('endorsement report: no justification menu for Bidding'));
+  if (bidding || multiLoi) await selectWith('Lowest offered price').catch(() => log(`endorsement report: no justification menu for ${bidding ? 'Bidding' : 'Multiple Loi'}`));
   else await selectWith('Lowest offered price');
   // a Tender (Procurement Board) has no upload button on this tab (SIT QT260000000004708, 2026-12-07): the members
   // endorse in "Supplier Finalization Report Endorsement Status" instead

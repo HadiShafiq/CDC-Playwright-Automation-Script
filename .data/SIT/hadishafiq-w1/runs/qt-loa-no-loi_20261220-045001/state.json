@@ -1,0 +1,80 @@
+{
+  "flowRunId": "qt-loa-no-loi_20261220-045001",
+  "flowId": "qt-loa-no-loi",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-20T04:50:01+08:00",
+  "updatedAt": "2026-12-20T04:51:06+08:00",
+  "from": null,
+  "to": "QT-021",
+  "docs": {
+    "QT": "QT260000000004986",
+    "LA": "LA260000000004511"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-024": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-20_045001_hadishafiq-w1",
+          "startedAt": "2026-12-20T04:50:06+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\01_QT-024\\2026-12-20_045001_hadishafiq-w1",
+          "endedAt": "2026-12-20T04:50:25+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004986 is saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004986 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "LOI_NOT_REQUIRED"
+    },
+    "QT-021": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-20_045001_hadishafiq-w1",
+          "startedAt": "2026-12-20T04:50:27+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\02_QT-021\\2026-12-20_045001_hadishafiq-w1",
+          "endedAt": "2026-12-20T04:51:06+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004511 has been successfully saved. Further action needs to be taken through Task List."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004511 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004511 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004511"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_SUBMITTED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

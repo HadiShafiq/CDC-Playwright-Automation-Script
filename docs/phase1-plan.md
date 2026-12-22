@@ -591,6 +591,18 @@ SC sub-workflows (48).
 - **2026-12-04:** 29110200, 32010106, 50010201 activated for eP (dummy SIT office address/contact filled; `org-profile-probe.tool.spec.ts` QA_SET_EP_PTJ=1 QA_FILL_ADDR=1) → their 9 staff created + first login. **PTJ staff complete: 282/282** (114 Excel role, 168 Common User until appointed to a committee).
 - **2026-12-04 committee roles:** `QA_QT_PTJ=<PTJ>` runs the QT flow with the Excel staff of that PTJ. SC roles for all 7 QT PTJ (QT260000000004686–4692); PTJ 25010101 also OC/TEC/FEC (QT-012..015) and QC (QT-016, new handler "Assign FC Member") → QT 60012 / SF 62213. Open: EC (1-Tier QT), PB members (tender-value QT), the other 6 PTJ.
 
+### WIP Normal QT pack V4 — 79/83 at target (2026-12-22 18:12, PAUSED by the user)
+- 22/12: 083 QT…4995 continued on the no-BPK path after QT-007 gave 60005 (user); QT 60014 came overnight (21/12 06:29).
+  050 QT…4996: new step QT-WIP-BIDSCHED (`qt/bidding.ts`, task Create Bidding Details) → SF 62205 + bid 63350 Pending
+  Online Bidding; the bidding starts 27/12/2026 10:00 (then SIT moves it on).
+- Being built: 051 (bidding near start → SIT gives SF 62207 at the end), 052 (+ Coordinate FC Meeting → 62208),
+  060 (FC method "Multiple Loi" → 62213 reached on QT…5036; LOIs per supplier + Recommend MA Supplier → 62209 next),
+  075 (bidding cancelled while it runs → QT 60017; QT…5035 hit a SIT "Handle Error" task after TEC: user to decide).
+- Resume: 051 QT…5034 run qt-wip-sf-decision_20261222-180953 (w2) was stopped mid-step: `qa reconcile` first
+  (DB CMT 60202 / SF 62200). 052 QT…5033 retry granted. Never resume a run of the other lane's folder while it runs.
+- New SIT screen form 22/12: Assign FC Secretary can be a member table + dialog "Add Quotation Committee Secretary"
+  (`addFcSecretary`; the table shows names). Failed, cause still to find: 043, 071/072 (LOA without LOI has no Approve LOA).
+
 ### WIP Normal QT pack V4 — 57/83 at target (2026-12-20 01:00, one lane w1 running)
 - Status: `node scripts/wip-qt.mjs --list`. Results `.data/SIT/wip-qt-v4/`. All done through the UI (SQL only reads).
 - Proven on SIT 19–20/12: Revise/Resubmit Committee (003/004), Site Visit (019), 1 tier EC (023–025), Revise OC/TEC/FEC

@@ -7,7 +7,7 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-12-19T22:59:55+08:00",
-  "updatedAt": "2026-12-19T23:01:54+08:00",
+  "updatedAt": "2026-12-20T11:47:02+08:00",
   "from": null,
   "to": null,
   "docs": {
@@ -17,7 +17,7 @@
   "gates": {},
   "steps": {
     "QT-RV-FC": {
-      "state": "failed",
+      "state": "completed-unverified",
       "attempts": [
         {
           "runId": "2026-12-19_225955_hadishafiq-w1",
@@ -59,15 +59,43 @@
           ],
           "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-775152: Remarks is Mandatory. (ERR-775152)",
           "error": "Revise on Endorse FC Selection of QT260000000004975 not confirmed: Remarks is Mandatory. (ERR-775152)"
+        },
+        {
+          "runId": "2026-12-20_114629_hadishafiq-w1",
+          "startedAt": "2026-12-20T11:46:33+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-fc\\01_QT-RV-FC\\2026-12-20_114629_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000004975",
+            "statusId": 62210
+          },
+          "endedAt": "2026-12-20T11:47:02+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation / Tender QT260000000004975 has sent back to Desk Officer Finalization Committee."
+            }
+          ]
         }
       ],
       "outputs": {},
-      "login": "Katalon default account of the step"
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_QT_RV_FC",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000004975",
+        "expected": 62229,
+        "statusId": 62229,
+        "en": "Pending Supplier Finalization Decision (Revision)",
+        "bm": "Menunggu Keputusan Pemilihan Akhir Pembekal (Kaji Semula)",
+        "at": "2026-12-20 11:46:57",
+        "ok": true,
+        "checkedAt": "2026-12-20T11:47:02+08:00"
+      }
     }
   },
-  "allowRerun": [
-    "QT-RV-FC"
-  ],
+  "allowRerun": [],
   "vars": {},
-  "status": "in-progress"
+  "status": "completed"
 }

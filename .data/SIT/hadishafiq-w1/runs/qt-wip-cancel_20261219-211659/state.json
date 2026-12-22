@@ -7,7 +7,7 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-12-19T21:16:59+08:00",
-  "updatedAt": "2026-12-19T21:19:56+08:00",
+  "updatedAt": "2026-12-20T11:46:27+08:00",
   "from": null,
   "to": null,
   "docs": {
@@ -17,7 +17,7 @@
   "gates": {},
   "steps": {
     "QT-WIP-CANCEL": {
-      "state": "failed",
+      "state": "completed-unverified",
       "attempts": [
         {
           "runId": "2026-12-19_211700_hadishafiq-w1",
@@ -59,15 +59,43 @@
           ],
           "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100022: Finalization Committee is mandatory. (ERR-100022)",
           "error": "Cancellation request not confirmed: Finalization Committee is mandatory. (ERR-100022) | Finalization Committee is mandatory. (ERR-100022)"
+        },
+        {
+          "runId": "2026-12-20_114540_hadishafiq-w1",
+          "startedAt": "2026-12-20T11:45:44+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-cancel\\01_QT-WIP-CANCEL\\2026-12-20_114540_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:QC",
+            "docNo": "QT260000000004973",
+            "statusId": null
+          },
+          "endedAt": "2026-12-20T11:46:27+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000004973 is successfully submitted for Finalization committe approval."
+            }
+          ]
         }
       ],
       "outputs": {},
-      "login": "Katalon default account of the step"
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_QT_WIP_CANCEL",
+      "db": {
+        "kind": "QT:QC",
+        "docNo": "QT260000000004973",
+        "expected": 63450,
+        "statusId": 63450,
+        "en": "Pending Cancellation",
+        "bm": "Menunggu Pembatalan",
+        "at": "2026-12-20 11:46:22",
+        "ok": true,
+        "checkedAt": "2026-12-20T11:46:27+08:00"
+      }
     }
   },
-  "allowRerun": [
-    "QT-WIP-CANCEL"
-  ],
+  "allowRerun": [],
   "vars": {},
-  "status": "in-progress"
+  "status": "completed"
 }

@@ -84,6 +84,19 @@ const M = {
   47: ['SF 62210', [...REC, at(62210)]],
   48: ['SF 62211', [...REC, at(62211)]],
   49: ['SF 62204', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding']]],
+  // 050 (user 2026-12-20): to SF 62204 like 049, then task "Create Bidding Details" (FC secretary) with the bidding start
+  // 7 days ahead (live date) → SF 62205 + bid schedule 63350 Pending Online Bidding (stays there until the start)
+  50: ['BD 63350', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding'], ['qt-wip-bid-schedule']]],
+  // 051/052 (2026-12-22): the bidding starts at the next quarter hour 30+ min away and lasts 1 h (ENV_OF); the lane parks the
+  // QT 100 min (part[4]); SIT's scheduler gives SF 62207 at the end (QT260000000004937). 052: Coordinate FC Meeting → 62208
+  51: ['SF 62207', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding'], ['qt-wip-bid-schedule', undefined, undefined, undefined, 100], at(62207)]],
+  52: ['SF 62208', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding'], ['qt-wip-bid-schedule', undefined, undefined, undefined, 100], at(62207), at(62208)]],
+  // 060 (2026-12-22): FC decision method "Multiple Loi" (every qualified supplier, SIT QT260000000005003) → SF 62213; then
+  // the LOIs to each supplier and "Recommend MA Supplier" give 62209 (those steps: next, after seeing 62213 on our QT)
+  60: ['SF 62209', [...REC, ['qt-wip-sf-decision'], ['qt-wip-mloi']], 'UI at SF 62213 (Multiple Loi): LOIs per supplier + Recommend MA Supplier come next'],
+  // 075 (2026-12-22): Re-Finalization = the online bidding cancelled while it runs (BD 63354, SIT QT260000000004496); the
+  // cancel screen is still being found: to SF 62204 first, the bidding schedule is created only when the cancel is ready
+  75: ['QT 60017', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding']], 'UI at SF 62204: bidding schedule + cancel during the bidding come next (being built)'],
   53: ['LI 62400', [...REC, SF, ['qt-wip-loi-draft']]],
   54: ['QT 60012', [...REC, SF]],
   55: ['LI 62401', [...REC, SF, ['qt-loi', 'QT-017']]],
@@ -116,8 +129,14 @@ const M = {
   80: ['QT 60022', to('QT-011')],
   81: ['QT 60022', to('QT-011')],
   82: ['QT 60002', [['qt-central-to-recommendation', 'QT-001C']]],
-  83: ['QT 60014', [['qt-central-full']]],
+  // 083 (user 2026-12-20): QT260000000004995's documents went to 60005 (no BPK) instead of 60030, so after QT-007 it
+  // continues on the no-BPK path (QT-009 Approve Publication onwards), then the central award steps from QT-016C
+  83: ['QT 60014', [['qt-central-full', 'QT-007', undefined, 'central-docs'], [P, 'QT-011', 'QT-009', 'publish-close'], cmt('OC'),
+    [P, 'QT-013', 'QT-012', 'oc'], cmt('TEC'), [P, 'QT-014', 'QT-014', 'tec'], cmt('FEC'), [P, 'QT-015', 'QT-015', 'fec'],
+    ['qt-central-full', undefined, 'QT-016C', 'central-award']]],
 };
+// extra environment of a scenario's runs (bidding start: the next quarter hour 30+ min away, not 7 days ahead)
+const ENV_OF = { 51: { QA_BID_DAYS: '0' }, 52: { QA_BID_DAYS: '0' } };
 const idOf = (no) => `QT-WIP-${String(no).padStart(3, '0')}`;
 const fileOf = (no) => path.join(dir, `${idOf(no)}.json`);
 const read = (no) => (fs.existsSync(fileOf(no)) ? JSON.parse(fs.readFileSync(fileOf(no), 'utf8')) : null);
@@ -190,6 +209,7 @@ const step = (no) => {
     ...(s.ptj !== '24010101' ? { QA_QT_PTJ: s.ptj } : {}),
     ...(s.siteVisit === 'Yes' ? { QA_QT_BRIEFING: '1' } : {}),
     QA_QT_OPENFOR: no === 15 || (price <= 100000 && no !== 16) ? 'Bumi' : 'All', // 015: Bumiputera above RM100,000 → BPK approval (60030)
+    ...(ENV_OF[no] ?? {}),
   };
   const resume = r.failed?.run && r.failed.key === keyOf(parts[i]);
   // a run lives in the folder of the lane (QA_TESTER) that started it: resume it there
@@ -230,7 +250,9 @@ const step = (no) => {
   }
   delete r.failed;
   r.done.push({ key: keyOf(parts[i]), flow, run, minutes, at: new Date().toISOString() });
-  if (flow === 'qt-wip-cmt') r.readyAt = Date.now() + 5 * 60_000; else delete r.readyAt;
+  // park: after a CMT part SIT needs 5 minutes; a part may name its own wait in minutes (part[4], e.g. a running bidding)
+  const park = flow === 'qt-wip-cmt' ? 5 : parts[i][4];
+  if (park) { r.readyAt = Date.now() + park * 60_000; say(`${id}: parked ${park} min`); } else delete r.readyAt;
   save();
   if (r.done.length < parts.length) return 'more';
   say(`${id}: ${r.qt} ${M[no][2] ? `STOPPED ON PURPOSE, ${M[no][2]}` : `AT TARGET ${target}`} (${r.done.reduce((n, d) => n + d.minutes, 0).toFixed(1)} min of work)`);

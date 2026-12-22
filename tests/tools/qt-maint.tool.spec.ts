@@ -25,6 +25,15 @@ test('qt-maint @tool', async ({ page }) => {
   await page.goto(`${env.baseURL}${url}`);
   await pfIdle(page);
   const qt = process.env.QA_QT ?? '';
+  // Quotation/Tender Maintenance: Document Type (Online Bidding, Supplier Finalization, LOA, LOI…); default Quotation/Tender
+  if (process.env.QA_DOCTYPE) {
+    const id = await page.evaluate((want) => {
+      const s = [...document.querySelectorAll('select')].find((x) => [...x.options].some((o) => o.text.trim() === want));
+      return s ? s.id.replace(/_input$/, '') : '';
+    }, process.env.QA_DOCTYPE);
+    if (!id) throw new Error(`Document Type "${process.env.QA_DOCTYPE}" not offered`);
+    await pfSelect(page, id, process.env.QA_DOCTYPE);
+  }
   if (qt) {
     await page.locator('xpath=//*[contains(normalize-space(text()),"Document No.")]/following::input[@type="text"][1]').first().fill(qt);
     await page.getByRole('button', { name: 'Search', exact: true }).first().click();
