@@ -233,7 +233,19 @@ async function coordinateMeeting(ctx: EcCtx, qt: string) {
   const { page, log } = ctx;
   await openTask(page, ctx.baseURL, qt, log);
   if (!(await settledEval(page, () => !!document.querySelector('[id$="meetingDatesb:calDate_input"]'), undefined))) await clickButton(page, 'Add');
-  const date = page.locator('[id$="meetingDatesb:calDate_input"]').first();
+  // A meeting sent by an earlier attempt stays as a read-only row and can be in the past now: SIT then refuses Submit with
+  // ERR-760291 "At least 1 meeting need to be scheduled" (QT…5033 2026-12-24). Then Add a new row and fill that one.
+  const dates = page.locator('[id$="meetingDatesb:calDate_input"]');
+  const saved = (await dates.last().inputValue()).trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  const now = new Date();
+  const past = !!saved && new Date(+saved[3], +saved[2] - 1, +saved[1]) < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (past) {
+    log(`meeting date ${saved![0]} is in the past: adding a new meeting row`);
+    const n = await dates.count();
+    await clickButton(page, 'Add');
+    await page.waitForFunction((n) => document.querySelectorAll('[id$="meetingDatesb:calDate_input"]').length > n, n);
+  }
+  const date = dates.last();
   if (!(await date.inputValue()).trim()) {
     await date.locator('xpath=following-sibling::button[contains(@class, "ui-datepicker-trigger")]').click();
     const picker = page.locator('#ui-datepicker-div');
@@ -248,12 +260,16 @@ async function coordinateMeeting(ctx: EcCtx, qt: string) {
       }
     }
   }
-  const hr = await settledEval(page, () => document.querySelector('select[id$="meetingDatesb:calHour"]')?.id ?? '', undefined);
-  const mi = await settledEval(page, () => document.querySelector('select[id$="meetingDatesb:calMin"]')?.id ?? '', undefined);
+  const lastId = (sel: string) => [...document.querySelectorAll(sel)].pop()?.id ?? '';
+  const hr = await settledEval(page, lastId, 'select[id$="meetingDatesb:calHour"]');
+  const mi = await settledEval(page, lastId, 'select[id$="meetingDatesb:calMin"]');
   await pfSelect(page, hr, '23');
   await pfSelect(page, mi, '30');
   // EC/OC/TEC meetings: input :0:locationId; the FC (Supplier Finalization) meeting has a Venue textarea (SIT 2026-11-25)
-  const v = page.locator('[id$=":0:locationId"]').or(page.locator('xpath=//table[.//th[contains(normalize-space(),"Venue")]]//textarea')).first();
+  // The Venue textarea of the SAME row as the date (a page-wide "last textarea" hits the Remarks box, QT…5033 2026-12-24)
+  const v = (await page.locator('[id$=":0:locationId"]').count())
+    ? page.locator('[id$=":0:locationId"]').first()
+    : date.locator('xpath=ancestor::tr[.//textarea][1]//textarea').last();
   await v.waitFor({ timeout: 30_000 });
   if (!(await v.inputValue()).trim()) {
     await v.fill('Bilik Mesyuarat (QA automation)');
@@ -393,7 +409,9 @@ async function assignFcSecretary(ctx: EcCtx, qt: string) {
   for (let i = 0; i < 20 && !(await page.locator('select[id$="finalizationCommittesId_input"]').count()); i++) await page.waitForTimeout(500);
   if (!(await page.locator('select[id$="finalizationCommittesId_input"]').count())) {
     const key = tab === 'Procurement Board Secretary' ? 'PB' : 'QC';
-    const secretary = QT_SIT.committees[key]?.[1];
+    // QA_FC_SECRETARY (WIP 043, 2026-12-23): another secretary of the PTJ. SIT QT260000000005008 with 680218065272 got
+    // the task "Assign FC Member" (CMT 60206); with 841016115379 / 180220145443 CMT goes 60205 → 60202 directly
+    const secretary = process.env.QA_FC_SECRETARY || QT_SIT.committees[key]?.[1];
     if (!secretary) throw new Error(`Assign FC Secretary: no ${key} secretary configured for this PTJ (nothing submitted)`);
     log(`finalization secretary (member table): ${await addFcSecretary(page, secretary, log)}`);
     await clickButton(page, 'Save');
@@ -668,6 +686,12 @@ const HANDLERS: [RegExp, (ctx: EcCtx, qt: string) => Promise<void>][] = [
 const SKIP = /Update (EC|OC|TEC|FEC) Evaluation|Update FC Selection|View Evaluation|Update Scoring|View Scoring|Handle Error/i;
 
 /** Act on the QT's open evaluation tasks until the SIT DB shows `target` (kind 'QT' or 'QT:OC' …). */
+/** Tasks that come only after a stop status: seeing one means SIT skipped the stop (WIP 043, 2026-12-23). */
+const PAST_TARGET: Record<string, RegExp> = {
+  'QT:CMT 60205': /^(Coordinate FC Meeting|Assign FC Member|Finalize FC Selection)$/,
+  'QT:CMT 60206': /^(Coordinate FC Meeting|Finalize FC Selection)$/,
+};
+
 export async function ecPhase(ctx: EcCtx, qt: string, target: { kind: string; statusId: number }, maxMinutes = 90): Promise<{ messages: string[] }> {
   const done = new Set<string>();
   const messages: string[] = [];
@@ -680,6 +704,9 @@ export async function ecPhase(ctx: EcCtx, qt: string, target: { kind: string; st
       const h = HANDLERS.find(([re]) => re.test(t.activity));
       if (!h) throw new Error(`Evaluation task "${t.activity}" is not mapped yet`);
       if (done.has(t.taskId)) continue;
+      // a stop that SIT skipped: never drive the QT past it (QT260000000004974 and 5051 ran on to the FC sign-off)
+      const past = PAST_TARGET[`${target.kind} ${target.statusId}`];
+      if (past?.test(t.activity)) throw new Error(`${qt} passed ${target.kind} ${target.statusId}: SIT opened "${t.activity}" (now ${st?.statusId ?? '?'}); stopped before doing it`);
       const user = t.claimedBy || t.assignees[0];
       // BPM sometimes creates the task before naming its assignees: look again next round (ngep-runner skips these too)
       if (!user) {

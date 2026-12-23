@@ -2187,8 +2187,8 @@
           "bm": null
         },
         "verification": "unverified",
-        "evidence": null,
-        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loa a on a.loa_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = a.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LA' and w.status_id = 62502 and w.is_current = 1 and q.qt_no = '{QT}'"
+        "evidence": "SIT LA260000000004565 (QT260000000005051): 62501 > 62502 > 62508, 23/12/2026",
+        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loa a on a.loa_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = a.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LA' and w.status_id = 62502 and q.qt_no = '{QT}'"
       }
     },
     "QT-RS-LOA": {
@@ -2214,8 +2214,8 @@
           "bm": null
         },
         "verification": "unverified",
-        "evidence": null,
-        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loa a on a.loa_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = a.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LA' and w.status_id = 62508 and w.is_current = 1 and q.qt_no = '{QT}'"
+        "evidence": "SIT LA260000000004565 (QT260000000005051): 62501 > 62502 > 62508, 23/12/2026",
+        "proofSql": "select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loa a on a.loa_id = w.doc_id join ngep_sit.sc_loi_loa x on x.loi_loa_id = a.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where w.doc_type = 'LA' and w.status_id = 62508 and q.qt_no = '{QT}'"
       }
     },
     "QT-LOA-SAVE": {
@@ -2517,6 +2517,75 @@
           "waitSec": 300
         }
       }
+    },
+    "QT-WIP-60205": {
+      "title": "Stop at Pending Appoint Finalization Committee Secretary",
+      "role": "BPM assignees of each task",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules (WIP V4 043 probe point, 2026-12-23)",
+      "instructions": "Stop at Pending Appoint Finalization Committee Secretary",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_CMT_60205",
+        "description": "CMT at 60205 (WIP stop)",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:CMT",
+          "statusId": 60205,
+          "en": "Pending Appoint Finalization Committee Secretary",
+          "bm": null,
+          "evidence": "SIT QT260000000005008 committee 177110: 60202 > 60205 > 60206 (21/12/2026)",
+          "waitSec": 300
+        }
+      }
+    },
+    "QT-WIP-BIDCANCEL": {
+      "title": "Cancel the pending online bidding in Bidding Management (Cancel Bid)",
+      "role": "SC secretary of the PTJ (Desk Officer account)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/bidding.ts cancelBidding (WIP 075, 2026-12-23)",
+      "instructions": "Cancel the pending online bidding in Bidding Management (Cancel Bid)",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_QT_60017",
+        "description": "QT at 60017 Re-Finalization, bid schedule 63354 Online Bidding Cancelled",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT",
+          "statusId": 60017,
+          "en": "Re-Finalization",
+          "bm": null,
+          "evidence": "SIT QT260000000003899 (cancel 23/10/2026 10:28 before the 24/10 start → QT 60017) and QT260000000004254",
+          "waitSec": 180
+        },
+        "proofSql": "select count(*) from ngep_sit.sc_bid b join ngep_sit.sc_bid_schedule s on s.bid_id = b.bid_id where b.doc_no = '{QT}' and s.status_id = 63354"
+      }
     }
   },
   "flows": [
@@ -2783,6 +2852,16 @@
       "notes": "WIP pack V4 050 (2026-12-20).",
       "steps": [
         "QT-WIP-BIDSCHED"
+      ]
+    },
+    {
+      "id": "qt-wip-bid-cancel",
+      "submodule": "award",
+      "title": "WIP: cancel the pending online bidding → QT 60017 Re-Finalization",
+      "verification": "unverified",
+      "notes": "WIP V4 075 (2026-12-23).",
+      "steps": [
+        "QT-WIP-BIDCANCEL"
       ]
     },
     {
@@ -3134,6 +3213,16 @@
       "notes": "WIP data prep pack V4 2026-12-17.",
       "steps": [
         "QT-LOA-SAVE"
+      ]
+    },
+    {
+      "id": "qt-wip-60205",
+      "submodule": "award",
+      "title": "WIP: stop at CMT 60205 Pending Appoint Finalization Committee Secretary",
+      "verification": "unverified",
+      "notes": "WIP V4 043: probe the Assign FC Secretary form before it is submitted (2026-12-23).",
+      "steps": [
+        "QT-WIP-60205"
       ]
     },
     {

@@ -23,7 +23,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FL | 165 | 35 | 11 | 49 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
-| SC | 308 | 79 | 2 | 110 | 53 | 64 |
+| SC | 308 | 81 | 2 | 108 | 53 | 64 |
 | SM | 74 | 7 | 10 | 11 | 11 | 35 |
 
 ## CD
@@ -515,7 +515,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | CMT | 60202 | Committee Formation Completed | Pembentukan Jawatankuasa Telah Selesai | 32672 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/CMT/60202-Committee-Formation-Completed.spec.ts) |
 | CMT | 60203 | Pending Committee Formation Revision | Menunggu Kaji Semula Pembentukan Jawatankuasa | 1248 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/sc/CMT/60203-Pending-Committee-Formation-Revision.spec.ts) |
 | CMT | 60204 | Pending Committee Formation Revision Approval | Menunggu Kelulusan Kaji Semula Pembentukan Jawatankuasa | 941 (2026-11-18) | FLOW | [flow](../tests/data-prep/en/by-status/sc/CMT/60204-Pending-Committee-Formation-Revision-Approval.spec.ts) |
-| CMT | 60205 | Pending Appoint Finalization Committee Secretary | Menunggu Pemilihan Setiausaha Jawatankuasa Pemilihan Akhir | 467 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/CMT/60205-Pending-Appoint-Finalization-Committee-Secretary.spec.ts) |
+| CMT | 60205 | Pending Appoint Finalization Committee Secretary | Menunggu Pemilihan Setiausaha Jawatankuasa Pemilihan Akhir | 467 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/CMT/60205-Pending-Appoint-Finalization-Committee-Secretary.spec.ts) |
 | CMT | 60206 | Pending Finalization Committee Formation | Menunggu Pembentukan Jawatankuasa Pemilihan Akhir | 360 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/CMT/60206-Pending-Finalization-Committee-Formation.spec.ts) |
 | CMT | 60207 | Cancel Due To Ministry Restructuring | Dibatalkan Disebabkan Penyusunan Semula Kementerian | 40 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/CMT/60207-Cancel-Due-To-Ministry-Restructuring.spec.ts) |
 | CMT | 60208 | Proceed Manual Due To Ministry Restructuring | Diteruskan Secara Manual Disebabkan Penyusunan Semula Kementerian | 7 (2018-09-30) | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/CMT/60208-Proceed-Manual-Due-To-Ministry-Restructuring.spec.ts) |
@@ -667,7 +667,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | QT | 60014 | Awarded | Pembekal Berjaya | 82072 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/QT/60014-Awarded.spec.ts) |
 | QT | 60015 | Cancelled | Dibatalkan | 7905 (2026-11-17) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/QT/60015-Cancelled.spec.ts) |
 | QT | 60016 | Pending Proposal Re-Evaluation | Menunggu Penilaian Semula Cadangan | 399 (2026-10-01) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/QT/60016-Pending-Proposal-Re-Evaluation.spec.ts) |
-| QT | 60017 | Re-Finalization | Pemilihan Semula | 651 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/QT/60017-Re-Finalization.spec.ts) |
+| QT | 60017 | Re-Finalization | Pemilihan Semula | 651 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/QT/60017-Re-Finalization.spec.ts) |
 | QT | 60018 | Cancelled Due To Migration | Dibatalkan oleh proses migrasi | 0 | SYSTEM | [simulate](../tests/data-prep/en/by-status/sc/QT/60018-Cancelled-Due-To-Migration.spec.ts) |
 | QT | 60022 | Quotation / Tender Closed | Sebut Harga / Tender Ditutup | 11820 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/QT/60022-Quotation-Tender-Closed.spec.ts) |
 | QT | 60023 | Pending Recommendation | Menunggu Pengesyoran | 6989 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/QT/60023-Pending-Recommendation.spec.ts) |

@@ -1,0 +1,49 @@
+{
+  "flowRunId": "qt-loa-no-loi_20261223-155534",
+  "flowId": "qt-loa-no-loi",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-23T15:55:34+08:00",
+  "updatedAt": "2026-12-23T15:56:04+08:00",
+  "from": "QT-021",
+  "to": "QT-021",
+  "docs": {
+    "QT": "QT260000000005051"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-021": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-23_155534",
+          "startedAt": "2026-12-23T15:55:38+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-loa-no-loi\\02_QT-021\\2026-12-23_155534",
+          "endedAt": "2026-12-23T15:56:04+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004565 is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "Approver is required. (ERR-760315)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760315: Approver is required. (ERR-760315)",
+          "error": "LOA submit: Approver is required. (ERR-760315)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "QT-WIP-043",
+  "target": "CMT 60206",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261223-134657",
+      "minutes": 12.6,
+      "at": "2026-12-23T06:15:04.303Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261223-141504",
+      "minutes": 0.7,
+      "at": "2026-12-23T06:15:46.368Z"
+    },
+    {
+      "key": "oc",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261223-142047",
+      "minutes": 2.1,
+      "at": "2026-12-23T06:22:50.776Z"
+    },
+    {
+      "key": "cmt-TEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261223-142251",
+      "minutes": 0.7,
+      "at": "2026-12-23T06:23:31.981Z"
+    },
+    {
+      "key": "tec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261223-142832",
+      "minutes": 2.2,
+      "at": "2026-12-23T06:30:42.249Z"
+    },
+    {
+      "key": "cmt-FEC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261223-143042",
+      "minutes": 0.7,
+      "at": "2026-12-23T06:31:24.044Z"
+    },
+    {
+      "key": "fec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261223-143624",
+      "minutes": 2.2,
+      "at": "2026-12-23T06:38:35.674Z"
+    },
+    {
+      "key": "qt-wip-60205",
+      "flow": "qt-wip-60205",
+      "run": "qt-wip-60205_20261223-143835",
+      "minutes": 0.7,
+      "at": "2026-12-23T06:39:18.411Z"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000005051",
+  "failed": {
+    "key": "qt-wip-60206",
+    "flow": "qt-wip-60206",
+    "run": "qt-wip-60206_20261223-145752",
+    "runLane": "w1",
+    "lane": "w1",
+    "minutes": 6.2,
+    "at": "2026-12-23T07:04:04.299Z",
+    "note": "PAST TARGET (23/12 15:02): FC secretary 680218065272 (as QT260000000005008) still gave no Assign FC Member; ecPhase ran on to SignOff FC Selection (guard PAST_TARGET added after). QT260000000005051 now at Prepare LOI: spent for 043. Cause of 60206 still open (5008 formed a QQC committee, ours PPB; 052 QC also skipped 60206). Do not resume."
+  }
+}

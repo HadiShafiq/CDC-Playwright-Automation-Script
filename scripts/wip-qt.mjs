@@ -33,7 +33,7 @@ const REC = [...FEC, [P, 'QT-015', 'QT-015', 'fec']]; // QT 60023
 const to = (step) => [[P, step]];
 // extra environment of a scenario's runs. SIT's date picker refuses today (23/12/2026), so the earliest bidding is
 // tomorrow 00:00–01:00 (as QT260000000004937)
-const ENV_OF = { 51: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' }, 52: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' } };
+const ENV_OF = { 17: { QA_PUBLISH_DAYS: '30' }, 43: { QA_FC_SECRETARY: '173463978974' }, 70: { QA_LOA_APPROVAL: 'Yes' }, 71: { QA_LOA_APPROVAL: 'Yes' }, 72: { QA_LOA_APPROVAL: 'Yes' }, 51: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' }, 52: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' } };
 // "after the bidding": the next day 01:15 local (the bidding of ENV_OF ends at 01:00); used as a part's notBefore
 const AFTER_BID = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(1, 15, 0, 0); return d; };
 // scenario → [status we stop at, flows]
@@ -82,7 +82,10 @@ const M = {
   40: ['FEC 62153', [...FEC, at(62153)]],
   41: ['QC 63450', [CLOSED, ['qt-wip-cancel']]],
   42: ['QT 60023', REC],
-  43: ['CMT 60206', [...REC, at(60206)]],
+  // 043 (2026-12-24): a Tender FC is the Procurement Board. A secretary who already has a standing board (Amry, Safida) gets it
+  // copied → CMT 60205 → 60202. A Desk Officer of PTJ 3 who was never a PB secretary gives "Assign FC Member" (60206): Carla
+  // Anderson 173463978974 (user OK 24/12; 881112090909 of QT…4811 is no longer offered). Each secretary works only once.
+  43: ['CMT 60206', [...REC, at(60205), at(60206)]],
   44: ['SF 62200', [...REC, at(62200)]],
   45: ['SF 62201', [...REC, ['qt-wip-sf-decision']]],
   46: ['SF 62229', [...REC, at(62210), ['qt-wip-rv-fc']]],
@@ -101,7 +104,7 @@ const M = {
   60: ['SF 62209', [...REC, ['qt-wip-sf-decision'], ['qt-wip-mloi'], ['qt-wip-mloi-loi']]],
   // 075 (2026-12-22): Re-Finalization = the online bidding cancelled while it runs (BD 63354, SIT QT260000000004496); the
   // cancel screen is still being found: to SF 62204 first, the bidding schedule is created only when the cancel is ready
-  75: ['QT 60017', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding']], 'UI at SF 62204: bidding schedule + cancel during the bidding come next (being built)'],
+  75: ['QT 60017', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding'], ['qt-wip-bid-schedule'], ['qt-wip-bid-cancel']]],
   53: ['LI 62400', [...REC, SF, ['qt-wip-loi-draft']]],
   54: ['QT 60012', [...REC, SF]],
   55: ['LI 62401', [...REC, SF, ['qt-loi', 'QT-017']]],

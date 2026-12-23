@@ -18,7 +18,7 @@ import { ecPhase } from './qt/ecphase';
 import { mofFinalization } from './qt/mof';
 import { acceptLoi, approveLoi, loiNotRequired, loiOf, multipleLoi, negotiateLoi, prepareLoi } from './qt/loi';
 import { requestCancellation, taskOn } from './qt/wip-actions';
-import { createBiddingDetails } from './qt/bidding';
+import { cancelBidding, createBiddingDetails } from './qt/bidding';
 import { acceptLoa, loaOf, prepareLoa, verifyLoa } from './qt/loa';
 import { loadPasswordFor } from '../credentials';
 import { laCancel, laResubmit, laReturnToSupplier, laRevise, laSupplierReject, laSupplierResubmit, laCancelApprove, laCancelReject } from './la/actions';
@@ -139,6 +139,7 @@ const WIP_STOPS: [string, number][] = [
   ...[62150, 62152, 62153].map((id): [string, number] => ['FEC', id]),
   // 62207 = after the bidding end (SIT scheduler), 62208 = Coordinate FC Meeting after the bidding (WIP 051/052)
   ...[62200, 62207, 62208, 62210, 62211].map((id): [string, number] => ['SF', id]),
+  ['CMT', 60205], // FC secretary not assigned yet (WIP 043: the Assign FC Secretary form is probed here, 2026-12-23)
   ['CMT', 60206], // Tender: FC secretary assigned, Finalization Committee not formed yet
 ];
 
@@ -399,6 +400,8 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   },
   // SF 62204 → task "Create Bidding Details" (FC secretary): bidding schedule → SF 62205, bid schedule 63350 (050, 2026-12-20)
   'QT-WIP-BIDSCHED': { selfLogin: true, run: async (ctx) => createBiddingDetails(ctx, need(ctx, 'QT')) },
+  // SF 62205 + bid 63350 → Bidding Management → Cancel Bid (SC secretary of the PTJ) → BD 63354, QT 60017 (WIP 075, 2026-12-23)
+  'QT-WIP-BIDCANCEL': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx: ModuleCtx) => cancelBidding(ctx, need(ctx, 'QT')) },
   // Specification Maintenance (SE): the secretary submits it → 63551; every member endorses → 63552 (SIT QT4712, 2026-12-07)
   'QT-WIP-SE': { loginAs: QT_SIT.users.SC_SECRETARY, run: async (ctx) => submitSpecMaintenance(ctx, need(ctx, 'QT')) },
   'QT-WIP-SE2': { loginAs: QT_SIT.users.SC_MEMBER1, run: async (ctx) => endorseSpec(ctx) },

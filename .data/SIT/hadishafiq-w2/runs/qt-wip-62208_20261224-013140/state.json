@@ -1,0 +1,140 @@
+{
+  "flowRunId": "qt-wip-62208_20261224-013140",
+  "flowId": "qt-wip-62208",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-24T01:31:40+08:00",
+  "updatedAt": "2026-12-24T01:45:41+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005033"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-62208": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-24_013141_hadishafiq-w2",
+          "startedAt": "2026-12-24T01:31:45+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62208\\01_QT-WIP-62208\\2026-12-24_013141_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": 62207
+          },
+          "endedAt": "2026-12-24T01:32:07+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "At least 1 meeting need to be scheduled. (ERR-760291)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760291: At least 1 meeting need to be scheduled. (ERR-760291)",
+          "error": "Meeting submit: At least 1 meeting need to be scheduled. (ERR-760291)"
+        },
+        {
+          "runId": "2026-12-24_013311_hadishafiq-w2",
+          "startedAt": "2026-12-24T01:33:16+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62208\\01_QT-WIP-62208\\2026-12-24_013311_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": 62207
+          },
+          "selfHeal": "the SIT DB still shows QT260000000005033 at 62207 Pending Confirmation Finalization Committee After Bidding, as before the attempt",
+          "endedAt": "2026-12-24T01:33:37+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "At least 1 meeting need to be scheduled. (ERR-760291)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760291: At least 1 meeting need to be scheduled. (ERR-760291)",
+          "error": "Meeting submit: At least 1 meeting need to be scheduled. (ERR-760291)"
+        },
+        {
+          "runId": "2026-12-24_013653_hadishafiq-w2",
+          "startedAt": "2026-12-24T01:37:00+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62208\\01_QT-WIP-62208\\2026-12-24_013653_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": 62207
+          },
+          "endedAt": "2026-12-24T01:37:46+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-24_014155_hadishafiq-w2",
+          "startedAt": "2026-12-24T01:42:02+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62208\\01_QT-WIP-62208\\2026-12-24_014155_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": 62207
+          },
+          "endedAt": "2026-12-24T01:42:22+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Venue is mandatory."
+            },
+            {
+              "severity": "error",
+              "text": "Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)"
+            }
+          ],
+          "classification": "ENVIRONMENT (medium): SIT server error ERR-000001 (\"Venue is mandatory.\"): retry later; a defect candidate if it repeats on the same document",
+          "error": "Meeting submit: Error encountered processing your last request! Please try again later or contact our help desk. (ERR-000001)"
+        },
+        {
+          "runId": "2026-12-24_014510_hadishafiq-w2",
+          "startedAt": "2026-12-24T01:45:16+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62208\\01_QT-WIP-62208\\2026-12-24_014510_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": 62207
+          },
+          "endedAt": "2026-12-24T01:45:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Meeting details and Authorized Authority for Quotation/Tender QT260000000005033 has been submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_SF_62208",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000005033",
+        "expected": 62208,
+        "statusId": 62208,
+        "en": "Pending Supplier Finalization After Bidding",
+        "bm": "Menunggu Pemilihan Akhir Pembekal Selepas Bidaan",
+        "at": "2026-12-24 01:45:37",
+        "ok": true,
+        "checkedAt": "2026-12-24T01:45:41+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

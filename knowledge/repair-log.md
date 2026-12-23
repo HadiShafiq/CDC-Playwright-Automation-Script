@@ -225,3 +225,45 @@ One entry per failure investigated. Never change an expected result just to make
 - **051 QT260000000005034, Create Bidding Details.** The start-date picker does not offer today (day 23 not clickable,
   locator timeout; DB unchanged at SF 62204). Fix: the earliest bidding is tomorrow 00:00–01:00; 051/052 continue
   after 24/12 01:15 (notBefore) for the scheduler's SF 62207.
+- **070/071/072 (found 23/12):** our QT LOAs LA260000000004511/4512/4513 have IS_APPROVAL_REQ = 0 → 62500 → 62504, no
+  "Approve LOA". 070 was wrongly counted at target (checkpoint WIP accepts 62501 OR 62504): set back to failed. LOAs that
+  reach 62501 → 62502 → 62508 (LA260000000004257 / QT260000000004613) have IS_APPROVAL_REQ = 1. Need new QTs with the
+  LOA "Approval Required" = Yes (form default kept No in support/modules/qt/loa.ts).
+- **043 (open):** CMT 60206 = task "Assign FC Member" after Assign FC Secretary (QT260000000005008, 21/12: secretary
+  881204115188 SUBMIT 14:27 → Assign FC Member by 680218065272 → Coordinate FC Meeting). Same QT settings as our
+  QT260000000004974 (org, category, type), which got no Assign FC Member. Difference is in the Assign FC Secretary
+  form choice; needs a probe of that form on a QT at CMT 60205.
+- **075 DONE (23/12 14:53):** new QT260000000005052 → bidding schedule (30/12 10:00) → Bidding Management → Cancel Bid
+  (new step QT-WIP-BIDCANCEL) → QT 60017, BD260000000000611 at 63354 (DB checked). A cancel before the start is enough.
+- **043 second QT260000000005051 spent:** FC secretary 680218065272 (the one of QT260000000005008) did NOT give
+  "Assign FC Member"; ecPhase went on through Coordinate / Finalize / Endorse / SignOff FC Selection (QT now Prepare LOI).
+  Fix in code: PAST_TARGET guard in ecPhase stops when a task after the stop appears. Cause of 60206 still open:
+  5008's committee history row is type QQC (ours PPB), but 052's QC form also skipped 60206.
+
+## 2026-12-24 — WIP QT V4 070 / 071 / 072 / 051 / 052 done
+- **Lanes killed 23/12 16:59 (low memory) mid-step:** DB showed the tasks still open (071 Finalize FC Selection, 072
+  SignOff FEC, 070 Finalize Scoring) → `qa reconcile --redo` / `qa retry`, no double submit.
+- **070/071/072 with QA_LOA_APPROVAL=Yes:** LA260000000004568 (070, QT…5058) 62501; LA260000000004569 (071, QT…5059)
+  62502; LA260000000004567 (072, QT…5060) 62508 (DB checked 24/12).
+- **051 QT260000000005034:** SIT scheduler moved SF to 62207 at 24/12 01:00 after the bidding (00:00–01:00).
+- **052 QT260000000005033, Coordinate FC Meeting after bidding:** ERR-760291 "At least 1 meeting need to be scheduled".
+  Cause: the row sent on 23/12 (23/12/2026 23:30) is read-only and in the past; the code kept a saved date as-is.
+  Fix 1 (`coordinateMeeting`): a past date → Add a new row, fill the last row. Then ERR-000001 ("Venue is mandatory."):
+  the page-wide "last textarea under a Venue header" hit the Remarks box. Fix 2: the Venue textarea of the date's own
+  row. Each failure left SF at 62207 (checked) → `qa retry`. Result SF 62208 (24/12 01:45, DB checked).
+- **043 cause found (24/12, read-only):** new QT260000000005063 stopped at CMT 60205 (plan part "at(60206)" removed until
+  the secretary is chosen). Pack 043 = Tender >500K → procurement_mode 186, FC = Procurement Board (committee type 1116;
+  the Add dialog offers only "Procurement Board", tool `tests/tools/fc-secretary-dialog.tool.spec.ts`). In SC_COMMITTEE_MEMBER
+  the 60206 QTs (4803, 4811, 4793, 5008) got only the secretary row at Assign FC Secretary, chair/members later by Assign
+  FC Member; ours (4974 Amry 841016115379, 5051 Safida 680218065272) got secretary + chair + 2 members at once (the
+  secretary's standing board is copied) → 60205 → 60202. Tender 4811 (PTJ 982047) used secretary 881112090909
+  "DO24336_Active_Inactive" → Assign FC Member. Next: that secretary (user decision: another team's test account).
+- **043 DONE (24/12 04:36):** 881112090909 is no longer offered by the Add Procurement Board Secretary search (it lists
+  only the PTJ's Desk Officers; nothing added, CMT stayed 60205 → `qa retry`). User OK: Carla Anderson 173463978974
+  (PTJ 3 Desk Officer, never a PB secretary). QT260000000005063 CMT 60206, task Assign FC Member → 173463978974 (DB checked).
+  Recipe: a secretary gives 60206 only once (after that the secretary has a board and the FC is copied → 60202); next
+  time create a new Desk Officer for PTJ 3 (user preference 24/12) instead of borrowing a dev account.
+- **017 rebuilt (24/12):** QT260000000004903 had reached QT 60007 (17/12) but the SIT scheduler published it at the
+  publish date (18/12 12:00) → 60009. Not a defect: time-driven. New option QA_PUBLISH_DAYS (docprep); 017 uses 30 days:
+  QT260000000005064 at 60007, publish 23/01/2027 12:00. Mapping Excel `scripts/wip-qt-mapping.ts` (read-only) →
+  `.data/SIT/wip-qt-v4/WIP-QT-V4-mapping.xlsx`: 83/83 reached (24/12 05:0x). Time-driven: 050 (27/12 10:00), 018 (08/01), 019 (12/01).

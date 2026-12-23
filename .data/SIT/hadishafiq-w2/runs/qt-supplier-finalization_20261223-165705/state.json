@@ -1,0 +1,48 @@
+{
+  "flowRunId": "qt-supplier-finalization_20261223-165705",
+  "flowId": "qt-supplier-finalization",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-23T16:57:05+08:00",
+  "updatedAt": "2026-12-24T00:33:32+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005059"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-016": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-23_165706_hadishafiq-w2",
+          "startedAt": "2026-12-23T16:57:16+08:00",
+          "result": "running",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-supplier-finalization\\01_QT-016\\2026-12-23_165706_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005059",
+            "statusId": null
+          },
+          "reconciled": {
+            "by": "hadishafiq-w2",
+            "at": "2026-12-24T00:33:32+08:00",
+            "decision": "did not go through"
+          }
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [
+    "QT-016"
+  ],
+  "vars": {},
+  "status": "in-progress"
+}

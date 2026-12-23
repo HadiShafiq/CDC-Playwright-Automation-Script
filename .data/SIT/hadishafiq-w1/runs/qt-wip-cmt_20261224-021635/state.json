@@ -1,0 +1,64 @@
+{
+  "flowRunId": "qt-wip-cmt_20261224-021635",
+  "flowId": "qt-wip-cmt",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-24T02:16:35+08:00",
+  "updatedAt": "2026-12-24T02:17:22+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005063"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-CMT": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-24_021636_hadishafiq-w1",
+          "startedAt": "2026-12-24T02:16:40+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-cmt\\01_QT-WIP-CMT\\2026-12-24_021636_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000005063",
+            "statusId": 60200
+          },
+          "endedAt": "2026-12-24T02:17:22+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005063 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005063 is approved."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_CMT_APPROVED",
+      "db": {
+        "kind": "QT:CMT",
+        "docNo": "QT260000000005063",
+        "expected": 60202,
+        "statusId": 60202,
+        "en": "Committee Formation Completed",
+        "bm": "Pembentukan Jawatankuasa Telah Selesai",
+        "at": "2026-12-24 02:17:18",
+        "ok": true,
+        "checkedAt": "2026-12-24T02:17:22+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

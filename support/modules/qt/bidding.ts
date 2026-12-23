@@ -145,3 +145,41 @@ async function ensureContact(page: Page): Promise<string> {
   if (!after.length) throw new Error(`Contact person not added (${(await pageMessages(page)).join(' | ') || 'no message'})`);
   return `contact person added: ${after[0].replace(/\s+/g, ' ').slice(0, 60)}`;
 }
+
+/**
+ * WIP 075 (2026-12-23): cancel a pending online bidding → BD 63354, QT 60017 Re-Finalization. Screen Quotation/Tender →
+ * Bidding Management (/web/epapp/bidding-management, probed read-only on QT260000000005052): search Document No., the
+ * row's Cancel link opens dialog "Cancel Bid" (Remaining Time, Notes to Supplier *, OK | Cancel). A cancel before the
+ * start gave QT 60017 on SIT (QT260000000003899 23/10/2026, QT260000000004254 30/10/2026). The user: an SC secretary of
+ * the PTJ (881204115188 postponed QT260000000004818 the same way).
+ */
+export async function cancelBidding(ctx: { page: Page; log: (m: string) => void; baseURL: string }, qt: string): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  await page.goto(`${ctx.baseURL}/web/epapp/bidding-management`);
+  await pfIdle(page);
+  await page.locator('input[id$="docNoBS"]').fill(qt);
+  await page.getByRole('button', { name: 'Search', exact: true }).first().click();
+  await pfIdle(page);
+  const row = page.locator('tr', { hasText: qt }).filter({ hasText: 'Pending Online Bidding' }).last();
+  if (!(await row.count())) throw new Error(`${qt}: no "Pending Online Bidding" row in Bidding Management (nothing done)`);
+  log(`bidding: ${(await row.innerText()).replace(/\s+/g, ' ').trim()}`);
+  await row.locator('a[id$="cancelButton"]').click();
+  await pfIdle(page);
+  const dlg = page.locator('.ui-dialog:visible').filter({ hasText: 'Cancel Bid' }).last();
+  await dlg.waitFor({ timeout: 20_000 });
+  await dlg.locator('textarea[id$="bidPauseOrCancelsupplierNotes"]').fill('Bidding cancelled (QA automation, WIP data preparation)');
+  page.once('dialog', (d) => d.accept().catch(() => {}));
+  await dlg.getByRole('button', { name: 'OK', exact: true }).click();
+  await pfIdle(page);
+  // a second confirmation, if SIT asks one (answered once)
+  const confirm = page.locator('.ui-confirm-dialog:visible, .ui-dialog:visible').filter({ hasNotText: 'Cancel Bid' }).filter({ has: page.getByRole('button', { name: /^(Yes|OK|Confirm)$/ }) }).last();
+  if (await confirm.isVisible().catch(() => false)) {
+    log(`confirm: ${(await confirm.innerText()).replace(/\s+/g, ' ').slice(0, 120)}`);
+    await confirm.getByRole('button', { name: /^(Yes|OK|Confirm)$/ }).first().click();
+    await pfIdle(page);
+  }
+  const msgs = await pageMessages(page);
+  log(`cancel: ${msgs.join(' | ') || 'no message'}`);
+  if (msgs.some((m) => /ERR-|error|fail/i.test(m)) && !msgs.some((m) => /success/i.test(m))) throw new Error(`Cancel Bid refused: ${msgs.join(' | ')}`);
+  return { messages: msgs };
+}

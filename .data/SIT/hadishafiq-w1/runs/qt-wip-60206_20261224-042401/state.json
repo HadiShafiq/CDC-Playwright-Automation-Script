@@ -1,0 +1,95 @@
+{
+  "flowRunId": "qt-wip-60206_20261224-042401",
+  "flowId": "qt-wip-60206",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-24T04:24:01+08:00",
+  "updatedAt": "2026-12-24T04:36:34+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005063"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-60206": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-24_042401_hadishafiq-w1",
+          "startedAt": "2026-12-24T04:24:09+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-60206\\01_QT-WIP-60206\\2026-12-24_042401_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000005063",
+            "statusId": 60205
+          },
+          "endedAt": "2026-12-24T04:27:48+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Add Secretary dialog: 881112090909 not found by the search (nothing added)"
+        },
+        {
+          "runId": "2026-12-24_042853_hadishafiq-w1",
+          "startedAt": "2026-12-24T04:29:01+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-60206\\01_QT-WIP-60206\\2026-12-24_042853_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000005063",
+            "statusId": 60205
+          },
+          "selfHeal": "the SIT DB still shows QT260000000005063 at 60205 Pending Appoint Finalization Committee Secretary, as before the attempt",
+          "endedAt": "2026-12-24T04:30:04+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "Add Secretary dialog: 881112090909 not found by the search (nothing added)"
+        },
+        {
+          "runId": "2026-12-24_043547_hadishafiq-w1",
+          "startedAt": "2026-12-24T04:35:55+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-60206\\01_QT-WIP-60206\\2026-12-24_043547_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000005063",
+            "statusId": 60205
+          },
+          "endedAt": "2026-12-24T04:36:34+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005063 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005063 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_CMT_60206",
+      "db": {
+        "kind": "QT:CMT",
+        "docNo": "QT260000000005063",
+        "expected": 60206,
+        "statusId": 60206,
+        "en": "Pending Finalization Committee Formation",
+        "bm": "Menunggu Pembentukan Jawatankuasa Pemilihan Akhir",
+        "at": "2026-12-24 04:36:31",
+        "ok": true,
+        "checkedAt": "2026-12-24T04:36:34+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

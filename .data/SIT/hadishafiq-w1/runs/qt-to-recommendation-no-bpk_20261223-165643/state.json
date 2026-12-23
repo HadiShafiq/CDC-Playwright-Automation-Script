@@ -1,0 +1,48 @@
+{
+  "flowRunId": "qt-to-recommendation-no-bpk_20261223-165643",
+  "flowId": "qt-to-recommendation-no-bpk",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-23T16:56:43+08:00",
+  "updatedAt": "2026-12-24T00:33:32+08:00",
+  "from": "QT-015",
+  "to": "QT-015",
+  "docs": {
+    "QT": "QT260000000005060"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-015": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-23_165645_hadishafiq-w1",
+          "startedAt": "2026-12-23T16:56:58+08:00",
+          "result": "running",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\14_QT-015\\2026-12-23_165645_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000005060",
+            "statusId": 60010
+          },
+          "reconciled": {
+            "by": "hadishafiq-w1",
+            "at": "2026-12-24T00:33:32+08:00",
+            "decision": "did not go through"
+          }
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [
+    "QT-015"
+  ],
+  "vars": {},
+  "status": "in-progress"
+}

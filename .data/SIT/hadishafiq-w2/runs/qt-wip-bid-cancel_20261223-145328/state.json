@@ -1,0 +1,55 @@
+{
+  "flowRunId": "qt-wip-bid-cancel_20261223-145328",
+  "flowId": "qt-wip-bid-cancel",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-23T14:53:28+08:00",
+  "updatedAt": "2026-12-23T14:53:44+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005052"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-BIDCANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-23_145329_hadishafiq-w2",
+          "startedAt": "2026-12-23T14:53:37+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-bid-cancel\\01_QT-WIP-BIDCANCEL\\2026-12-23_145329_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000005052",
+            "statusId": 60011
+          },
+          "endedAt": "2026-12-23T14:53:44+08:00",
+          "messages": []
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_QT_60017",
+      "db": {
+        "kind": "QT",
+        "docNo": "QT260000000005052",
+        "expected": 60017,
+        "statusId": 60017,
+        "en": "Re-Finalization",
+        "bm": "Pemilihan Semula",
+        "at": "2026-12-23 14:53:41",
+        "ok": true,
+        "checkedAt": "2026-12-23T14:53:44+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

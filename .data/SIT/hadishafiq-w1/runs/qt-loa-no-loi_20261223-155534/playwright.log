@@ -1,0 +1,50 @@
+
+Running 5 tests using 1 worker
+
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 01 QT-024 Award without a Letter of Intent: LOI Required = No @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/01_QT-024 @QT-024
+[15:55:38] qt-loa-no-loi/02_QT-021: QT-021 Prepare the Letter of Acceptance and submit it — role Desk Officer, login: Katalon default account of the step
+[15:55:38] qt-loa-no-loi/02_QT-021: QT-021: login 881204115188 (role user)
+[15:55:40] qt-loa-no-loi/02_QT-021: QT-021: Logged in as 881204115188
+[15:55:43] qt-loa-no-loi/02_QT-021: QT-021: reopening the LOA draft LA260000000004565
+[15:55:50] qt-loa-no-loi/02_QT-021: QT-021: LOA save: Letter of Acceptance (LOA) LA260000000004565 is successfully saved.
+[15:55:50] qt-loa-no-loi/02_QT-021: QT-021: LOA signer: A test 24022026 (pendidik)
+[15:55:53] qt-loa-no-loi/02_QT-021: QT-021: LOA save (signer + letter): Letter of Acceptance (LOA) LA260000000004565 is successfully saved.
+[15:55:55] qt-loa-no-loi/02_QT-021: QT-021: approval required choices: Yes / No
+[15:55:55] qt-loa-no-loi/02_QT-021: QT-021: approval tab: 
+[15:55:58] qt-loa-no-loi/02_QT-021: QT-021: LOA save (approval Yes): Letter of Acceptance (LOA) LA260000000004565 is successfully saved.
+[15:56:04] qt-loa-no-loi/02_QT-021: Closed the TERKINI announcement
+[15:56:06] qt-loa-no-loi/02_QT-021: Signed out (SSO logout)
+  ✘  2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 02 QT-021 Prepare the Letter of Acceptance and submit it @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/02_QT-021 @QT-021 (28.8s)
+  -  3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 03 QT-025 Approve the QT Letter of Acceptance (only when SIT asks for approval) @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/03_QT-025 @QT-025
+  -  4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 04 QT-022 Supplier accepts the Letter of Acceptance @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/04_QT-022 @QT-022
+  -  5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 05 QT-023 Desk Officer verifies the accepted Letter of Acceptance @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/05_QT-023 @QT-023
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 02 QT-021 Prepare the Letter of Acceptance and submit it @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/02_QT-021 @QT-021 
+
+    Error: LOA submit: Approver is required. (ERR-760315)
+
+       at ..\support\modules\qt\loa.ts:159
+
+      157 |   }
+      158 |   const msgs = await pressAndConfirm(page, 'Submit', log);
+    > 159 |   if (!msgs.some((m) => /success|submitted/i.test(m))) throw new Error(`LOA submit: ${msgs.join(' | ') || 'no message'}`);
+          |                                                              ^
+      160 |   return { messages: [...msgs, `LOA ${loaOf(qt) || '(number not found)'}`] };
+      161 | }
+      162 |
+        at prepareLoa (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\loa.ts:159:62)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-23_155534\flows-en-qt.flow-qt-loa-no-d93ad-of-Acceptance-and-submit-it-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-23_155534\flows-en-qt.flow-qt-loa-no-d93ad-of-Acceptance-and-submit-it-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 02 QT-021 Prepare the Letter of Acceptance and submit it @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/02_QT-021 @QT-021 
+  1 skipped
+  3 did not run

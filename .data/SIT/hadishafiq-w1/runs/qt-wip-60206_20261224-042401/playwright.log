@@ -1,0 +1,109 @@
+
+Running 1 test using 1 worker
+
+[04:24:10] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206 Stop at Pending Finalization Committee Formation — role BPM assignees of each task, login: Katalon default account of the step
+[04:24:10] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: login 881204115188 (role user)
+[04:24:14] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: Logged in as 881204115188
+[04:24:17] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: Assign FC Secretary -> 881204115188
+[04:24:19] qt-wip-60206/01_QT-WIP-60206: Closed the TERKINI announcement
+[04:24:19] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: login 881204115188 (switch)
+[04:24:20] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: Logged in as 881204115188
+[04:24:52] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: QT260000000005063 not on this user's task list yet: waiting up to 8 min
+[04:27:02] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: finalization tab: Procurement Board Secretary
+[04:27:51] qt-wip-60206/01_QT-WIP-60206: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-60206 [EN] WIP: stop at CMT 60206 Pending Finalization Committee Formation › 01 QT-WIP-60206 Stop at Pending Finalization Committee Formation @flow-qt-wip-60206 @module-qt @lang-en @FLOW @qt-wip-60206/01_QT-WIP-60206 @QT-WIP-60206 (3.7m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-60206 [EN] WIP: stop at CMT 60206 Pending Finalization Committee Formation › 01 QT-WIP-60206 Stop at Pending Finalization Committee Formation @flow-qt-wip-60206 @module-qt @lang-en @FLOW @qt-wip-60206/01_QT-WIP-60206 @QT-WIP-60206 
+
+    Error: Add Secretary dialog: 881112090909 not found by the search (nothing added)
+
+       at ..\support\modules\qt\ecphase.ts:460
+
+      458 |   await clickButton(page, 'Search', { inDialog: dlgId });
+      459 |   const row = dlg.locator('tbody tr').filter({ hasText: ic }).first();
+    > 460 |   await row.waitFor({ timeout: 30_000 }).catch(() => { throw new Error(`Add Secretary dialog: ${ic} not found by the search (nothing added)`); });
+          |                                                              ^
+      461 |   const pick = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+      462 |   if (await pick.count()) await pick.click(); else await row.click();
+      463 |   await pfIdle(page);
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:460:62
+        at addFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:460:3)
+        at Array.assignFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:416:51)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:721:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-24_042401_hadishafiq-w1\flows-en-qt.flow-qt-wip-60-8f19d-ization-Committee-Formation-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-24_042401_hadishafiq-w1\flows-en-qt.flow-qt-wip-60-8f19d-ization-Committee-Formation-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-60206 [EN] WIP: stop at CMT 60206 Pending Finalization Committee Formation › 01 QT-WIP-60206 Stop at Pending Finalization Committee Formation @flow-qt-wip-60206 @module-qt @lang-en @FLOW @qt-wip-60206/01_QT-WIP-60206 @QT-WIP-60206 
+
+Running 1 test using 1 worker
+
+[04:29:01] qt-wip-60206/01_QT-WIP-60206: SELF-HEAL QT-WIP-60206: retry once — the SIT DB still shows QT260000000005063 at 60205 Pending Appoint Finalization Committee Secretary, as before the attempt
+[04:29:02] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206 Stop at Pending Finalization Committee Formation — role BPM assignees of each task, login: Katalon default account of the step
+[04:29:02] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: login 881204115188 (role user)
+[04:29:05] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: Logged in as 881204115188
+[04:29:07] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: Assign FC Secretary -> 881204115188
+[04:29:09] qt-wip-60206/01_QT-WIP-60206: Closed the TERKINI announcement
+[04:29:09] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: login 881204115188 (switch)
+[04:29:10] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: Logged in as 881204115188
+[04:29:17] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: finalization tab: Procurement Board Secretary
+[04:30:07] qt-wip-60206/01_QT-WIP-60206: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-60206 [EN] WIP: stop at CMT 60206 Pending Finalization Committee Formation › 01 QT-WIP-60206 Stop at Pending Finalization Committee Formation @flow-qt-wip-60206 @module-qt @lang-en @FLOW @qt-wip-60206/01_QT-WIP-60206 @QT-WIP-60206 (1.1m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-60206 [EN] WIP: stop at CMT 60206 Pending Finalization Committee Formation › 01 QT-WIP-60206 Stop at Pending Finalization Committee Formation @flow-qt-wip-60206 @module-qt @lang-en @FLOW @qt-wip-60206/01_QT-WIP-60206 @QT-WIP-60206 
+
+    Error: Add Secretary dialog: 881112090909 not found by the search (nothing added)
+
+       at ..\support\modules\qt\ecphase.ts:460
+
+      458 |   await clickButton(page, 'Search', { inDialog: dlgId });
+      459 |   const row = dlg.locator('tbody tr').filter({ hasText: ic }).first();
+    > 460 |   await row.waitFor({ timeout: 30_000 }).catch(() => { throw new Error(`Add Secretary dialog: ${ic} not found by the search (nothing added)`); });
+          |                                                              ^
+      461 |   const pick = row.locator('.ui-chkbox-box, .ui-radiobutton-box').first();
+      462 |   if (await pick.count()) await pick.click(); else await row.click();
+      463 |   await pfIdle(page);
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:460:62
+        at addFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:460:3)
+        at Array.assignFcSecretary (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:416:51)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:721:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-24_042853_hadishafiq-w1\flows-en-qt.flow-qt-wip-60-8f19d-ization-Committee-Formation-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-24_042853_hadishafiq-w1\flows-en-qt.flow-qt-wip-60-8f19d-ization-Committee-Formation-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-60206 [EN] WIP: stop at CMT 60206 Pending Finalization Committee Formation › 01 QT-WIP-60206 Stop at Pending Finalization Committee Formation @flow-qt-wip-60206 @module-qt @lang-en @FLOW @qt-wip-60206/01_QT-WIP-60206 @QT-WIP-60206 
+
+Running 1 test using 1 worker
+
+[04:35:56] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206 Stop at Pending Finalization Committee Formation — role BPM assignees of each task, login: Katalon default account of the step
+[04:35:56] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: login 881204115188 (role user)
+[04:35:58] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: Logged in as 881204115188
+[04:36:00] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: Assign FC Secretary -> 881204115188
+[04:36:03] qt-wip-60206/01_QT-WIP-60206: Closed the TERKINI announcement
+[04:36:03] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: login 881204115188 (switch)
+[04:36:05] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: Logged in as 881204115188
+[04:36:12] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: finalization tab: Procurement Board Secretary
+[04:36:27] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: secretary 173463978974 (Carla Anderson) added
+[04:36:27] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: finalization secretary (member table): 173463978974 added as secretary
+[04:36:29] qt-wip-60206/01_QT-WIP-60206: QT-WIP-60206: save: Quotation/Tender QT260000000005063 has been successfully saved.
+[04:36:34] qt-wip-60206/01_QT-WIP-60206: DB status QT:CMT QT260000000005063: 60206 Pending Finalization Committee Formation / Menunggu Pembentukan Jawatankuasa Pemilihan Akhir (expected 60206, OK)
+[04:36:35] qt-wip-60206/01_QT-WIP-60206: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-60206 [EN] WIP: stop at CMT 60206 Pending Finalization Committee Formation › 01 QT-WIP-60206 Stop at Pending Finalization Committee Formation @flow-qt-wip-60206 @module-qt @lang-en @FLOW @qt-wip-60206/01_QT-WIP-60206 @QT-WIP-60206 (41.3s)
+
+  1 passed (47.7s)

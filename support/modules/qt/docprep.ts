@@ -175,7 +175,9 @@ export async function prepareDocuments(ctx: StageCtx, qt: string, { openFor = 'A
   log(`publication approver: ${await selectApprover(page, QT_SIT.publicationApprover, 'Publication Approval', QT_SIT.users.PUBLICATION_APPROVER)}`);
   log(`validity: ${await setProposalValidity(page, '90')}`);
   log(`scope: ${await setQualificationScope(page, QT_SIT.categoryCode, openFor)}`);
-  log(`schedule: ${await setPublishDate(page, 1)}`);
+  // QA_PUBLISH_DAYS (WIP 017, 2026-12-24): a later publish date keeps the QT at 60007 Pending Notice Publishing longer (the
+  // SIT scheduler publishes at the date: QT260000000004903 went 60007 → 60009 the next day)
+  log(`schedule: ${await setPublishDate(page, Number(process.env.QA_PUBLISH_DAYS ?? 1))}`);
   log(`contact: ${await ensureContactPerson(page)}`);
   // WIP 019 (pack V4): Site Visit = Yes → a Briefing / Site Visit row (QT 60008 after publishing)
   if (process.env.QA_QT_BRIEFING === '1') log(await addBriefing(page, 3));

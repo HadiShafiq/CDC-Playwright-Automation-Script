@@ -69,6 +69,37 @@ test('bid-menu @tool', async ({ page }) => {
         await page.waitForLoadState('networkidle').catch(() => {});
       }
     }
+    // QA_LINK: follow one link of the page by its text (read-only navigation), then dump that page
+    console.log(`page links:\n${(await page.evaluate(() => [...document.querySelectorAll('#main-content a[href]')].map((a) => `${(a as HTMLElement).innerText.trim()} -> ${a.getAttribute('href')}`))).join('\n')}`);
+    if (process.env.QA_LINK) {
+      await page.getByRole('link', { name: process.env.QA_LINK, exact: true }).first().click();
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await pfIdle(page);
+    }
+    if (process.env.QA_LINK && process.env.QA_QT) {
+      await page.locator('input[id$="docNoBS"]').fill(process.env.QA_QT);
+      await page.getByRole('button', { name: 'Search', exact: true }).first().click();
+      await pfIdle(page);
+      const row = page.locator('tr', { hasText: process.env.QA_QT }).last();
+      console.log(`row: ${(await row.innerText().catch(() => '')).replace(/\s+/g, ' ')}`);
+      // the row's action control: list what it offers, press nothing in it
+      console.log(`row controls: ${JSON.stringify(await row.locator('a, button, select').evaluateAll((els) => els.map((e) => `${e.tagName}#${e.id} ${(e as HTMLElement).innerText || (e as HTMLSelectElement).options?.length || ''}`)))}`);
+      await row.locator('[id$="_button"], button').first().click().catch(() => {});
+      await page.waitForTimeout(1500);
+      console.log(`row menu: ${JSON.stringify(await page.locator('.ui-menu:visible a, .ui-menu:visible li, [id$="_menu"]:visible a').allInnerTexts())}`);
+      await page.keyboard.press('Escape');
+      // QA_OPEN_CANCEL=1: open the row's Cancel dialog and read it; nothing inside it is pressed (the page is left as is)
+      if (process.env.QA_OPEN_CANCEL) {
+        await row.locator('a[id$="cancelButton"]').click();
+        await pfIdle(page);
+        await page.waitForTimeout(1500);
+        const dlg = page.locator('.ui-dialog:visible').last();
+        console.log(`cancel dialog: ${(await dlg.innerText().catch(() => '(no dialog)')).replace(/\s+/g, ' ')}`);
+        console.log(`cancel dialog controls: ${JSON.stringify(await dlg.locator('button, a, input, textarea, select').evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetWidth).map((e) => `${e.tagName}#${e.id} ${(e as HTMLElement).innerText ?? ''}`)).catch(() => []))}`);
+        await page.screenshot({ path: path.join(process.env.TEMP ?? '.', 'qa-probe', 'bid-cancel-dialog.png'), fullPage: true });
+        return;
+      }
+    }
     await dumpScreen(page, `page ${process.env.QA_URL}`);
     await page.screenshot({ path: path.join(process.env.TEMP ?? '.', 'qa-probe', 'bid-menu.png'), fullPage: true });
   }

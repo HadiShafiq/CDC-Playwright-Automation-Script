@@ -97,6 +97,28 @@ export async function prepareLoa(ctx: StageCtx, qt: string, saveOnly = false): P
   }
   await pfIdle(page);
   await page.locator('[id$="fileExtNo"]').first().waitFor({ timeout: 30_000 });
+  // QA_LOA_PROBE=1 (2026-12-23): read where "approval" is asked on the form (every tab), then stop; nothing is saved
+  if (process.env.QA_LOA_PROBE) {
+    const dumpApproval = async (where: string) => log(`${where}: ${JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('tr, .ui-g, .ui-panelgrid-cell, div.form-group, label')]
+      .map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter((t) => /approv/i.test(t) && t.length < 200)
+      .concat([...document.querySelectorAll('input, select')].map((e) => e.id).filter((id) => /approv/i.test(id))).filter((v, i, a) => a.indexOf(v) === i)))}`);
+    await dumpApproval('form');
+    log(`approvalReq: ${JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('[id*="approvalReq"]')].map((e) => {
+      let p = e as HTMLElement | null; const chain: string[] = [];
+      for (let i = 0; p && i < 8; i++, p = p.parentElement) chain.push(`${p.tagName}${p.id ? '#' + p.id.split(':').pop() : ''}${getComputedStyle(p).display === 'none' ? '(hidden)' : ''}`);
+      return { id: e.id, visible: !!(e as HTMLElement).offsetWidth, checked: (e as HTMLInputElement).checked, disabled: (e as HTMLInputElement).disabled, label: document.querySelector(`label[for="${e.id}"]`)?.textContent?.trim(), chain: chain.join('<') };
+    })))}`);
+    const tabs = await page.locator('.ui-menuitem-link:visible, .ui-tabs-nav a:visible').allInnerTexts();
+    log(`tabs: ${tabs.map((t) => t.trim()).filter(Boolean).join(' | ')}`);
+    for (const t of tabs.map((x) => x.trim()).filter((x) => /approv/i.test(x))) {
+      await loaMenu(page, t).catch(() => {});
+      await pfIdle(page);
+      await dumpApproval(`tab ${t}`);
+      await page.screenshot({ path: path.join(process.env.TEMP ?? '.', 'qa-probe', `loa-tab-${t.replace(/\W+/g, '_')}.png`), fullPage: true });
+    }
+    await page.screenshot({ path: path.join(process.env.TEMP ?? '.', 'qa-probe', 'loa-form.png'), fullPage: true });
+    throw new Error('QA_LOA_PROBE: form read, nothing saved');
+  }
   const ref = page.locator('input[id$="fileExtNo"]').first();
   if (!(await ref.inputValue()).trim()) await ref.fill(`QA/AUTO/${qt.slice(-6)}`);
   await pickDate(page, 'input[id$="effdate_input"]');
@@ -126,8 +148,28 @@ export async function prepareLoa(ctx: StageCtx, qt: string, saveOnly = false): P
   await loaSignerAndLetter(page, log);
   await clickButton(page, 'Save');
   log(`LOA save (signer + letter): ${(await pageMessages(page)).join(' | ') || 'no message'}`);
+  // QA_LOA_APPROVAL=Yes (WIP 070-072, 2026-12-23): tab Approval → "approval required" Yes, so the LA goes 62500 → 62501
+  // Pending LOA Approval (IS_APPROVAL_REQ = 1, as LA260000000004257 → 62502 → 62508) instead of straight to 62504
+  if (process.env.QA_LOA_APPROVAL === 'Yes') await loaApprovalRequired(page, log, async () => {
+    // the Approver list shows only on a freshly opened form: reopen the draft from the task
+    await openTask(page, ctx.baseURL, qt, log);
+    await page.locator('tr').filter({ hasText: loaOf(qt) }).locator('button').last().click();
+    await pfIdle(page);
+    await page.locator('[id$="fileExtNo"]').first().waitFor({ timeout: 30_000 });
+  });
+  if (process.env.QA_LOA_STOP_BEFORE_SUBMIT) {
+    await page.screenshot({ path: path.join(process.env.TEMP ?? '.', 'qa-probe', 'loa-before-submit.png'), fullPage: true });
+    throw new Error('QA_LOA_STOP_BEFORE_SUBMIT: saved, not submitted');
+  }
   const msgs = await pressAndConfirm(page, 'Submit', log);
   if (!msgs.some((m) => /success|submitted/i.test(m))) throw new Error(`LOA submit: ${msgs.join(' | ') || 'no message'}`);
+  if (process.env.QA_LOA_APPROVAL === 'Yes') {
+    // approval asked: the LA must wait at 62501 Pending Letter Of Acceptance Approval (WIP 070), not go on to 62504
+    const la = loaOf(qt);
+    const st = await waitLa(page, la, 62501);
+    if (st !== 62501) throw new Error(`${la} at ${st} after Submit, expected 62501 (approval required)`);
+    return { messages: [...msgs, `LOA ${la} at 62501 (approval required)`] };
+  }
   return { messages: [...msgs, `LOA ${loaOf(qt) || '(number not found)'}`] };
 }
 
@@ -191,6 +233,53 @@ export async function acceptLoa(ctx: StageCtx & { as: (u: string) => Promise<voi
 }
 
 // ---- ported from ngep-runner stages/directloa.mjs (assignItemCodes, uploadRow, verifyLoa; SIT-proven there) ----
+
+/** The form's approvalReq radio (main form, default No; read on LA260000000004565): tick Yes, pick an approver if asked, Save. */
+async function loaApprovalRequired(page: Page, log: (m: string) => void, reopen: () => Promise<void>) {
+  await loaMenu(page, 'General Information').catch(() => {});
+  await pfIdle(page);
+  const yes = page.locator('[id$="approvalReq:0"]');
+  if (!(await yes.count())) throw new Error('LOA Approval tab: no "approval required" choice (nothing submitted)');
+  const label = page.locator(`label[for$="approvalReq:0"]`).first();
+  log(`approval required choices: ${(await page.locator('label[for*="approvalReq"]').allInnerTexts()).join(' / ')}`);
+  if (!/yes/i.test((await label.innerText().catch(() => '')) || '')) throw new Error(`approvalReq:0 is "${await label.innerText().catch(() => '?')}", not Yes (nothing submitted)`);
+  await label.click();
+  await pfIdle(page);
+  // an approver list may appear once Yes is chosen: take the first real option of each empty visible select
+  for (const sel of await page.locator('select:visible').all()) {
+    const id = (await sel.getAttribute('id')) ?? '';
+    const opts = (await sel.locator('option').allInnerTexts()).map((t) => t.trim());
+    const cur = await sel.evaluate((s) => (s as HTMLSelectElement).selectedOptions[0]?.text.trim() ?? '');
+    if (/select/i.test(cur) && opts.length > 1) {
+      await pfSelect(page, id.replace(/_input$/, ''), opts.find((o) => !/select/i.test(o))!);
+      await pfIdle(page);
+      log(`approval: ${id.split(':').pop()} = ${opts.find((o) => !/select/i.test(o))}`);
+    }
+  }
+  log(`approval tab: ${(await page.locator('#main-content').innerText()).replace(/\s+/g, ' ').match(/Approval.{0,400}$/)?.[0] ?? ''}`.slice(0, 600));
+  await clickButton(page, 'Save');
+  log(`LOA save (approval Yes): ${(await pageMessages(page)).join(' | ') || 'no message'}`);
+  // tab Approval opens once Yes is saved: "Approver *" (loaApprover; ERR-760315 "Approver is required" without it).
+  // QA_LOA_APPROVER = part of a name to choose; default the first option that is not a "DO NOT USE" account
+  await reopen();
+  // the probe found the list after opening Verification And Approval, then Approval (LA260000000004565)
+  await loaMenu(page, 'Verification And Approval').catch(() => {});
+  await pfIdle(page);
+  await loaMenu(page, 'Approval');
+  await pfIdle(page);
+  const sel = page.locator('select[id$="loaApprover_input"]');
+  await sel.waitFor({ state: 'attached', timeout: 20_000 });
+  const opts = (await sel.locator('option').allInnerTexts()).map((t) => t.trim()).filter((t) => t && !/select one/i.test(t));
+  log(`approvers offered: ${opts.join(' | ')}`);
+  const want = process.env.QA_LOA_APPROVER;
+  const pick = opts.find((o) => (want ? o.toUpperCase().includes(want.toUpperCase()) : !/do not use/i.test(o)));
+  if (!pick) throw new Error(`no usable LOA approver (${opts.join(' | ') || 'none offered'}); nothing submitted`);
+  await pfSelect(page, ((await sel.getAttribute('id')) ?? '').replace(/_input$/, ''), pick);
+  await pfIdle(page);
+  log(`LOA approver: ${pick}`);
+  await clickButton(page, 'Save');
+  log(`LOA save (approver): ${(await pageMessages(page)).join(' | ') || 'no message'}`);
+}
 
 async function loaMenu(page: Page, label: string) {
   await page.getByText(label, { exact: true }).first().click({ timeout: 15_000 });

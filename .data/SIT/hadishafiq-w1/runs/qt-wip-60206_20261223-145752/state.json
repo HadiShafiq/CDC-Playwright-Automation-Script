@@ -1,0 +1,75 @@
+{
+  "flowRunId": "qt-wip-60206_20261223-145752",
+  "flowId": "qt-wip-60206",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-23T14:57:52+08:00",
+  "updatedAt": "2026-12-23T15:04:03+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005051"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-60206": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-23_145753_hadishafiq-w1",
+          "startedAt": "2026-12-23T14:58:00+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-60206\\01_QT-WIP-60206\\2026-12-23_145753_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000005051",
+            "statusId": 60205
+          },
+          "endedAt": "2026-12-23T15:02:49+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005051 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005051 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Meeting details and Authorized Authority for Quotation/Tender QT260000000005051 has been submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005051 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005051 is successfully finalized and submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005051 is successfully endorsed."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005051 is successfully signed off."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "sit-db: query failed: ERROR:\r ORA-12571: TNS:packet writer failure"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "QT-WIP-60206 failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-60206_20261223-145752 --step QT-WIP-60206"
+}
