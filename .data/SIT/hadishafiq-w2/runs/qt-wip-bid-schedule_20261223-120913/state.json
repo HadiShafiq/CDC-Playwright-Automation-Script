@@ -1,0 +1,60 @@
+{
+  "flowRunId": "qt-wip-bid-schedule_20261223-120913",
+  "flowId": "qt-wip-bid-schedule",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-23T12:09:13+08:00",
+  "updatedAt": "2026-12-23T12:09:41+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005033"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-BIDSCHED": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-23_120914_hadishafiq-w2",
+          "startedAt": "2026-12-23T12:09:18+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-bid-schedule\\01_QT-WIP-BIDSCHED\\2026-12-23_120914_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": 62204
+          },
+          "endedAt": "2026-12-23T12:09:41+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender No. QT260000000005033 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_BD_PENDING",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000005033",
+        "expected": 62205,
+        "statusId": 62205,
+        "en": "Pending Bidding",
+        "bm": "Menunggu Bidaan Pembekal",
+        "at": "2026-12-23 12:09:34",
+        "ok": true,
+        "checkedAt": "2026-12-23T12:09:40+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

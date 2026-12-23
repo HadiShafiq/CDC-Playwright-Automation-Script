@@ -16,7 +16,7 @@ import { submitProposal, techAction } from './qt/supplier';
 import { submitSpecMaintenance } from './qt/spec-maint';
 import { ecPhase } from './qt/ecphase';
 import { mofFinalization } from './qt/mof';
-import { acceptLoi, approveLoi, loiNotRequired, loiOf, negotiateLoi, prepareLoi } from './qt/loi';
+import { acceptLoi, approveLoi, loiNotRequired, loiOf, multipleLoi, negotiateLoi, prepareLoi } from './qt/loi';
 import { requestCancellation, taskOn } from './qt/wip-actions';
 import { createBiddingDetails } from './qt/bidding';
 import { acceptLoa, loaOf, prepareLoa, verifyLoa } from './qt/loa';
@@ -391,6 +391,11 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
         delete process.env.QA_FC_METHOD;
       }
     },
+  },
+  // SF 62213 after Multiple Loi → an LOI per supplier (prepare, approve if asked, accept, negotiate) → SF 62209 (WIP 060)
+  'QT-WIP-MLOI2': {
+    selfLogin: true,
+    run: async (ctx) => multipleLoi(ctx, need(ctx, 'QT'), QT_SIT.users.DESK_OFFICER, async (u) => !!(await loadPasswordFor(ctx.env.name, u))),
   },
   // SF 62204 → task "Create Bidding Details" (FC secretary): bidding schedule → SF 62205, bid schedule 63350 (050, 2026-12-20)
   'QT-WIP-BIDSCHED': { selfLogin: true, run: async (ctx) => createBiddingDetails(ctx, need(ctx, 'QT')) },

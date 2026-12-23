@@ -12,7 +12,7 @@ import { openTask } from './tasklist';
  * (sc_bid_schedule) at 63350 Pending Online Bidding until the start; after the end SIT moves SF to 62207 by itself.
  *
  * Live dates only: the start is today + QA_BID_DAYS days (default 7) at QA_BID_HOUR:00 (default 10), or, with
- * QA_BID_DAYS=0, the next quarter hour at least QA_BID_LEAD_MIN minutes away (default 30).
+ * QA_BID_DAYS=0, tomorrow 00:00 (SIT refuses today as the start date).
  */
 export async function createBiddingDetails(ctx: EcCtx, qt: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
@@ -63,8 +63,9 @@ function bidStart(): Date {
     d.setHours(Number(process.env.QA_BID_HOUR ?? 10), 0, 0, 0);
     return d;
   }
-  d.setMinutes(d.getMinutes() + Number(process.env.QA_BID_LEAD_MIN ?? 30));
-  d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15, 0, 0);
+  // SIT's date picker refuses today (23/12/2026, QT260000000005034): the earliest start is tomorrow 00:00
+  d.setDate(d.getDate() + 1);
+  d.setHours(0, 0, 0, 0);
   return d;
 }
 

@@ -1,0 +1,103 @@
+
+Running 1 test using 1 worker
+
+[12:02:01] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) — role Assignee of the BPM task, login: Katalon default account of the step
+[12:02:02] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: Create Bidding Details (QT260000000005034) -> 881204115188
+[12:02:05] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: Closed the TERKINI announcement
+[12:02:05] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: login 881204115188
+[12:02:08] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: Logged in as 881204115188
+[12:02:51] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bid-schedule [EN] WIP: QT at SF 62204 to bid schedule 63350 Pending Online Bidding › 01 QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) @flow-qt-wip-bid-schedule @module-qt @lang-en @FLOW @qt-wip-bid-schedule/01_QT-WIP-BIDSCHED @QT-WIP-BIDSCHED (51.5s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bid-schedule [EN] WIP: QT at SF 62204 to bid schedule 63350 Pending Online Bidding › 01 QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) @flow-qt-wip-bid-schedule @module-qt @lang-en @FLOW @qt-wip-bid-schedule/01_QT-WIP-BIDSCHED @QT-WIP-BIDSCHED 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('#ui-datepicker-div').locator('td:not(.ui-datepicker-other-month) a').filter({ hasText: /^23$/ }).first()
+
+
+       at ..\support\modules\qt\bidding.ts:90
+
+      88 |   }
+      89 |   const day = picker.locator('td:not(.ui-datepicker-other-month) a', { hasText: new RegExp(`^${d.getDate()}$`) }).first();
+    > 90 |   await day.click();
+         |             ^
+      91 |   await pfIdle(page);
+      92 |   const v = (await input.inputValue()).trim();
+      93 |   if (!v) throw new Error(`Bidding Start date not set (wanted ${d.toDateString()})`);
+        at pickDate (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\bidding.ts:90:13)
+        at createBiddingDetails (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\bidding.ts:33:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-23_120155_hadishafiq-w2\flows-en-qt.flow-qt-wip-bi-90249-ule-Create-Bidding-Details--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-23_120155_hadishafiq-w2\flows-en-qt.flow-qt-wip-bi-90249-ule-Create-Bidding-Details--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bid-schedule [EN] WIP: QT at SF 62204 to bid schedule 63350 Pending Online Bidding › 01 QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) @flow-qt-wip-bid-schedule @module-qt @lang-en @FLOW @qt-wip-bid-schedule/01_QT-WIP-BIDSCHED @QT-WIP-BIDSCHED 
+
+Running 1 test using 1 worker
+
+[12:04:01] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: SELF-HEAL QT-WIP-BIDSCHED: retry once — the SIT DB still shows QT260000000005034 at 62204 Pending Bidding Coordination, as before the attempt
+[12:04:05] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) — role Assignee of the BPM task, login: Katalon default account of the step
+[12:04:07] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: Create Bidding Details (QT260000000005034) -> 881204115188
+[12:04:11] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: Closed the TERKINI announcement
+[12:04:11] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: login 881204115188
+[12:04:15] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: Logged in as 881204115188
+[12:04:55] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: Closed the TERKINI announcement
+[12:05:00] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bid-schedule [EN] WIP: QT at SF 62204 to bid schedule 63350 Pending Online Bidding › 01 QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) @flow-qt-wip-bid-schedule @module-qt @lang-en @FLOW @qt-wip-bid-schedule/01_QT-WIP-BIDSCHED @QT-WIP-BIDSCHED (1.1m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bid-schedule [EN] WIP: QT at SF 62204 to bid schedule 63350 Pending Online Bidding › 01 QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) @flow-qt-wip-bid-schedule @module-qt @lang-en @FLOW @qt-wip-bid-schedule/01_QT-WIP-BIDSCHED @QT-WIP-BIDSCHED 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('#ui-datepicker-div').locator('td:not(.ui-datepicker-other-month) a').filter({ hasText: /^23$/ }).first()
+
+
+       at ..\support\modules\qt\bidding.ts:90
+
+      88 |   }
+      89 |   const day = picker.locator('td:not(.ui-datepicker-other-month) a', { hasText: new RegExp(`^${d.getDate()}$`) }).first();
+    > 90 |   await day.click();
+         |             ^
+      91 |   await pfIdle(page);
+      92 |   const v = (await input.inputValue()).trim();
+      93 |   if (!v) throw new Error(`Bidding Start date not set (wanted ${d.toDateString()})`);
+        at pickDate (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\bidding.ts:90:13)
+        at createBiddingDetails (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\bidding.ts:33:3)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-23_120352_hadishafiq-w2\flows-en-qt.flow-qt-wip-bi-90249-ule-Create-Bidding-Details--flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-23_120352_hadishafiq-w2\flows-en-qt.flow-qt-wip-bi-90249-ule-Create-Bidding-Details--flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bid-schedule [EN] WIP: QT at SF 62204 to bid schedule 63350 Pending Online Bidding › 01 QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) @flow-qt-wip-bid-schedule @module-qt @lang-en @FLOW @qt-wip-bid-schedule/01_QT-WIP-BIDSCHED @QT-WIP-BIDSCHED 
+
+Running 1 test using 1 worker
+
+[12:11:50] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) — role Assignee of the BPM task, login: Katalon default account of the step
+[12:11:52] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: Create Bidding Details (QT260000000005034) -> 881204115188
+[12:11:56] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: Closed the TERKINI announcement
+[12:11:56] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: login 881204115188
+[12:12:01] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: Logged in as 881204115188
+[12:12:07] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: bidding start 24/12/2026, 00:00:00, duration 1 h, end shown 24/12/2026 01:00
+[12:12:07] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: min. decrement block 1.00 on 2 item(s)
+[12:12:08] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: QT-WIP-BIDSCHED: contact: contact person added: QA Automation 0388888888
+[12:12:13] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: Closed the TERKINI announcement
+[12:12:15] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: DB status QT:SF QT260000000005034: 62205 Pending Bidding / Menunggu Bidaan Pembekal (expected 62205, OK)
+[12:12:18] qt-wip-bid-schedule/01_QT-WIP-BIDSCHED: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bid-schedule [EN] WIP: QT at SF 62204 to bid schedule 63350 Pending Online Bidding › 01 QT-WIP-BIDSCHED FC secretary creates the bidding schedule (Create Bidding Details) @flow-qt-wip-bid-schedule @module-qt @lang-en @FLOW @qt-wip-bid-schedule/01_QT-WIP-BIDSCHED @QT-WIP-BIDSCHED (30.7s)
+
+  1 passed (34.1s)

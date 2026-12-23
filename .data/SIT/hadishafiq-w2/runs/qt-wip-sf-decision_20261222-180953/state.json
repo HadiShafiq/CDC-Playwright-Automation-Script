@@ -7,7 +7,7 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-12-22T18:09:53+08:00",
-  "updatedAt": "2026-12-22T18:09:59+08:00",
+  "updatedAt": "2026-12-23T11:58:53+08:00",
   "from": null,
   "to": null,
   "docs": {
@@ -17,7 +17,7 @@
   "gates": {},
   "steps": {
     "QT-WIP-SF": {
-      "state": "running",
+      "state": "failed",
       "attempts": [
         {
           "runId": "2026-12-22_180953_hadishafiq-w2",
@@ -28,6 +28,11 @@
             "kind": "QT:SF",
             "docNo": "QT260000000005034",
             "statusId": null
+          },
+          "reconciled": {
+            "by": "hadishafiq-w2",
+            "at": "2026-12-23T11:58:53+08:00",
+            "decision": "did not go through"
           }
         }
       ],
@@ -35,7 +40,9 @@
       "login": "Katalon default account of the step"
     }
   },
-  "allowRerun": [],
+  "allowRerun": [
+    "QT-WIP-SF"
+  ],
   "vars": {},
   "status": "in-progress"
 }

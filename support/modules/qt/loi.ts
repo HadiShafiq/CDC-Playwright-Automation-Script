@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { openTasks } from '../../core/bpm-tasks';
-import { dbSchema } from '../../core/doc-status';
+import { currentStatus, dbSchema } from '../../core/doc-status';
 import { sitQuery } from '../../core/sit-db';
 import { clickButton, openTab, pageMessages, pfIdle, pfSelect, pressAndConfirm } from './pf';
 import type { StageCtx } from './stages';
@@ -88,11 +88,25 @@ async function negotiation(page: Page, log: (m: string) => void) {
 }
 
 /** QT-017: Prepare LOI → LOI Required = Yes → Prepare Letter Of Intent → fill the four tabs → Save → Submit. Returns the LI number. */
-export async function prepareLoi(ctx: StageCtx, qt: string, saveOnly = false): Promise<{ messages: string[] }> {
+export async function prepareLoi(ctx: StageCtx, qt: string, saveOnly = false, supplier?: string, draft?: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   await openTask(page, ctx.baseURL, qt, log);
-  const existing = loiOf(qt);
-  if (existing) {
+  // Multiple Loi (WIP 060): one "Prepare Letter Of Intent" button per recommended supplier row; prepare the named one.
+  // A supplier with a saved draft has no button: select its row, then the draft's edit button in the LOI / LOA list
+  const existing = supplier ? draft ?? '' : loiOf(qt);
+  if (supplier && draft) {
+    log(`reopening the LOI draft ${draft} of ${supplier}`);
+    await page.locator('tbody[id$="loiLoaDtl_data"] > tr[data-ri]').filter({ hasText: supplier }).first().locator('td').first().click();
+    await pfIdle(page);
+    const edit = page.locator('tr').filter({ hasText: draft }).locator('button').last();
+    await edit.waitFor({ timeout: 20_000 }).catch(() => { throw new Error(`${draft} not listed after selecting ${supplier} (nothing done)`); });
+    await edit.click();
+  } else if (supplier) {
+    const row = page.locator('tr').filter({ hasText: supplier }).filter({ has: page.locator('a, button', { hasText: /^\s*Prepare Letter Of Intent\s*$/ }) }).first();
+    if (!(await row.count())) throw new Error(`No "Prepare Letter Of Intent" for ${supplier} on ${qt} (nothing done)`);
+    log(`preparing the LOI of ${supplier}`);
+    await row.locator('a, button', { hasText: /^\s*Prepare Letter Of Intent\s*$/ }).first().click();
+  } else if (existing) {
     // A saved draft locks "LOI Required" and is listed only after selecting the supplier row (SIT 2026-11-25):
     // reopen it with the row's edit button instead of creating a second LOI.
     log(`reopening the LOI draft ${existing}`);
@@ -131,9 +145,15 @@ export async function prepareLoi(ctx: StageCtx, qt: string, saveOnly = false): P
     if (tab === 'Negotiation Terms') await negotiation(page, log);
     await fillRequired(page, log, tab);
   }
-  await clickButton(page, 'Save');
-  const saved = (await pageMessages(page)).join(' | ');
-  log(`LOI save: ${saved || 'no message'}`);
+  // a Multiple Loi draft: Save then Submit gave ERR-100048 "Record has already been updated by other user" twice
+  // (LI260000000000836, 23/12/2026); the draft is already saved, so submit it straight away
+  let saved = '';
+  if (supplier && draft) log('draft already saved: Submit without Save');
+  else {
+    await clickButton(page, 'Save');
+    saved = (await pageMessages(page)).join(' | ');
+    log(`LOI save: ${saved || 'no message'}`);
+  }
   if (saveOnly) {
     const li = loiOf(qt);
     if (!li) throw new Error(`LOI draft of ${qt} not found after Save: ${saved || 'no message'}`);
@@ -143,8 +163,10 @@ export async function prepareLoi(ctx: StageCtx, qt: string, saveOnly = false): P
   const all = [saved, ...msgs].join(' | ');
   if (!msgs.some((m) => /success|submitted/i.test(m))) throw new Error(`LOI submit: ${msgs.join(' | ') || 'no message'}`);
   const li = all.match(/\bLI\d{15}\b/)?.[0] ?? loiOf(qt);
-  // the LI status is written a moment after the message (11:27:00 check vs 11:27:01 row, 2026-11-25): wait for it
-  const st = await waitLoiStatus(page, li, 62401);
+  // the LI status is written a moment after the message (11:27:00 check vs 11:27:01 row, 2026-11-25): wait for it.
+  // A Multiple Loi goes straight to 62403 Pending Supplier Acknowledgement (SIT QT260000000005003)
+  if (supplier) for (let i = 0; i < 24 && ![62401, 62403].includes(loiStatus(li) ?? 0); i++) await page.waitForTimeout(5000);
+  const st = supplier ? loiStatus(li) : await waitLoiStatus(page, li, 62401);
   return { messages: [...msgs, `LOI ${li || '(number not shown)'} at ${st}`] };
 }
 
@@ -216,9 +238,9 @@ function loiTask(li: string, activity: string): string | undefined {
  * QT-018: the LOI approver (BPM "Approve LOI") approves LI → 62403 Pending Supplier Acknowledgement (online
  * verification Yes). Logs in as the task's assignee itself (selfLogin).
  */
-export async function approveLoi(ctx: StageCtx & { as: (u: string) => Promise<void> }, qt: string): Promise<{ messages: string[] }> {
+export async function approveLoi(ctx: StageCtx & { as: (u: string) => Promise<void> }, qt: string, liNo?: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
-  const li = loiOf(qt);
+  const li = liNo ?? loiOf(qt);
   if (!li) throw new Error(`${qt} has no LOI`);
   let user = loiTask(li, 'Approve LOI');
   for (let i = 0; !user && i < 12; i++) {
@@ -255,9 +277,9 @@ async function loiTaskUsers(li: string, activity: string): Promise<string[]> {
  * 62404 Pending LOI Negotiation. The task names the supplier's users; the first one with a password in
  * .auth/credentials.xlsx is used (FIRST ALLIED: firstallied1234 = "QT Supplier 1"). SIT 2026-11-25.
  */
-export async function acceptLoi(ctx: StageCtx & { as: (u: string) => Promise<void> }, qt: string, loginable: (u: string) => Promise<boolean>): Promise<{ messages: string[] }> {
+export async function acceptLoi(ctx: StageCtx & { as: (u: string) => Promise<void> }, qt: string, loginable: (u: string) => Promise<boolean>, liNo?: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
-  const li = loiOf(qt);
+  const li = liNo ?? loiOf(qt);
   if (!li) throw new Error(`${qt} has no LOI`);
   let users = await loiTaskUsers(li, 'Accept LOI');
   for (let i = 0; !users.length && i < 12; i++) {
@@ -286,9 +308,9 @@ export async function acceptLoi(ctx: StageCtx & { as: (u: string) => Promise<voi
  * QT-020: the Desk Officer records the negotiation result ("Negotiate LOI": Review / Request LOI → tab Result of
  * Negotiation: location + date, a result per term) → Save → Submit → 62405 Letter Of Intent Completed. SIT 2026-11-25.
  */
-export async function negotiateLoi(ctx: StageCtx & { as: (u: string) => Promise<void> }, qt: string): Promise<{ messages: string[] }> {
+export async function negotiateLoi(ctx: StageCtx & { as: (u: string) => Promise<void> }, qt: string, liNo?: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
-  const li = loiOf(qt);
+  const li = liNo ?? loiOf(qt);
   if (!li) throw new Error(`${qt} has no LOI`);
   let users = await loiTaskUsers(li, 'Negotiate LOI');
   for (let i = 0; !users.length && i < 12; i++) {
@@ -313,4 +335,51 @@ export async function negotiateLoi(ctx: StageCtx & { as: (u: string) => Promise<
   if (!msgs.some((m) => /success|submitted|completed/i.test(m))) throw new Error(`Negotiate LOI submit: ${msgs.join(' | ') || 'no message'}`);
   const st = await waitLoiStatus(page, li, 62405);
   return { messages: [...msgs, `LOI ${li} at ${st}`] };
+}
+
+/** Recommended suppliers of a QT (SC_LOI_LOA rows) and the LOI of each, if any (newest first per supplier). */
+export function loiSuppliers(qt: string): { supplier: string; li: string }[] {
+  const q = qt.replace(/'/g, '');
+  const rows = sitQuery(`select x.supplier_name, (select max(l.loi_no) from ngep_sit.sc_loi l where l.loi_loa_id = x.loi_loa_id) from ngep_sit.sc_loi_loa x join ngep_sit.sc_qt q on q.qt_id = x.doc_id where q.qt_no = '${q}' and x.record_status = 1 and x.doc_type = 'QT' order by x.created_date`);
+  const seen = new Map<string, string>();
+  for (const [s, li] of rows) if (s && (!seen.has(s) || li)) seen.set(s, li ?? '');
+  return [...seen].map(([supplier, li]) => ({ supplier, li }));
+}
+
+/**
+ * WIP 060 (2026-12-22): after a "Multiple Loi" FC decision (SF 62213) every recommended supplier gets an LOI. Path read
+ * from SIT QT260000000005003 (21/12/2026): each LOI submitted → 62403 (no approval) → supplier Accept → 62404 →
+ * Negotiate → 62405; when the last one completes SIT withdraws "Prepare LOI" and opens "Recommend MA Supplier": SF 62209.
+ * Approve LOI is done too when SIT asks for it (62401). Each step is skipped when its LOI is already past it (rerun safe).
+ */
+export async function multipleLoi(ctx: StageCtx & { as: (u: string) => Promise<void> }, qt: string, deskOfficer: string, loginable: (u: string) => Promise<boolean>): Promise<{ messages: string[] }> {
+  const { page, log } = ctx;
+  const messages: string[] = [];
+  const sups = loiSuppliers(qt);
+  if (sups.length < 2) throw new Error(`${qt}: ${sups.length} recommended supplier(s), a Multiple Loi needs two or more (nothing done)`);
+  for (const s of sups.filter((x) => !x.li)) {
+    await ctx.as(deskOfficer);
+    messages.push(...(await prepareLoi(ctx, qt, false, s.supplier)).messages);
+  }
+  // a draft left by an earlier attempt (e.g. ERR-100048 "Record has already been updated by other user" on Submit)
+  for (const s of loiSuppliers(qt).filter((x) => x.li && loiStatus(x.li) === 62400)) {
+    await ctx.as(deskOfficer);
+    messages.push(...(await prepareLoi(ctx, qt, false, s.supplier, s.li)).messages);
+  }
+  for (const { supplier, li } of loiSuppliers(qt)) {
+    if (!li) throw new Error(`${qt}: no LOI for ${supplier} after preparing it`);
+    if (loiStatus(li) === 62401) messages.push(...(await approveLoi(ctx, qt, li)).messages);
+    if (loiStatus(li) === 62403) messages.push(...(await acceptLoi(ctx, qt, loginable, li)).messages);
+    if (loiStatus(li) === 62404) messages.push(...(await negotiateLoi(ctx, qt, li)).messages);
+    const st = loiStatus(li);
+    log(`${supplier}: ${li} at ${st}`);
+    if (st !== 62405) throw new Error(`${li} (${supplier}) stopped at ${st}, expected 62405 LOI Completed`);
+  }
+  let sf = currentStatus('QT:SF', qt)?.statusId;
+  for (let i = 0; i < 36 && sf !== 62209; i++) {
+    await page.waitForTimeout(5000);
+    sf = currentStatus('QT:SF', qt)?.statusId;
+  }
+  messages.push(`${qt} SF at ${sf}`);
+  return { messages };
 }

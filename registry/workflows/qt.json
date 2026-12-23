@@ -2483,6 +2483,40 @@
           "waitSec": 300
         }
       }
+    },
+    "QT-WIP-MLOI2": {
+      "title": "An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier",
+      "role": "Desk Officer / LOI approver / suppliers (BPM assignees)",
+      "stateChanging": true,
+      "login": "default",
+      "automation": "module",
+      "source": "support/modules/qt/loi.ts multipleLoi (WIP pack V4 060, 2026-12-23)",
+      "instructions": "An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier",
+      "inputs": [
+        {
+          "var": "qtNo",
+          "doc": "QT"
+        }
+      ],
+      "outputs": [],
+      "checkpoint": {
+        "id": "WIP_SF_62209",
+        "description": "SF at 62209 Pending Multiple LOI Recommendation",
+        "displayedStatus": {
+          "en": null,
+          "bm": null
+        },
+        "verification": "unverified",
+        "evidence": null,
+        "db": {
+          "kind": "QT:SF",
+          "statusId": 62209,
+          "en": "Pending Multiple LOI Recommendation",
+          "bm": null,
+          "evidence": "SIT history QT260000000005003 (21/12/2026): last LOI 62405 at 12:54:51, SF 62209 at 12:54:53",
+          "waitSec": 300
+        }
+      }
     }
   },
   "flows": [
@@ -2729,6 +2763,16 @@
       "notes": "WIP pack V4 060 (2026-12-22).",
       "steps": [
         "QT-WIP-MLOI"
+      ]
+    },
+    {
+      "id": "qt-wip-mloi-loi",
+      "submodule": "award",
+      "title": "WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation",
+      "verification": "unverified",
+      "notes": "WIP pack V4 060 (2026-12-23).",
+      "steps": [
+        "QT-WIP-MLOI2"
       ]
     },
     {

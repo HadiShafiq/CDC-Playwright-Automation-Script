@@ -1,0 +1,165 @@
+{
+  "flowRunId": "qt-wip-mloi-loi_20261223-120732",
+  "flowId": "qt-wip-mloi-loi",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-23T12:07:32+08:00",
+  "updatedAt": "2026-12-23T12:24:15+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005036"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-MLOI2": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-23_120733_hadishafiq-w1",
+          "startedAt": "2026-12-23T12:07:40+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-mloi-loi\\01_QT-WIP-MLOI2\\2026-12-23_120733_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005036",
+            "statusId": 62213
+          },
+          "endedAt": "2026-12-23T12:08:39+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000835 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000835 is submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000836 is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "Record has already been updated by other user. Please retrieve the information again (ERR-100048)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100048: Record has already been updated by other user. Please retrieve the information again (ERR-100048)",
+          "error": "LOI submit: Record has already been updated by other user. Please retrieve the information again (ERR-100048)"
+        },
+        {
+          "runId": "2026-12-23_120944_hadishafiq-w1",
+          "startedAt": "2026-12-23T12:09:49+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-mloi-loi\\01_QT-WIP-MLOI2\\2026-12-23_120944_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005036",
+            "statusId": 62213
+          },
+          "selfHeal": "the SIT DB still shows QT260000000005036 at 62213 Pending LOI Preparation / Acknowledgement or Negotiation, as before the attempt",
+          "endedAt": "2026-12-23T12:11:11+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000835 is approved."
+            },
+            {
+              "severity": "info",
+              "text": "Letter Of Intent LI260000000000835 is accepted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000835 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000835 is completed."
+            }
+          ],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "LI260000000000836 (MAHMOOD SECURITY (MALAYSIA) SDN BHD) stopped at 62400, expected 62405 LOI Completed"
+        },
+        {
+          "runId": "2026-12-23_121414_hadishafiq-w1",
+          "startedAt": "2026-12-23T12:14:22+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-mloi-loi\\01_QT-WIP-MLOI2\\2026-12-23_121414_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005036",
+            "statusId": 62213
+          },
+          "endedAt": "2026-12-23T12:16:02+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000836 is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "Record has already been updated by other user. Please retrieve the information again (ERR-100048)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100048: Record has already been updated by other user. Please retrieve the information again (ERR-100048)",
+          "error": "LOI submit: Record has already been updated by other user. Please retrieve the information again (ERR-100048)"
+        },
+        {
+          "runId": "2026-12-23_122003_hadishafiq-w1",
+          "startedAt": "2026-12-23T12:20:11+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-mloi-loi\\01_QT-WIP-MLOI2\\2026-12-23_122003_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005036",
+            "statusId": 62213
+          },
+          "endedAt": "2026-12-23T12:24:15+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000836 is submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000836 is approved."
+            },
+            {
+              "severity": "info",
+              "text": "Letter Of Intent LI260000000000836 is accepted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000836 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Intent (LOI) LI260000000000836 is completed."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_SF_62209",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000005036",
+        "expected": 62209,
+        "statusId": 62209,
+        "en": "Pending Multiple LOI Recommendation",
+        "bm": "Menunggu Pengesyoran Lebih Dari Satu Surat Niat",
+        "at": "2026-12-23 12:24:07",
+        "ok": true,
+        "checkedAt": "2026-12-23T12:24:15+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

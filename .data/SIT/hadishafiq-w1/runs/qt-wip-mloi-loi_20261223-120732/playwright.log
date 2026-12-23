@@ -1,0 +1,199 @@
+
+Running 1 test using 1 worker
+
+[12:07:41] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier — role Desk Officer / LOI approver / suppliers (BPM assignees), login: Katalon default account of the step
+[12:07:46] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[12:07:46] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login 881204115188
+[12:07:49] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as 881204115188
+[12:07:53] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: preparing the LOI of FIRST ALLIED SECURITY SERVICES SDN. BHD.
+[12:07:56] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Letter Of Intent: contractSigner = A test 24022026
+[12:08:00] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: negotiation: location row 1, 10 term checkbox(es) ticked
+[12:08:00] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Negotiation Terms: negLocId filled
+[12:08:00] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Negotiation Terms: remarksId filled
+[12:08:01] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Verification And Approval: loiApprover = APPROVERTESTER1
+[12:08:01] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Verification And Approval: j_idt431 filled
+[12:08:04] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: LOI save: Letter of Intent (LOI) LI260000000000835 is successfully saved.
+[12:08:15] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login 881204115188
+[12:08:17] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as 881204115188
+[12:08:22] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: preparing the LOI of MAHMOOD SECURITY (MALAYSIA) SDN BHD
+[12:08:25] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Letter Of Intent: contractSigner = A test 24022026
+[12:08:29] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: negotiation: location row 1, 10 term checkbox(es) ticked
+[12:08:29] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Negotiation Terms: negLocId filled
+[12:08:29] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Negotiation Terms: remarksId filled
+[12:08:30] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Verification And Approval: loiApprover = APPROVERTESTER1
+[12:08:30] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Verification And Approval: j_idt431 filled
+[12:08:33] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: LOI save: Letter of Intent (LOI) LI260000000000836 is successfully saved.
+[12:08:43] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 (1.1m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 
+
+    Error: LOI submit: Record has already been updated by other user. Please retrieve the information again (ERR-100048)
+
+       at ..\support\modules\qt\loi.ts:150
+
+      148 |   const msgs = await pressAndConfirm(page, 'Submit', log);
+      149 |   const all = [saved, ...msgs].join(' | ');
+    > 150 |   if (!msgs.some((m) => /success|submitted/i.test(m))) throw new Error(`LOI submit: ${msgs.join(' | ') || 'no message'}`);
+          |                                                              ^
+      151 |   const li = all.match(/\bLI\d{15}\b/)?.[0] ?? loiOf(qt);
+      152 |   // the LI status is written a moment after the message (11:27:00 check vs 11:27:01 row, 2026-11-25): wait for it.
+      153 |   // A Multiple Loi goes straight to 62403 Pending Supplier Acknowledgement (SIT QT260000000005003)
+        at prepareLoi (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\loi.ts:150:62)
+        at multipleLoi (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\loi.ts:348:23)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-23_120733_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-23_120733_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 
+
+Running 1 test using 1 worker
+
+[12:09:48] qt-wip-mloi-loi/01_QT-WIP-MLOI2: SELF-HEAL QT-WIP-MLOI2: retry once — the SIT DB still shows QT260000000005036 at 62213 Pending LOI Preparation / Acknowledgement or Negotiation, as before the attempt
+[12:09:50] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier — role Desk Officer / LOI approver / suppliers (BPM assignees), login: Katalon default account of the step
+[12:09:55] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Approve LOI LI260000000000835 -> 770912129890
+[12:09:57] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[12:09:57] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login 770912129890
+[12:09:59] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as 770912129890
+[12:10:06] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[12:10:11] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Accept LOI LI260000000000835 -> supplier firstallied1234
+[12:10:13] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[12:10:13] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login firstallied1234
+[12:10:15] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as firstallied1234
+[12:10:22] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: claimed LI260000000000835: now in My Task
+[12:10:24] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: dialog: "Confirmation Are you sure to accept this Letter of Intent? If accepted, LOA will issuing based on negotiation result of " -> Yes
+[12:10:24] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[12:10:35] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Negotiate LOI LI260000000000835 -> 881204115188
+[12:10:36] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[12:10:36] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login 881204115188
+[12:10:37] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as 881204115188
+[12:10:43] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: negotiation: location row 1, 5 term checkbox(es) ticked
+[12:10:43] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: negotiation result: 5 term(s)
+[12:10:47] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: save: Letter of Intent (LOI) LI260000000000835 is successfully saved.
+[12:10:56] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: FIRST ALLIED SECURITY SERVICES SDN. BHD.: LI260000000000835 at 62405
+[12:11:05] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: MAHMOOD SECURITY (MALAYSIA) SDN BHD: LI260000000000836 at 62400
+[12:11:11] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[12:11:17] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 (1.5m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 
+
+    Error: LI260000000000836 (MAHMOOD SECURITY (MALAYSIA) SDN BHD) stopped at 62400, expected 62405 LOI Completed
+
+       at ..\support\modules\qt\loi.ts:357
+
+      355 |     const st = loiStatus(li);
+      356 |     log(`${supplier}: ${li} at ${st}`);
+    > 357 |     if (st !== 62405) throw new Error(`${li} (${supplier}) stopped at ${st}, expected 62405 LOI Completed`);
+          |                             ^
+      358 |   }
+      359 |   let sf = currentStatus('QT:SF', qt)?.statusId;
+      360 |   for (let i = 0; i < 36 && sf !== 62209; i++) {
+        at multipleLoi (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\loi.ts:357:29)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-23_120944_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-23_120944_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 
+
+Running 1 test using 1 worker
+
+[12:14:23] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier — role Desk Officer / LOI approver / suppliers (BPM assignees), login: Katalon default account of the step
+[12:15:00] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[12:15:00] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login 881204115188
+[12:15:02] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as 881204115188
+[12:15:15] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: QT260000000005036: SIT opened an empty task form; opening it again (1/2)
+[12:15:33] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: QT260000000005036: SIT opened an empty task form; opening it again (2/2)
+[12:15:51] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: reopening the LOI draft LI260000000000836 of MAHMOOD SECURITY (MALAYSIA) SDN BHD
+[12:15:55] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: negotiation: location row 1, 5 term checkbox(es) ticked
+[12:15:58] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: LOI save: Letter of Intent (LOI) LI260000000000836 is successfully saved.
+[12:16:06] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 (1.8m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 
+
+    Error: LOI submit: Record has already been updated by other user. Please retrieve the information again (ERR-100048)
+
+       at ..\support\modules\qt\loi.ts:158
+
+      156 |   const msgs = await pressAndConfirm(page, 'Submit', log);
+      157 |   const all = [saved, ...msgs].join(' | ');
+    > 158 |   if (!msgs.some((m) => /success|submitted/i.test(m))) throw new Error(`LOI submit: ${msgs.join(' | ') || 'no message'}`);
+          |                                                              ^
+      159 |   const li = all.match(/\bLI\d{15}\b/)?.[0] ?? loiOf(qt);
+      160 |   // the LI status is written a moment after the message (11:27:00 check vs 11:27:01 row, 2026-11-25): wait for it.
+      161 |   // A Multiple Loi goes straight to 62403 Pending Supplier Acknowledgement (SIT QT260000000005003)
+        at prepareLoi (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\loi.ts:158:62)
+        at multipleLoi (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\loi.ts:361:23)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:21)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-23_121414_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-23_121414_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 
+
+Running 1 test using 1 worker
+
+[12:17:12] qt-wip-mloi-loi/01_QT-WIP-MLOI2: BLOCKED: QT-WIP-MLOI2 failed in an earlier attempt (APPLICATION_VALIDATION (medium): the application showed ERR-100048: Record has already been updated by other user. Please retrieve the information again (ERR-100048)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-wip-mloi-loi_20261223-120732 --step QT-WIP-MLOI2
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2
+
+  1 skipped
+
+Running 1 test using 1 worker
+
+[12:20:12] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier — role Desk Officer / LOI approver / suppliers (BPM assignees), login: Katalon default account of the step
+[12:20:18] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[12:20:18] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login 881204115188
+[12:20:20] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as 881204115188
+[12:20:34] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: QT260000000005036: SIT opened an empty task form; opening it again (1/2)
+[12:20:51] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: QT260000000005036: SIT opened an empty task form; opening it again (2/2)
+[12:21:09] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: reopening the LOI draft LI260000000000836 of MAHMOOD SECURITY (MALAYSIA) SDN BHD
+[12:21:13] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: negotiation: location row 1, 5 term checkbox(es) ticked
+[12:21:13] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: draft already saved: Submit without Save
+[12:21:26] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: FIRST ALLIED SECURITY SERVICES SDN. BHD.: LI260000000000835 at 62405
+[12:21:28] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Approve LOI LI260000000000836 -> 770912129890
+[12:21:29] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login 770912129890
+[12:21:30] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as 770912129890
+[12:21:36] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[12:21:40] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Accept LOI LI260000000000836 -> supplier mahmood84
+[12:21:41] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login mahmood84
+[12:21:42] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as mahmood84
+[12:21:48] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: claimed LI260000000000836: now in My Task
+[12:21:50] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: dialog: "Confirmation Are you sure to accept this Letter of Intent? If accepted, LOA will issuing based on negotiation result of " -> Yes
+[12:21:50] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: dialog: "Please answer the challenge response and key in Soft Cert PIN Number Soft Cert PIN Number * Sign Change Challenge Questi" -> Sign
+[12:21:55] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Negotiate LOI LI260000000000836 -> 881204115188
+[12:21:55] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: login 881204115188
+[12:21:57] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: Logged in as 881204115188
+[12:22:02] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: negotiation: location row 1, 5 term checkbox(es) ticked
+[12:22:02] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: negotiation result: 5 term(s)
+[12:22:06] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: save: Letter of Intent (LOI) LI260000000000836 is successfully saved.
+[12:24:11] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2: MAHMOOD SECURITY (MALAYSIA) SDN BHD: LI260000000000836 at 62405
+[12:24:15] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[12:24:15] qt-wip-mloi-loi/01_QT-WIP-MLOI2: DB status QT:SF QT260000000005036: 62209 Pending Multiple LOI Recommendation / Menunggu Pengesyoran Lebih Dari Satu Surat Niat (expected 62209, OK)
+[12:24:16] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 (4.1m)
+
+  1 passed (4.2m)

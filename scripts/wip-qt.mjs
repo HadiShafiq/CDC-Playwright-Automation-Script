@@ -31,6 +31,11 @@ const TEC = [...OC, [P, 'QT-013', 'QT-012', 'oc'], cmt('TEC')];
 const FEC = [...TEC, [P, 'QT-014', 'QT-014', 'tec'], cmt('FEC')];
 const REC = [...FEC, [P, 'QT-015', 'QT-015', 'fec']]; // QT 60023
 const to = (step) => [[P, step]];
+// extra environment of a scenario's runs. SIT's date picker refuses today (23/12/2026), so the earliest bidding is
+// tomorrow 00:00–01:00 (as QT260000000004937)
+const ENV_OF = { 51: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' }, 52: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' } };
+// "after the bidding": the next day 01:15 local (the bidding of ENV_OF ends at 01:00); used as a part's notBefore
+const AFTER_BID = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(1, 15, 0, 0); return d; };
 // scenario → [status we stop at, flows]
 const M = {
   1: ['QT 60002', to('QT-001')],
@@ -87,13 +92,13 @@ const M = {
   // 050 (user 2026-12-20): to SF 62204 like 049, then task "Create Bidding Details" (FC secretary) with the bidding start
   // 7 days ahead (live date) → SF 62205 + bid schedule 63350 Pending Online Bidding (stays there until the start)
   50: ['BD 63350', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding'], ['qt-wip-bid-schedule']]],
-  // 051/052 (2026-12-22): the bidding starts at the next quarter hour 30+ min away and lasts 1 h (ENV_OF); the lane parks the
-  // QT 100 min (part[4]); SIT's scheduler gives SF 62207 at the end (QT260000000004937). 052: Coordinate FC Meeting → 62208
-  51: ['SF 62207', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding'], ['qt-wip-bid-schedule', undefined, undefined, undefined, 100], at(62207)]],
-  52: ['SF 62208', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding'], ['qt-wip-bid-schedule', undefined, undefined, undefined, 100], at(62207), at(62208)]],
+  // 051/052 (2026-12-22/23): the bidding runs tomorrow 00:00–01:00 (ENV_OF); the scenario then waits until 01:15 (part[4] =
+  // a notBefore date); SIT's scheduler gives SF 62207 at the end (QT260000000004937). 052: Coordinate FC Meeting → 62208
+  51: ['SF 62207', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding'], ['qt-wip-bid-schedule', undefined, undefined, undefined, AFTER_BID], at(62207)]],
+  52: ['SF 62208', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding'], ['qt-wip-bid-schedule', undefined, undefined, undefined, AFTER_BID], at(62207), at(62208)]],
   // 060 (2026-12-22): FC decision method "Multiple Loi" (every qualified supplier, SIT QT260000000005003) → SF 62213; then
   // the LOIs to each supplier and "Recommend MA Supplier" give 62209 (those steps: next, after seeing 62213 on our QT)
-  60: ['SF 62209', [...REC, ['qt-wip-sf-decision'], ['qt-wip-mloi']], 'UI at SF 62213 (Multiple Loi): LOIs per supplier + Recommend MA Supplier come next'],
+  60: ['SF 62209', [...REC, ['qt-wip-sf-decision'], ['qt-wip-mloi'], ['qt-wip-mloi-loi']]],
   // 075 (2026-12-22): Re-Finalization = the online bidding cancelled while it runs (BD 63354, SIT QT260000000004496); the
   // cancel screen is still being found: to SF 62204 first, the bidding schedule is created only when the cancel is ready
   75: ['QT 60017', [...REC, ['qt-wip-sf-decision'], ['qt-wip-bidding']], 'UI at SF 62204: bidding schedule + cancel during the bidding come next (being built)'],
@@ -135,8 +140,6 @@ const M = {
     [P, 'QT-013', 'QT-012', 'oc'], cmt('TEC'), [P, 'QT-014', 'QT-014', 'tec'], cmt('FEC'), [P, 'QT-015', 'QT-015', 'fec'],
     ['qt-central-full', undefined, 'QT-016C', 'central-award']]],
 };
-// extra environment of a scenario's runs (bidding start: the next quarter hour 30+ min away, not 7 days ahead)
-const ENV_OF = { 51: { QA_BID_DAYS: '0' }, 52: { QA_BID_DAYS: '0' } };
 const idOf = (no) => `QT-WIP-${String(no).padStart(3, '0')}`;
 const fileOf = (no) => path.join(dir, `${idOf(no)}.json`);
 const read = (no) => (fs.existsSync(fileOf(no)) ? JSON.parse(fs.readFileSync(fileOf(no), 'utf8')) : null);
@@ -251,8 +254,11 @@ const step = (no) => {
   delete r.failed;
   r.done.push({ key: keyOf(parts[i]), flow, run, minutes, at: new Date().toISOString() });
   // park: after a CMT part SIT needs 5 minutes; a part may name its own wait in minutes (part[4], e.g. a running bidding)
+  // or a function giving a date: the scenario then waits for that date (notBefore: the lane skips it, a later call continues)
   const park = flow === 'qt-wip-cmt' ? 5 : parts[i][4];
-  if (park) { r.readyAt = Date.now() + park * 60_000; say(`${id}: parked ${park} min`); } else delete r.readyAt;
+  delete r.readyAt;
+  if (typeof park === 'function') { r.notBefore = park().toISOString(); say(`${id}: continues after ${fmt(r.notBefore)}`); }
+  else if (park) { r.readyAt = Date.now() + park * 60_000; say(`${id}: parked ${park} min`); }
   save();
   if (r.done.length < parts.length) return 'more';
   say(`${id}: ${r.qt} ${M[no][2] ? `STOPPED ON PURPOSE, ${M[no][2]}` : `AT TARGET ${target}`} (${r.done.reduce((n, d) => n + d.minutes, 0).toFixed(1)} min of work)`);

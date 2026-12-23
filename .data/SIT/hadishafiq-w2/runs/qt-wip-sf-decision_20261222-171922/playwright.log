@@ -196,3 +196,27 @@ Running 1 test using 1 worker
   -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF
 
   1 skipped
+
+Running 1 test using 1 worker
+
+[12:05:08] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[12:05:08] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 740217035890 (role user)
+[12:05:11] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 740217035890
+[12:05:13] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 881204115188
+[12:05:14] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 881204115188 (switch)
+[12:05:15] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 881204115188
+[12:05:22] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Quotation Committee Secretary
+[12:05:35] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: secretary 180220145443 (Ralizacdc) added
+[12:05:35] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization secretary (member table): 180220145443 added as secretary
+[12:05:37] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: save: Quotation/Tender QT260000000005033 has been successfully saved.
+[12:06:45] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Coordinate FC Meeting -> 180220145443
+[12:06:46] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[12:06:46] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 180220145443 (switch)
+[12:06:47] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 180220145443
+[12:06:55] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: dialog: "Confirmation Are you sure to send meeting and invitation for supplier finalization decision to this committee member? Ye" -> Yes
+[12:07:00] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[12:07:01] qt-wip-sf-decision/01_QT-WIP-SF: DB status QT:SF QT260000000005033: 62201 Pending Supplier Finalization Decision / Menunggu Keputusan Pemilihan Akhir Pembekal (expected 62201, OK)
+[12:07:01] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (1.9m)
+
+  1 passed (2.0m)

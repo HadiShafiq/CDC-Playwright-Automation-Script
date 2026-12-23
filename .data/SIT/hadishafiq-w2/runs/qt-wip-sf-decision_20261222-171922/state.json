@@ -7,7 +7,7 @@
   "language": "EN",
   "cr": null,
   "createdAt": "2026-12-22T17:19:22+08:00",
-  "updatedAt": "2026-12-22T18:05:00+08:00",
+  "updatedAt": "2026-12-23T12:07:01+08:00",
   "from": null,
   "to": null,
   "docs": {
@@ -17,7 +17,7 @@
   "gates": {},
   "steps": {
     "QT-WIP-SF": {
-      "state": "failed",
+      "state": "completed-unverified",
       "attempts": [
         {
           "runId": "2026-12-22_171923_hadishafiq-w2",
@@ -88,15 +88,51 @@
           "messages": [],
           "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
           "error": "Add Secretary: 180220145443 not in the table after OK (no message)"
+        },
+        {
+          "runId": "2026-12-23_120502_hadishafiq-w2",
+          "startedAt": "2026-12-23T12:05:06+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-sf-decision\\01_QT-WIP-SF\\2026-12-23_120502_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005033",
+            "statusId": null
+          },
+          "endedAt": "2026-12-23T12:07:01+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005033 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005033 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Meeting details and Authorized Authority for Quotation/Tender QT260000000005033 has been submitted successfully."
+            }
+          ]
         }
       ],
       "outputs": {},
-      "login": "Katalon default account of the step"
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_SF_DECISION",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000005033",
+        "expected": 62201,
+        "statusId": 62201,
+        "en": "Pending Supplier Finalization Decision",
+        "bm": "Menunggu Keputusan Pemilihan Akhir Pembekal",
+        "at": "2026-12-23 12:06:56",
+        "ok": true,
+        "checkedAt": "2026-12-23T12:07:01+08:00"
+      }
     }
   },
-  "allowRerun": [
-    "QT-WIP-SF"
-  ],
+  "allowRerun": [],
   "vars": {},
-  "status": "in-progress"
+  "status": "completed"
 }

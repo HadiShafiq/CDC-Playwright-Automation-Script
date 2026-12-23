@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-20T01:37:24+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 405 of our documents, 443 simulations. Do not edit by hand.
+Generated 2026-12-23T12:32:16+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 429 of our documents, 443 simulations. Do not edit by hand.
 
-**Proven: 677/804 (84.2%)** = 348 real runs + 329 simulated.
+**Proven: 677/804 (84.2%)** = 354 real runs + 323 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-20T01:37:24+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 61 | 78 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 125 | 128 | 3 | 2 | 10 | 40 | 0 |
+| SC | 308 | 131 | 122 | 3 | 2 | 10 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 348 | 329 | 3 | 2 | 16 | 103 | 3 |
+| **All** | 804 | 354 | 323 | 3 | 2 | 16 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -576,9 +576,9 @@ Generated 2026-12-20T01:37:24+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | LA | 62605 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | SIMULATED | LA260000000004238 |
 | LI | 62400 | Pending Letter Of Intent Submission | RUN | QT260000000004921 |
 | LI | 62401 | Pending Letter Of Intent Approval | RUN | QT260000000004921 |
-| LI | 62402 | Pending Letter Of Intent Revision | RUN | QT260000000004978 |
+| LI | 62402 | Pending Letter Of Intent Revision | RUN | QT260000000004977 |
 | LI | 62403 | Pending Supplier Acknowledgement | RUN | QT260000000004940 |
-| LI | 62404 | Pending Letter Of Intent Negotiation | RUN | LI260000000000781 |
+| LI | 62404 | Pending Letter Of Intent Negotiation | RUN | QT260000000005036 |
 | LI | 62405 | Letter Of Intent Completed | RUN | QT260000000004539 |
 | LI | 62406 | Letter of Intent Rejected | SIMULATED | QT260000000004539 |
 | LI | 62407 | Pending Letter Of Intent Revision Approval | RUN | QT260000000004978 |
@@ -672,7 +672,7 @@ Generated 2026-12-20T01:37:24+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QT | 60024 | Pending Quotation / Tender Approval | RUN | QT260000000004524 |
 | QT | 60025 | Pending Specification Endorsement | RUN | QT260000000004524 |
 | QT | 60026 | Pending Specification Sign Off | RUN | QT260000000004524 |
-| QT | 60027 | Pending Specification Preparation (Revision) | SIMULATED | QT260000000004524 |
+| QT | 60027 | Pending Specification Preparation (Revision) | RUN | QT260000000004961 |
 | QT | 60028 | Pending Specification Approval | SIMULATED | QT260000000004524 |
 | QT | 60029 | Pending Procurement Board Approval | SIMULATED | QT260000000004524 |
 | QT | 60030 | Pending BPK Approval | RUN | QT260000000004524 |
@@ -690,7 +690,7 @@ Generated 2026-12-20T01:37:24+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QT | 60042 | Proceed Manual Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | QT | 60043 | Cancelled due to PTJ Code Changed | SIMULATED | QT260000000004524 |
 | QT | 60044 | Proceed Manual Due To PTJ Code Changed | SIMULATED | QT260000000004524 |
-| QT | 60045 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
+| QT | 60045 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | RUN | QT260000000004990 |
 | QT | 60046 | QT Cancellation Request From User Approved By BPK,MoF | SIMULATED | QT260000000004524 |
 | QT | 60047 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | SIMULATED | QT260000000004524 |
 | QT | 60048 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | RUN | QT260000000004618 |
@@ -730,17 +730,17 @@ Generated 2026-12-20T01:37:24+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62202 | Pending Escalation to BPK | SIMULATED | QT260000000004524 |
 | SF | 62203 | Supplier Finalization Completed | RUN | QT260000000004524 |
 | SF | 62204 | Pending Bidding Coordination | RUN | QT260000000004948 |
-| SF | 62205 | Pending Bidding | SIMULATED | QT260000000004524 |
+| SF | 62205 | Pending Bidding | RUN | QT260000000005034 |
 | SF | 62206 | Pending Bidding Escalation | SIMULATED | QT260000000004524 |
 | SF | 62207 | Pending Confirmation Finalization Committee After Bidding | SIMULATED | QT260000000004524 |
 | SF | 62208 | Pending Supplier Finalization After Bidding | SIMULATED | QT260000000004524 |
-| SF | 62209 | Pending Multiple LOI Recommendation | SIMULATED | QT260000000004524 |
+| SF | 62209 | Pending Multiple LOI Recommendation | RUN | QT260000000005036 |
 | SF | 62210 | Pending Supplier Finalization Endorsement | RUN | QT260000000004539 |
 | SF | 62211 | Pending Supplier Finalization Sign Off | RUN | QT260000000004539 |
 | SF | 62213 | Pending LOI Preparation / Acknowledgement or Negotiation | RUN | QT260000000004524 |
 | SF | 62214 | Proceed Manual Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | SF | 62215 | Proceed Manual Due To PTJ Code Changed | SIMULATED | QT260000000004524 |
-| SF | 62216 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
+| SF | 62216 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | RUN | QT260000000004990 |
 | SF | 62217 | Pending Confirmation Finalization Committee (Reverse LOI Status) | SIMULATED | QT260000000004524 |
 | SF | 62218 | Supplier Finalization Preparation (Reverse LOI Status) | SIMULATED | QT260000000004524 |
 | SF | 62219 | Pending Supplier Finalization Endorsement (Reverse LOI Status) | SIMULATED | QT260000000004524 |
@@ -753,13 +753,13 @@ Generated 2026-12-20T01:37:24+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62226 | Letter of Acceptance Cancelled (Reverse LOA) | SIMULATED | QT260000000004524 |
 | SF | 62227 | Pending Letter of Acceptance Acknowledgement (Supplier Action) | SIMULATED | QT260000000004524 |
 | SF | 62228 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision | RUN | QT260000000004618 |
-| SF | 62229 | Pending Supplier Finalization Decision (Revision) | SIMULATED | QT260000000004524 |
+| SF | 62229 | Pending Supplier Finalization Decision (Revision) | RUN | QT260000000004975 |
 | SF | 62230 | Pending Supplier Finalization After Bidding (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | RUN | SQ260000000002415 |
 | SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
-| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002402 |
+| SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002413 |
 | SQ | 60854 | Cancelled | RUN | SQ260000000002415 |
 | SQ | 60855 | Cancelled due to Purchase in Default validity period is expired (60 days). | SIMULATED | SQ260000000002371 |

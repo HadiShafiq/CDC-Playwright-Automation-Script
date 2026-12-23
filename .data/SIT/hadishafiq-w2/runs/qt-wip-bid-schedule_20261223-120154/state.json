@@ -1,0 +1,91 @@
+{
+  "flowRunId": "qt-wip-bid-schedule_20261223-120154",
+  "flowId": "qt-wip-bid-schedule",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-23T12:01:54+08:00",
+  "updatedAt": "2026-12-23T12:12:17+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005034"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-BIDSCHED": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-23_120155_hadishafiq-w2",
+          "startedAt": "2026-12-23T12:02:00+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-bid-schedule\\01_QT-WIP-BIDSCHED\\2026-12-23_120155_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005034",
+            "statusId": 62204
+          },
+          "endedAt": "2026-12-23T12:02:47+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-23_120352_hadishafiq-w2",
+          "startedAt": "2026-12-23T12:04:03+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-bid-schedule\\01_QT-WIP-BIDSCHED\\2026-12-23_120352_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005034",
+            "statusId": 62204
+          },
+          "selfHeal": "the SIT DB still shows QT260000000005034 at 62204 Pending Bidding Coordination, as before the attempt",
+          "endedAt": "2026-12-23T12:04:55+08:00",
+          "messages": [],
+          "classification": "LOCATOR_OR_TIMING (low): an element was not found or not ready in time (could also be a slow SIT)",
+          "error": "locator.click: Timeout 30000ms exceeded."
+        },
+        {
+          "runId": "2026-12-23_121144_hadishafiq-w2",
+          "startedAt": "2026-12-23T12:11:49+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-bid-schedule\\01_QT-WIP-BIDSCHED\\2026-12-23_121144_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005034",
+            "statusId": 62204
+          },
+          "endedAt": "2026-12-23T12:12:17+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender No. QT260000000005034 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_BD_PENDING",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000005034",
+        "expected": 62205,
+        "statusId": 62205,
+        "en": "Pending Bidding",
+        "bm": "Menunggu Bidaan Pembekal",
+        "at": "2026-12-23 12:12:09",
+        "ok": true,
+        "checkedAt": "2026-12-23T12:12:15+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

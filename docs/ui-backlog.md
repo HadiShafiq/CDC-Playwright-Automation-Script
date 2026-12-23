@@ -4,7 +4,7 @@ Statuses SIT reaches on screens that are proven only by simulation. Goal (user 2
 with a registry flow, and record every condition (branch) met on the way. Edit `registry/ui-backlog.json` (state, flow,
 conditions, notes), then `node scripts/ui-backlog.mjs`. Recount first: `QA_TOOL=coverage` coverage tool.
 
-Source: 2026-12-20T01:37:24+08:00. **TODO** 167 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 50 (Reached through the UI (run))
+Source: 2026-12-23T12:32:16+08:00. **TODO** 163 (Not started) · **EXPLORING** 0 (Screens/conditions being explored) · **BLOCKED** 0 (Blocked (see notes)) · **DONE_UI** 54 (Reached through the UI (run))
 
 
 ## CM / CE
@@ -328,7 +328,7 @@ Source: 2026-12-20T01:37:24+08:00. **TODO** 167 (Not started) · **EXPLORING** 0
 |---|---|---|---|---|---|---|
 | 60016 | Pending Proposal Re-Evaluation | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60017 | Re-Finalization | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
-| 60027 | Pending Specification Preparation (Revision) | FLOW | TODO |  | QT260000000004524 |  |
+| 60027 | Pending Specification Preparation (Revision) | FLOW | DONE_UI |  | QT260000000004524 |  |
 | 60028 | Pending Specification Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60029 | Pending Procurement Board Approval | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 60033 | Pending Reform New Committee | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
@@ -360,16 +360,16 @@ Source: 2026-12-20T01:37:24+08:00. **TODO** 167 (Not started) · **EXPLORING** 0
 |---|---|---|---|---|---|---|
 | 62202 | Pending Escalation to BPK | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62204 | Pending Bidding Coordination | UI_NO_FLOW | DONE_UI |  | QT260000000004524 |  |
-| 62205 | Pending Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62205 | Pending Bidding | UI_NO_FLOW | DONE_UI |  | QT260000000004524 |  |
 | 62206 | Pending Bidding Escalation | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
-| 62207 | Pending Confirmation Finalization Committee After Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
-| 62208 | Pending Supplier Finalization After Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
-| 62209 | Pending Multiple LOI Recommendation | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
+| 62207 | Pending Confirmation Finalization Committee After Bidding | FLOW | TODO |  | QT260000000004524 |  |
+| 62208 | Pending Supplier Finalization After Bidding | FLOW | TODO |  | QT260000000004524 |  |
+| 62209 | Pending Multiple LOI Recommendation | UI_NO_FLOW | DONE_UI |  | QT260000000004524 |  |
 | 62217 | Pending Confirmation Finalization Committee (Reverse LOI Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62218 | Supplier Finalization Preparation (Reverse LOI Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62221 | Pending Confirmation Finalization Committee (Reverse LOA Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62222 | Supplier Finalization Preparation (Reverse LOA Status) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
-| 62229 | Pending Supplier Finalization Decision (Revision) | FLOW | TODO |  | QT260000000004524 |  |
+| 62229 | Pending Supplier Finalization Decision (Revision) | FLOW | DONE_UI |  | QT260000000004524 |  |
 | 62230 | Pending Supplier Finalization After Bidding (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62231 | Pending Multiple LOI Recommendation (Revision) | UI_NO_FLOW | TODO |  | QT260000000004524 |  |
 | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | UI_NO_FLOW | TODO |  | QT260000000004524 |  |

@@ -215,3 +215,13 @@ One entry per failure investigated. Never change an expected result just to make
 - 052 QT260000000005033 (Quotation 2 tier, CMT 60205): Assign FC Secretary tab "Quotation Committee Secretary" showed a member table with Add instead of the committee / secretary menus → "no option in finalizationCommittesId" (nothing submitted). Fix: `ecphase.ts` assign FC secretary falls back to `addCommitteeMember` (PTJ Desk Officer QC / PB, role Secretary). Classification: LOCATOR (new screen form).
 - 051 QT260000000005034 QT-014: the PrimeFaces block overlay intercepted the click on "Meeting Details" for 30 s (TEC 62101 unchanged). Classification: TIMING / slow SIT; retry granted.
 - 075 QT260000000005035: after the TEC sign-off SIT opened a BPM "Handle Error" task (SourcingQT.ProcessOwner) instead of the FEC committee formation; CMT stays 60202. Classification: ENVIRONMENT (SIT BPM error); not retried.
+
+## 2026-12-23 — WIP QT V4 060 / 051 / 052
+- **060 QT260000000005036, Multiple LOI (new step QT-WIP-MLOI2, `multipleLoi`).** LOI 2 (MAHMOOD, LI260000000000836):
+  Save then Submit gave ERR-100048 "Record has already been updated by other user" twice (APPLICATION_VALIDATION, no
+  status change, LI stayed 62400). Fix: reopen the saved draft and Submit without Save. Then approve → accept → negotiate
+  → 62405; SIT moved SF to 62209 (verified, run qt-wip-mloi-loi_20261223-120732). LOI 1 needed approval (62401), unlike
+  QT260000000005003 where both went straight to 62403.
+- **051 QT260000000005034, Create Bidding Details.** The start-date picker does not offer today (day 23 not clickable,
+  locator timeout; DB unchanged at SF 62204). Fix: the earliest bidding is tomorrow 00:00–01:00; 051/052 continue
+  after 24/12 01:15 (notBefore) for the scheduler's SF 62207.

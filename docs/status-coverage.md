@@ -23,7 +23,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | FL | 165 | 35 | 11 | 49 | 44 | 26 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 |
 | PP | 14 | 0 | 0 | 14 | 0 | 0 |
-| SC | 308 | 78 | 2 | 111 | 53 | 64 |
+| SC | 308 | 79 | 2 | 110 | 53 | 64 |
 | SM | 74 | 7 | 10 | 11 | 11 | 35 |
 
 ## CD
@@ -736,7 +736,7 @@ Every status has a spec in `tests/data-prep/en/by-status/<module>/<doc type>/<st
 | SF | 62206 | Pending Bidding Escalation | Menunggu Keputusan Bidaan Secara Edaran | 7 (2026-04-30) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62206-Pending-Bidding-Escalation.spec.ts) |
 | SF | 62207 | Pending Confirmation Finalization Committee After Bidding | Menunggu Pengesahan Jawatankuasa Pemilihan Akhir Selepas Bidaan | 341 (2026-11-17) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62207-Pending-Confirmation-Finalization-Committee-After-Bidding.spec.ts) |
 | SF | 62208 | Pending Supplier Finalization After Bidding | Menunggu Pemilihan Akhir Pembekal Selepas Bidaan | 287 (2026-11-17) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62208-Pending-Supplier-Finalization-After-Bidding.spec.ts) |
-| SF | 62209 | Pending Multiple LOI Recommendation | Menunggu Pengesyoran Lebih Dari Satu Surat Niat | 372 (2026-11-23) | UI_NO_FLOW | [simulate](../tests/data-prep/en/by-status/sc/SF/62209-Pending-Multiple-LOI-Recommendation.spec.ts) |
+| SF | 62209 | Pending Multiple LOI Recommendation | Menunggu Pengesyoran Lebih Dari Satu Surat Niat | 372 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62209-Pending-Multiple-LOI-Recommendation.spec.ts) |
 | SF | 62210 | Pending Supplier Finalization Endorsement | Menunggu Pengesahan Pemilihan Akhir Pembekal | 6534 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62210-Pending-Supplier-Finalization-Endorsement.spec.ts) |
 | SF | 62211 | Pending Supplier Finalization Sign Off | Menunggu Perakuan Pemilihan Akhir Pembekal | 4981 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62211-Pending-Supplier-Finalization-Sign-Off.spec.ts) |
 | SF | 62213 | Pending LOI Preparation / Acknowledgement or Negotiation | Menunggu Penyediaan / Maklumbalas Surat Niat atau Rundingan | 4465 (2026-11-23) | FLOW | [flow](../tests/data-prep/en/by-status/sc/SF/62213-Pending-LOI-Preparation-Acknowledgement-or-Negotiation.spec.ts) |
