@@ -84,5 +84,14 @@ export async function loadPasswordFor(env: EnvName, username: string): Promise<s
       }
     }
   }
+  // a supplier login of the Katalon accounts (e.g. NURULAINMOF = AINHALIM ENTERPRISE, user 2026-12-28): its password is
+  // already in .auth/katalon-variables.json, so it is read from there instead of being copied
+  const kv = path.resolve(__dirname, '..', '.auth', 'katalon-variables.json');
+  if (env === 'SIT' && fs.existsSync(kv)) {
+    const hit = Object.values(JSON.parse(fs.readFileSync(kv, 'utf8')) as Record<string, { Username?: string; Password?: string }>).find(
+      (a) => String(a.Username ?? '').toLowerCase() === username.toLowerCase() && a.Password,
+    );
+    if (hit?.Password) return String(hit.Password);
+  }
   return loadSharedOfficerPassword(env);
 }

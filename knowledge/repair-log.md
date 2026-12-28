@@ -279,3 +279,31 @@ One entry per failure investigated. Never change an expected result just to make
   publish date), 050 QT260000000005078 (BD260000000000614 63350, bidding 15/02/2027 10:00). Closing = publish date +
   publishing period; Technical Support publishes before the publish date. SIT accepted dates ~7 weeks ahead. Old results
   kept as QT-WIP-0NN.old-<qt>.json. Mapping Excel 83/83 (28/12).
+
+- **2026-12-28, set 52010700 scenario 043 (QT260000000005086), CMT 60205 → 60206 "Add Procurement Board Secretary": 520107000012 not found.**
+  Classified: DATA (user roles), not an application defect. The search offers only PB desk officers holding **PPB_SECRETARY
+  (Desk Officer Procurement Board)**: every secretary picked on SIT in the last 40 days (seven *0033 accounts) has PBB_SECRETARY +
+  PPB_SECRETARY; 012 had PBA_SECRETARY only, and PBB alone was still not enough (run qt-wip-60206_20261228-162509 failed the same way).
+  Fix (user 28/12 "boleh tambah roles desk officer guna acc sys saya benarkan"): as `sys` through Organisation and User
+  Administration (new tool `tests/tools/user-add-role.tool.spec.ts`, QA_LOGIN/QA_ROLE, QA_DRY=1; the edit screen saves with
+  "Update" + "Are you sure… Yes") added PBB_SECRETARY then PPB_SECRETARY; PM_USER_ROLE now PBA,PBB,PPB. Each failed attempt left
+  CMT at 60205 (DB checked). Rerun in lane w3: 043 AT TARGET CMT 60206 16:34.
+
+- **2026-12-28 18:11, set 52010700 scenario 081 (PTJ 24010301, FPB Sarawak): stopped before any step** ("QA_QT_PTJ=24010301: no
+  DESK OFFICER PROCUREMENT BOARD A in the Excel"). Classified: SCRIPT. QA_QT_PB_SECRETARY=A (meant for 52010700) applied to every
+  row; Kuching has PB B only. Fix: stages.ts uses A only when the PTJ roster has one. No QT was created.
+
+- **2026-12-28 evening, set 52010700 scenarios 049/050/051 (QT…5120/5122/5125): ERR-760373 "less than 2 qualified suppliers" at the
+  Bidding decision.** Classified: SCRIPT. FIRST ALLIED never submitted: `openProposal` read only page 1 of the proposal list (5 rows a
+  page, latest end date first). The scheduler QTs dated Jan/Feb 2027 (018/019/050 of both sets) fill page 1, so from QT…5105 on every
+  new QT was on page 2+ → "not on this supplier's proposal list" → skipped, and QT-011 still closed the QT with one proposal.
+  Fix: `findProposalRow` (qt/supplier.ts) reads all pages (proven read-only on page 12 of 12, tool `qt-proposal-list`); QT-011
+  refuses to close while a supplier named in QA_QT_SUPPLIERS has not submitted. 049-053 rebuilt with new QTs (old results kept as
+  NQT-WIP-0NN.old-<qt>.json; 052 = QT…5127 was cut off at Assign FC Secretary, CMT 60205, when lane w1 was killed 20:23).
+  Closed with ONE proposal (user rule: two), found with the tool `wip-qt-verify`: 020-033, 041, 044-046, 048, 054, 078-080.
+  Stale scenario locks: Windows had reused the dead lane's PID (cmd.exe), so 052/053 looked claimed; the two locks were removed.
+
+- **2026-12-28 evening, set 52010700: winner locked to AINHALIM.** Consolidate Report ranked by table row and Award ticked the first
+  row; nothing tied rank 1 to AINHALIM (user rule: always the winner). Now rank 1 and the award go to the first login of
+  QA_QT_SUPPLIERS, matched by Supplier Code = SC_QT_PROPOSAL.SUPPLIER_NO (the screens hide the names); refused when it is not
+  listed. Proven read-only with the tool `qt-winner` (QT…5082 ranks 1,2 and, suppliers swapped, 2,1; QT…5120 award row).

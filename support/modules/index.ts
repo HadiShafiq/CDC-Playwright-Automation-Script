@@ -321,6 +321,8 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
         }
       }
       if (!submitted) throw new Error(`No supplier could submit a proposal for ${qt}; not closing`);
+      // suppliers named for the set (QA_QT_SUPPLIERS, user 2026-12-28: every QT gets both proposals): closing cannot be undone
+      if (process.env.QA_QT_SUPPLIERS && submitted < QT_SIT.suppliers.length) throw new Error(`${qt}: only ${submitted} of ${QT_SIT.suppliers.length} named suppliers submitted a proposal; not closing`);
       await ctx.as(QT_SIT.users.TECH_SUPPORT);
       messages.push(...(await techAction(ctx, qt, 'Close')).messages);
       return { messages };

@@ -98,18 +98,27 @@ function applyPtjTeam(ptj: string) {
   // Finalization Committee (formed by its secretary = the Excel "Desk Officer QC / PB"): chair, secretary, 2 members.
   // SIT gives QQC_MEMBER / PPB_MEMBER when the formation completes (CMT 60202; seen 2026-11-27 on QT260000000004592).
   const fc = (chair: string, secretary: string, member: string) => [one(chair).login, one(secretary).login, ...mine.filter((x) => [member, member.replace(/ MEMBER$/, ' A MEMBER')].includes(norm(x.roleEn))).map((x) => x.login).slice(0, 2)];
+  // QA_QT_PB_SECRETARY=A (set 52010700, user 2026-12-28): Desk Officer PB A, who has no standing board yet, so SIT asks
+  // for Assign FC Member and a new board is formed with a JKR + Treasury representative (B's board has two "Others": ERR-760280)
+  // only where the PTJ roster has a PB A desk officer (scenario 081 runs in Kuching 24010301, which has B only: as V4)
+  const hasA = mine.some((x) => norm(x.roleEn) === 'DESK OFFICER PROCUREMENT BOARD A');
+  const pbSecretary = `DESK OFFICER PROCUREMENT BOARD ${process.env.QA_QT_PB_SECRETARY === 'A' && hasA ? 'A' : 'B'}`;
   const hasPb = mine.some((x) => norm(x.roleEn) === 'PROCUREMENT BOARD CHAIRPERSON'); // Sabah 42140301 uses the Federal Procurement Board
   QT_SIT.committees = {
     OC: team('OPENING'), TEC: team('TECHNICAL EVALUATION'), FEC: team('FINANCIAL EVALUATION'), EC: team('EVALUATION'),
     QC: fc(mine.some((x) => norm(x.roleEn) === 'QUOTATION COMMITTEE CHAIRPERSON') ? 'QUOTATION COMMITTEE CHAIRPERSON' : 'QUOTATION COMMITTEE A CHAIRPERSON', 'DESK OFFICER QUOTATION COMMITTEE', 'QUOTATION COMMITTEE MEMBER'),
-    ...(hasPb ? { PB: fc('PROCUREMENT BOARD CHAIRPERSON', 'DESK OFFICER PROCUREMENT BOARD B', 'PROCUREMENT BOARD MEMBER') } : {}),
+    ...(hasPb ? { PB: fc('PROCUREMENT BOARD CHAIRPERSON', pbSecretary, 'PROCUREMENT BOARD MEMBER') } : {}),
   };
-  QT_SIT.fcSecretaryNames = { QC: one('DESK OFFICER QUOTATION COMMITTEE').name, ...(hasPb ? { PB: one('DESK OFFICER PROCUREMENT BOARD B').name } : {}) };
+  QT_SIT.fcSecretaryNames = { QC: one('DESK OFFICER QUOTATION COMMITTEE').name, ...(hasPb ? { PB: one(pbSecretary).name } : {}) };
   Object.assign(QT_SIT.users, { OC_CHAIR: QT_SIT.committees.OC[0], OC_SECRETARY: QT_SIT.committees.OC[1], TEC_CHAIR: QT_SIT.committees.TEC[0], FEC_CHAIR: QT_SIT.committees.FEC[0] });
   QT_SIT.approver = approver.name;
   QT_SIT.publicationApprover = one('PUBLICATION APPROVER').name;
 }
 if (process.env.QA_QT_PTJ) applyPtjTeam(process.env.QA_QT_PTJ);
+// Normal QT WIP set PTJ 52010700 (user 2026-12-28): one designated supplier (AINHALIM ENTERPRISE = nurulainmof) and its
+// Kod Bidang 010201 instead of FIRST ALLIED / MAHMOOD with 220801
+if (process.env.QA_QT_SUPPLIERS) QT_SIT.suppliers = process.env.QA_QT_SUPPLIERS.split(',').map((s) => s.trim()).filter(Boolean);
+if (process.env.QA_QT_CATEGORY_CODE) QT_SIT.categoryCode = process.env.QA_QT_CATEGORY_CODE;
 // user 2026-12-04: 1 Tier + tender value (> RM500,000) QT to appoint the EC and the Procurement Board members
 if (process.env.QA_QT_TIER) QT_SIT.tier = Number(process.env.QA_QT_TIER);
 if (process.env.QA_QT_PRICE) QT_SIT.price = process.env.QA_QT_PRICE;

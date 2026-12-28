@@ -1,0 +1,60 @@
+{
+  "flowRunId": "qt-wip-rs-cmt_20261228-155515",
+  "flowId": "qt-wip-rs-cmt",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-28T15:55:15+08:00",
+  "updatedAt": "2026-12-28T15:56:07+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005090"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-RS-CMT": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-28_155515_hadishafiq-w2",
+          "startedAt": "2026-12-28T15:55:23+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rs-cmt\\01_QT-RS-CMT\\2026-12-28_155515_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000005090",
+            "statusId": 60203
+          },
+          "endedAt": "2026-12-28T15:56:07+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005090 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_QT_RS_CMT",
+      "db": {
+        "kind": "QT:CMT",
+        "docNo": "QT260000000005090",
+        "expected": 60204,
+        "statusId": 60204,
+        "en": "Pending Committee Formation Revision Approval",
+        "bm": "Menunggu Kelulusan Kaji Semula Pembentukan Jawatankuasa",
+        "at": "2026-12-28 15:56:04",
+        "ok": true,
+        "checkedAt": "2026-12-28T15:56:07+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

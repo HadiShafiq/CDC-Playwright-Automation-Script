@@ -1,0 +1,72 @@
+{
+  "flowRunId": "qt-wip-62200_20261228-175559",
+  "flowId": "qt-wip-62200",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-28T17:55:59+08:00",
+  "updatedAt": "2026-12-28T17:58:11+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005107"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-62200": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-28_175600_hadishafiq-w1",
+          "startedAt": "2026-12-28T17:56:07+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62200\\01_QT-WIP-62200\\2026-12-28_175600_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005107",
+            "statusId": null
+          },
+          "endedAt": "2026-12-28T17:58:11+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005107 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Desk Officer recommendation for Quotation/Tender QT260000000005107 has been submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005107 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005107 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_SF_62200",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000005107",
+        "expected": 62200,
+        "statusId": 62200,
+        "en": "Pending Confirmation Finalization Committee",
+        "bm": "Menunggu Pengesahan Jawatankuasa Pemilihan Akhir",
+        "at": "2026-12-28 17:57:10",
+        "ok": true,
+        "checkedAt": "2026-12-28T17:58:11+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

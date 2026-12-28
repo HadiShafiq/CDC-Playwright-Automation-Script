@@ -1,0 +1,8 @@
+{
+  // Playwright Test for VS Code / Cursor: the config refuses to load without TEST_ENV (SIT only; UAT is not set up).
+  "playwright.env": {
+    "TEST_ENV": "SIT"
+  },
+  "playwright.reuseBrowser": false,
+  "playwright.showTrace": false
+}

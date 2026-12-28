@@ -1,0 +1,60 @@
+{
+  "flowRunId": "qt-wip-rv-tec_20261228-213637",
+  "flowId": "qt-wip-rv-tec",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-28T21:36:37+08:00",
+  "updatedAt": "2026-12-28T21:37:06+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005133"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-RV-TEC": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-28_213637_hadishafiq-w2",
+          "startedAt": "2026-12-28T21:36:44+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-rv-tec\\01_QT-RV-TEC\\2026-12-28_213637_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:TEC",
+            "docNo": "QT260000000005133",
+            "statusId": 62103
+          },
+          "endedAt": "2026-12-28T21:37:06+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation / Tender QT260000000005133 has sent back to Committee Secretary."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_QT_RV_TEC",
+      "db": {
+        "kind": "QT:TEC",
+        "docNo": "QT260000000005133",
+        "expected": 62109,
+        "statusId": 62109,
+        "en": "Pending Technical Proposal Evaluation (Revision)",
+        "bm": "Menunggu Penilaian Cadangan Teknikal (Kaji Semula)",
+        "at": "2026-12-28 21:37:00",
+        "ok": true,
+        "checkedAt": "2026-12-28T21:37:06+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

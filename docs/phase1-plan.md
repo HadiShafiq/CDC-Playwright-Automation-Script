@@ -629,3 +629,14 @@ SC sub-workflows (48).
   QT260000000003175 (03/08/2026; its BPM tasks stayed ASSIGNED). Not built: 050–052 (bidding), 060 (Multiple LOI), 075.
 - Runner: `notBefore` "continue after" date (the publish-date guard sets it; `--not-before 16=2026-12-20T12:05`).
 - Slow SIT fixes: task page and SSO login wait up to 2 min (`qt/tasklist.ts`, `mof/sso.ts`); state.json rename retries (EPERM).
+
+## PAUSED 2026-12-28 21:48 — WIP Normal QT set 52010700 (user went home; laptop asleep)
+Both lanes stopped cleanly (STOP file, no interrupted step). State per scenario: `.data/SIT/wip-qt-52010700/`; count: `node scripts/wip-qt.mjs --set 52010700 --list`.
+- **Resume (two lanes, each in its own background shell):**
+  - w1: `node scripts/wip-qt.mjs --set 52010700 --lane w1 --only 49,52,51,50,53,81,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,83`
+  - w2: `node scripts/wip-qt.mjs --set 52010700 --lane w2 --only 36,34,35,37,38,39,40`, then the rebuilds below.
+  - 049 (QT…5138) and 036 (QT…5139) show as FAILED only because the runner resumes a run from that record. 051 continues after 29/12 01:15.
+- **Rebuild (user 2026-12-28: every QT has FIRST ALLIED + AINHALIM, AINHALIM wins):** 020-033, 041, 044-046, 048, 054, 078-080 were closed with
+  AINHALIM's proposal only. Rename each NQT-WIP-0NN.json to NQT-WIP-0NN.old-<qt>.json, then run them; do not give the old QTs to testers.
+- **Then:** 015/016 (BPK window, only while no other lane runs; 016 waits for its publish date), 076 simulation, `wip-qt-verify` on all 83, report + mapping Excel.
+- To stop lanes: stop the `wip-qt.mjs` process, then write a STOP file in the active run folder; the run is detached and finishes its step.

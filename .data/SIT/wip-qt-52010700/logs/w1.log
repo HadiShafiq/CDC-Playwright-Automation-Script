@@ -1,0 +1,97 @@
+17:11:26 [w1] NQT-WIP-054 qt-to-recommendation-no-bpk to QT-011 
+17:23:15 [w1] NQT-WIP-054 cmt-OC QT260000000005105
+17:24:53 [w1] NQT-WIP-054: parked 5 min
+17:24:53 [w1] NQT-WIP-044 qt-to-recommendation-no-bpk to QT-011 
+17:34:58 [w1] NQT-WIP-054 open to QT-012 QT260000000005105
+17:35:46 [w1] NQT-WIP-054 ec to QT-015 QT260000000005105
+17:38:04 [w1] NQT-WIP-054 qt-supplier-finalization QT260000000005105
+17:42:12 [w1] NQT-WIP-054: QT260000000005105 AT TARGET QT 60012 (20.6 min of work)
+17:42:12 [w1] NQT-WIP-044 cmt-OC QT260000000005107
+17:42:50 [w1] NQT-WIP-044: parked 5 min
+17:42:50 [w1] NQT-WIP-045 qt-to-recommendation-no-bpk to QT-011 
+17:52:55 [w1] NQT-WIP-044 open to QT-012 QT260000000005107
+17:53:08 [w1] NQT-WIP-044 ec to QT-015 QT260000000005107
+17:55:59 [w1] NQT-WIP-044 qt-wip-62200 QT260000000005107
+17:58:13 [w1] NQT-WIP-044: QT260000000005107 AT TARGET SF 62200 (16.0 min of work)
+17:58:13 [w1] NQT-WIP-045 cmt-OC QT260000000005111
+17:58:51 [w1] NQT-WIP-045: parked 5 min
+17:58:51 [w1] NQT-WIP-046 qt-to-recommendation-no-bpk to QT-011 
+18:17:29 [w1] NQT-WIP-045 open to QT-012 QT260000000005111
+18:18:47 [w1] NQT-WIP-045 ec to QT-015 QT260000000005111
+18:23:37 [w1] NQT-WIP-045 qt-wip-sf-decision QT260000000005111
+18:26:18 [w1] NQT-WIP-045: QT260000000005111 AT TARGET SF 62201 (19.5 min of work)
+18:26:18 [w1] NQT-WIP-046 qt-to-recommendation-no-bpk to QT-011 
+18:37:26 [w1] NQT-WIP-046 cmt-OC QT260000000005115
+18:38:05 [w1] NQT-WIP-046: parked 5 min
+18:38:05 [w1] NQT-WIP-048 qt-to-recommendation-no-bpk to QT-011 
+18:47:51 [w1] NQT-WIP-046 open to QT-012 QT260000000005115
+18:48:10 [w1] NQT-WIP-046 ec to QT-015 QT260000000005115
+18:50:33 [w1] NQT-WIP-046 qt-wip-62210 QT260000000005115
+18:53:32 [w1] NQT-WIP-046 qt-wip-rv-fc QT260000000005115
+18:53:59 [w1] NQT-WIP-046: QT260000000005115 AT TARGET SF 62229 (17.9 min of work)
+18:53:59 [w1] NQT-WIP-048 cmt-OC QT260000000005117
+18:54:35 [w1] NQT-WIP-048: parked 5 min
+18:54:35 [w1] NQT-WIP-049 qt-to-recommendation-no-bpk to QT-011 
+19:05:01 [w1] NQT-WIP-048 open to QT-012 QT260000000005117
+19:05:14 [w1] NQT-WIP-048 ec to QT-015 QT260000000005117
+19:07:53 [w1] NQT-WIP-048 qt-wip-62211 QT260000000005117
+19:11:16 [w1] NQT-WIP-048: QT260000000005117 AT TARGET SF 62211 (16.6 min of work)
+19:11:16 [w1] NQT-WIP-049 cmt-OC QT260000000005120
+19:11:53 [w1] NQT-WIP-049: parked 5 min
+19:11:53 [w1] NQT-WIP-050 qt-to-recommendation-no-bpk to QT-011 
+19:21:47 [w1] NQT-WIP-049 open to QT-012 QT260000000005120
+19:23:17 [w1] NQT-WIP-049 ec to QT-015 QT260000000005120
+19:25:31 [w1] NQT-WIP-049 qt-wip-sf-decision QT260000000005120
+19:27:42 [w1] NQT-WIP-049 qt-wip-bidding QT260000000005120
+   [w1] 19:28:14   ✉ error: You are not allowed to award supplier by bidding process as there are less than 2 qualified suppliers (ERR-760373)
+   [w1] 19:28:37 ✖ FAILED QT-WIP-BID WIP_SF_BIDDING [0/1 · 54 s]
+   [w1] 19:29:44 … QT-WIP-BID self-heal: retrying once — the SIT DB still shows QT260000000005120 at 62201 Pending Supplier Finalization Decision, as before the attempt
+   [w1] 19:30:00   ✉ error: You are not allowed to award supplier by bidding process as there are less than 2 qualified suppliers (ERR-760373)
+   [w1] 19:30:27 ✖ FAILED QT-WIP-BID WIP_SF_BIDDING [0/1 · 47 s]
+19:30:30 [w1] NQT-WIP-049: STOPPED in qt-wip-bidding (QT260000000005120, run qt-wip-bidding_20261228-192743)
+19:30:30 [w1] NQT-WIP-050 cmt-OC QT260000000005122
+19:31:06 [w1] NQT-WIP-050: parked 5 min
+19:31:06 [w1] NQT-WIP-051 qt-to-recommendation-no-bpk to QT-011 
+19:42:40 [w1] NQT-WIP-050 open to QT-012 QT260000000005122
+19:42:53 [w1] NQT-WIP-050 ec to QT-015 QT260000000005122
+19:45:28 [w1] NQT-WIP-050 qt-wip-sf-decision QT260000000005122
+19:47:52 [w1] NQT-WIP-050 qt-wip-bidding QT260000000005122
+   [w1] 19:48:12   ✉ error: You are not allowed to award supplier by bidding process as there are less than 2 qualified suppliers (ERR-760373)
+   [w1] 19:48:35 ✖ FAILED QT-WIP-BID WIP_SF_BIDDING [0/1 · 43 s]
+   [w1] 19:49:42 … QT-WIP-BID self-heal: retrying once — the SIT DB still shows QT260000000005122 at 62201 Pending Supplier Finalization Decision, as before the attempt
+   [w1] 19:49:57   ✉ error: You are not allowed to award supplier by bidding process as there are less than 2 qualified suppliers (ERR-760373)
+   [w1] 19:50:20 ✖ FAILED QT-WIP-BID WIP_SF_BIDDING [0/1 · 42 s]
+19:50:23 [w1] NQT-WIP-050: STOPPED in qt-wip-bidding (QT260000000005122, run qt-wip-bidding_20261228-194752)
+19:50:23 [w1] NQT-WIP-051 cmt-OC QT260000000005125
+19:50:58 [w1] NQT-WIP-051: parked 5 min
+19:50:58 [w1] NQT-WIP-052 qt-to-recommendation-no-bpk to QT-011 
+20:01:19 [w1] NQT-WIP-051 open to QT-012 QT260000000005125
+20:01:34 [w1] NQT-WIP-051 ec to QT-015 QT260000000005125
+20:03:55 [w1] NQT-WIP-051 qt-wip-sf-decision QT260000000005125
+20:06:08 [w1] NQT-WIP-051 qt-wip-bidding QT260000000005125
+   [w1] 20:06:29   ✉ error: You are not allowed to award supplier by bidding process as there are less than 2 qualified suppliers (ERR-760373)
+   [w1] 20:06:52 ✖ FAILED QT-WIP-BID WIP_SF_BIDDING [0/1 · 44 s]
+   [w1] 20:07:59 … QT-WIP-BID self-heal: retrying once — the SIT DB still shows QT260000000005125 at 62201 Pending Supplier Finalization Decision, as before the attempt
+   [w1] 20:08:21   ✉ error: You are not allowed to award supplier by bidding process as there are less than 2 qualified suppliers (ERR-760373)
+   [w1] 20:08:43 ✖ FAILED QT-WIP-BID WIP_SF_BIDDING [0/1 · 48 s]
+20:08:46 [w1] NQT-WIP-051: STOPPED in qt-wip-bidding (QT260000000005125, run qt-wip-bidding_20261228-200608)
+20:08:46 [w1] NQT-WIP-052 cmt-OC QT260000000005127
+20:09:20 [w1] NQT-WIP-052: parked 5 min
+20:09:20 [w1] NQT-WIP-053 qt-to-recommendation-no-bpk to QT-011 
+20:19:55 [w1] NQT-WIP-052 open to QT-012 QT260000000005127
+20:20:08 [w1] NQT-WIP-052 ec to QT-015 QT260000000005127
+20:22:41 [w1] NQT-WIP-052 qt-wip-sf-decision QT260000000005127
+21:02:15 [w1] NQT-WIP-051 qt-to-recommendation-no-bpk to QT-011 
+21:16:54 [w1] NQT-WIP-051 cmt-OC QT260000000005135
+21:17:56 [w1] NQT-WIP-051: parked 5 min
+21:17:56 [w1] NQT-WIP-052 qt-to-recommendation-no-bpk to QT-011 
+21:31:46 [w1] NQT-WIP-051 open to QT-012 QT260000000005135
+21:32:12 [w1] NQT-WIP-051 ec to QT-015 QT260000000005135
+21:34:35 [w1] NQT-WIP-051 qt-wip-sf-decision QT260000000005135
+21:37:36 [w1] NQT-WIP-051 qt-wip-bidding QT260000000005135
+21:39:53 [w1] NQT-WIP-051 qt-wip-bid-schedule QT260000000005135
+21:40:15 [w1] NQT-WIP-051: continues after 29/12, 01:15
+21:40:15 [w1] NQT-WIP-051: waits for its date, continues after 29/12, 01:15 (QT260000000005135)
+21:40:15 [w1] NQT-WIP-052 cmt-OC QT260000000005136
+21:41:06 [w1] NQT-WIP-052: parked 5 min
+21:41:06 [w1] NQT-WIP-049 qt-to-recommendation-no-bpk to QT-011 

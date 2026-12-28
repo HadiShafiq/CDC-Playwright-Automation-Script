@@ -19,8 +19,18 @@ import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(import.meta.dirname, '..');
 const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };
-const dir = path.join(root, '.data', 'SIT', 'wip-qt-v4');
-const pack = JSON.parse(fs.readFileSync(path.join(dir, 'pack-v4.json'), 'utf8'));
+// --set v4 (default): pack V4 on PTJ 24010101. --set 52010700 (user 2026-12-28): the same 83 targets on PTJ 52010700, mostly
+// 1 tier, proposals by AINHALIM ENTERPRISE (first = the winner) + FIRST ALLIED, Kod Bidang 010201 (decisions in pack.json)
+const SET = arg('set') ?? 'v4';
+const SETS = {
+  v4: { dir: 'wip-qt-v4', pack: 'pack-v4.json', prefix: 'QT-WIP', ptj: '24010101', title: 'V4', central: [82, 83], env: {} },
+  52010700: { dir: 'wip-qt-52010700', pack: 'pack.json', prefix: 'NQT-WIP', ptj: '52010700', title: 'P52010700', central: [83],
+    env: { QA_QT_SUPPLIERS: 'nurulainmof,firstallied1234', QA_QT_CATEGORY_CODE: '010201', QA_QT_PB_SECRETARY: 'A' } },
+};
+const set = SETS[SET];
+if (!set) throw new Error(`--set ${SET}: unknown (${Object.keys(SETS).join(', ')})`);
+const dir = path.join(root, '.data', 'SIT', set.dir);
+const pack = JSON.parse(fs.readFileSync(path.join(dir, set.pack), 'utf8'));
 const P = 'qt-to-recommendation-no-bpk', B = 'qt-to-recommendation', SF = ['qt-supplier-finalization'];
 const at = (id) => [`qt-wip-${id}`];
 // a part = [flow, last step, first step, key]; after a CMT part SIT needs 5 minutes
@@ -30,6 +40,8 @@ const OC = [CLOSED, cmt('OC')]; // also the 1 tier EC
 const TEC = [...OC, [P, 'QT-013', 'QT-012', 'oc'], cmt('TEC')];
 const FEC = [...TEC, [P, 'QT-014', 'QT-014', 'tec'], cmt('FEC')];
 const REC = [...FEC, [P, 'QT-015', 'QT-015', 'fec']]; // QT 60023
+// 1 tier (set 52010700): one Evaluation Committee, then the evaluation loop straight to QT 60023
+const REC1 = [...OC, [P, 'QT-012', 'QT-012', 'open'], [P, 'QT-015', 'QT-015', 'ec']];
 const to = (step) => [[P, step]];
 // extra environment of a scenario's runs. SIT's date picker refuses today (23/12/2026), so the earliest bidding is
 // tomorrow 00:00–01:00 (as QT260000000004937)
@@ -145,7 +157,28 @@ const M = {
     [P, 'QT-013', 'QT-012', 'oc'], cmt('TEC'), [P, 'QT-014', 'QT-014', 'tec'], cmt('FEC'), [P, 'QT-015', 'QT-015', 'fec'],
     ['qt-central-full', undefined, 'QT-016C', 'central-award']]],
 };
-const idOf = (no) => `QT-WIP-${String(no).padStart(3, '0')}`;
+// a scenario's plan in the chosen set: set 52010700 runs its 1-tier rows through REC1 (one EC) instead of OC/TEC/FEC
+const sameStart = (parts, pre) => pre.every((p, k) => parts[k] && (parts[k][3] ?? parts[k][0]) === (p[3] ?? p[0]) && parts[k][1] === p[1]);
+const days = (iso) => String(Math.max(1, Math.round((Date.parse(`${iso}T12:00:00+08:00`) - Date.now()) / 86_400_000)));
+const planOf = (no) => {
+  const m = M[no];
+  if (!m || SET === 'v4') return m;
+  const s = pack.find((x) => x.no === no);
+  if (no === 82) return ['QT 60002', to('QT-001')]; // user 2026-12-28: Ministry + Before Publish, a draft at 60002 like 001
+  if (no === 83 && s.tier.startsWith('1')) return ['QT 60014', [['qt-central-full', 'QT-007', undefined, 'central-docs'], [P, 'QT-011', 'QT-009', 'publish-close'], cmt('OC'),
+    [P, 'QT-012', 'QT-012', 'open'], [P, 'QT-015', 'QT-015', 'ec'], ['qt-central-full', undefined, 'QT-016C', 'central-award']]];
+  if (s.tier.startsWith('1') && sameStart(m[1], REC)) return [m[0], [...REC1, ...m[1].slice(REC.length)], m[2]];
+  return m;
+};
+// set 52010700 extra environment (user 2026-12-28): scheduler rows dated mid-February 2027 (testing in January), 043 FC
+// secretary = DO Procurement Board A 520107000012 (never a PB secretary → Assign FC Member, CMT 60206)
+const ENV_OF2 = {
+  17: { QA_PUBLISH_DAYS: days('2027-02-14') }, 18: { QA_PUBLISH_DAYS: days('2027-01-25') },
+  19: { QA_PUBLISH_DAYS: days('2027-01-22'), QA_BRIEFING_DAYS: String(Number(days('2027-01-22')) + 2) }, 50: { QA_BID_DAYS: days('2027-02-15') },
+  43: { QA_FC_SECRETARY: '520107000012' }, 70: { QA_LOA_APPROVAL: 'Yes' }, 71: { QA_LOA_APPROVAL: 'Yes' }, 72: { QA_LOA_APPROVAL: 'Yes' },
+  51: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' }, 52: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' },
+};
+const idOf = (no) => `${set.prefix}-${String(no).padStart(3, '0')}`;
 const fileOf = (no) => path.join(dir, `${idOf(no)}.json`);
 const read = (no) => (fs.existsSync(fileOf(no)) ? JSON.parse(fs.readFileSync(fileOf(no), 'utf8')) : null);
 const waiting = (r) => !!r?.notBefore && Date.parse(r.notBefore) > Date.now();
@@ -162,11 +195,16 @@ if (arg('not-before')) {
   }
   process.exit(0);
 }
+// --plan: every scenario's parts (keys) in the chosen set, nothing run
+if (process.argv.includes('--plan')) {
+  for (const x of pack) { const p = planOf(x.no); console.log(`${idOf(x.no)} ${x.tier} ${p ? `${p[0]}: ${p[1].map((q) => q[3] ?? (q[1] ? `${q[0]}→${q[1]}` : q[0])).join(' | ')}` : 'NOT BUILT'}`); }
+  process.exit(0);
+}
 if (process.argv.includes('--list')) {
   const by = {};
   for (const s of pack) {
     const r = read(s.no);
-    const k = !M[s.no] ? 'NOT_BUILT' : waiting(r) ? 'WAITING_DATE' : r?.failed ? 'FAILED' : r?.done?.length === M[s.no][1].length ? (M[s.no][2] ? 'WAITING_FOR_SIT' : 'AT_TARGET') : r ? 'IN_PROGRESS' : 'NOT_RUN';
+    const k = !planOf(s.no) ? 'NOT_BUILT' : waiting(r) ? 'WAITING_DATE' : r?.failed ? 'FAILED' : r?.done?.length === planOf(s.no)[1].length ? (planOf(s.no)[2] ? 'WAITING_FOR_SIT' : 'AT_TARGET') : r ? 'IN_PROGRESS' : 'NOT_RUN';
     (by[k] ??= []).push((r?.qt && k !== 'NOT_RUN' ? `${s.no}:${r.qt.slice(-4)}` : s.no) + (k === 'WAITING_DATE' ? `(after ${fmt(r.notBefore)})` : ''));
   }
   for (const [k, v] of Object.entries(by)) console.log(`${k} ${v.length}: ${v.join(' ')}`);
@@ -198,9 +236,9 @@ const say = (m) => console.log(`${nowHm()} [${lane}] ${m}`);
 /** Run the next part of a scenario. → 'done' (at target) | 'more' | 'failed' */
 const step = (no) => {
   const s = pack.find((x) => x.no === no);
-  const [target, parts] = M[no];
+  const [target, parts] = planOf(no);
   const price = PRICE[s.band], fulfil = FULFIL[s.fulfilment];
-  if ((s.contract === 'Central') !== [82, 83].includes(no) || s.type !== 'Open' || (s.ptj !== '24010101') !== [80, 81].includes(no) || (s.siteVisit === 'Yes') !== (no === 19) || !price || !fulfil) throw new Error(`${idOf(no)}: a pack value is not supported by this runner: ${JSON.stringify(s)}`);
+  if ((s.contract === 'Central') !== set.central.includes(no) || s.type !== 'Open' || (s.ptj !== set.ptj) !== [80, 81].includes(no) || (s.siteVisit === 'Yes') !== (no === 19) || !price || !fulfil) throw new Error(`${idOf(no)}: a pack value is not supported by this runner: ${JSON.stringify(s)}`);
   const id = idOf(no);
   const r = read(no) ?? { id, target, done: [] };
   const save = () => fs.writeFileSync(fileOf(no), JSON.stringify(r, null, 2) + '\n');
@@ -212,12 +250,13 @@ const step = (no) => {
   const [flow, stop, from] = parts[i];
   r.lane = lane;
   const env = {
-    ...process.env, QA_LOGIN_LOCK: '1', QA_QT_OWN_PTJ: '1', QA_TESTER: `hadishafiq-${lane}`, QA_QT_TITLE: `${id} V4`, QA_QT_CATEGORY: s.category === 'Services' ? 'Services' : 'Supply of Goods',
+    ...process.env, QA_LOGIN_LOCK: '1', QA_QT_OWN_PTJ: '1', QA_TESTER: `hadishafiq-${lane}`, QA_QT_TITLE: `${id} ${set.title}`, QA_QT_CATEGORY: s.category === 'Services' ? 'Services' : 'Supply of Goods',
     QA_QT_FULFIL: fulfil, QA_QT_PRICE: String(price), QA_QT_DURATION: String(s.months), QA_QT_TIER: s.tier[0],
     ...(s.ptj !== '24010101' ? { QA_QT_PTJ: s.ptj } : {}),
     ...(s.siteVisit === 'Yes' ? { QA_QT_BRIEFING: '1' } : {}),
     QA_QT_OPENFOR: no === 15 || (price <= 100000 && no !== 16) ? 'Bumi' : 'All', // 015: Bumiputera above RM100,000 → BPK approval (60030)
-    ...(ENV_OF[no] ?? {}),
+    ...set.env,
+    ...((SET === 'v4' ? ENV_OF : ENV_OF2)[no] ?? {}),
   };
   const resume = r.failed?.run && r.failed.key === keyOf(parts[i]);
   // a run lives in the folder of the lane (QA_TESTER) that started it: resume it there
@@ -266,14 +305,16 @@ const step = (no) => {
   else if (park) { r.readyAt = Date.now() + park * 60_000; say(`${id}: parked ${park} min`); }
   save();
   if (r.done.length < parts.length) return 'more';
-  say(`${id}: ${r.qt} ${M[no][2] ? `STOPPED ON PURPOSE, ${M[no][2]}` : `AT TARGET ${target}`} (${r.done.reduce((n, d) => n + d.minutes, 0).toFixed(1)} min of work)`);
+  say(`${id}: ${r.qt} ${planOf(no)[2] ? `STOPPED ON PURPOSE, ${planOf(no)[2]}` : `AT TARGET ${target}`} (${r.done.reduce((n, d) => n + d.minutes, 0).toFixed(1)} min of work)`);
   return 'done';
 };
 
 const queue = arg('only').split(',').map(Number).filter((no) => {
-  if (!M[no]) { say(`${idOf(no)}: not built yet, skipped`); return false; }
+  if (!planOf(no)) { say(`${idOf(no)}: not built yet, skipped`); return false; }
+  // set 52010700: 015/016 need PTJ IS_BPK = 1, switched on (sitExecute, audited) only for their window (user 2026-12-28)
+  if (SET !== 'v4' && [15, 16].includes(no) && process.env.QA_BPK_WINDOW !== '1') { say(`${idOf(no)}: needs the BPK window (QA_BPK_WINDOW=1 after IS_BPK = 1), skipped`); return false; }
   const r = read(no);
-  if (r?.done.length === M[no][1].length) { say(`${idOf(no)}: already at target`); return false; }
+  if (r?.done.length === planOf(no)[1].length) { say(`${idOf(no)}: already at target`); return false; }
     return true;
 });
 const maxOpen = Number(arg('open') ?? 3);
@@ -286,7 +327,7 @@ while (queue.length || open.length) {
   while (no === undefined && open.length < maxOpen && queue.length) {
     const next = queue.shift();
     const r = read(next);
-    if (r?.done.length === M[next][1].length) continue;
+    if (r?.done.length === planOf(next)[1].length) continue;
     if (claim(next)) { open.push(next); if (ready(next)) no = next; } else say(`${idOf(next)}: taken by the other lane`);
   }
   if (no === undefined) {

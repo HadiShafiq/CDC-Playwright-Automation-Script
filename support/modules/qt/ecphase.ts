@@ -1,5 +1,5 @@
 import path from 'node:path';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { getEnv } from '../../../config/environments';
 import { openTasks } from '../../core/bpm-tasks';
 import { currentStatus } from '../../core/doc-status';
@@ -320,8 +320,37 @@ async function assignCommittee(ctx: EcCtx, qt: string) {
 }
 
 /**
+ * The supplier that must win: the first login of QA_QT_SUPPLIERS (set 52010700, user 2026-12-28: AINHALIM ENTERPRISE). The
+ * evaluation screens hide the names and show a Supplier Code = SC_QT_PROPOSAL.SUPPLIER_NO (first cell of a row).
+ * undefined when no suppliers are named: ranks then follow the table order, as before.
+ */
+export function winnerOf(qt: string): { code: string; name: string } | undefined {
+  const login = process.env.QA_QT_SUPPLIERS?.split(',')[0]?.trim() ?? '';
+  if (!/^[\w.@-]+$/.test(login) || !/^QT\d{12,15}$/.test(qt)) return undefined;
+  const r = sitQuery(`select p.supplier_no, p.supplier_name from ngep_sit.sc_qt_proposal p join ngep_sit.sc_qt_supplier s on s.qt_supplier_id = p.qt_supplier_id join ngep_sit.sc_qt q on q.qt_id = s.qt_id join ngep_sit.pm_user_org o on o.org_profile_id = s.supplier_id and o.record_status = 1 join ngep_sit.pm_user u on u.user_id = o.user_id where q.qt_no = '${qt}' and p.is_submitted = 1 and upper(u.login_id) = '${login.toUpperCase()}'`)[0];
+  if (!r?.[0]) throw new Error(`${qt}: ${login} has no submitted proposal, so it cannot win (nothing done)`);
+  return { code: r[0].trim(), name: (r[1] ?? login).trim() };
+}
+
+/** The rank of every rank field: the named winner's row gets 1, the others follow in table order. */
+export async function rankOrder(fields: Locator, winner: ReturnType<typeof winnerOf>, log: (m: string) => void): Promise<string[]> {
+  const n = await fields.count();
+  const codes: string[] = [];
+  for (let i = 0; i < n; i++) codes.push((await fields.nth(i).locator('xpath=ancestor::tr[1]/td[1]').innerText()).trim());
+  const w = winner ? codes.indexOf(winner.code) : 0;
+  if (n && w < 0) throw new Error(`Consolidation Of Report: ${winner?.name} (Supplier Code ${winner?.code}) is not among the ranked suppliers (codes ${codes.join(', ')}); not submitted`);
+  if (winner && n) log(`rank 1 = ${winner.name} (Supplier Code ${winner.code}, row ${w + 1} of ${n})`);
+  let next = 2;
+  return codes.map((_, i) => String(i === w ? 1 : next++));
+}
+
+/** The winner's row on the Award list (Meeting Decision). */
+export const awardRow = (page: Page, code: string) =>
+  page.locator('[id$="supplierListTblSingle"] tbody tr').filter({ has: page.locator(`xpath=self::tr/td[1][normalize-space()="${code.replace(/\D/g, '')}"]`) });
+
+/**
  * "Consolidate Report" (Desk Officer, at 60023): Consolidation Of Report. Package Wise has a rank + remarks per supplier
- * (deskOfficerRankInput / deskOfficerRemarks) and an overall remark; Save, then Submit. Ranks follow the table order.
+ * (deskOfficerRankInput / deskOfficerRemarks) and an overall remark; Save, then Submit. Ranks: rankOrder.
  * Read on SIT 2026-11-25 (QT260000000004539, read-only); first real run pending.
  */
 async function consolidateReport(ctx: EcCtx, qt: string) {
@@ -333,8 +362,10 @@ async function consolidateReport(ctx: EcCtx, qt: string) {
   const remarks = page.locator('input[id$="deskOfficerRemarks"]:visible:enabled');
   const n = await ranks.count();
   if (!n) throw new Error('Consolidation Of Report: no supplier rank fields on Package Wise');
+  const winner = winnerOf(qt);
+  const order = await rankOrder(ranks, winner, log);
   for (let i = 0; i < n; i++) {
-    await ranks.nth(i).fill(String(i + 1));
+    await ranks.nth(i).fill(order[i]);
     await ranks.nth(i).blur();
     await pfIdle(page);
     if (i < (await remarks.count())) await remarks.nth(i).fill('QA automation ranking');
@@ -353,8 +384,9 @@ async function consolidateReport(ctx: EcCtx, qt: string) {
     const r = page.locator('input[id*="qualifiedSuppliers"][id$="deskOfficerRankInput"]:visible:enabled');
     const rm = page.locator('input[id*="qualifiedSuppliers"][id$="deskOfficerRemarks"]:visible:enabled');
     const c = await r.count();
+    const itemOrder = await rankOrder(r, winner, log);
     for (let i = 0; i < c; i++) {
-      await r.nth(i).fill(String(i + 1));
+      await r.nth(i).fill(itemOrder[i]);
       await r.nth(i).blur();
       await pfIdle(page);
       if (i < (await rm.count())) await rm.nth(i).fill('QA automation ranking');
@@ -541,7 +573,13 @@ async function finalizeFcSelection(ctx: EcCtx, qt: string) {
     log(`Multiple Loi: ${ticked} suppliers selected`);
   } else {
     await selectWith('Award');
-    const radio = page.locator('[id$="supplierListTblSingle"] tbody tr, table:visible').filter({ has: page.locator('input[name$="supplierListTblSingle_radio"]') }).locator('.ui-radiobutton-box').first();
+    const winner = winnerOf(qt);
+    const award = winner
+      ? awardRow(page, winner.code)
+      : page.locator('[id$="supplierListTblSingle"] tbody tr, table:visible').filter({ has: page.locator('input[name$="supplierListTblSingle_radio"]') });
+    if (winner && !(await award.count())) throw new Error(`Finalize FC Selection: ${winner.name} (Supplier Code ${winner.code}) is not on the award list (nothing decided)`);
+    if (winner) log(`award to ${winner.name} (Supplier Code ${winner.code})`);
+    const radio = award.locator('.ui-radiobutton-box').first();
     await radio.click();
     await pfIdle(page);
   }
@@ -643,10 +681,17 @@ async function assignFcMember(ctx: EcCtx, qt: string) {
       [...r.querySelectorAll('select')].map((s) => ({ id: s.id.replace(/_input$/, ''), who: (r as HTMLElement).innerText.match(/\d{12}/)?.[0] ?? '?', value: s.value, opts: [...s.options].filter((o) => o.value && !/Select One/i.test(o.text)).map((o) => o.text.trim()) })),
     );
   });
+  // Procurement Board (ERR-760280 "At least 1 member to represent JKR have to attend committee meeting", 2026-12-28 on
+  // QT260000000005083): the members get Jkr and Treasury Secretary General / Representative, like the PB board of PTJ
+  // 24010101 that passes (SC_COMMITTEE_MEMBER.REPRESENTATIVE_TYPE_ID 1126 / 1127); everyone else "Others" (accepted for
+  // the Quotation Committee 2026-12-04)
+  const memberIcs = want.slice(2);
   for (const r of reps) {
     log(`${r.who} agency representative options: ${r.opts.join(' | ') || 'none'}`);
-    // "Others" (accepted for the Quotation Committee 2026-12-04; "Jkr" on a Procurement Board still gave the mandatory error)
-    const pickRep = r.opts.find((o) => /^Others$/i.test(o)) ?? r.opts[0];
+    const m = key === 'PB' ? memberIcs.indexOf(r.who) : -1;
+    const wantRep = m === 0 ? /^Jkr$/i : m === 1 ? /Treasury/i : /^Others$/i;
+    const pickRep = r.opts.find((o) => wantRep.test(o)) ?? r.opts.find((o) => /^Others$/i.test(o)) ?? r.opts[0];
+    if (m >= 0 && !wantRep.test(pickRep ?? '')) throw new Error(`Assign FC Member: ${r.who} has no "${wantRep.source}" representative option (${r.opts.join(' | ')}); nothing saved`);
     const cur = await page.locator(`[id="${r.id}_label"]`).innerText().catch(() => '');
     if (pickRep && cur.trim() !== pickRep) {
       await pfSelect(page, r.id, pickRep);

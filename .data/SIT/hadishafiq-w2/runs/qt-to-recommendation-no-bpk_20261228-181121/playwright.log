@@ -1,0 +1,22 @@
+Error: QA_QT_PTJ=24010301: no "DESK OFFICER PROCUREMENT BOARD A" in the Excel
+
+   at ..\support\modules\qt\stages.ts:77
+
+  75 |     // the Kuching / Sabah rosters name some roles per committee A / B
+  76 |     const s = [role, `${role} A`, `${role} B`, role.replace(/ B$/, '')].map((r) => mine.find((x) => norm(x.roleEn) === r)).find(Boolean);
+> 77 |     if (!s) throw new Error(`QA_QT_PTJ=${ptj}: no "${role}" in the Excel`);
+     |                   ^
+  78 |     return s;
+  79 |   };
+  80 |   const team = (c: string) => {
+    at one (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\stages.ts:77:19)
+    at fc (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\stages.ts:100:87)
+    at applyPtjTeam (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\stages.ts:108:23)
+    at Object.<anonymous> (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\stages.ts:115:28)
+    at Object.<anonymous> (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\index.ts:12:1)
+    at Object.<anonymous> (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:23:1)
+    at Object.<anonymous> (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:4:1)
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.
+

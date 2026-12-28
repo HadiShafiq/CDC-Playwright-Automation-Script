@@ -1,0 +1,73 @@
+
+Running 1 test using 1 worker
+
+[15:31:00] qt-supplier-finalization/01_QT-016: QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[15:31:00] qt-supplier-finalization/01_QT-016: QT-016: login 520107000022 (role user)
+[15:31:02] qt-supplier-finalization/01_QT-016: QT-016: Logged in as 520107000022
+[15:31:03] qt-supplier-finalization/01_QT-016: QT-016: Consolidate Report -> 520107000001
+[15:31:05] qt-supplier-finalization/01_QT-016: Closed the TERKINI announcement
+[15:31:05] qt-supplier-finalization/01_QT-016: QT-016: login 520107000001 (switch)
+[15:31:06] qt-supplier-finalization/01_QT-016: QT-016: Logged in as 520107000001
+[15:31:15] qt-supplier-finalization/01_QT-016: QT-016: item "PENSEL KAYU 2B BERPEMADAM": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005083 is successfully saved.
+[15:31:18] qt-supplier-finalization/01_QT-016: QT-016: item "PEN BOLA (BALL POINT) DAKWAT BIRU": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005083 is successfully saved.
+[15:31:19] qt-supplier-finalization/01_QT-016: QT-016: consolidation: 2 supplier(s) ranked; save: Quotation/Tender QT260000000005083 is successfully saved.
+[15:31:20] qt-supplier-finalization/01_QT-016: QT-016: briefing "": filled
+[15:31:21] qt-supplier-finalization/01_QT-016: QT-016: briefing "": filled
+[15:31:22] qt-supplier-finalization/01_QT-016: QT-016: briefing "": filled
+[15:31:23] qt-supplier-finalization/01_QT-016: QT-016: briefing "": filled
+[15:31:24] qt-supplier-finalization/01_QT-016: QT-016: dialog: "Submit Confirmation Are you sure with your recommendation(s)? Yes No" -> Yes
+[15:31:30] qt-supplier-finalization/01_QT-016: QT-016: Assign FC Secretary -> 520107000001
+[15:31:34] qt-supplier-finalization/01_QT-016: QT-016: finalization tab: Procurement Board Secretary
+[15:31:47] qt-supplier-finalization/01_QT-016: QT-016: secretary 520107000033 (Desk Officer Procurement Board B 52010700) added
+[15:31:47] qt-supplier-finalization/01_QT-016: QT-016: finalization secretary (member table): 520107000033 added as secretary
+[15:31:49] qt-supplier-finalization/01_QT-016: QT-016: save: Quotation/Tender QT260000000005083 has been successfully saved.
+[15:32:55] qt-supplier-finalization/01_QT-016: QT-016: Coordinate FC Meeting -> 520107000033
+[15:32:56] qt-supplier-finalization/01_QT-016: Closed the TERKINI announcement
+[15:32:56] qt-supplier-finalization/01_QT-016: QT-016: login 520107000033 (switch)
+[15:32:57] qt-supplier-finalization/01_QT-016: QT-016: Logged in as 520107000033
+[15:33:04] qt-supplier-finalization/01_QT-016: QT-016: dialog: "Confirmation Are you sure to send meeting and invitation for supplier finalization decision to this committee member? Ye" -> Yes
+[15:33:07] qt-supplier-finalization/01_QT-016: QT-016: Finalize FC Selection -> 520107000033
+[15:33:17] qt-supplier-finalization/01_QT-016: QT-016: meeting Done, attendance 4 member(s); save: Supplier Finalization QT260000000005083 is successfully saved.
+[15:33:24] qt-supplier-finalization/01_QT-016: QT-016: decision Supplier Finalization / Award / rank-1 supplier; save: Supplier Finalization QT260000000005083 is successfully saved.
+[15:33:26] qt-supplier-finalization/01_QT-016: QT-016: briefing "": filled
+[15:33:33] qt-supplier-finalization/01_QT-016: QT-016: endorsement report: justification "Lowest offered price", signed report uploaded; no message
+[15:33:37] qt-supplier-finalization/01_QT-016: QT-016: dialog: "Submit Confirmation Please ensure that the committee members are updated based on attendance. Are you sure with the meet" -> Yes
+[15:33:44] qt-supplier-finalization/01_QT-016: Closed the TERKINI announcement
+[15:33:46] qt-supplier-finalization/01_QT-016: Signed out (SSO logout)
+  ✘  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-supplier-finalization [EN] QT at Pending Recommendation (60023) to Supplier Finalization signed off (SF 62213) › 01 QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off @flow-qt-supplier-finalization @module-qt @lang-en @FLOW @qt-supplier-finalization/01_QT-016 @QT-016 (2.8m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-supplier-finalization [EN] QT at Pending Recommendation (60023) to Supplier Finalization signed off (SF 62213) › 01 QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off @flow-qt-supplier-finalization @module-qt @lang-en @FLOW @qt-supplier-finalization/01_QT-016 @QT-016 
+
+    Error: Finalize FC Selection submit: At least 1 member to represent JKR have to attend committee meeting (ERR-760280)
+
+       at ..\support\modules\qt\ecphase.ts:589
+
+      587 |   await clickButton(page, 'Save');
+      588 |   const msgs = await pressAndConfirm(page, 'Submit', log);
+    > 589 |   if (!msgs.some((m) => /success|submitted/i.test(m))) throw new Error(`Finalize FC Selection submit: ${msgs.join(' | ') || 'no message'}`);
+          |                                                              ^
+      590 | }
+      591 |
+      592 | /**
+        at Array.finalizeFcSelection (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:589:62)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:721:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-28_153054_hadishafiq-w2\flows-en-qt.flow-qt-suppli-0c4be-g-finalize-endorse-sign-off-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-28_153054_hadishafiq-w2\flows-en-qt.flow-qt-suppli-0c4be-g-finalize-endorse-sign-off-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-supplier-finalization [EN] QT at Pending Recommendation (60023) to Supplier Finalization signed off (SF 62213) › 01 QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off @flow-qt-supplier-finalization @module-qt @lang-en @FLOW @qt-supplier-finalization/01_QT-016 @QT-016 
+
+Running 1 test using 1 worker
+
+[15:34:55] qt-supplier-finalization/01_QT-016: BLOCKED: QT-016 failed in an earlier attempt (APPLICATION_VALIDATION (medium): the application showed ERR-760280: At least 1 member to represent JKR have to attend committee meeting (ERR-760280)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-supplier-finalization_20261228-153054 --step QT-016
+  -  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-supplier-finalization [EN] QT at Pending Recommendation (60023) to Supplier Finalization signed off (SF 62213) › 01 QT-016 Supplier Finalization: consolidate report, FC meeting, finalize, endorse, sign off @flow-qt-supplier-finalization @module-qt @lang-en @FLOW @qt-supplier-finalization/01_QT-016 @QT-016
+
+  1 skipped

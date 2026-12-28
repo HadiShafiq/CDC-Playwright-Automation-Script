@@ -1,0 +1,41 @@
+
+Running 1 test using 1 worker
+
+[21:34:40] qt-wip-sf-decision/01_QT-WIP-SF: Waiting for memory before QT-WIP-SF: 1.0 GB free, need 1.2 GB
+[21:35:11] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[21:35:11] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 520107000022 (role user)
+[21:35:12] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 520107000022
+[21:35:13] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Consolidate Report -> 520107000001
+[21:35:18] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[21:35:18] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 520107000001 (switch)
+[21:35:18] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 520107000001 is in use by the other worker: waiting for it to sign out
+[21:35:26] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 520107000001 is free after 8 s
+[21:35:35] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 520107000001
+[21:35:39] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: rank 1 = AINHALIM ENTERPRISE (Supplier Code 1, row 1 of 2)
+[21:35:42] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: rank 1 = AINHALIM ENTERPRISE (Supplier Code 1, row 1 of 2)
+[21:35:44] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: item "PENSEL KAYU 2B BERPEMADAM": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005135 is successfully saved.
+[21:35:45] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: rank 1 = AINHALIM ENTERPRISE (Supplier Code 1, row 1 of 2)
+[21:35:46] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: item "PEN BOLA (BALL POINT) DAKWAT BIRU": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005135 is successfully saved.
+[21:35:47] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: consolidation: 2 supplier(s) ranked; save: Quotation/Tender QT260000000005135 is successfully saved.
+[21:35:48] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[21:35:49] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[21:35:50] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[21:35:51] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[21:35:52] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: dialog: "Submit Confirmation Are you sure with your recommendation(s)? Yes No" -> Yes
+[21:35:58] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 520107000001
+[21:36:03] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Procurement Board Secretary
+[21:36:15] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: secretary 520107000012 (Desk Officer Procurement Board A 52010700) added
+[21:36:15] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization secretary (member table): 520107000012 added as secretary
+[21:36:17] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: save: Quotation/Tender QT260000000005135 has been successfully saved.
+[21:36:21] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[21:37:23] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Coordinate FC Meeting -> 520107000012
+[21:37:23] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[21:37:23] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 520107000012 (switch)
+[21:37:24] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 520107000012
+[21:37:31] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: dialog: "Confirmation Are you sure to send meeting and invitation for supplier finalization decision to this committee member? Ye" -> Yes
+[21:37:34] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[21:37:35] qt-wip-sf-decision/01_QT-WIP-SF: DB status QT:SF QT260000000005135: 62201 Pending Supplier Finalization Decision / Menunggu Keputusan Pemilihan Akhir Pembekal (expected 62201, OK)
+[21:37:35] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (2.9m)
+
+  1 passed (3.0m)

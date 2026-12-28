@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { clickButton, openTab, pageMessages, pfIdle, pfSelect, pressAndConfirm, settledEval } from './pf';
 import { SPEC } from './spec';
 import type { StageCtx } from './stages';
@@ -47,13 +47,30 @@ export async function techAction({ page, baseURL, log }: StageCtx, qt: string, a
 }
 
 // ---------- Supplier proposal ----------
+/**
+ * The QT's row on the proposal list. The list shows 5 rows a page, latest end date first: QTs with far closing dates push a
+ * new one to page 2 or later (2026-12-28, FIRST ALLIED 12 pages, QT…5105 onwards), so every page is read.
+ */
+export async function findProposalRow(page: Page, qt: string) {
+  const row = page.locator('tr', { hasText: qt }).first();
+  await page.locator('tr', { hasText: /(QT|BD)\d{12,15}/ }).first().waitFor({ timeout: 15000 }).catch(() => {});
+  const active = page.locator('.ui-paginator-page.ui-state-active:visible').first();
+  for (let n = 1; n <= 60; n++) {
+    if (await row.count()) return row;
+    const next = page.locator('.ui-paginator-next:visible:not(.ui-state-disabled)').first();
+    if (!(await next.count())) break;
+    const before = (await active.innerText()).trim();
+    await next.click();
+    await pfIdle(page);
+    await expect(active, 'proposal list: next page').not.toHaveText(before, { timeout: 15000 });
+  }
+  throw new Error(`${qt} is not on this supplier's proposal list (all pages read)`);
+}
+
 async function openProposal(page: Page, baseURL: string, qt: string) {
   await page.goto(`${baseURL}/web/epapp/quotation-tender-proposal-preparation`);
   await pfIdle(page);
-  const row = page.locator('tr', { hasText: qt }).first();
-  await row.waitFor({ timeout: 15000 }).catch(() => {
-    throw new Error(`${qt} is not on this supplier's proposal list`);
-  });
+  const row = await findProposalRow(page, qt);
   await row.locator('a').first().click({ force: true });
   await page.waitForLoadState('networkidle').catch(() => {});
   await pfIdle(page);

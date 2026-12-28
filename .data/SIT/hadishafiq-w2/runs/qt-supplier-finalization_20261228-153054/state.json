@@ -1,0 +1,75 @@
+{
+  "flowRunId": "qt-supplier-finalization_20261228-153054",
+  "flowId": "qt-supplier-finalization",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-28T15:30:54+08:00",
+  "updatedAt": "2026-12-28T15:34:55+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005083"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-016": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-28_153054_hadishafiq-w2",
+          "startedAt": "2026-12-28T15:30:59+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-supplier-finalization\\01_QT-016\\2026-12-28_153054_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005083",
+            "statusId": null
+          },
+          "endedAt": "2026-12-28T15:33:44+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005083 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Desk Officer recommendation for Quotation/Tender QT260000000005083 has been submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005083 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005083 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Meeting details and Authorized Authority for Quotation/Tender QT260000000005083 has been submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005083 is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "At least 1 member to represent JKR have to attend committee meeting (ERR-760280)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760280: At least 1 member to represent JKR have to attend committee meeting (ERR-760280)",
+          "error": "Finalize FC Selection submit: At least 1 member to represent JKR have to attend committee meeting (ERR-760280)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "QT-016 failed in an earlier attempt (APPLICATION_VALIDATION (medium): the application showed ERR-760280: At least 1 member to represent JKR have to attend committee meeting (ERR-760280)). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-supplier-finalization_20261228-153054 --step QT-016"
+}

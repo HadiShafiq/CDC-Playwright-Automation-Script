@@ -1,0 +1,93 @@
+
+Running 1 test using 1 worker
+
+[19:27:50] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID Finalization decision with method Bidding — role FC Secretary, login: Katalon default account of the step
+[19:27:50] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: login 520107000022 (role user)
+[19:27:51] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: Logged in as 520107000022
+[19:27:52] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: Finalize FC Selection -> 520107000029
+[19:27:53] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: login 520107000029 (switch)
+[19:27:54] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: Logged in as 520107000029
+[19:28:13] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: meeting Done, attendance 4 member(s); save: Supplier Finalization QT260000000005120 is successfully saved.
+[19:28:39] qt-wip-bidding/01_QT-WIP-BID: Signed out (SSO logout)
+  x  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bidding [EN] WIP: QT at SF 62201 to SF 62204 (Bidding) › 01 QT-WIP-BID Finalization decision with method Bidding @flow-qt-wip-bidding @module-qt @lang-en @FLOW @qt-wip-bidding/01_QT-WIP-BID @QT-WIP-BID (50.7s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bidding [EN] WIP: QT at SF 62201 to SF 62204 (Bidding) › 01 QT-WIP-BID Finalization decision with method Bidding @flow-qt-wip-bidding @module-qt @lang-en @FLOW @qt-wip-bidding/01_QT-WIP-BID @QT-WIP-BID 
+
+    TimeoutError: locator.waitFor: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for locator('[id*="supplierListTblMultiple"] .ui-chkbox-box.ui-state-active').first() to be visible
+
+
+       at ..\support\modules\qt\ecphase.ts:524
+
+      522 |     await pfIdle(page);
+      523 |     const ticked = page.locator('[id*="supplierListTblMultiple"] .ui-chkbox-box.ui-state-active');
+    > 524 |     await ticked.first().waitFor({ timeout: 20_000 });
+          |                          ^
+      525 |     if ((await ticked.count()) < 2) throw new Error('Bidding: fewer than two suppliers are selected (nothing saved)');
+      526 |   } else if (multiLoi) {
+      527 |     await selectWith('Multiple Loi');
+        at Array.finalizeFcSelection (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:524:26)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:728:7)
+        at Object.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\index.ts:378:16)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-28_192743_hadishafiq-w1\flows-en-qt.flow-qt-wip-bi-904d3-ecision-with-method-Bidding-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-28_192743_hadishafiq-w1\flows-en-qt.flow-qt-wip-bi-904d3-ecision-with-method-Bidding-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bidding [EN] WIP: QT at SF 62201 to SF 62204 (Bidding) › 01 QT-WIP-BID Finalization decision with method Bidding @flow-qt-wip-bidding @module-qt @lang-en @FLOW @qt-wip-bidding/01_QT-WIP-BID @QT-WIP-BID 
+
+Running 1 test using 1 worker
+
+[19:29:44] qt-wip-bidding/01_QT-WIP-BID: SELF-HEAL QT-WIP-BID: retry once — the SIT DB still shows QT260000000005120 at 62201 Pending Supplier Finalization Decision, as before the attempt
+[19:29:45] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID Finalization decision with method Bidding — role FC Secretary, login: Katalon default account of the step
+[19:29:45] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: login 520107000022 (role user)
+[19:29:46] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: Logged in as 520107000022
+[19:29:47] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: Finalize FC Selection -> 520107000029
+[19:29:49] qt-wip-bidding/01_QT-WIP-BID: Closed the TERKINI announcement
+[19:29:49] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: login 520107000029 (switch)
+[19:29:50] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: Logged in as 520107000029
+[19:29:59] qt-wip-bidding/01_QT-WIP-BID: QT-WIP-BID: meeting Done, attendance 4 member(s); save: Supplier Finalization QT260000000005120 is successfully saved.
+[19:30:27] qt-wip-bidding/01_QT-WIP-BID: Closed the TERKINI announcement
+[19:30:29] qt-wip-bidding/01_QT-WIP-BID: Signed out (SSO logout)
+  x  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bidding [EN] WIP: QT at SF 62201 to SF 62204 (Bidding) › 01 QT-WIP-BID Finalization decision with method Bidding @flow-qt-wip-bidding @module-qt @lang-en @FLOW @qt-wip-bidding/01_QT-WIP-BID @QT-WIP-BID (46.2s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bidding [EN] WIP: QT at SF 62201 to SF 62204 (Bidding) › 01 QT-WIP-BID Finalization decision with method Bidding @flow-qt-wip-bidding @module-qt @lang-en @FLOW @qt-wip-bidding/01_QT-WIP-BID @QT-WIP-BID 
+
+    TimeoutError: locator.waitFor: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for locator('[id*="supplierListTblMultiple"] .ui-chkbox-box.ui-state-active').first() to be visible
+
+
+       at ..\support\modules\qt\ecphase.ts:524
+
+      522 |     await pfIdle(page);
+      523 |     const ticked = page.locator('[id*="supplierListTblMultiple"] .ui-chkbox-box.ui-state-active');
+    > 524 |     await ticked.first().waitFor({ timeout: 20_000 });
+          |                          ^
+      525 |     if ((await ticked.count()) < 2) throw new Error('Bidding: fewer than two suppliers are selected (nothing saved)');
+      526 |   } else if (multiLoi) {
+      527 |     await selectWith('Multiple Loi');
+        at Array.finalizeFcSelection (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:524:26)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:728:7)
+        at Object.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\index.ts:378:16)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-28_192941_hadishafiq-w1\flows-en-qt.flow-qt-wip-bi-904d3-ecision-with-method-Bidding-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-28_192941_hadishafiq-w1\flows-en-qt.flow-qt-wip-bi-904d3-ecision-with-method-Bidding-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-bidding [EN] WIP: QT at SF 62201 to SF 62204 (Bidding) › 01 QT-WIP-BID Finalization decision with method Bidding @flow-qt-wip-bidding @module-qt @lang-en @FLOW @qt-wip-bidding/01_QT-WIP-BID @QT-WIP-BID 

@@ -1,0 +1,107 @@
+
+Running 8 tests using 1 worker
+
+[16:40:40] qt-doc-revision/01_QT-001: QT-001 Create the Quotation / Tender draft (General Information, Save) — role Desk Officer, login: Katalon default account of the step
+[16:40:40] qt-doc-revision/01_QT-001: QT-001: login 520107000001 (role user)
+[16:40:41] qt-doc-revision/01_QT-001: QT-001: Logged in as 520107000001
+[16:40:45] qt-doc-revision/01_QT-001: QT-001: before Save: price + Procurement Method = "600,000.00 / Tender"
+[16:40:53] qt-doc-revision/01_QT-001: QT-001: QT draft saved: QT260000000005101
+[16:40:55] qt-doc-revision/01_QT-001: Closed the TERKINI announcement
+[16:40:56] qt-doc-revision/01_QT-001: DB status QT QT260000000005101: 60002 Pending Quotation / Tender Submission / Menunggu Penyerahan Sebut Harga / Tender (expected 60002, OK)
+[16:40:56] qt-doc-revision/01_QT-001: Signed out (SSO logout)
+  ✓  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-doc-revision [EN] QT documents sent back for revision by the Publication Approver › 01 QT-001 Create the Quotation / Tender draft (General Information, Save) @flow-qt-doc-revision @module-qt @lang-en @FLOW @qt-doc-revision/01_QT-001 @QT-001 (17.0s)
+[16:40:58] qt-doc-revision/02_QT-002: QT-002 Complete the QT tabs and Submit — role Desk Officer, login: officer 520107000001: BPM task "Submit Quotation Tender" of QT260000000005101 is ASSIGNED to 520107000001 (SIT WFTASK)
+[16:40:58] qt-doc-revision/02_QT-002: QT-002: login 520107000001 (BPM assignee)
+[16:41:00] qt-doc-revision/02_QT-002: QT-002: Logged in as 520107000001
+[16:41:07] qt-doc-revision/02_QT-002: QT-002: category: added
+[16:41:12] qt-doc-revision/02_QT-002: QT-002: committee: 520107000004 added as Chairperson
+[16:41:16] qt-doc-revision/02_QT-002: QT-002: committee: 520107000005 added as Secretary
+[16:41:18] qt-doc-revision/02_QT-002: QT-002: committee: 520107000006 added as Member
+[16:41:21] qt-doc-revision/02_QT-002: QT-002: committee: 520107000007 added as Member
+[16:41:28] qt-doc-revision/02_QT-002: QT-002: approver: Committee Appointment Approver 52010700 selected
+[16:41:34] qt-doc-revision/02_QT-002: QT-002: save: Quotation/Tender QT260000000005101 has been successfully saved.
+[16:41:34] qt-doc-revision/02_QT-002: QT-002: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[16:41:41] qt-doc-revision/02_QT-002: Closed the TERKINI announcement
+[16:41:42] qt-doc-revision/02_QT-002: DB status QT QT260000000005101: 60024 Pending Quotation / Tender Approval / Menunggu Kelulusan Sebut Harga / Tender (expected 60024, OK)
+[16:41:42] qt-doc-revision/02_QT-002: Signed out (SSO logout)
+  ✓  2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-doc-revision [EN] QT documents sent back for revision by the Publication Approver › 02 QT-002 Complete the QT tabs and Submit @flow-qt-doc-revision @module-qt @lang-en @FLOW @qt-doc-revision/02_QT-002 @QT-002 (45.7s)
+[16:41:43] qt-doc-revision/03_QT-003: QT-003 Approve the QT and its committee formation — role Committee Approver, login: officer 520107000003: BPM task "Approve Committee" of QT260000000005101 is ASSIGNED to 520107000003 (SIT WFTASK)
+[16:41:43] qt-doc-revision/03_QT-003: QT-003: login 520107000003 (BPM assignee)
+[16:41:45] qt-doc-revision/03_QT-003: QT-003: Logged in as 520107000003
+[16:41:53] qt-doc-revision/03_QT-003: QT-003: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[16:41:58] qt-doc-revision/03_QT-003: Closed the TERKINI announcement
+[16:41:58] qt-doc-revision/03_QT-003: DB status QT QT260000000005101: 60003 Pending Specification Preparation / Menunggu Penyediaan Spesifikasi (expected 60003, OK)
+[16:41:59] qt-doc-revision/03_QT-003: Signed out (SSO logout)
+  ✓  3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-doc-revision [EN] QT documents sent back for revision by the Publication Approver › 03 QT-003 Approve the QT and its committee formation @flow-qt-doc-revision @module-qt @lang-en @FLOW @qt-doc-revision/03_QT-003 @QT-003 (16.8s)
+[16:42:00] qt-doc-revision/04_QT-004: BPM task "Finalize Scoring" of QT260000000005101 is open (assigned to 520107000005)
+[16:42:01] qt-doc-revision/04_QT-004: QT-004 Prepare the specification — role SC Secretary, login: officer 520107000005: BPM task "Finalize Scoring" of QT260000000005101 is ASSIGNED to 520107000005 (SIT WFTASK)
+[16:42:01] qt-doc-revision/04_QT-004: QT-004: login 520107000005 (BPM assignee)
+[16:42:02] qt-doc-revision/04_QT-004: QT-004: Logged in as 520107000005
+[16:42:12] qt-doc-revision/04_QT-004: QT-004: qtContractDuration already set
+[16:42:12] qt-doc-revision/04_QT-004: QT-004: justificationProcValueId_2 = QA automation test data.
+[16:42:19] qt-doc-revision/04_QT-004: QT-004: save: Specification Details for QT260000000005101 is successfully saved.
+[16:42:40] qt-doc-revision/04_QT-004: QT-004: template save: Template Specification is successfully saved.
+[16:43:04] qt-doc-revision/04_QT-004: QT-004: template: template completed
+[16:43:36] qt-doc-revision/04_QT-004: QT-004: price: price completed
+[16:43:39] qt-doc-revision/04_QT-004: QT-004: Technical Checklist: Bilangan Kakitangan: unticked
+[16:43:44] qt-doc-revision/04_QT-004: QT-004: Financial Checklist: Penyata bank untuk tiga bulan: unticked; Aset dan Liabiliti (Dari Kunci Kira-kira): unticked; Kemudahan Kredit (Overdraf, Pinjaman Bank): unticked; Pengalaman Syarikat Dengan Kerajaan Persekutuan: unticked; Pengalaman Syarikat Dengan Bukan Kerajaan Persekutuan: unticked
+[16:43:51] qt-doc-revision/04_QT-004: QT-004: delivery: first PTJ address added
+[16:43:54] qt-doc-revision/04_QT-004: QT-004: Technical Checklist uploads: none pending
+[16:43:59] qt-doc-revision/04_QT-004: QT-004: Financial Checklist uploads: DOCUMENT NAME PNA BI
+[16:44:18] qt-doc-revision/04_QT-004: QT-004: forms: Bilangan Kakitangan: Scores is successfully saved.; bank statement: Scores is successfully saved.; Pengalaman Syarikat Dengan Kerajaan: Scores is successfully saved.; Pengalaman Syarikat Dengan Bukan: Scores is successfully saved.
+[16:44:21] qt-doc-revision/04_QT-004: QT-004: Technical Scoring schema: schema uploaded
+[16:44:25] qt-doc-revision/04_QT-004: QT-004: Financial Scoring schema: schema uploaded
+[16:44:30] qt-doc-revision/04_QT-004: QT-004: save: Specification Details for QT260000000005101 is successfully saved.
+[16:44:33] qt-doc-revision/04_QT-004: QT-004: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[16:44:44] qt-doc-revision/04_QT-004: Closed the TERKINI announcement
+[16:44:45] qt-doc-revision/04_QT-004: DB status QT QT260000000005101: 60025 Pending Specification Endorsement / Menunggu Pengesahan Spesifikasi (expected 60025, OK)
+[16:44:45] qt-doc-revision/04_QT-004: Signed out (SSO logout)
+  ✓  4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-doc-revision [EN] QT documents sent back for revision by the Publication Approver › 04 QT-004 Prepare the specification @flow-qt-doc-revision @module-qt @lang-en @FLOW @qt-doc-revision/04_QT-004 @QT-004 (2.8m)
+[16:44:46] qt-doc-revision/05_QT-005: Assigned officer not found in BPM: several or group BPM tasks are open for QT260000000005101: "Endorse Scoring" → 520107000007; "Endorse Scoring" → ?; "Endorse Scoring" → 520107000006
+[16:44:47] qt-doc-revision/05_QT-005: QT-005 Every Specification Committee member endorses — role SC Member, login: officer 520107000006 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)
+[16:44:47] qt-doc-revision/05_QT-005: QT-005: login 520107000006 (BPM assignee)
+[16:44:48] qt-doc-revision/05_QT-005: QT-005: Logged in as 520107000006
+[16:45:11] qt-doc-revision/05_QT-005: Closed the TERKINI announcement
+[16:45:11] qt-doc-revision/05_QT-005: QT-005: login 520107000007 (switch)
+[16:45:12] qt-doc-revision/05_QT-005: QT-005: Logged in as 520107000007
+[16:45:30] qt-doc-revision/05_QT-005: DB status QT QT260000000005101: 60026 Pending Specification Sign Off / Menunggu Perakuan Spesifikasi (expected 60026, OK)
+[16:45:31] qt-doc-revision/05_QT-005: Signed out (SSO logout)
+  ✓  5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-doc-revision [EN] QT documents sent back for revision by the Publication Approver › 05 QT-005 Every Specification Committee member endorses @flow-qt-doc-revision @module-qt @lang-en @FLOW @qt-doc-revision/05_QT-005 @QT-005 (45.6s)
+[16:45:32] qt-doc-revision/06_QT-006: QT-006 Specification Committee chair signs off — role SC Chair, login: officer 520107000004: BPM task "SignOff Scoring" of QT260000000005101 is ASSIGNED to 520107000004 (SIT WFTASK)
+[16:45:32] qt-doc-revision/06_QT-006: QT-006: login 520107000004 (BPM assignee)
+[16:45:34] qt-doc-revision/06_QT-006: QT-006: Logged in as 520107000004
+[16:45:44] qt-doc-revision/06_QT-006: QT-006: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[16:45:53] qt-doc-revision/06_QT-006: Closed the TERKINI announcement
+[16:45:54] qt-doc-revision/06_QT-006: DB status QT QT260000000005101: 60004 Pending Document Preparation / Menunggu Penyediaan Dokumen (expected 60004, OK)
+[16:45:55] qt-doc-revision/06_QT-006: Signed out (SSO logout)
+  ✓  6 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-doc-revision [EN] QT documents sent back for revision by the Publication Approver › 06 QT-006 Specification Committee chair signs off @flow-qt-doc-revision @module-qt @lang-en @FLOW @qt-doc-revision/06_QT-006 @QT-006 (23.6s)
+[16:45:56] qt-doc-revision/07_QT-107: QT-107 Prepare the QT documents and submit (no BPK needed) — role Desk Officer, login: officer 520107000001: BPM task "Prepare QT Schedule" of QT260000000005101 is ASSIGNED to 520107000001 (SIT WFTASK)
+[16:45:56] qt-doc-revision/07_QT-107: QT-107: login 520107000001 (BPM assignee)
+[16:45:57] qt-doc-revision/07_QT-107: QT-107: Logged in as 520107000001
+[16:46:09] qt-doc-revision/07_QT-107: QT-107: Evaluation Committee: 520107000008 added as Chairperson
+[16:46:11] qt-doc-revision/07_QT-107: QT-107: Evaluation Committee: 520107000009 added as Secretary
+[16:46:13] qt-doc-revision/07_QT-107: QT-107: Evaluation Committee: 520107000010 added as Member
+[16:46:16] qt-doc-revision/07_QT-107: QT-107: Evaluation Committee: 520107000011 added as Member
+[16:46:18] qt-doc-revision/07_QT-107: QT-107: publication approver: Publication Approver 52010700 selected
+[16:46:22] qt-doc-revision/07_QT-107: QT-107: validity: validity 90 days
+[16:46:25] qt-doc-revision/07_QT-107: QT-107: scope: open for All, no locality coverage on this QT, save: Quotation/Tender QT260000000005101 has been successfully saved.
+[16:46:26] qt-doc-revision/07_QT-107: QT-107: schedule: publish 29/12/2026, closing 19/01/2027 12:00 PM
+[16:46:26] qt-doc-revision/07_QT-107: QT-107: contact: contact person present
+[16:46:27] qt-doc-revision/07_QT-107: QT-107: save: Quotation/Tender QT260000000005101 has been successfully saved.
+[16:46:28] qt-doc-revision/07_QT-107: QT-107: dialog: "Confirmation to submit Are you sure every details entered before submit for approval? Yes No" -> Yes
+[16:46:40] qt-doc-revision/07_QT-107: Closed the TERKINI announcement
+[16:46:40] qt-doc-revision/07_QT-107: DB status QT QT260000000005101: 60005 Pending Document Approval for Publication / Menunggu Kelulusan Dokumen untuk Pengiklanan (expected 60005, OK)
+[16:46:41] qt-doc-revision/07_QT-107: Signed out (SSO logout)
+  ✓  7 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-doc-revision [EN] QT documents sent back for revision by the Publication Approver › 07 QT-107 Prepare the QT documents and submit (no BPK needed) @flow-qt-doc-revision @module-qt @lang-en @FLOW @qt-doc-revision/07_QT-107 @QT-107 (46.1s)
+[16:46:42] qt-doc-revision/08_QT-109: QT-109 Publication Approver sends the documents back for revision — role Publication Approver, login: officer 520107000013: BPM task "Approve Publication" of QT260000000005101 is ASSIGNED to 520107000013 (SIT WFTASK)
+[16:46:42] qt-doc-revision/08_QT-109: QT-109: login 520107000013 (BPM assignee)
+[16:46:43] qt-doc-revision/08_QT-109: QT-109: Logged in as 520107000013
+[16:46:52] qt-doc-revision/08_QT-109: QT-109: dialog: "Revise Confirmation Are you sure to send for Revise? Yes No" -> Yes
+[16:46:57] qt-doc-revision/08_QT-109: Closed the TERKINI announcement
+[16:46:57] qt-doc-revision/08_QT-109: DB status QT QT260000000005101: 60006 Pending Document Revision / Menunggu Kaji Semula Dokumen (expected 60006, OK)
+[16:46:58] qt-doc-revision/08_QT-109: Signed out (SSO logout)
+  ✓  8 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-doc-revision [EN] QT documents sent back for revision by the Publication Approver › 08 QT-109 Publication Approver sends the documents back for revision @flow-qt-doc-revision @module-qt @lang-en @FLOW @qt-doc-revision/08_QT-109 @QT-109 (17.0s)
+
+  Slow test file: [flows] › tests\flows\en\qt.flow.spec.ts (6.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  8 passed (6.4m)

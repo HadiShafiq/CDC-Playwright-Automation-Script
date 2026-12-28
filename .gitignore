@@ -17,3 +17,6 @@ sqlnet.log
 
 # per-login locks of two parallel workers
 .data/SIT/locks/
+
+# lock of a running flow (pid of this PC)
+.data/SIT/*/active-run.json

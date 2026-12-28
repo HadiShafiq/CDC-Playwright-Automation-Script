@@ -1,0 +1,64 @@
+{
+  "flowRunId": "qt-wip-60205_20261228-161024",
+  "flowId": "qt-wip-60205",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-28T16:10:24+08:00",
+  "updatedAt": "2026-12-28T16:10:59+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005086"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-60205": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-28_161025_hadishafiq-w1",
+          "startedAt": "2026-12-28T16:10:32+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-60205\\01_QT-WIP-60205\\2026-12-28_161025_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:CMT",
+            "docNo": "QT260000000005086",
+            "statusId": 60202
+          },
+          "endedAt": "2026-12-28T16:10:59+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005086 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Desk Officer recommendation for Quotation/Tender QT260000000005086 has been submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_CMT_60205",
+      "db": {
+        "kind": "QT:CMT",
+        "docNo": "QT260000000005086",
+        "expected": 60205,
+        "statusId": 60205,
+        "en": "Pending Appoint Finalization Committee Secretary",
+        "bm": "Menunggu Pemilihan Setiausaha Jawatankuasa Pemilihan Akhir",
+        "at": "2026-12-28 16:10:56",
+        "ok": true,
+        "checkedAt": "2026-12-28T16:10:59+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

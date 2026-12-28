@@ -1,0 +1,54 @@
+{
+  "id": "NQT-WIP-043",
+  "target": "CMT 60206",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261228-154926",
+      "minutes": 12.6,
+      "at": "2026-12-28T08:01:59.569Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261228-160159",
+      "minutes": 0.6,
+      "at": "2026-12-28T08:02:35.234Z"
+    },
+    {
+      "key": "open",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261228-160735",
+      "minutes": 0.3,
+      "at": "2026-12-28T08:07:52.901Z"
+    },
+    {
+      "key": "ec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261228-160753",
+      "minutes": 2.5,
+      "at": "2026-12-28T08:10:24.269Z"
+    },
+    {
+      "key": "qt-wip-60205",
+      "flow": "qt-wip-60205",
+      "run": "qt-wip-60205_20261228-161024",
+      "minutes": 0.6,
+      "at": "2026-12-28T08:11:01.465Z"
+    },
+    {
+      "key": "qt-wip-60206",
+      "flow": "qt-wip-60206",
+      "run": "qt-wip-60206_20261228-163335",
+      "minutes": 1.3,
+      "at": "2026-12-28T08:34:52.873Z"
+    }
+  ],
+  "lane": "w3",
+  "qt": "QT260000000005086",
+  "notes": [
+    "2026-12-28 16:30: run qt-wip-60206_20261228-161101 (w1) failed before adding anything (520107000012 not offered, CMT stayed 60205, DB checked); role PBB_SECRETARY added by sys (user OK); new run in lane w3 because w1 is busy",
+    "2026-12-28 16:35: run qt-wip-60206_20261228-162509 (w3) failed the same way with PBB only (CMT 60205, DB checked); PPB_SECRETARY added by sys too"
+  ]
+}
