@@ -272,3 +272,10 @@ One entry per failure investigated. Never change an expected result just to make
   line over 2499 characters (SP2-0027) with exit 0, so the 163-LOA (and 83-QT LOI) IN-lists returned no rows and no error.
   Fix (`support/core/sit-db.ts`): `wrapLines` breaks the statement after commas outside literals (≤ 2000 chars a line,
   continuation lines start with a space), and any `SP2-nnnn:` in the output now throws. Recount rerun.
+- **2026-12-28 017/018/019/050 rebuilt for January 2027 testing (user: scheduler dates mid-February).** 050 QT…4996 left
+  its target when the SIT scheduler ran the bidding (27/12 11:00 → BD 63352, SF 62207). New QTs via UI only (no SQL):
+  017 QT260000000005077 (60007, publish 14/02/2027), 018 QT260000000005080 (60009, closing 15/02/2027), 019
+  QT260000000005081 (60008, publish 22/01, closing 14/02/2027; new option QA_BRIEFING_DAYS puts the briefing after the
+  publish date), 050 QT260000000005078 (BD260000000000614 63350, bidding 15/02/2027 10:00). Closing = publish date +
+  publishing period; Technical Support publishes before the publish date. SIT accepted dates ~7 weeks ahead. Old results
+  kept as QT-WIP-0NN.old-<qt>.json. Mapping Excel 83/83 (28/12).

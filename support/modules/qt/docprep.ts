@@ -179,8 +179,9 @@ export async function prepareDocuments(ctx: StageCtx, qt: string, { openFor = 'A
   // SIT scheduler publishes at the date: QT260000000004903 went 60007 → 60009 the next day)
   log(`schedule: ${await setPublishDate(page, Number(process.env.QA_PUBLISH_DAYS ?? 1))}`);
   log(`contact: ${await ensureContactPerson(page)}`);
-  // WIP 019 (pack V4): Site Visit = Yes → a Briefing / Site Visit row (QT 60008 after publishing)
-  if (process.env.QA_QT_BRIEFING === '1') log(await addBriefing(page, 3));
+  // WIP 019 (pack V4): Site Visit = Yes → a Briefing / Site Visit row (QT 60008 after publishing). QA_BRIEFING_DAYS (user
+  // 2026-12-28): with a later publish date the briefing goes after it too
+  if (process.env.QA_QT_BRIEFING === '1') log(await addBriefing(page, Number(process.env.QA_BRIEFING_DAYS ?? 3)));
   await clickButton(page, 'Save');
   await page.waitForTimeout(1000);
   log(`save: ${(await pageMessages(page)).join(' | ')}`);

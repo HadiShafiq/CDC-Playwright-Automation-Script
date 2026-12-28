@@ -143,7 +143,7 @@ const notes: [string, string | { formula: string }][] = [
   ['Reached in SIT DB = Yes', { formula: 'COUNTIF(Mapping!E2:E1000,"Yes")' }],
   ['Source of scenarios', 'WIP Normal QT pack V4 (.data/SIT/wip-qt-v4/pack-v4.json); QT per scenario from QT-WIP-NNN.json'],
   ['Reached in SIT DB', 'Yes = every "TYPE status-id" of the Target is the CURRENT status of one of the scenario\'s documents now'],
-  ['Statuses are live', 'Data changes when somebody acts on it: 050 (BD 63350) moves when the bidding starts on 27/12/2026 10:00'],
+  ['Statuses are live', 'Data changes when somebody acts on it: the SIT scheduler moves 019 (closing 14/02/2027 12:00), 017 (publish 14/02/2027 12:00), 018 (closing 15/02/2027 12:00) and 050 (bidding 15/02/2027 10:00)'],
   ['QT:XXX rows', 'workflows that live on the QT number itself (CMT committee, OC/TEC/FEC evaluation, SF supplier finalization, BPK, QC cancel …)'],
   ['Earlier QTs (spent)', 'QTs of earlier attempts that did not reach the target; do not use them for testing'],
   ['PTJ 24010101', 'PTJ 3: Bahagian Pentadbiran - Cawangan Kewangan - Kementerian Kewangan (080 = Sabah 42140301, 081 = Kuching 24010301)'],

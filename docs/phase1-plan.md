@@ -591,7 +591,7 @@ SC sub-workflows (48).
 - **2026-12-04:** 29110200, 32010106, 50010201 activated for eP (dummy SIT office address/contact filled; `org-profile-probe.tool.spec.ts` QA_SET_EP_PTJ=1 QA_FILL_ADDR=1) → their 9 staff created + first login. **PTJ staff complete: 282/282** (114 Excel role, 168 Common User until appointed to a committee).
 - **2026-12-04 committee roles:** `QA_QT_PTJ=<PTJ>` runs the QT flow with the Excel staff of that PTJ. SC roles for all 7 QT PTJ (QT260000000004686–4692); PTJ 25010101 also OC/TEC/FEC (QT-012..015) and QC (QT-016, new handler "Assign FC Member") → QT 60012 / SF 62213. Open: EC (1-Tier QT), PB members (tender-value QT), the other 6 PTJ.
 
-### WIP Normal QT pack V4 — 83/83 at target (2026-12-24 05:05, DONE)
+### WIP Normal QT pack V4 — 83/83 at target (2026-12-24 05:05, DONE; 2026-12-28 time-driven rows rebuilt)
 - Mapping for the testers: `.data/SIT/wip-qt-v4/WIP-QT-V4-mapping.xlsx` (sheet Mapping = one row per scenario with QT,
   CMT/SF, LOI, LOA, bidding, contract numbers and live status; Documents = 375 rows). Regenerate (read-only):
   `TEST_ENV=SIT npx tsx scripts/wip-qt-mapping.ts`. "Reached in SIT DB" = the target is the current status now.
@@ -599,8 +599,10 @@ SC sub-workflows (48).
   bidding (fix: a past meeting row is read-only → Add a new row; Venue of the same row); 043 CMT 60206 with FC secretary
   Carla Anderson 173463978974 (a PB secretary works once; next time create a new PTJ 3 Desk Officer, user 24/12);
   017 rebuilt with QA_PUBLISH_DAYS=30 (QT…5064, publish 23/01/2027) after QT…4903 was published by the scheduler.
-- Time-driven, will move by themselves: 050 BD 63350 (27/12/2026 10:00), 018 QT 60009 (closes 08/01/2027),
-  019 QT 60008 (closes 12/01/2027), 017 QT 60007 (publishes 23/01/2027).
+- 28/12 (testing in January 2027, user: scheduler dates mid-February): 050 had left its target (bidding ran 27/12), so
+  017/018/019/050 were rebuilt via UI: 017 QT…5077 (publish 14/02/2027), 018 QT…5080 (closing 15/02/2027), 019 QT…5081
+  (closing 14/02/2027), 050 QT…5078 BD…614 (bidding 15/02/2027 10:00). Mapping 83/83 (28/12). Nothing else waits for a
+  scheduler; the set is PARKED (user 24/12): the next set uses another PTJ and the 1-tier path.
 
 ### WIP Normal QT pack V4 — 79/83 at target (2026-12-22 18:12, PAUSED by the user)
 - 22/12: 083 QT…4995 continued on the no-BPK path after QT-007 gave 60005 (user); QT 60014 came overnight (21/12 06:29).

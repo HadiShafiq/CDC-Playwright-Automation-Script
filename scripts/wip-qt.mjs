@@ -33,7 +33,9 @@ const REC = [...FEC, [P, 'QT-015', 'QT-015', 'fec']]; // QT 60023
 const to = (step) => [[P, step]];
 // extra environment of a scenario's runs. SIT's date picker refuses today (23/12/2026), so the earliest bidding is
 // tomorrow 00:00–01:00 (as QT260000000004937)
-const ENV_OF = { 17: { QA_PUBLISH_DAYS: '30' }, 43: { QA_FC_SECRETARY: '173463978974' }, 70: { QA_LOA_APPROVAL: 'Yes' }, 71: { QA_LOA_APPROVAL: 'Yes' }, 72: { QA_LOA_APPROVAL: 'Yes' }, 51: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' }, 52: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' } };
+// 017/018/019/050 (user 2026-12-28): testing runs in January 2027, so the scheduler must not move them before mid-February:
+// 017 publish 14/02; 018/019 closing about 15/02 (publish + 21-23 days, Technical Support publishes at once); 050 bidding 15/02 10:00
+const ENV_OF = { 17: { QA_PUBLISH_DAYS: '48' }, 18: { QA_PUBLISH_DAYS: '28' }, 19: { QA_PUBLISH_DAYS: '25', QA_BRIEFING_DAYS: '27' }, 50: { QA_BID_DAYS: '49' }, 43: { QA_FC_SECRETARY: '173463978974' }, 70: { QA_LOA_APPROVAL: 'Yes' }, 71: { QA_LOA_APPROVAL: 'Yes' }, 72: { QA_LOA_APPROVAL: 'Yes' }, 51: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' }, 52: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' } };
 // "after the bidding": the next day 01:15 local (the bidding of ENV_OF ends at 01:00); used as a part's notBefore
 const AFTER_BID = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(1, 15, 0, 0); return d; };
 // scenario → [status we stop at, flows]
