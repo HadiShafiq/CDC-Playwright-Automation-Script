@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T12:32:16+08:00",
+ "at": "2026-12-24T14:03:11+08:00",
  "rows": [
   {
    "module": "CD",
@@ -2492,7 +2492,7 @@
    "en": "Awaiting iGFMAS Response",
    "class": "FLOW_MANUAL",
    "state": "RUN",
-   "evidence": "CR260000000006652"
+   "evidence": "CR260000000006649"
   },
   {
    "module": "FL",
@@ -4058,7 +4058,7 @@
    "en": "Pending Committee Formation Submission",
    "class": "UI_NO_FLOW",
    "state": "RUN",
-   "evidence": "QT260000000004539"
+   "evidence": "QT260000000004538"
   },
   {
    "module": "SC",
@@ -4101,7 +4101,7 @@
    "docType": "CMT",
    "statusId": 60205,
    "en": "Pending Appoint Finalization Committee Secretary",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW",
    "state": "RUN",
    "evidence": "QT260000000004539"
   },
@@ -4453,8 +4453,8 @@
    "statusId": 62500,
    "en": "Pending Letter Of Acceptance Submission",
    "class": "FLOW",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004457"
   },
   {
    "module": "SC",
@@ -4462,8 +4462,8 @@
    "statusId": 62501,
    "en": "Pending Letter Of Acceptance Approval",
    "class": "UI_NO_FLOW",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004425"
   },
   {
    "module": "SC",
@@ -4471,8 +4471,8 @@
    "statusId": 62502,
    "en": "Pending Letter of Acceptance Revision",
    "class": "FLOW",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004467"
   },
   {
    "module": "SC",
@@ -4480,8 +4480,8 @@
    "statusId": 62504,
    "en": "Pending Acknowledgement Receipt's Letter Of Acceptance",
    "class": "FLOW",
-   "state": "OPEN_FLOW_EXISTS",
-   "evidence": ""
+   "state": "RUN",
+   "evidence": "LA260000000004318"
   },
   {
    "module": "SC",
@@ -4489,8 +4489,8 @@
    "statusId": 62505,
    "en": "Pending Verification of Acknowledgement Receipt's Letter Of Acceptance",
    "class": "FLOW",
-   "state": "OPEN_FLOW_EXISTS",
-   "evidence": ""
+   "state": "RUN",
+   "evidence": "LA260000000004227"
   },
   {
    "module": "SC",
@@ -4498,8 +4498,8 @@
    "statusId": 62506,
    "en": "Letter of Acceptance Completed",
    "class": "FLOW",
-   "state": "OPEN_FLOW_EXISTS",
-   "evidence": ""
+   "state": "RUN",
+   "evidence": "LA260000000004514"
   },
   {
    "module": "SC",
@@ -4507,8 +4507,8 @@
    "statusId": 62507,
    "en": "Letter of Acceptance Rejected",
    "class": "FLOW",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004365"
   },
   {
    "module": "SC",
@@ -4516,8 +4516,8 @@
    "statusId": 62508,
    "en": "Pending Letter of Acceptance Revision Approval",
    "class": "FLOW",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004363"
   },
   {
    "module": "SC",
@@ -4525,8 +4525,8 @@
    "statusId": 62509,
    "en": "Cancelled",
    "class": "FLOW",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004373"
   },
   {
    "module": "SC",
@@ -4588,8 +4588,8 @@
    "statusId": 62520,
    "en": "Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action)",
    "class": "FLOW",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004377"
   },
   {
    "module": "SC",
@@ -4597,8 +4597,8 @@
    "statusId": 62521,
    "en": "Pending Cancellation Letter of Acceptance",
    "class": "FLOW",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004378"
   },
   {
    "module": "SC",
@@ -4606,8 +4606,8 @@
    "statusId": 62522,
    "en": "Letter of Acceptance Cancellation Approved",
    "class": "FLOW_MANUAL",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004378"
   },
   {
    "module": "SC",
@@ -4615,8 +4615,8 @@
    "statusId": 62523,
    "en": "Letter of Acceptance Cancellation Rejected",
    "class": "FLOW_MANUAL",
-   "state": "SIMULATED",
-   "evidence": "LA260000000004238"
+   "state": "RUN",
+   "evidence": "LA260000000004378"
   },
   {
    "module": "SC",
@@ -5469,9 +5469,9 @@
    "docType": "QT",
    "statusId": 60017,
    "en": "Re-Finalization",
-   "class": "UI_NO_FLOW",
-   "state": "SIMULATED",
-   "evidence": "QT260000000004524"
+   "class": "FLOW",
+   "state": "RUN",
+   "evidence": "QT260000000005052"
   },
   {
    "module": "SC",
@@ -6073,8 +6073,8 @@
    "statusId": 62207,
    "en": "Pending Confirmation Finalization Committee After Bidding",
    "class": "FLOW",
-   "state": "SIMULATED",
-   "evidence": "QT260000000004524"
+   "state": "RUN",
+   "evidence": "QT260000000005034"
   },
   {
    "module": "SC",
@@ -6082,15 +6082,15 @@
    "statusId": 62208,
    "en": "Pending Supplier Finalization After Bidding",
    "class": "FLOW",
-   "state": "SIMULATED",
-   "evidence": "QT260000000004524"
+   "state": "RUN",
+   "evidence": "QT260000000005033"
   },
   {
    "module": "SC",
    "docType": "SF",
    "statusId": 62209,
    "en": "Pending Multiple LOI Recommendation",
-   "class": "UI_NO_FLOW",
+   "class": "FLOW",
    "state": "RUN",
    "evidence": "QT260000000005036"
   },
@@ -6308,7 +6308,7 @@
    "en": "Pending Supplier Response",
    "class": "FLOW",
    "state": "RUN",
-   "evidence": "SQ260000000002366"
+   "evidence": "SQ260000000002365"
   },
   {
    "module": "SC",

@@ -47,6 +47,29 @@ function assertReadOnly(sql: string) {
   return s;
 }
 
+/**
+ * SQL*Plus ignores a line over 2499 characters (SP2-0027, 2026-12-24: the coverage recount lost every LOA/LOI that
+ * way). Breaks the one-line statement after a comma outside quoted literals, so every line stays short; each new
+ * line starts with a space, so none can be read as an SQL*Plus command ("/", ".", HOST…).
+ */
+export function wrapLines(statement: string, max = 2000): string {
+  const lines: string[] = [];
+  let start = 0;
+  let lastBreak = -1;
+  let quoted = false;
+  for (let i = 0; i < statement.length; i++) {
+    const c = statement[i];
+    if (c === "'") quoted = !quoted;
+    else if (c === ',' && !quoted) lastBreak = i + 1;
+    if (i - start >= max && lastBreak > start) {
+      lines.push(statement.slice(start, lastBreak));
+      start = lastBreak;
+    }
+  }
+  lines.push(statement.slice(start));
+  return lines.map((l, i) => (i && !l.startsWith(' ') ? ' ' + l : l)).join('\n');
+}
+
 /** Runs one SELECT on SIT and returns its rows as string arrays (columns in SELECT order). */
 export function sitQuery(sql: string): string[][] {
   if (getEnv().name !== 'SIT') throw new Error('sit-db: database checks run only on SIT');
@@ -60,7 +83,7 @@ export function sitQuery(sql: string): string[][] {
     'SET LINESIZE 32767 TRIMSPOOL ON TRIMOUT ON',
     `SET COLSEP '${SEP}'`,
     "ALTER SESSION SET NLS_DATE_FORMAT='YYYY-MM-DD HH24:MI:SS';",
-    `${statement};`,
+    `${wrapLines(statement)};`,
     'EXIT',
   ].join('\n');
   // read-only, so a dropped connection (VPN blip) is retried: up to 3 attempts, 10 s / 30 s apart (2026-12-14: coverage
@@ -69,6 +92,8 @@ export function sitQuery(sql: string): string[][] {
   for (let attempt = 1; ; attempt++) {
     const r = spawnSync(SQLPLUS, ['-S', '/nolog'], { input: script, encoding: 'utf8', timeout: 60_000, windowsHide: true });
     out = (r.stdout ?? '').split(password).join('***');
+    // SQL*Plus reports some errors (SP2-0027 "Input is too long") without a failure exit: never read them as rows
+    if (r.status === 0 && /^SP2-\d{4}:/m.test(out)) throw new Error(`sit-db: query failed: ${out.trim().split('\n').slice(-3).join(' ').slice(0, 300)}`);
     if (r.status === 0) break;
     const transient = !!r.error || /ORA-(12547|03113|03114|03135|12545|12170|12541|12543|12537)\b/.test(out);
     if (!transient || attempt >= 3) throw new Error(`sit-db: query failed: ${out.trim().split('\n').slice(-3).join(' ').slice(0, 300)}`);

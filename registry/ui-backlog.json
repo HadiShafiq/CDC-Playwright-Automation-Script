@@ -1,5 +1,5 @@
 {
- "generatedFrom": "status-proven.json 2026-12-23T12:32:16+08:00",
+ "generatedFrom": "status-proven.json 2026-12-24T14:03:11+08:00",
  "items": [
   {
    "module": "CM",
@@ -1650,11 +1650,12 @@
    "statusId": 62500,
    "en": "Pending Letter Of Acceptance Submission",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "",
    "conditions": [],
-   "notes": ""
+   "notes": "",
+   "evidence": "LA260000000004457"
   },
   {
    "module": "SC",
@@ -1662,11 +1663,12 @@
    "statusId": 62501,
    "en": "Pending Letter Of Acceptance Approval",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "",
    "conditions": [],
-   "notes": ""
+   "notes": "",
+   "evidence": "LA260000000004425"
   },
   {
    "module": "SC",
@@ -1674,11 +1676,12 @@
    "statusId": 62502,
    "en": "Pending Letter of Acceptance Revision",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "",
    "conditions": [],
-   "notes": ""
+   "notes": "",
+   "evidence": "LA260000000004467"
   },
   {
    "module": "SC",
@@ -1686,11 +1689,12 @@
    "statusId": 62507,
    "en": "Letter of Acceptance Rejected",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "",
    "conditions": [],
-   "notes": ""
+   "notes": "",
+   "evidence": "LA260000000004365"
   },
   {
    "module": "SC",
@@ -1698,11 +1702,12 @@
    "statusId": 62508,
    "en": "Pending Letter of Acceptance Revision Approval",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "",
    "conditions": [],
-   "notes": ""
+   "notes": "",
+   "evidence": "LA260000000004363"
   },
   {
    "module": "SC",
@@ -1710,11 +1715,12 @@
    "statusId": 62509,
    "en": "Cancelled",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "",
    "conditions": [],
-   "notes": ""
+   "notes": "",
+   "evidence": "LA260000000004373"
   },
   {
    "module": "SC",
@@ -1722,7 +1728,7 @@
    "statusId": 62520,
    "en": "Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action)",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "dloa-return-supplier (direct-loa)",
    "conditions": [
@@ -1730,7 +1736,8 @@
     "PR LOA at 62505: Desk Officer task Verify LOA sends it back to the supplier -> 62520; supplier Accept LOA again -> 62505; Verify -> 62506 (SIT LA260000000004158, 2026-11-18; 64 PR LOAs)",
     "QT LOA (LA260000000004376, 2026-12-13): Verify LOA screen has only Verify (enabled after download) and a disabled Verification And Approval tab: no return to supplier"
    ],
-   "notes": "DONE 2026-12-13 via UI on our PR LOA LA260000000004377: Verify LOA > Supplier Action (62520) > supplier Re-Submit (62505) > KAT-027 Verify (62506); runs dloa-return-supplier_20261213-083350, dloa-return-supplier_20261213-084334"
+   "notes": "DONE 2026-12-13 via UI on our PR LOA LA260000000004377: Verify LOA > Supplier Action (62520) > supplier Re-Submit (62505) > KAT-027 Verify (62506); runs dloa-return-supplier_20261213-083350, dloa-return-supplier_20261213-084334",
+   "evidence": "LA260000000004377"
   },
   {
    "module": "SC",
@@ -1738,7 +1745,7 @@
    "statusId": 62521,
    "en": "Pending Cancellation Letter of Acceptance",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "dloa-cancel-reject / dloa-cancel-approve (direct-loa)",
    "conditions": [
@@ -1747,7 +1754,8 @@
     "a draft 62500 cancelled by its creator usually goes straight to 62509 (26 LOAs since 2025-11, e.g. our WIP LA260000000004372-4374, flow la-cancel); what makes SIT ask for approval is still open",
     "QT LOA LA260000000004376 at 62504: Quotation/Tender Maintenance (doc type LOA) Option = View only"
    ],
-   "notes": "reached via UI 2026-12-13: LA260000000004378 Option > Cancel (Prepared By officer, attachment mandatory) (runs dloa-cancel-reject_20261213-095034, dloa-cancel-approve_20261213-095258)"
+   "notes": "reached via UI 2026-12-13: LA260000000004378 Option > Cancel (Prepared By officer, attachment mandatory) (runs dloa-cancel-reject_20261213-095034, dloa-cancel-approve_20261213-095258)",
+   "evidence": "LA260000000004378"
   },
   {
    "module": "SC",
@@ -1755,14 +1763,15 @@
    "statusId": 62522,
    "en": "Letter of Acceptance Cancellation Approved",
    "class": "FLOW_MANUAL",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "dloa-cancel-approve (direct-loa)",
    "conditions": [
     "SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG)",
     "approver (e.g. 580401035583) task Approve Cancellation: Approve -> 62522 -> 62509"
    ],
-   "notes": "reached via UI 2026-12-13: approver Approve > 62522 > 62509 (run dloa-cancel-approve_20261213-095258)"
+   "notes": "reached via UI 2026-12-13: approver Approve > 62522 > 62509 (run dloa-cancel-approve_20261213-095258)",
+   "evidence": "LA260000000004378"
   },
   {
    "module": "SC",
@@ -1770,14 +1779,15 @@
    "statusId": 62523,
    "en": "Letter of Acceptance Cancellation Rejected",
    "class": "FLOW_MANUAL",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "LA260000000004238",
    "flow": "dloa-cancel-reject (direct-loa)",
    "conditions": [
     "SIT DB 2026-12-13: every LOA that ever reached 62520-62523 has SC_LOI_LOA.DOC_TYPE=PR (SC_PURCHASE_REQUEST -> SC_REQUEST_NOTE: SQ -> RN -> LOA, our flow dloa-from-dp-rn, KAT-025); none is a QT LOA (QT) or a Manual LOA (NG)",
     "approver task Approve Cancellation: Reject -> 62523, then back to the status before the request (LA250000000006134/6153: 62523 -> 62500; last 2025-11-17)"
    ],
-   "notes": "reached via UI 2026-12-13: approver Reject > 62523 > back to 62500 in 5 s (run dloa-cancel-reject_20261213-095034)"
+   "notes": "reached via UI 2026-12-13: approver Reject > 62523 > back to 62500 in 5 s (run dloa-cancel-reject_20261213-095034)",
+   "evidence": "LA260000000004378"
   },
   {
    "module": "SC",
@@ -1953,11 +1963,12 @@
    "statusId": 60017,
    "en": "Re-Finalization",
    "class": "UI_NO_FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "QT260000000004524",
    "flow": "",
    "conditions": [],
-   "notes": ""
+   "notes": "",
+   "evidence": "QT260000000005052"
   },
   {
    "module": "SC",
@@ -2272,11 +2283,12 @@
    "statusId": 62207,
    "en": "Pending Confirmation Finalization Committee After Bidding",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "QT260000000004524",
    "flow": "",
    "conditions": [],
-   "notes": ""
+   "notes": "",
+   "evidence": "QT260000000005034"
   },
   {
    "module": "SC",
@@ -2284,11 +2296,12 @@
    "statusId": 62208,
    "en": "Pending Supplier Finalization After Bidding",
    "class": "FLOW",
-   "state": "TODO",
+   "state": "DONE_UI",
    "simulatedOn": "QT260000000004524",
    "flow": "",
    "conditions": [],
-   "notes": ""
+   "notes": "",
+   "evidence": "QT260000000005033"
   },
   {
    "module": "SC",

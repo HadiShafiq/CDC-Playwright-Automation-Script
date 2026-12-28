@@ -267,3 +267,8 @@ One entry per failure investigated. Never change an expected result just to make
   publish date (18/12 12:00) → 60009. Not a defect: time-driven. New option QA_PUBLISH_DAYS (docprep); 017 uses 30 days:
   QT260000000005064 at 60007, publish 23/01/2027 12:00. Mapping Excel `scripts/wip-qt-mapping.ts` (read-only) →
   `.data/SIT/wip-qt-v4/WIP-QT-V4-mapping.xlsx`: 83/83 reached (24/12 05:0x). Time-driven: 050 (27/12 10:00), 018 (08/01), 019 (12/01).
+- **2026-12-24 coverage recount undercounted (TOOL BUG, fixed):** LA 62504/62505/62506 showed OPEN although WIP LOAs
+  LA260000000004506/4507/4509 reached them (SIT DB). Cause: `sitQuery` sends the SELECT as ONE line; SQL*Plus ignores a
+  line over 2499 characters (SP2-0027) with exit 0, so the 163-LOA (and 83-QT LOI) IN-lists returned no rows and no error.
+  Fix (`support/core/sit-db.ts`): `wrapLines` breaks the statement after commas outside literals (≤ 2000 chars a line,
+  continuation lines start with a space), and any `SP2-nnnn:` in the output now throws. Recount rerun.

@@ -1,8 +1,8 @@
 # Status coverage: proven vs open (generated)
 
-Generated 2026-12-23T12:32:16+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 429 of our documents, 443 simulations. Do not edit by hand.
+Generated 2026-12-24T14:03:11+08:00 by `tests/tools/coverage.tool.spec.ts` from the SIT DB (read-only): 440 of our documents, 443 simulations. Do not edit by hand.
 
-**Proven: 677/804 (84.2%)** = 354 real runs + 323 simulated.
+**Proven: 680/804 (84.6%)** = 370 real runs + 310 simulated.
 
 | Module | Active | RUN | SIMULATED | OPEN_FLOW_EXISTS | OPEN_NO_FLOW | OPEN_SYSTEM | CANNOT_NEVER_USED | CANNOT_UNMAPPED |
 |---|---|---|---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Generated 2026-12-23T12:32:16+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FL | 165 | 61 | 78 | 0 | 0 | 5 | 18 | 3 |
 | PM | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PP | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SC | 308 | 131 | 122 | 3 | 2 | 10 | 40 | 0 |
+| SC | 308 | 147 | 109 | 0 | 2 | 10 | 40 | 0 |
 | SM | 74 | 7 | 42 | 0 | 0 | 0 | 25 | 0 |
-| **All** | 804 | 354 | 323 | 3 | 2 | 16 | 103 | 3 |
+| **All** | 804 | 370 | 310 | 0 | 2 | 16 | 103 | 3 |
 
 - **RUN**: Dah run (real flow, our document)
 - **SIMULATED**: Dah simulate (data patch, restored)
@@ -319,7 +319,7 @@ Generated 2026-12-23T12:32:16+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | CR | 40510 | Pending Approval | RUN | CR260000000006652 |
 | CR | 40515 | Pending Revision | RUN | CR260000000006649 |
 | CR | 40520 | Pending Revision Approval | RUN | CR260000000006649 |
-| CR | 40600 | Awaiting iGFMAS Response | RUN | CR260000000006652 |
+| CR | 40600 | Awaiting iGFMAS Response | RUN | CR260000000006649 |
 | CR | 40610 | Pending CR Review from iGFMAS | RUN | CR260000000006066 |
 | CR | 40620 | Pending Query Verification | SIMULATED | CR260000000006054 |
 | CR | 40800 | Contract Request Approved | RUN | CR260000000006652 |
@@ -508,7 +508,7 @@ Generated 2026-12-23T12:32:16+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | BSV | 60552 | Cancel | CANNOT_NEVER_USED |  |
 | BSV | 60553 | Postpone | CANNOT_NEVER_USED |  |
 | BSV | 60554 | Request Rejected | CANNOT_NEVER_USED |  |
-| CMT | 60200 | Pending Committee Formation Submission | RUN | QT260000000004539 |
+| CMT | 60200 | Pending Committee Formation Submission | RUN | QT260000000004538 |
 | CMT | 60201 | Pending Committee Formation Approval | RUN | QT260000000004536 |
 | CMT | 60202 | Committee Formation Completed | RUN | QT260000000004524 |
 | CMT | 60203 | Pending Committee Formation Revision | RUN | QT260000000004959 |
@@ -552,25 +552,25 @@ Generated 2026-12-23T12:32:16+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | FEC | 62155 | Cancel Due To Ministry Restructuring | SIMULATED | QT260000000004524 |
 | FEC | 62157 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | QT260000000004524 |
 | FEC | 62158 | Pending Financial Proposal Evaluation (Revision) | RUN | QT260000000004972 |
-| LA | 62500 | Pending Letter Of Acceptance Submission | SIMULATED | LA260000000004238 |
-| LA | 62501 | Pending Letter Of Acceptance Approval | SIMULATED | LA260000000004238 |
-| LA | 62502 | Pending Letter of Acceptance Revision | SIMULATED | LA260000000004238 |
-| LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | OPEN_FLOW_EXISTS |  |
-| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | OPEN_FLOW_EXISTS |  |
-| LA | 62506 | Letter of Acceptance Completed | OPEN_FLOW_EXISTS |  |
-| LA | 62507 | Letter of Acceptance Rejected | SIMULATED | LA260000000004238 |
-| LA | 62508 | Pending Letter of Acceptance Revision Approval | SIMULATED | LA260000000004238 |
-| LA | 62509 | Cancelled | SIMULATED | LA260000000004238 |
+| LA | 62500 | Pending Letter Of Acceptance Submission | RUN | LA260000000004457 |
+| LA | 62501 | Pending Letter Of Acceptance Approval | RUN | LA260000000004425 |
+| LA | 62502 | Pending Letter of Acceptance Revision | RUN | LA260000000004467 |
+| LA | 62504 | Pending Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004318 |
+| LA | 62505 | Pending Verification of Acknowledgement Receipt's Letter Of Acceptance | RUN | LA260000000004227 |
+| LA | 62506 | Letter of Acceptance Completed | RUN | LA260000000004514 |
+| LA | 62507 | Letter of Acceptance Rejected | RUN | LA260000000004365 |
+| LA | 62508 | Pending Letter of Acceptance Revision Approval | RUN | LA260000000004363 |
+| LA | 62509 | Cancelled | RUN | LA260000000004373 |
 | LA | 62510 | Cancel Due To Ministry Restructuring | SIMULATED | LA260000000004238 |
 | LA | 62511 | Proceed Manual Due To Ministry Restructuring | SIMULATED | LA260000000004238 |
 | LA | 62514 | Quotation Has Been Cancelled Due To Proposal Validity Expired. Mof Approval Is Required For Further Action (If Any) | SIMULATED | LA260000000004238 |
 | LA | 62515 | Rejected due to Simple Quote validity period is expired (60 days). | SIMULATED | LA260000000004238 |
 | LA | 62516 | Cancelled due to Simple Quote validity period is expired (60 days). | SIMULATED | LA260000000004238 |
 | LA | 62517 | Cancelled (Not agree with extension validity period) | SIMULATED | LA260000000004238 |
-| LA | 62520 | Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action) | SIMULATED | LA260000000004238 |
-| LA | 62521 | Pending Cancellation Letter of Acceptance | SIMULATED | LA260000000004238 |
-| LA | 62522 | Letter of Acceptance Cancellation Approved | SIMULATED | LA260000000004238 |
-| LA | 62523 | Letter of Acceptance Cancellation Rejected | SIMULATED | LA260000000004238 |
+| LA | 62520 | Pending Acknowledgement Receipt's Letter Of Acceptance (Supplier Action) | RUN | LA260000000004377 |
+| LA | 62521 | Pending Cancellation Letter of Acceptance | RUN | LA260000000004378 |
+| LA | 62522 | Letter of Acceptance Cancellation Approved | RUN | LA260000000004378 |
+| LA | 62523 | Letter of Acceptance Cancellation Rejected | RUN | LA260000000004378 |
 | LA | 62602 | Letter of Acceptance Verified | SIMULATED | LA260000000004238 |
 | LA | 62604 | QT Cancellation Request From User Approved By BPK,MoF | SIMULATED | LA260000000004238 |
 | LA | 62605 | Quotation/Tender Closed by Agency Due To Validity Period Expired/Special Approval | SIMULATED | LA260000000004238 |
@@ -665,7 +665,7 @@ Generated 2026-12-23T12:32:16+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | QT | 60014 | Awarded | RUN | QT260000000004539 |
 | QT | 60015 | Cancelled | RUN | QT260000000004711 |
 | QT | 60016 | Pending Proposal Re-Evaluation | SIMULATED | QT260000000004524 |
-| QT | 60017 | Re-Finalization | SIMULATED | QT260000000004524 |
+| QT | 60017 | Re-Finalization | RUN | QT260000000005052 |
 | QT | 60018 | Cancelled Due To Migration | SIMULATED | QT260000000004524 |
 | QT | 60022 | Quotation / Tender Closed | RUN | QT260000000004524 |
 | QT | 60023 | Pending Recommendation | RUN | QT260000000004524 |
@@ -732,8 +732,8 @@ Generated 2026-12-23T12:32:16+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62204 | Pending Bidding Coordination | RUN | QT260000000004948 |
 | SF | 62205 | Pending Bidding | RUN | QT260000000005034 |
 | SF | 62206 | Pending Bidding Escalation | SIMULATED | QT260000000004524 |
-| SF | 62207 | Pending Confirmation Finalization Committee After Bidding | SIMULATED | QT260000000004524 |
-| SF | 62208 | Pending Supplier Finalization After Bidding | SIMULATED | QT260000000004524 |
+| SF | 62207 | Pending Confirmation Finalization Committee After Bidding | RUN | QT260000000005034 |
+| SF | 62208 | Pending Supplier Finalization After Bidding | RUN | QT260000000005033 |
 | SF | 62209 | Pending Multiple LOI Recommendation | RUN | QT260000000005036 |
 | SF | 62210 | Pending Supplier Finalization Endorsement | RUN | QT260000000004539 |
 | SF | 62211 | Pending Supplier Finalization Sign Off | RUN | QT260000000004539 |
@@ -758,7 +758,7 @@ Generated 2026-12-23T12:32:16+08:00 by `tests/tools/coverage.tool.spec.ts` from 
 | SF | 62231 | Pending Multiple LOI Recommendation (Revision) | SIMULATED | QT260000000004524 |
 | SF | 62233 | Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision After Bidding | SIMULATED | QT260000000004524 |
 | SQ | 60850 | Pending Submission | RUN | SQ260000000002415 |
-| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002366 |
+| SQ | 60851 | Pending Supplier Response | RUN | SQ260000000002365 |
 | SQ | 60852 | Pending Request Note Creation | RUN | SQ260000000002365 |
 | SQ | 60853 | Completed | RUN | SQ260000000002413 |
 | SQ | 60854 | Cancelled | RUN | SQ260000000002415 |
