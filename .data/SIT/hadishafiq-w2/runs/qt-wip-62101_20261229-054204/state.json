@@ -1,0 +1,60 @@
+{
+  "flowRunId": "qt-wip-62101_20261229-054204",
+  "flowId": "qt-wip-62101",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-29T05:42:04+08:00",
+  "updatedAt": "2026-12-29T05:42:43+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005169"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-62101": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-29_054204_hadishafiq-w2",
+          "startedAt": "2026-12-29T05:42:07+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62101\\01_QT-WIP-62101\\2026-12-29_054204_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:TEC",
+            "docNo": "QT260000000005169",
+            "statusId": 62100
+          },
+          "endedAt": "2026-12-29T05:42:43+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000005169 is successfully submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_TEC_62101",
+      "db": {
+        "kind": "QT:TEC",
+        "docNo": "QT260000000005169",
+        "expected": 62101,
+        "statusId": 62101,
+        "en": "Pending Technical Proposal Evaluation",
+        "bm": "Menunggu Penilaian Cadangan Teknikal",
+        "at": "2026-12-29 05:42:39",
+        "ok": true,
+        "checkedAt": "2026-12-29T05:42:43+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

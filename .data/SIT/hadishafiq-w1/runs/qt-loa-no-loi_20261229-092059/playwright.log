@@ -1,0 +1,35 @@
+
+Running 5 tests using 1 worker
+
+[09:21:03] qt-loa-no-loi/01_QT-024: QT-024 Award without a Letter of Intent: LOI Required = No — role Desk Officer, login: Katalon default account of the step
+[09:21:03] qt-loa-no-loi/01_QT-024: QT-024: login 520107000001 (role user)
+[09:21:04] qt-loa-no-loi/01_QT-024: QT-024: login 520107000001 is in use by the other worker: waiting for it to sign out
+[09:21:52] qt-loa-no-loi/01_QT-024: QT-024: login 520107000001 is free after 48 s
+[09:21:54] qt-loa-no-loi/01_QT-024: QT-024: Logged in as 520107000001
+[09:22:01] qt-loa-no-loi/01_QT-024: QT-024: LOI required = No; save: Quotation/Tender QT260000000005187 is saved.
+[09:22:03] qt-loa-no-loi/01_QT-024: QT-024: submit: Quotation/Tender QT260000000005187 is submitted successfully.
+[09:22:07] qt-loa-no-loi/01_QT-024: Closed the TERKINI announcement
+[09:22:09] qt-loa-no-loi/01_QT-024: Signed out (SSO logout)
+  ok 1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 01 QT-024 Award without a Letter of Intent: LOI Required = No @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/01_QT-024 @QT-024 (1.1m)
+[09:22:10] qt-loa-no-loi/02_QT-021: QT-021 Prepare the Letter of Acceptance and submit it — role Desk Officer, login: Katalon default account of the step
+[09:22:10] qt-loa-no-loi/02_QT-021: QT-021: login 520107000001 (role user)
+[09:22:13] qt-loa-no-loi/02_QT-021: QT-021: Logged in as 520107000001
+[09:22:23] qt-loa-no-loi/02_QT-021: QT-021: LOA save: Letter of Acceptance (LOA) LA260000000004586 has been successfully saved. Further action needs to be taken through Task List.
+[09:22:31] qt-loa-no-loi/02_QT-021: QT-021: LOA signer: Abd Rahman Bin Taib (PKP)
+[09:22:33] qt-loa-no-loi/02_QT-021: QT-021: Surat Setuju Terima uploaded: Surat Setuju Terima (termasuk Lampiran A) * ui-button File_pdf_for_testing.pdf
+[09:22:36] qt-loa-no-loi/02_QT-021: QT-021: LOA save (signer + letter): Letter of Acceptance (LOA) LA260000000004586 is successfully saved.
+[09:22:38] qt-loa-no-loi/02_QT-021: QT-021: approval required choices: Yes / No
+[09:22:38] qt-loa-no-loi/02_QT-021: QT-021: approval tab: 
+[09:22:41] qt-loa-no-loi/02_QT-021: QT-021: LOA save (approval Yes): Letter of Acceptance (LOA) LA260000000004586 is successfully saved.
+[09:22:49] qt-loa-no-loi/02_QT-021: QT-021: approvers offered: Publication Approver 52010700
+[09:22:50] qt-loa-no-loi/02_QT-021: QT-021: LOA approver: Publication Approver 52010700
+[09:22:53] qt-loa-no-loi/02_QT-021: QT-021: LOA save (approver): Letter of Acceptance (LOA) LA260000000004586 is successfully saved.
+[09:23:09] qt-loa-no-loi/02_QT-021: Closed the TERKINI announcement
+[09:23:11] qt-loa-no-loi/02_QT-021: Signed out (SSO logout)
+  ok 2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 02 QT-021 Prepare the Letter of Acceptance and submit it @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/02_QT-021 @QT-021 (1.0m)
+  -  3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 03 QT-025 Approve the QT Letter of Acceptance (only when SIT asks for approval) @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/03_QT-025 @QT-025
+  -  4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 04 QT-022 Supplier accepts the Letter of Acceptance @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/04_QT-022 @QT-022
+  -  5 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loa-no-loi [EN] QT at SF 62213, no LOI, to Letter of Acceptance verified (LA 62506) › 05 QT-023 Desk Officer verifies the accepted Letter of Acceptance @flow-qt-loa-no-loi @module-qt @lang-en @FLOW @qt-loa-no-loi/05_QT-023 @QT-023
+
+  3 skipped
+  2 passed (2.2m)

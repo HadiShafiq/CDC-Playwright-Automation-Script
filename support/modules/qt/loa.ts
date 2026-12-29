@@ -134,6 +134,26 @@ export async function prepareLoa(ctx: StageCtx, qt: string, saveOnly = false): P
     }
     log('accumulated procurement amount can exceed contract value: No');
   }
+  // central contract of a PTJ with IS_BPK = 0: "Agency is required" (ERR-760400) and the field is empty (SIT 2026-12-29,
+  // QT260000000005206); the pop-up offers only the central-contract PTJs of the ministry. QA_LOA_AGENCY = PTJ code
+  const agency = process.env.QA_LOA_AGENCY;
+  const agencyField = page.locator('input[id$=":form:itSelectedPtj"]').first();
+  if (agency && (await agencyField.isVisible().catch(() => false)) && !(await agencyField.inputValue()).trim()) {
+    await page.locator('[id$=":form:ptjSearchCL"]').click();
+    await pfIdle(page);
+    const dlg = page.locator('.ui-dialog:visible').filter({ hasText: 'Listing - Pusat Tanggungjawab' }).last();
+    await dlg.waitFor({ timeout: 20_000 });
+    await dlg.getByRole('button', { name: 'Search', exact: true }).click();
+    await pfIdle(page);
+    const row = dlg.locator('tr[data-ri]').filter({ hasText: agency });
+    if ((await row.count()) !== 1) throw new Error(`LOA Agency ${agency}: ${await row.count()} rows in the search (nothing saved)`);
+    await row.locator('td').first().click();
+    await pfIdle(page);
+    await dlg.getByRole('button', { name: 'Select', exact: true }).click();
+    await pfIdle(page);
+    if (!(await agencyField.inputValue()).trim()) throw new Error(`LOA Agency ${agency} was not taken over (nothing saved)`);
+    log(`agency: ${await agencyField.inputValue()}`);
+  }
   await clickButton(page, 'Save');
   const saved = (await pageMessages(page)).join(' | ');
   log(`LOA save: ${saved || 'no message'}`);

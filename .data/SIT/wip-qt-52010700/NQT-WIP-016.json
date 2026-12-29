@@ -1,0 +1,26 @@
+{
+  "id": "NQT-WIP-016",
+  "target": "QT 60031",
+  "done": [
+    {
+      "key": "qt-to-recommendation",
+      "flow": "qt-to-recommendation",
+      "run": "qt-to-recommendation_20261229-101319",
+      "minutes": 9.8,
+      "at": "2026-12-29T02:23:09.817Z"
+    }
+  ],
+  "lane": "w2",
+  "qt": "QT260000000005194",
+  "failed": {
+    "key": "qt-wip-resched",
+    "flow": "qt-wip-resched",
+    "run": "qt-wip-resched_20261229-102309",
+    "runLane": "w2",
+    "lane": "w2",
+    "minutes": 3.5,
+    "at": "2026-12-29T02:26:42.168Z",
+    "note": "date guard: QT-WIP-RESCHED refused, nothing done; retry granted"
+  },
+  "notBefore": "2026-12-30T04:05:00.000Z"
+}

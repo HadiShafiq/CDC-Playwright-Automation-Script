@@ -1,0 +1,60 @@
+{
+  "flowRunId": "qt-wip-cancel_20261229-054626",
+  "flowId": "qt-wip-cancel",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-29T05:46:26+08:00",
+  "updatedAt": "2026-12-29T05:47:20+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005173"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-CANCEL": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-29_054626_hadishafiq-w2",
+          "startedAt": "2026-12-29T05:46:30+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-cancel\\01_QT-WIP-CANCEL\\2026-12-29_054626_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:QC",
+            "docNo": "QT260000000005173",
+            "statusId": null
+          },
+          "endedAt": "2026-12-29T05:47:20+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005173 is successfully submitted for Finalization committe approval."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_QT_WIP_CANCEL",
+      "db": {
+        "kind": "QT:QC",
+        "docNo": "QT260000000005173",
+        "expected": 63450,
+        "statusId": 63450,
+        "en": "Pending Cancellation",
+        "bm": "Menunggu Pembatalan",
+        "at": "2026-12-29 05:47:15",
+        "ok": true,
+        "checkedAt": "2026-12-29T05:47:20+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

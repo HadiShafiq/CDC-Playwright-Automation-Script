@@ -1,3 +1,21 @@
 16:33:35 [w3] NQT-WIP-043 qt-wip-60206 QT260000000005086
 16:34:52 [w3] NQT-WIP-043: QT260000000005086 AT TARGET CMT 60206 (17.9 min of work)
 16:34:52 [w3] lane finished
+03:04:09 [w3] NQT-WIP-060 qt-wip-mloi-loi QT260000000005158
+   [w3] 03:05:11   ✉ error: Record has already been updated by other user. Please retrieve the information again (ERR-100048)
+   [w3] 03:05:15 ✖ FAILED QT-WIP-MLOI2 WIP_SF_62209 [0/1 · 67 s]
+   [w3] 03:06:22 … QT-WIP-MLOI2 self-heal: retrying once — the SIT DB still shows QT260000000005158 at 62213 Pending LOI Preparation / Acknowledgement or Negotiation, as before the attempt
+03:14:40 [w3] NQT-WIP-060: QT260000000005158 AT TARGET SF 62209 (30.9 min of work)
+03:14:40 [w3] lane finished
+04:29:23 [w3] NQT-WIP-064 qt-supplier-finalization QT260000000005167
+   [w3] 04:31:32 ✖ FAILED QT-016 SF_LOI_PREPARATION [0/1 · 129 s]
+   [w3] 04:34:39 … QT-016 self-heal: retrying once — the SIT DB still shows QT260000000005167 at 62210 Pending Supplier Finalization Endorsement, as before the attempt
+   [w3] 04:36:41 ✖ FAILED QT-016 SF_LOI_PREPARATION [0/1 · 126 s]
+04:38:44 [w3] NQT-WIP-064: STOPPED in qt-supplier-finalization (QT260000000005167, run qt-supplier-finalization_20261229-042924)
+04:38:44 [w3] lane finished
+09:54:02 [w3] NQT-WIP-072 qt-supplier-finalization QT260000000005189
+09:55:47 [w3] NQT-WIP-072 qt-loa-no-loi to QT-021 QT260000000005189
+09:57:04 [w3] NQT-WIP-072 qt-wip-rv-loa QT260000000005189
+09:57:29 [w3] NQT-WIP-072 qt-wip-rs-loa QT260000000005189
+09:58:09 [w3] NQT-WIP-072: QT260000000005189 AT TARGET LA 62508 (20.4 min of work)
+09:58:09 [w3] lane finished

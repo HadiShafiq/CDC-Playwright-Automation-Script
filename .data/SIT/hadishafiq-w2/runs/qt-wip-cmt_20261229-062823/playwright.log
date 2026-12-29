@@ -1,0 +1,63 @@
+
+Running 1 test using 1 worker
+
+[06:28:28] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT Form and approve the next evaluation committee — role BPM assignees of each task, login: Katalon default account of the step
+[06:28:28] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 520107000001 (role user)
+[06:29:07] qt-wip-cmt/01_QT-WIP-CMT: Signed out (SSO logout)
+  x  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT (40.9s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+    TimeoutError: locator.fill: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: /ID Log Masuk|Login ID/ })
+
+
+       at ..\support\mof\sso.ts:26
+
+      24 |       await waitForAjaxIdle(page);
+      25 |     }
+    > 26 |     await page.getByRole('textbox', { name: /ID Log Masuk|Login ID/ }).fill(username);
+         |                                                                        ^
+      27 |     await page.getByRole('textbox', { name: /Kata Laluan|Password/ }).fill(password);
+      28 |     await page.getByRole('button', { name: /^(Log Masuk|Login)$/ }).click();
+      29 |     const ok = await page.waitForURL((u) => !onLogin(u, env), { timeout: 120_000 }).then(() => true, () => false);
+        at ssoLogin (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\mof\sso.ts:26:72)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:766:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-29_062824_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-29_062824_hadishafiq-w2\flows-en-qt.flow-qt-wip-cm-50e8e-e-next-evaluation-committee-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT 
+
+Running 1 test using 1 worker
+
+[06:30:11] qt-wip-cmt/01_QT-WIP-CMT: SELF-HEAL QT-WIP-CMT: retry once — the SIT DB still shows QT260000000005175 at 60200 Pending Committee Formation Submission, as before the attempt
+[06:30:13] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT Form and approve the next evaluation committee — role BPM assignees of each task, login: Katalon default account of the step
+[06:30:13] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 520107000001 (role user)
+[06:30:18] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 520107000001
+[06:30:21] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Assign EC/OC Committee -> 520107000001
+[06:30:23] qt-wip-cmt/01_QT-WIP-CMT: Closed the TERKINI announcement
+[06:30:23] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 520107000001 (switch)
+[06:30:25] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 520107000001
+[06:30:44] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Evaluation Committee: 520107000008 already in committee
+[06:30:44] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Evaluation Committee: 520107000009 already in committee
+[06:30:44] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Evaluation Committee: 520107000010 already in committee
+[06:30:44] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Evaluation Committee: 520107000011 already in committee
+[06:30:49] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Approve Committee -> 520107000003
+[06:30:50] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 520107000003 (switch)
+[06:30:51] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 520107000003
+[06:31:01] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[06:31:06] qt-wip-cmt/01_QT-WIP-CMT: Closed the TERKINI announcement
+[06:31:06] qt-wip-cmt/01_QT-WIP-CMT: DB status QT:CMT QT260000000005175: 60202 Committee Formation Completed / Pembentukan Jawatankuasa Telah Selesai (expected 60202, OK)
+[06:31:07] qt-wip-cmt/01_QT-WIP-CMT: Signed out (SSO logout)
+  ok 1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT (56.6s)
+
+  1 passed (58.8s)

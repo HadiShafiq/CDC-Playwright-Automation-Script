@@ -18,7 +18,7 @@ const EMAIL = 'listptjqa@gmail.com';
 const ASSIGNABLE = new Set(['Acknowledge Officer', 'Committee Appointment Approver', 'Common User', 'Company Profile User', 'Contract Approver', 'Desk Officer', 'Desk Officer Assistant', 'Fulfilment Approver', 'LOA/Contract Signer', 'LOI Signer', 'Market Research User', 'Ministry Contract Administrator', 'Ministry Specification Committee Secretary', 'Ministry Template Administrator', 'Payment Match Officer', 'Plan Officer', 'Plan Verification Officer', 'Publication Approver', 'Quotation Committee Chairperson', 'Quotation Committee Desk Officer', 'Receiving Officer', 'Request Note Approver', 'Requisitioner', 'Specification Initiator']);
 // extra roles the system administrator (sys, EP_ADMIN) is offered (SIT 2026-12-03 keyword search); still no SC/EC/OC/TEC/FEC,
 // no committee/board member roles: those come from the committee appointment workflow
-const SYS_EXTRA = ['Procurement Board Chairperson', 'Desk Officer Procurement Board', 'Desk Officer Procurement Board A', 'Desk Officer Procurement Board B', 'Plan Approval Officer'];
+const SYS_EXTRA = ['Central Contract Administrator', 'Procurement Board Chairperson', 'Desk Officer Procurement Board', 'Desk Officer Procurement Board A', 'Desk Officer Procurement Board B', 'Plan Approval Officer'];
 const RESULTS = path.join(__dirname, '..', '..', '.data', 'SIT', 'ptj-staff-created.json');
 
 function dbUser(login: string) {

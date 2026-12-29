@@ -1,0 +1,39 @@
+{
+  "flowRunId": "qt-central-full_20261229-083118",
+  "flowId": "qt-central-full",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-29T08:31:18+08:00",
+  "updatedAt": "2026-12-29T10:11:46+08:00",
+  "from": null,
+  "to": "QT-007",
+  "docs": {},
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-001C": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-29_083119_hadishafiq-w2",
+          "startedAt": "2026-12-29T08:31:24+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\01_QT-001C\\2026-12-29_083119_hadishafiq-w2",
+          "endedAt": "2026-12-29T08:31:32+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "\"Central\" not offered in _scCreateQuotationTender_WAR_NGePportlet_:form:contractType (offered: - Select One - | Ministry)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "QT-001C failed in an earlier attempt (UNKNOWN (low): no rule matched; read the error, screenshot and trace). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-central-full_20261229-083118 --step QT-001C"
+}

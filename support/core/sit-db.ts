@@ -134,6 +134,8 @@ const WRITE_ALLOWED: RegExp[] = [
   // user permission 2026-12-12 ("2"): requeue OUR stuck portal (Liferay) user creation row 8 ↔ 0 (G2G first-login mail)
   /^UPDATE NGEP_SIT\.PM_PENDING_LIFERAY SET RECORD_STATUS = [08], CHANGED_DATE = SYSDATE WHERE PENDING_LIFERAY_ID = \d+ AND RECORD_STATUS = [08]$/i,
   /^UPDATE NGEP_SIT\.SC_QT_BSV_DTL SET BSV_DATE = TO_DATE\('\d{4}-\d\d-\d\d \d\d:\d\d:\d\d', 'YYYY-MM-DD HH24:MI:SS'\) WHERE QT_BSV_DTL_ID = \d+$/i,
+  // user decision 2026-12-28 (option B, set 52010700): PTJ 52010700 only, BPK flag 1 while scenarios 015/016 run, back to 0 after
+  /^UPDATE NGEP_SIT\.PM_ORG_PROFILE SET IS_BPK = (1 WHERE ORG_PROFILE_ID = 996657 AND IS_BPK = 0|0 WHERE ORG_PROFILE_ID = 996657 AND IS_BPK = 1)$/i,
 ];
 
 /** Picks the executable statements out of a script (comments and COMMIT removed). */

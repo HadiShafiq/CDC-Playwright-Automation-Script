@@ -1,0 +1,68 @@
+{
+  "flowRunId": "qt-wip-62152_20261229-004335",
+  "flowId": "qt-wip-62152",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-29T00:43:35+08:00",
+  "updatedAt": "2026-12-29T00:45:31+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005142"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-62152": {
+      "state": "completed-unverified",
+      "attempts": [
+        {
+          "runId": "2026-12-29_004335_hadishafiq-w2",
+          "startedAt": "2026-12-29T00:43:39+08:00",
+          "result": "completed-unverified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62152\\01_QT-WIP-62152\\2026-12-29_004335_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:FEC",
+            "docNo": "QT260000000005142",
+            "statusId": 62150
+          },
+          "endedAt": "2026-12-29T00:45:31+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000005142 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000005142 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation for QT260000000005142 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "WIP_FEC_62152",
+      "db": {
+        "kind": "QT:FEC",
+        "docNo": "QT260000000005142",
+        "expected": 62152,
+        "statusId": 62152,
+        "en": "Pending Financial Proposal Evaluation Endorsement",
+        "bm": "Menunggu Pengesahan Penilaian Cadangan Kewangan",
+        "at": "2026-12-29 00:45:28",
+        "ok": true,
+        "checkedAt": "2026-12-29T00:45:31+08:00"
+      }
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

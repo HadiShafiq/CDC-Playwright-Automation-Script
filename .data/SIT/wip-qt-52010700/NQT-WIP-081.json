@@ -1,9 +1,18 @@
 {
   "id": "NQT-WIP-081",
   "target": "QT 60022",
-  "done": [],
-  "lane": "w2",
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261229-014010",
+      "minutes": 13.8,
+      "at": "2026-12-28T17:53:55.477Z"
+    }
+  ],
+  "lane": "w1",
   "notes": [
     "2026-12-28 18:11: run qt-to-recommendation-no-bpk_20261228-181121 failed at module load (no PB A desk officer in 24010301), no QT created; fixed in stages.ts"
-  ]
+  ],
+  "qt": "QT260000000005153"
 }

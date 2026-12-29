@@ -1,0 +1,37 @@
+
+Running 1 test using 1 worker
+
+[08:17:04] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF Stop at Pending Supplier Finalization Decision — role Desk Officer / FC Chair / Members, login: Katalon default account of the step
+[08:17:05] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 520107000022 (role user)
+[08:17:08] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 520107000022
+[08:17:09] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Consolidate Report -> 520107000001
+[08:17:12] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[08:17:12] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 520107000001 (switch)
+[08:17:13] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 520107000001
+[08:17:17] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: rank 1 = AINHALIM ENTERPRISE (Supplier Code 1, row 1 of 2)
+[08:17:20] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: rank 1 = AINHALIM ENTERPRISE (Supplier Code 1, row 1 of 2)
+[08:17:22] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: item "PENSEL KAYU 2B BERPEMADAM": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005176 is successfully saved.
+[08:17:23] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: rank 1 = AINHALIM ENTERPRISE (Supplier Code 1, row 1 of 2)
+[08:17:24] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: item "PEN BOLA (BALL POINT) DAKWAT BIRU": 2 supplier(s) ranked; save: Quotation/Tender QT260000000005176 is successfully saved.
+[08:17:25] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: consolidation: 2 supplier(s) ranked; save: Quotation/Tender QT260000000005176 is successfully saved.
+[08:17:26] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[08:17:27] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[08:17:28] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[08:17:29] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: briefing "": filled
+[08:17:30] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: dialog: "Submit Confirmation Are you sure with your recommendation(s)? Yes No" -> Yes
+[08:17:36] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Assign FC Secretary -> 520107000001
+[08:17:41] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization tab: Quotation Committee Secretary
+[08:17:54] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: secretary 520107000029 (Desk Officer Quotation Committee 52010700) added
+[08:17:54] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: finalization secretary (member table): 520107000029 added as secretary
+[08:17:56] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: save: Quotation/Tender QT260000000005176 has been successfully saved.
+[08:19:02] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Coordinate FC Meeting -> 520107000029
+[08:19:03] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[08:19:03] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: login 520107000029 (switch)
+[08:19:04] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: Logged in as 520107000029
+[08:19:11] qt-wip-sf-decision/01_QT-WIP-SF: QT-WIP-SF: dialog: "Confirmation Are you sure to send meeting and invitation for supplier finalization decision to this committee member? Ye" -> Yes
+[08:19:14] qt-wip-sf-decision/01_QT-WIP-SF: Closed the TERKINI announcement
+[08:19:15] qt-wip-sf-decision/01_QT-WIP-SF: DB status QT:SF QT260000000005176: 62201 Pending Supplier Finalization Decision / Menunggu Keputusan Pemilihan Akhir Pembekal (expected 62201, OK)
+[08:19:16] qt-wip-sf-decision/01_QT-WIP-SF: Signed out (SSO logout)
+  ok 1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-sf-decision [EN] WIP: QT at 60023 to SF 62201 › 01 QT-WIP-SF Stop at Pending Supplier Finalization Decision @flow-qt-wip-sf-decision @module-qt @lang-en @FLOW @qt-wip-sf-decision/01_QT-WIP-SF @QT-WIP-SF (2.2m)
+
+  1 passed (2.3m)

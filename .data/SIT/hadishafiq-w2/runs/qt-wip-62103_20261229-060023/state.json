@@ -1,0 +1,74 @@
+{
+  "flowRunId": "qt-wip-62103_20261229-060023",
+  "flowId": "qt-wip-62103",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-29T06:00:23+08:00",
+  "updatedAt": "2026-12-29T06:28:21+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005171"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-WIP-62103": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-29_060023_hadishafiq-w2",
+          "startedAt": "2026-12-29T06:00:26+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62103\\01_QT-WIP-62103\\2026-12-29_060023_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:TEC",
+            "docNo": "QT260000000005171",
+            "statusId": 62100
+          },
+          "endedAt": "2026-12-29T06:26:42+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000005171 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000005171 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Scores is successfully saved."
+            }
+          ],
+          "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
+          "error": "QT260000000005171 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-12-29_062745_hadishafiq-w2",
+          "startedAt": "2026-12-29T06:27:49+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-wip-62103\\01_QT-WIP-62103\\2026-12-29_062745_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT:TEC",
+            "docNo": "QT260000000005171",
+            "statusId": 62101
+          },
+          "selfHeal": "the attempt failed before opening the document (QT260000000005171 is not in this account's My Task (no result)), so nothing was submitted",
+          "endedAt": "2026-12-29T06:28:21+08:00",
+          "messages": [],
+          "classification": "AUTHENTICATION (medium): login or session problem",
+          "error": "locator.fill: Timeout 30000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

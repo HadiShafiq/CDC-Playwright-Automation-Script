@@ -110,7 +110,7 @@ class Spec {
     return pageMessages(this.page);
   }
 
-  async pickAutocomplete(inputId: string, search: string, want: string) {
+  async pickAutocomplete(inputId: string, search: string, want: string, attempt = 1): Promise<void> {
     const input = this.page.locator(`[id="${inputId}"]`);
     if ((await input.inputValue()).trim() === want) return;
     await input.fill('');
@@ -127,6 +127,12 @@ class Spec {
         { timeout: 15000 },
       )
       .then(() => true, () => false);
+    // the suggestion list sometimes never opens (QT-004 of 023 and 067, 29/12/2026): type the search once more, nothing is saved yet
+    if (!found && attempt === 1) {
+      this.log(`UOM "${want}" not offered yet: typing "${search}" again`);
+      await pfIdle(this.page);
+      return this.pickAutocomplete(inputId, search, want, 2);
+    }
     if (!found) throw new Error(`UOM "${want}" not offered for "${search}"`);
     await this.page.locator('[data-pw-target="1"]').click();
     await pfIdle(this.page);

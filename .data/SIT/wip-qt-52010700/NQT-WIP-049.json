@@ -1,17 +1,50 @@
 {
   "id": "NQT-WIP-049",
   "target": "SF 62204",
-  "done": [],
+  "done": [
+    {
+      "key": "qt-to-recommendation-no-bpk",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261228-214106",
+      "minutes": 6.6,
+      "at": "2026-12-28T15:16:50.104Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261228-231650",
+      "minutes": 0.7,
+      "at": "2026-12-28T15:17:31.547Z"
+    },
+    {
+      "key": "open",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261228-233417",
+      "minutes": 0.3,
+      "at": "2026-12-28T15:34:38.133Z"
+    },
+    {
+      "key": "ec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261228-233438",
+      "minutes": 4,
+      "at": "2026-12-28T15:38:35.647Z"
+    },
+    {
+      "key": "qt-wip-sf-decision",
+      "flow": "qt-wip-sf-decision",
+      "run": "qt-wip-sf-decision_20261228-233835",
+      "minutes": 2.6,
+      "at": "2026-12-28T15:41:12.305Z"
+    },
+    {
+      "key": "qt-wip-bidding",
+      "flow": "qt-wip-bidding",
+      "run": "qt-wip-bidding_20261228-234112",
+      "minutes": 2,
+      "at": "2026-12-28T15:43:11.577Z"
+    }
+  ],
   "lane": "w1",
-  "qt": "QT260000000005138",
-  "failed": {
-    "key": "qt-to-recommendation-no-bpk",
-    "flow": "qt-to-recommendation-no-bpk",
-    "run": "qt-to-recommendation-no-bpk_20261228-214106",
-    "runLane": "w1",
-    "lane": "w1",
-    "minutes": 6.9,
-    "at": "2026-12-28T13:49:20.349Z",
-    "note": "NOT a failure: stopped cleanly by the user (STOP file) 2026-12-28 21:48; the lane resumes this run"
-  }
+  "qt": "QT260000000005138"
 }

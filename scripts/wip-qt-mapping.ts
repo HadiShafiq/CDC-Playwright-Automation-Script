@@ -1,19 +1,36 @@
 // WIP Normal QT pack V4: one Excel that maps every scenario (83) to its documents, from the QT to the last document it
 // reached (LOI, LOA, bidding schedule, contract), with each document's current SIT status. READ-ONLY (SELECTs only).
-//   TEST_ENV=SIT npx tsx scripts/wip-qt-mapping.ts [out.xlsx]
+//   TEST_ENV=SIT [QA_SET=52010700] npx tsx scripts/wip-qt-mapping.ts [out.xlsx]
 import fs from 'node:fs';
 import path from 'node:path';
 import ExcelJS from 'exceljs';
 import { sitQuery as rawQuery } from '../support/core/sit-db';
 const sitQuery = (sql: string) => { try { return rawQuery(sql); } catch (e) { fs.writeSync(2, `FAILED SQL:\n${sql}\n`); throw e; } };
 
-const dir = path.join('.data', 'SIT', 'wip-qt-v4');
-const out = process.argv[2] ?? path.join(dir, 'WIP-QT-V4-mapping.xlsx');
+const SETS = {
+  v4: { dir: 'wip-qt-v4', pack: 'pack-v4.json', prefix: 'QT-WIP', name: 'pack V4', out: 'WIP-QT-V4-mapping.xlsx' },
+  52010700: { dir: 'wip-qt-52010700', pack: 'pack.json', prefix: 'NQT-WIP', name: 'PTJ 52010700', out: 'WIP-QT-52010700-mapping.xlsx' },
+};
+const SET = (process.env.QA_SET ?? 'v4') as keyof typeof SETS;
+const set = SETS[SET];
+if (!set) throw new Error(`QA_SET ${SET}: unknown`);
+const dir = path.join('.data', 'SIT', set.dir);
+const out = process.argv[2] ?? path.join(dir, set.out);
+// remarks a tester needs, by scenario (set 52010700)
+const REMARK: Record<number, string> = SET === 'v4' ? {} : {
+  15: 'BPK approval: created while IS_BPK of PTJ 52010700 was 1 (back to 0).',
+  16: 'Not at target yet: BPK may approve only after the publish date 30/12/2026 12:00 (gives 60031).',
+  60: 'Multiple LOI: AINHALIM ENTERPRISE = LOI 1, FIRST ALLIED = LOI 2.',
+  76: 'Status simulated in the SIT DB (QT 60045 + SF 62216): for screens, lists and reports, not to continue the workflow.',
+  77: 'LOA completed (62506). SIT\'s morning batch moves the QT from 60013 to 60014 (expected 30/12/2026, about 06:30).',
+  82: 'Ministry instead of Central in the pack (user decision 28/12/2026).',
+  83: 'Central contract. LOA Agency = 57040100 Penjara Taiping, the only one SIT offered.',
+};
 type Pack = { no: number; contract: string; category: string; method: string; fulfilment: string; type: string; months: number; band: string; stage: string; substage: string; tier: string; siteVisit: string | null; ptj: string; target: string };
-const pack: Pack[] = JSON.parse(fs.readFileSync(path.join(dir, 'pack-v4.json'), 'utf8'));
+const pack: Pack[] = JSON.parse(fs.readFileSync(path.join(dir, set.pack), 'utf8'));
 const id3 = (n: number) => String(n).padStart(3, '0');
-const result = (n: number) => { const f = path.join(dir, `QT-WIP-${id3(n)}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : undefined; };
-const spent = (n: number) => fs.readdirSync(dir).filter((f) => f.startsWith(`QT-WIP-${id3(n)}.old-`)).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).qt).filter(Boolean);
+const result = (n: number) => { const f = path.join(dir, `${set.prefix}-${id3(n)}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : undefined; };
+const spent = (n: number) => fs.readdirSync(dir).filter((f) => f.startsWith(`${set.prefix}-${id3(n)}.old-`)).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).qt).filter(Boolean);
 
 const rows = pack.map((s) => ({ s, r: result(s.no), old: spent(s.no) as string[] }));
 const qts = [...new Set(rows.map((x) => x.r?.qt).filter(Boolean))] as string[];
@@ -43,6 +60,11 @@ const bid = sitQuery(`select b.doc_no, s.bid_no, s.status_id, null, to_char(s.cr
   from ngep_sit.sc_bid b join ngep_sit.sc_bid_schedule s on s.bid_id = b.bid_id where b.doc_no in (${inList}) and s.record_status = 1 order by s.bid_no`);
 const ct = sitQuery(`select a.loa_no, c.contract_no from ngep_sit.ct_contract c join ngep_sit.sc_loa a on a.loa_id = c.loa_id
   join ngep_sit.sc_loi_loa x on x.loi_loa_id = a.loi_loa_id join ngep_sit.sc_qt q on q.qt_id = x.doc_id where q.qt_no in (${inList})`);
+
+// submitted proposals per QT (supplier names)
+const proposals = new Map<string, string[]>();
+for (const [qt, sup] of sitQuery(`select q.qt_no, p.supplier_name from ngep_sit.sc_qt_proposal p join ngep_sit.sc_qt_supplier s on s.qt_supplier_id = p.qt_supplier_id
+  join ngep_sit.sc_qt q on q.qt_id = s.qt_id where p.is_submitted = 1 and q.qt_no in (${inList}) order by q.qt_no, p.supplier_name`)) proposals.set(qt, [...(proposals.get(qt) ?? []), sup]);
 
 type Doc = { qt: string; type: string; no: string; status: string; name: string; at: string; note?: string };
 const docs: Doc[] = [];
@@ -85,9 +107,10 @@ const head = (ws: ExcelJS.Worksheet) => {
 // Sheet 1: one row per scenario
 const m = wb.addWorksheet('Mapping');
 m.columns = [
-  { header: 'No', key: 'no', width: 6 }, { header: 'Scenario ID', key: 'id', width: 13 }, { header: 'Target status (pack V4)', key: 'ptarget', width: 34 },
+  { header: 'No', key: 'no', width: 6 }, { header: 'Scenario ID', key: 'id', width: 13 }, { header: `Target status (${set.name})`, key: 'ptarget', width: 34 },
   { header: 'Target (status ID)', key: 'target', width: 20 }, { header: 'Reached in SIT DB', key: 'ok', width: 11 },
-  { header: 'QT No', key: 'qt', width: 20 }, { header: 'QT current status', key: 'qtst', width: 40 },
+  { header: 'QT No', key: 'qt', width: 20 }, { header: 'QT current status', key: 'qtst', width: 40 }, { header: 'Remark', key: 'remark', width: 46 },
+  { header: 'Proposals submitted', key: 'prop', width: 34 }, { header: 'Supplier on LOI / LOA', key: 'win', width: 28 },
   { header: 'Committee (CMT) current', key: 'cmt', width: 34 }, { header: 'Supplier Finalization (SF) current', key: 'sf', width: 40 },
   { header: 'LOI No (LI) + status', key: 'li', width: 42 }, { header: 'LOA No (LA) + status', key: 'la', width: 42 },
   { header: 'Bidding No (BD) + status', key: 'bd', width: 36 }, { header: 'Contract No (CT)', key: 'ct', width: 20 },
@@ -108,12 +131,13 @@ for (const { s, r, old } of rows) {
   if (ok) okCount++;
   const info = r?.qt ? qtInfo.get(r.qt) : undefined;
   const row = m.addRow({
-    no: s.no, id: `QT-WIP-${id3(s.no)}`, ptarget: s.target, target: r?.target ?? '', ok: ok ? 'Yes' : 'No', qt: r?.qt ?? '',
+    no: s.no, id: `${set.prefix}-${id3(s.no)}`, ptarget: s.target, target: r?.target ?? '', ok: ok ? 'Yes' : 'No', qt: r?.qt ?? '',
+    remark: REMARK[s.no] ?? '', prop: (proposals.get(r?.qt) ?? []).join('\n'), win: [...new Set([...li, ...la].map((d) => d.note))].join('\n'),
     qtst: by('QT').map((d) => `${d.status} ${d.name}`).join(''), cmt: by('QT:CMT').map((d) => `${d.status} ${d.name}`).join(''), sf: by('QT:SF').map((d) => `${d.status} ${d.name}`).join(''),
     li: li.map((d) => `${fmt(d)}${d.note ? ` (${d.note})` : ''}`).join('\n'), la: la.map((d) => `${fmt(d)}${d.note ? ` (${d.note})` : ''}`).join('\n'),
     bd: bd.map(fmt).join('\n'), ct: cts.map((d) => d.no).join('\n'), last: last ? last.no : r?.qt ?? '',
     other: ds.filter((d) => !['QT', 'QT:CMT', 'QT:SF'].includes(d.type) && d.type.startsWith('QT')).map((d) => `${d.type.slice(3)} ${d.status} ${d.name}`).join('\n'),
-    method: s.method, cat: s.category, ful: s.fulfilment, band: s.band, tier: s.tier, contract: s.contract, stage: `${s.stage} / ${s.substage}`,
+    method: s.method, cat: s.category, ful: s.fulfilment, band: s.band, tier: s.tier, contract: s.contract, stage: [s.stage, s.substage].filter(Boolean).join(' / '),
     ptj: info?.[2] ?? s.ptj, ptjname: info?.[3] ?? '', title: info?.[1] ?? '', old: old.join('\n'),
   });
   row.eachCell((c) => { c.font = font; c.alignment = { vertical: 'top', wrapText: true }; });
@@ -129,7 +153,7 @@ d2.columns = [
   { header: 'Since', key: 'at', width: 17 }, { header: 'Supplier / note', key: 'note', width: 40 },
 ];
 for (const { s, r } of rows) for (const d of docsOf(r?.qt)) {
-  const row = d2.addRow({ no: s.no, id: `QT-WIP-${id3(s.no)}`, qt: d.qt, type: d.type, docno: d.no, st: d.status ? Number(d.status) : '', name: d.name, at: d.at, note: d.note ?? '' });
+  const row = d2.addRow({ no: s.no, id: `${set.prefix}-${id3(s.no)}`, qt: d.qt, type: d.type, docno: d.no, st: d.status ? Number(d.status) : '', name: d.name, at: d.at, note: d.note ?? '' });
   row.eachCell((c) => { c.font = font; c.alignment = { vertical: 'top', wrapText: true }; });
 }
 head(d2);
@@ -141,12 +165,12 @@ const notes: [string, string | { formula: string }][] = [
   ['Generated', new Date().toLocaleString('en-GB', { timeZone: 'Asia/Kuala_Lumpur' }) + ' (Malaysia time), from the SIT database (read-only)'],
   ['Scenarios', { formula: "COUNTA(Mapping!A2:A1000)" }],
   ['Reached in SIT DB = Yes', { formula: 'COUNTIF(Mapping!E2:E1000,"Yes")' }],
-  ['Source of scenarios', 'WIP Normal QT pack V4 (.data/SIT/wip-qt-v4/pack-v4.json); QT per scenario from QT-WIP-NNN.json'],
+  ['Source of scenarios', `WIP Normal QT ${set.name} (.data/SIT/${set.dir}/${set.pack}); QT per scenario from ${set.prefix}-NNN.json`],
   ['Reached in SIT DB', 'Yes = every "TYPE status-id" of the Target is the CURRENT status of one of the scenario\'s documents now'],
-  ['Statuses are live', 'Data changes when somebody acts on it: the SIT scheduler moves 019 (closing 14/02/2027 12:00), 017 (publish 14/02/2027 12:00), 018 (closing 15/02/2027 12:00) and 050 (bidding 15/02/2027 10:00)'],
+  ['Statuses are live', SET !== 'v4' ? 'Data changes when somebody acts on it. SIT\'s scheduler moves the dated scenarios by itself (017, 018, 019 and 050 are dated around mid-February 2027)' : 'Data changes when somebody acts on it: the SIT scheduler moves 019 (closing 14/02/2027 12:00), 017 (publish 14/02/2027 12:00), 018 (closing 15/02/2027 12:00) and 050 (bidding 15/02/2027 10:00)'],
   ['QT:XXX rows', 'workflows that live on the QT number itself (CMT committee, OC/TEC/FEC evaluation, SF supplier finalization, BPK, QC cancel …)'],
-  ['Earlier QTs (spent)', 'QTs of earlier attempts that did not reach the target; do not use them for testing'],
-  ['PTJ 24010101', 'PTJ 3: Bahagian Pentadbiran - Cawangan Kewangan - Kementerian Kewangan (080 = Sabah 42140301, 081 = Kuching 24010301)'],
+  ['Earlier QTs (spent)', SET !== 'v4' ? 'QTs of earlier attempts (most have only one proposal), replaced by the QT in column F; do not use them for testing' : 'QTs of earlier attempts that did not reach the target; do not use them for testing'],
+  SET !== 'v4' ? ['Suppliers', 'Every QT that reached the proposal stage has two proposals: AINHALIM ENTERPRISE (the winner) and FIRST ALLIED SECURITY SERVICES SDN. BHD.'] : ['PTJ 24010101', 'PTJ 3: Bahagian Pentadbiran - Cawangan Kewangan - Kementerian Kewangan (080 = Sabah 42140301, 081 = Kuching 24010301)'],
 ];
 for (const [k, v] of notes) { const row = n.addRow({ k, v }); row.eachCell((c) => { c.font = font; c.alignment = { vertical: 'top', wrapText: true, horizontal: 'left' }; }); }
 head(n);

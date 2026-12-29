@@ -337,7 +337,8 @@ export const MODULE_STEPS: Record<string, ModuleStep> = {
   'QT-016': { loginAs: QT_SIT.users.FEC_CHAIR, run: async (ctx) => ecPhase(ctx, need(ctx, 'QT'), { kind: 'QT:SF', statusId: 62213 }) },
   'QT-016C': { loginAs: QT_SIT.users.FEC_CHAIR, run: async (ctx) => ecPhase(ctx, need(ctx, 'QT'), { kind: 'QT:SF', statusId: 62228 }) },
   // central-contract QT: MOF Finalization (730205016543 on the reference QT260000000004535), exploration first
-  'QT-016M': { loginAs: '730205016543', run: async (ctx) => mofFinalization(ctx, need(ctx, 'QT')) },
+  // the BPM group depends on the PTJ: 52010700 goes to the MOF Desk Officers of Bahagian Perolehan Kerajaan (SIT 2026-12-29): QA_MOF_OFFICER
+  'QT-016M': { loginAs: process.env.QA_MOF_OFFICER || '730205016543', run: async (ctx) => mofFinalization(ctx, need(ctx, 'QT')) },
   // WIP data prep (pack of 2026-12-16): stop exactly at a status inside the evaluation / finalization / LOI stages
   // 1 tier only (EC instead of OC/TEC/FEC): committee formation → evaluation → endorsements, stop before the chair signs off
   'QT-WIP-EC': { loginAs: QT_SIT.users.DESK_OFFICER, run: async (ctx) => ecPhase(ctx, need(ctx, 'QT'), { kind: 'QT:EC', statusId: 62054 }) },

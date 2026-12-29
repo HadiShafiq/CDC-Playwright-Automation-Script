@@ -1,0 +1,50 @@
+{
+  "id": "NQT-WIP-083",
+  "target": "QT 60014",
+  "done": [
+    {
+      "key": "central-draft",
+      "flow": "qt-central-to-recommendation",
+      "run": "qt-central-to-recommendation_20261229-124952",
+      "minutes": 0.6,
+      "at": "2026-12-29T04:50:25.711Z"
+    },
+    {
+      "key": "publish-close",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261229-125559",
+      "minutes": 12.5,
+      "at": "2026-12-29T05:08:31.114Z"
+    },
+    {
+      "key": "cmt-OC",
+      "flow": "qt-wip-cmt",
+      "run": "qt-wip-cmt_20261229-130831",
+      "minutes": 0.9,
+      "at": "2026-12-29T05:09:23.161Z"
+    },
+    {
+      "key": "open",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261229-131423",
+      "minutes": 0.3,
+      "at": "2026-12-29T05:14:44.203Z"
+    },
+    {
+      "key": "ec",
+      "flow": "qt-to-recommendation-no-bpk",
+      "run": "qt-to-recommendation-no-bpk_20261229-131444",
+      "minutes": 2.9,
+      "at": "2026-12-29T05:17:36.630Z"
+    },
+    {
+      "key": "central-award",
+      "flow": "qt-central-full",
+      "run": "qt-central-full_20261229-131736",
+      "minutes": 3.9,
+      "at": "2026-12-29T06:31:12.511Z"
+    }
+  ],
+  "lane": "w1",
+  "qt": "QT260000000005206"
+}

@@ -1,0 +1,269 @@
+{
+  "flowRunId": "qt-central-full_20261229-131736",
+  "flowId": "qt-central-full",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-29T13:17:36+08:00",
+  "updatedAt": "2026-12-29T14:31:10+08:00",
+  "from": "QT-016C",
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005206",
+    "LA": "LA260000000004590"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-016C": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-29_131737_hadishafiq-w1",
+          "startedAt": "2026-12-29T13:17:43+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\16_QT-016C\\2026-12-29_131737_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005206",
+            "statusId": null
+          },
+          "endedAt": "2026-12-29T13:18:17+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005206 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Desk Officer recommendation for Quotation/Tender QT260000000005206 has been submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "SF_PENDING_MOF",
+      "db": {
+        "kind": "QT:SF",
+        "docNo": "QT260000000005206",
+        "expected": 62228,
+        "statusId": 62228,
+        "en": "Pending Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia Decision",
+        "bm": "Menunggu Keputusan Jawatankuasa Perolehan Kerajaan di Peringkat Perbendaharaan Malaysia",
+        "at": "2026-12-29 13:18:13",
+        "ok": true,
+        "checkedAt": "2026-12-29T13:18:17+08:00"
+      }
+    },
+    "QT-016M": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-29_131737_hadishafiq-w1",
+          "startedAt": "2026-12-29T13:18:19+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\17_QT-016M\\2026-12-29_131737_hadishafiq-w1",
+          "endedAt": "2026-12-29T13:29:54+08:00",
+          "messages": [],
+          "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
+          "error": "QT260000000005206 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-12-29_133101_hadishafiq-w1",
+          "startedAt": "2026-12-29T13:31:14+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\17_QT-016M\\2026-12-29_133101_hadishafiq-w1",
+          "selfHeal": "the attempt failed before opening the document (QT260000000005206 is not in this account's My Task (no result)), so nothing was submitted",
+          "endedAt": "2026-12-29T13:42:43+08:00",
+          "messages": [],
+          "classification": "TEST_DATA (medium): the document is not in this account's task list (wrong account, not assigned yet, or already done)",
+          "error": "QT260000000005206 is not in this account's My Task (no result)"
+        },
+        {
+          "runId": "2026-12-29_134800_hadishafiq-w1",
+          "startedAt": "2026-12-29T13:48:10+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\17_QT-016M\\2026-12-29_134800_hadishafiq-w1",
+          "endedAt": "2026-12-29T13:48:35+08:00",
+          "messages": [],
+          "classification": "UNKNOWN (low): no rule matched; read the error, screenshot and trace",
+          "error": "MOF Finalization: AINHALIM ENTERPRISE is on 0 of 2 award rows (nothing decided): 1 Yes 570,000.00 100.00 0 1 Active No 1 QA automation ranking / 2 Yes 570,000.00 100.00 0 1 Active No 2 QA automation ranking "
+        },
+        {
+          "runId": "2026-12-29_135129_hadishafiq-w1",
+          "startedAt": "2026-12-29T13:51:43+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\17_QT-016M\\2026-12-29_135129_hadishafiq-w1",
+          "endedAt": "2026-12-29T13:52:25+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005206 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005206 is successfully finalized and submitted."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "SF_MOF_DECIDED"
+    },
+    "QT-024": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-29_135129_hadishafiq-w1",
+          "startedAt": "2026-12-29T13:52:27+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\18_QT-024\\2026-12-29_135129_hadishafiq-w1",
+          "endedAt": "2026-12-29T13:52:49+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005206 is saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005206 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "LOI_NOT_REQUIRED"
+    },
+    "QT-021": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-29_135129_hadishafiq-w1",
+          "startedAt": "2026-12-29T13:52:50+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\19_QT-021\\2026-12-29_135129_hadishafiq-w1",
+          "endedAt": "2026-12-29T13:53:05+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Agency is required. (ERR-760400)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760400: Agency is required. (ERR-760400)",
+          "error": "LOA save refused: Agency is required. (ERR-760400)"
+        },
+        {
+          "runId": "2026-12-29_135409_hadishafiq-w1",
+          "startedAt": "2026-12-29T13:54:17+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\19_QT-021\\2026-12-29_135409_hadishafiq-w1",
+          "selfHeal": "the step's proof query finds nothing in the SIT DB (select count(*) from ngep_sit.sc_workflow_status w join ngep_sit.sc_loa a on a.l…)",
+          "endedAt": "2026-12-29T13:54:31+08:00",
+          "messages": [
+            {
+              "severity": "error",
+              "text": "Agency is required. (ERR-760400)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760400: Agency is required. (ERR-760400)",
+          "error": "LOA save refused: Agency is required. (ERR-760400)"
+        },
+        {
+          "runId": "2026-12-29_135755_hadishafiq-w1",
+          "startedAt": "2026-12-29T13:58:05+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\19_QT-021\\2026-12-29_135755_hadishafiq-w1",
+          "endedAt": "2026-12-29T13:58:40+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004590 has been successfully saved. Further action needs to be taken through Task List."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004590 is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "There are no active Contract Administrators in the selected Agency. Please ensure there is at least one (1) active Contract Administrator in the Profile Management module for the selected Agency. (ERR-760512)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-760512: There are no active Contract Administrators in the selected Agency. Please ensure there is at least one (1) active Contract Administrator in the Profile Management module for the selected Agency. (ERR",
+          "error": "LOA submit: There are no active Contract Administrators in the selected Agency. Please ensure there is at least one (1) active Contract Administrator in the Profile Management module for the selected Agency. (ERR-760512)"
+        },
+        {
+          "runId": "2026-12-29_142716_hadishafiq-w1",
+          "startedAt": "2026-12-29T14:27:24+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\19_QT-021\\2026-12-29_142716_hadishafiq-w1",
+          "endedAt": "2026-12-29T14:27:48+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004590 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004590 is submitted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {
+        "LA": "LA260000000004590"
+      },
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_SUBMITTED"
+    },
+    "QT-022": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-29_142716_hadishafiq-w1",
+          "startedAt": "2026-12-29T14:27:51+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\21_QT-022\\2026-12-29_142716_hadishafiq-w1",
+          "endedAt": "2026-12-29T14:28:38+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter Of Acceptance LA260000000004590 is accepted successfully."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_ACCEPTED"
+    },
+    "QT-023": {
+      "state": "verified",
+      "attempts": [
+        {
+          "runId": "2026-12-29_142716_hadishafiq-w1",
+          "startedAt": "2026-12-29T14:28:40+08:00",
+          "result": "verified",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-central-full\\22_QT-023\\2026-12-29_142716_hadishafiq-w1",
+          "endedAt": "2026-12-29T14:31:10+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Letter of Acceptance (LOA) LA260000000004590 is completed."
+            }
+          ]
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step",
+      "checkpoint": "QT_LOA_VERIFIED"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "completed"
+}

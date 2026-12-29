@@ -1,0 +1,73 @@
+
+Running 1 test using 1 worker
+
+[02:58:33] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier — role Desk Officer / LOI approver / suppliers (BPM assignees), login: Katalon default account of the step
+[02:58:39] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[02:58:41] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Signed out (SSO logout)
+  x  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 (10.0s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 
+
+    Error: QT260000000005158: 0 recommended supplier(s), a Multiple Loi needs two or more (nothing done)
+
+       at ..\support\modules\qt\loi.ts:359
+
+      357 |   const messages: string[] = [];
+      358 |   const sups = loiSuppliers(qt);
+    > 359 |   if (sups.length < 2) throw new Error(`${qt}: ${sups.length} recommended supplier(s), a Multiple Loi needs two or more (nothing done)`);
+          |                              ^
+      360 |   for (const s of sups.filter((x) => !x.li)) {
+      361 |     await ctx.as(deskOfficer);
+      362 |     messages.push(...(await prepareLoi(ctx, qt, false, s.supplier)).messages);
+        at multipleLoi (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\loi.ts:359:30)
+        at Object.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\index.ts:401:25)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:31)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-29_025829_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-29_025829_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 
+
+Running 1 test using 1 worker
+
+[02:59:46] qt-wip-mloi-loi/01_QT-WIP-MLOI2: SELF-HEAL QT-WIP-MLOI2: retry once — the SIT DB still shows QT260000000005158 at 62213 Pending LOI Preparation / Acknowledgement or Negotiation, as before the attempt
+[02:59:48] qt-wip-mloi-loi/01_QT-WIP-MLOI2: QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier — role Desk Officer / LOI approver / suppliers (BPM assignees), login: Katalon default account of the step
+[02:59:53] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Closed the TERKINI announcement
+[02:59:55] qt-wip-mloi-loi/01_QT-WIP-MLOI2: Signed out (SSO logout)
+  x  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 (10.3s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 
+
+    Error: QT260000000005158: 0 recommended supplier(s), a Multiple Loi needs two or more (nothing done)
+
+       at ..\support\modules\qt\loi.ts:359
+
+      357 |   const messages: string[] = [];
+      358 |   const sups = loiSuppliers(qt);
+    > 359 |   if (sups.length < 2) throw new Error(`${qt}: ${sups.length} recommended supplier(s), a Multiple Loi needs two or more (nothing done)`);
+          |                              ^
+      360 |   for (const s of sups.filter((x) => !x.li)) {
+      361 |     await ctx.as(deskOfficer);
+      362 |     messages.push(...(await prepareLoi(ctx, qt, false, s.supplier)).messages);
+        at multipleLoi (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\loi.ts:359:30)
+        at Object.run (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\index.ts:401:25)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:749:31)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-29_025943_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-29_025943_hadishafiq-w1\flows-en-qt.flow-qt-wip-ml-24406-until-Recommend-MA-Supplier-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-mloi-loi [EN] WIP: SF 62213 (Multiple Loi) to SF 62209 Pending Multiple LOI Recommendation › 01 QT-WIP-MLOI2 An LOI per recommended supplier (Multiple Loi) until Recommend MA Supplier @flow-qt-wip-mloi-loi @module-qt @lang-en @FLOW @qt-wip-mloi-loi/01_QT-WIP-MLOI2 @QT-WIP-MLOI2 

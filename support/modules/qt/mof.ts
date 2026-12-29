@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { currentStatus } from '../../core/doc-status';
 import { DECISION_PDF, dialogUpload, pickToday } from '../ct/amendment';
-import { fillBriefing } from './ecphase';
+import { fillBriefing, winnerOf } from './ecphase';
 import { clickButton, pageMessages, pfIdle, pfSelect, pressAndConfirm } from './pf';
 import type { StageCtx } from './stages';
 import { openTask } from './tasklist';
@@ -107,7 +107,13 @@ export async function mofFinalization(ctx: StageCtx, qt: string, authority = 'Ja
   log(`meeting row: date ${row.date ? 'today' : '-'}, status ${row.status ? 'Done' : '-'}, remark ${row.remark ? 'filled' : '-'}`);
   // Meeting Decision: Supplier Finalization / Award are set; choose the rank-1 supplier row and write the comment
   await menu(page, 'Meeting Decision');
-  const radio = page.locator('tbody tr[data-ri] .ui-radiobutton-box').filter({ visible: true }).first();
+  // QA_QT_SUPPLIERS set: the row of the named winner (the list shows supplier codes, not names), never just the first one
+  const winner = winnerOf(qt);
+  const rows = page.locator('tbody tr[data-ri]').filter({ has: page.locator('.ui-radiobutton-box') }).filter({ visible: true });
+  const mine = winner ? rows.filter({ has: page.locator(`xpath=self::tr/td[1][normalize-space()="${winner.code.replace(/\D/g, '')}"]`) }) : rows;
+  if (winner && (await rows.count()) && (await mine.count()) !== 1) throw new Error(`MOF Finalization: ${winner.name} (Supplier Code ${winner.code}) is on ${await mine.count()} of ${await rows.count()} award rows (nothing decided): ${(await rows.allInnerTexts()).join(' / ').replace(/\s+/g, ' ').slice(0, 300)}`);
+  if (winner) log((await rows.count()) ? `MOF award to ${winner.name} (Supplier Code ${winner.code})` : 'MOF decision: no supplier row to choose on this screen');
+  const radio = mine.locator('.ui-radiobutton-box').first();
   if (await radio.count()) {
     await radio.click();
     await pfIdle(page);

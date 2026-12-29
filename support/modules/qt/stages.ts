@@ -337,6 +337,19 @@ export async function selectApprover(page: Page, name: string, tab = 'Approval',
 export async function completeAndSubmit(ctx: StageCtx, qt: string): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   await openTask(page, ctx.baseURL, qt, log);
+  // a Central draft opened while the PTJ's IS_BPK = 0 shows no contract type, and Save then clears it (SIT 2026-12-29)
+  const type = process.env.QA_QT_CONTRACT_TYPE;
+  if (type) {
+    const sel = page.locator('select[id$=":form:contractType_input"]');
+    await sel.waitFor({ state: 'attached', timeout: 30_000 });
+    const shown = () => sel.evaluate((s) => (s as HTMLSelectElement).selectedOptions[0]?.text.trim() ?? '');
+    if ((await shown()) !== type) {
+      await pfSelect(page, ((await sel.getAttribute('id')) ?? '').replace(/_input$/, ''), type);
+      await pfIdle(page);
+    }
+    if ((await shown()) !== type) throw new Error(`Contract Type shows "${await shown()}", wanted ${type} (nothing saved)`);
+    log(`contract type: ${type}; fulfilment: ${await page.locator('select[id$=":form:fulfilId_input"]').evaluate((s) => (s as HTMLSelectElement).selectedOptions[0]?.text.trim() ?? '')}`);
+  }
   log(`category: ${await addCategory(page, QT_SIT.categoryCode)}`);
   for (const m of QT_SIT.committee) log(`committee: ${await addCommitteeMember(page, m.ic, m.role)}`);
   log(`approver: ${await selectApprover(page, QT_SIT.approver, 'Approval', QT_SIT.users.COMMITTEE_APPROVER)}`);

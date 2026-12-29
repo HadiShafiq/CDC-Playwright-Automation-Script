@@ -1,0 +1,22 @@
+
+Running 4 tests using 1 worker
+
+[08:13:09] qt-loi/01_QT-017: QT-017 Prepare the Letter of Intent and submit it for approval — role Desk Officer, login: Katalon default account of the step
+[08:13:09] qt-loi/01_QT-017: QT-017: login 520107000001 (role user)
+[08:13:11] qt-loi/01_QT-017: QT-017: Logged in as 520107000001
+[08:13:15] qt-loi/01_QT-017: QT-017: LOI required = Yes; save: Quotation/Tender QT260000000005172 is saved.
+[08:13:19] qt-loi/01_QT-017: QT-017: Letter Of Intent: contractSigner = ABANG ZULFIKAR BIN ABANG RADUAN
+[08:13:22] qt-loi/01_QT-017: QT-017: negotiation: location row 1, 8 term checkbox(es) ticked
+[08:13:22] qt-loi/01_QT-017: QT-017: Negotiation Terms: negLocId filled
+[08:13:23] qt-loi/01_QT-017: QT-017: Negotiation Terms: remarksId filled
+[08:13:23] qt-loi/01_QT-017: QT-017: Verification And Approval: loiApprover = Publication Approver 52010700
+[08:13:23] qt-loi/01_QT-017: QT-017: Verification And Approval: j_idt428 filled
+[08:13:26] qt-loi/01_QT-017: QT-017: LOI save: Letter of Intent (LOI) LI260000000000851 is successfully saved.
+[08:13:38] qt-loi/01_QT-017: Signed out (SSO logout)
+  ok 1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 01 QT-017 Prepare the Letter of Intent and submit it for approval @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/01_QT-017 @QT-017 (30.1s)
+  -  2 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 02 QT-018 LOI approver approves the Letter of Intent @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/02_QT-018 @QT-018
+  -  3 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 03 QT-019 Supplier accepts the Letter of Intent @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/03_QT-019 @QT-019
+  -  4 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-loi [EN] QT at SF 62213 to Letter of Intent completed (LI 62405) › 04 QT-020 Desk Officer records the LOI negotiation result @flow-qt-loi @module-qt @lang-en @FLOW @qt-loi/04_QT-020 @QT-020
+
+  3 skipped
+  1 passed (35.8s)

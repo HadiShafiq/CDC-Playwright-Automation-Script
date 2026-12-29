@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { openTasks } from '../../core/bpm-tasks';
 import { currentStatus, dbSchema } from '../../core/doc-status';
 import { sitQuery } from '../../core/sit-db';
+import { winnerOf } from './ecphase';
 import { clickButton, openTab, pageMessages, pfIdle, pfSelect, pressAndConfirm } from './pf';
 import type { StageCtx } from './stages';
 import { openTask } from './tasklist';
@@ -355,7 +356,19 @@ export function loiSuppliers(qt: string): { supplier: string; li: string }[] {
 export async function multipleLoi(ctx: StageCtx & { as: (u: string) => Promise<void> }, qt: string, deskOfficer: string, loginable: (u: string) => Promise<boolean>): Promise<{ messages: string[] }> {
   const { page, log } = ctx;
   const messages: string[] = [];
-  const sups = loiSuppliers(qt);
+  let sups = loiSuppliers(qt);
+  if (!sups.length) {
+    // SIT writes the SC_LOI_LOA rows only once the Desk Officer is in "Prepare LOI", not at the FC decision
+    // (QT260000000005158 had none at 62213, 29/12/2026): open the task and read again
+    await ctx.as(deskOfficer);
+    await openTask(page, ctx.baseURL, qt, log);
+    for (let i = 0; i < 6 && !(sups = loiSuppliers(qt)).length; i++) await page.waitForTimeout(3000);
+    log(`Prepare LOI opened: ${sups.length} recommended supplier(s) in the DB`);
+  }
+  // the set's winner (first login of QA_QT_SUPPLIERS) gets LOI 1; both rows carry the same created_date
+  const winner = winnerOf(qt)?.name;
+  if (winner && !sups.some((s) => s.supplier === winner)) throw new Error(`${qt}: ${winner} is not among the recommended suppliers (${sups.map((s) => s.supplier).join(', ') || 'none'}); nothing done`);
+  sups.sort((a, b) => Number(b.supplier === winner) - Number(a.supplier === winner));
   if (sups.length < 2) throw new Error(`${qt}: ${sups.length} recommended supplier(s), a Multiple Loi needs two or more (nothing done)`);
   for (const s of sups.filter((x) => !x.li)) {
     await ctx.as(deskOfficer);

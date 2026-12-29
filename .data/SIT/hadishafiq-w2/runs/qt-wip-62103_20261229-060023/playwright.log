@@ -1,0 +1,89 @@
+
+Running 1 test using 1 worker
+
+[06:00:27] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103 Stop at Pending Technical Proposal Evaluation Endorsement — role BPM assignees of each task, login: Katalon default account of the step
+[06:00:27] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: login 520107000001 (role user)
+[06:00:29] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: Logged in as 520107000001
+[06:00:31] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: Coordinate TEC Meeting -> 520107000019
+[06:00:33] qt-wip-62103/01_QT-WIP-62103: Closed the TERKINI announcement
+[06:00:33] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: login 520107000019 (switch)
+[06:00:34] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: Logged in as 520107000019
+[06:00:41] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: dialog: "Confirmation Are you sure to send the meeting invitation for document compliance review/proposal evaluation to the appoi" -> Yes
+[06:00:45] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: Finalize TEC Evaluation -> 520107000019
+[06:00:58] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: attendance: Proposal Evaluation QT260000000005171 is successfully saved.
+[06:01:01] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: meeting: Proposal Evaluation QT260000000005171 is successfully saved.
+[06:01:10] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: technical scores: Proposal Evaluation Scores is successfully saved.; Proposal Evaluation Scores is successfully saved.
+[06:18:25] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: QT260000000005171 not on this user's task list yet: waiting up to 8 min
+[06:26:44] qt-wip-62103/01_QT-WIP-62103: Signed out (SSO logout)
+  x  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62103 [EN] WIP: stop at TEC 62103 Pending Technical Proposal Evaluation Endorsement › 01 QT-WIP-62103 Stop at Pending Technical Proposal Evaluation Endorsement @flow-qt-wip-62103 @module-qt @lang-en @FLOW @qt-wip-62103/01_QT-WIP-62103 @QT-WIP-62103 (26.3m)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62103 [EN] WIP: stop at TEC 62103 Pending Technical Proposal Evaluation Endorsement › 01 QT-WIP-62103 Stop at Pending Technical Proposal Evaluation Endorsement @flow-qt-wip-62103 @module-qt @lang-en @FLOW @qt-wip-62103/01_QT-WIP-62103 @QT-WIP-62103 
+
+    Error: QT260000000005171 is not in this account's My Task (no result)
+
+       at ..\support\modules\qt\tasklist.ts:70
+
+      68 |     hit = await findTask(page, baseURL, docNo, 20, status);
+      69 |   }
+    > 70 |   if (!hit?.linkId) throw new Error(`${docNo} is not in this account's My Task (no result)`);
+         |                           ^
+      71 |   for (let i = 0; hit?.claimId && i < 3; i++) {
+      72 |     await settledEval(page, (id: string) => (document.getElementById(id) as HTMLElement).click(), hit.claimId);
+      73 |     await pfIdle(page);
+        at openTask (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\tasklist.ts:70:27)
+        at Array.finalizeEvaluation (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:204:3)
+        at ecPhase (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\modules\qt\ecphase.ts:766:7)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:777:19)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-29_060023_hadishafiq-w2\flows-en-qt.flow-qt-wip-62-3a201-osal-Evaluation-Endorsement-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-29_060023_hadishafiq-w2\flows-en-qt.flow-qt-wip-62-3a201-osal-Evaluation-Endorsement-flows\error-context.md
+
+  Slow test file: [flows] › tests\flows\en\qt.flow.spec.ts (26.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62103 [EN] WIP: stop at TEC 62103 Pending Technical Proposal Evaluation Endorsement › 01 QT-WIP-62103 Stop at Pending Technical Proposal Evaluation Endorsement @flow-qt-wip-62103 @module-qt @lang-en @FLOW @qt-wip-62103/01_QT-WIP-62103 @QT-WIP-62103 
+
+Running 1 test using 1 worker
+
+[06:27:49] qt-wip-62103/01_QT-WIP-62103: SELF-HEAL QT-WIP-62103: retry once — the attempt failed before opening the document (QT260000000005171 is not in this account's My Task (no result)), so nothing was submitted
+[06:27:50] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103 Stop at Pending Technical Proposal Evaluation Endorsement — role BPM assignees of each task, login: Katalon default account of the step
+[06:27:50] qt-wip-62103/01_QT-WIP-62103: QT-WIP-62103: login 520107000001 (role user)
+[06:28:22] qt-wip-62103/01_QT-WIP-62103: Signed out (SSO logout)
+  x  1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62103 [EN] WIP: stop at TEC 62103 Pending Technical Proposal Evaluation Endorsement › 01 QT-WIP-62103 Stop at Pending Technical Proposal Evaluation Endorsement @flow-qt-wip-62103 @module-qt @lang-en @FLOW @qt-wip-62103/01_QT-WIP-62103 @QT-WIP-62103 (34.8s)
+
+
+  1) [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62103 [EN] WIP: stop at TEC 62103 Pending Technical Proposal Evaluation Endorsement › 01 QT-WIP-62103 Stop at Pending Technical Proposal Evaluation Endorsement @flow-qt-wip-62103 @module-qt @lang-en @FLOW @qt-wip-62103/01_QT-WIP-62103 @QT-WIP-62103 
+
+    TimeoutError: locator.fill: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: /ID Log Masuk|Login ID/ })
+
+
+       at ..\support\mof\sso.ts:26
+
+      24 |       await waitForAjaxIdle(page);
+      25 |     }
+    > 26 |     await page.getByRole('textbox', { name: /ID Log Masuk|Login ID/ }).fill(username);
+         |                                                                        ^
+      27 |     await page.getByRole('textbox', { name: /Kata Laluan|Password/ }).fill(password);
+      28 |     await page.getByRole('button', { name: /^(Log Masuk|Login)$/ }).click();
+      29 |     const ok = await page.waitForURL((u) => !onLogin(u, env), { timeout: 120_000 }).then(() => true, () => false);
+        at ssoLogin (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\mof\sso.ts:26:72)
+        at runStep (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:766:7)
+        at runItem (C:\Users\hadishafiq\CDC-Playwright-Automation-Script\support\core\flow-runner.ts:141:8)
+        at C:\Users\hadishafiq\CDC-Playwright-Automation-Script\tests\flows\en\qt.flow.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\SIT\2026-12-29_062745_hadishafiq-w2\flows-en-qt.flow-qt-wip-62-3a201-osal-Evaluation-Endorsement-flows\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\SIT\2026-12-29_062745_hadishafiq-w2\flows-en-qt.flow-qt-wip-62-3a201-osal-Evaluation-Endorsement-flows\error-context.md
+
+  1 failed
+    [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-62103 [EN] WIP: stop at TEC 62103 Pending Technical Proposal Evaluation Endorsement › 01 QT-WIP-62103 Stop at Pending Technical Proposal Evaluation Endorsement @flow-qt-wip-62103 @module-qt @lang-en @FLOW @qt-wip-62103/01_QT-WIP-62103 @QT-WIP-62103 

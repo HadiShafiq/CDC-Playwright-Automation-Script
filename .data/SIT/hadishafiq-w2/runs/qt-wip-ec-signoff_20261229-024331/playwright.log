@@ -1,0 +1,36 @@
+
+Running 1 test using 1 worker
+
+[02:43:39] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC Evaluate a 1 tier QT up to the Evaluation Committee sign-off — role Evaluation Committee, login: Katalon default account of the step
+[02:43:39] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: login 520107000001 (role user)
+[02:43:41] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: Logged in as 520107000001
+[02:43:43] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: Coordinate EC Meeting -> 520107000009
+[02:43:45] qt-wip-ec-signoff/01_QT-WIP-EC: Closed the TERKINI announcement
+[02:43:45] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: login 520107000009 (switch)
+[02:43:46] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: Logged in as 520107000009
+[02:43:53] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: dialog: "Confirmation Are you sure to send the meeting invitation for document compliance review/proposal evaluation to the appoi" -> Yes
+[02:43:57] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: Finalize EC Evaluation -> 520107000009
+[02:44:05] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: attendance: Proposal Evaluation QT260000000005157 is successfully saved.
+[02:44:08] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: meeting: Proposal Evaluation QT260000000005157 is successfully saved.
+[02:44:13] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: technical compliance: 1 saved
+[02:44:21] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: financial compliance: 6 saved
+[02:44:29] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: technical scores: Proposal Evaluation Scores is successfully saved.; Proposal Evaluation Scores is successfully saved.
+[02:44:31] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: financial scores: all already saved (DB), skipped
+[02:44:56] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: compliance summary: summary 2/2
+[02:44:57] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: technical summary: PENSEL KAYU 2B BERPEMADAM 2/2; PEN BOLA (BALL POINT) DAK 2/2
+[02:44:59] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: financial summary: PENSEL KAYU 2B BERPEMADAM 2/2; PEN BOLA (BALL POINT) DAK 2/2
+[02:45:15] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: dialog: "Confirmation Have the committee members been updated based on attendance? Yes No" -> Yes
+[02:45:21] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: Endorse EC Evaluation -> 520107000011
+[02:45:22] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: login 520107000011 (switch)
+[02:45:23] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: Logged in as 520107000011
+[02:45:48] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: Endorse EC Evaluation -> 520107000010
+[02:45:49] qt-wip-ec-signoff/01_QT-WIP-EC: Closed the TERKINI announcement
+[02:45:49] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: login 520107000010 (switch)
+[02:45:50] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: Logged in as 520107000010
+[02:46:02] qt-wip-ec-signoff/01_QT-WIP-EC: QT-WIP-EC: Endorse EC Evaluation: no user assignee yet (none), waiting
+[02:46:03] qt-wip-ec-signoff/01_QT-WIP-EC: Closed the TERKINI announcement
+[02:46:04] qt-wip-ec-signoff/01_QT-WIP-EC: DB status QT:EC QT260000000005157: 62054 Pending Proposal Evaluation Sign Off / Menunggu Perakuan Penilaian Cadangan (expected 62054, OK)
+[02:46:05] qt-wip-ec-signoff/01_QT-WIP-EC: Signed out (SSO logout)
+  ok 1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-ec-signoff [EN] WIP: closed 1 tier QT to EC 62054 › 01 QT-WIP-EC Evaluate a 1 tier QT up to the Evaluation Committee sign-off @flow-qt-wip-ec-signoff @module-qt @lang-en @FLOW @qt-wip-ec-signoff/01_QT-WIP-EC @QT-WIP-EC (2.5m)
+
+  1 passed (2.6m)

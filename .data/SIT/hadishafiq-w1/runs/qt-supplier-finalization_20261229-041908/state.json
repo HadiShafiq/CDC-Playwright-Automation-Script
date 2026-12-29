@@ -1,0 +1,79 @@
+{
+  "flowRunId": "qt-supplier-finalization_20261229-041908",
+  "flowId": "qt-supplier-finalization",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w1",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-29T04:19:08+08:00",
+  "updatedAt": "2026-12-29T04:26:59+08:00",
+  "from": null,
+  "to": null,
+  "docs": {
+    "QT": "QT260000000005167"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-016": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-29_041909_hadishafiq-w1",
+          "startedAt": "2026-12-29T04:19:15+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-supplier-finalization\\01_QT-016\\2026-12-29_041909_hadishafiq-w1",
+          "dbBefore": {
+            "kind": "QT:SF",
+            "docNo": "QT260000000005167",
+            "statusId": null
+          },
+          "endedAt": "2026-12-29T04:25:48+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005167 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Desk Officer recommendation for Quotation/Tender QT260000000005167 has been submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005167 has been successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Quotation/Tender QT260000000005167 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Meeting details and Authorized Authority for Quotation/Tender QT260000000005167 has been submitted successfully."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005167 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005167 is successfully finalized and submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Supplier Finalization QT260000000005167 is successfully endorsed."
+            }
+          ],
+          "classification": "ENVIRONMENT (medium): network/VPN or server problem",
+          "error": "page.goto: Timeout 60000ms exceeded."
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "blocked",
+  "blockedReason": "QT-016 failed in an earlier attempt (ENVIRONMENT (medium): network/VPN or server problem). It changes data, so it is not retried automatically. Check that nothing was submitted, then: npm run qa -- retry --run qt-supplier-finalization_20261229-041908 --step QT-016"
+}

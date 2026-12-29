@@ -165,7 +165,7 @@ const planOf = (no) => {
   if (!m || SET === 'v4') return m;
   const s = pack.find((x) => x.no === no);
   if (no === 82) return ['QT 60002', to('QT-001')]; // user 2026-12-28: Ministry + Before Publish, a draft at 60002 like 001
-  if (no === 83 && s.tier.startsWith('1')) return ['QT 60014', [['qt-central-full', 'QT-007', undefined, 'central-docs'], [P, 'QT-011', 'QT-009', 'publish-close'], cmt('OC'),
+  if (no === 83 && s.tier.startsWith('1')) return ['QT 60014', [['qt-central-to-recommendation', 'QT-001C', undefined, 'central-draft'], [P, 'QT-011', 'QT-002', 'publish-close'], cmt('OC'), // IS_BPK = 1 until QT-002 has submitted (user 2026-12-29)
     [P, 'QT-012', 'QT-012', 'open'], [P, 'QT-015', 'QT-015', 'ec'], ['qt-central-full', undefined, 'QT-016C', 'central-award']]];
   if (s.tier.startsWith('1') && sameStart(m[1], REC)) return [m[0], [...REC1, ...m[1].slice(REC.length)], m[2]];
   return m;
@@ -176,7 +176,7 @@ const ENV_OF2 = {
   17: { QA_PUBLISH_DAYS: days('2027-02-14') }, 18: { QA_PUBLISH_DAYS: days('2027-01-25') },
   19: { QA_PUBLISH_DAYS: days('2027-01-22'), QA_BRIEFING_DAYS: String(Number(days('2027-01-22')) + 2) }, 50: { QA_BID_DAYS: days('2027-02-15') },
   43: { QA_FC_SECRETARY: '520107000012' }, 70: { QA_LOA_APPROVAL: 'Yes' }, 71: { QA_LOA_APPROVAL: 'Yes' }, 72: { QA_LOA_APPROVAL: 'Yes' },
-  51: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' }, 52: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' },
+  51: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' }, 52: { QA_BID_DAYS: '1', QA_BID_HOUR: '0' }, 83: { QA_QT_CONTRACT_TYPE: 'Central', QA_MOF_OFFICER: '870807564785', QA_LOA_AGENCY: '57040100' },
 };
 const idOf = (no) => `${set.prefix}-${String(no).padStart(3, '0')}`;
 const fileOf = (no) => path.join(dir, `${idOf(no)}.json`);

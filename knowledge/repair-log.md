@@ -307,3 +307,68 @@ One entry per failure investigated. Never change an expected result just to make
   row; nothing tied rank 1 to AINHALIM (user rule: always the winner). Now rank 1 and the award go to the first login of
   QA_QT_SUPPLIERS, matched by Supplier Code = SC_QT_PROPOSAL.SUPPLIER_NO (the screens hide the names); refused when it is not
   listed. Proven read-only with the tool `qt-winner` (QT…5082 ranks 1,2 and, suppliers swapped, 2,1; QT…5120 award row).
+
+- **2026-12-29 01:43, set 52010700 scenario 023 (QT…5154): QT-004 failed once, `UOM "PC - Piece" not offered for "Piece"`.** Run
+  qt-to-recommendation-no-bpk_20261229-014038 (lane w2). Cause not confirmed; probably the UOM suggestion list came back late, as the
+  same step with the same data passed on every other QT of the set. The DB still showed 60003, so self-heal retried once and the run
+  went on to closing. No code change; look at the UOM wait if it comes back.
+
+- **2026-12-29 02:59, set 52010700 scenario 060 (QT…5158), QT-WIP-MLOI2: "0 recommended supplier(s)" though the FC decision had 2.**
+  Classified: SCRIPT. `loiSuppliers` reads SC_LOI_LOA, but SIT had no rows yet at 62213: they appear only once the Desk Officer opens
+  "Prepare LOI" (rows 03:04:24, in the rerun). On V4 (QT…5036) they were already there when the step started. Nothing had been done.
+  Fix: `multipleLoi` opens the task first when there are no rows, puts the set's winner first (LOI 1) and refuses if the winner is
+  not recommended. Rerun in lane w3: LI…845 AINHALIM, LI…846 FIRST ALLIED, both 62405, SF 62209 at 03:14 (DB). The second LOI hit
+  the known ERR-100048 on Submit; self-heal reopened the draft and submitted it without Save.
+
+- **2026-12-29 04:25, set 52010700 scenario 064 (QT…5167), QT-016: task-list page.goto timed out after 60 s.** Classified: ENVIRONMENT
+  (SIT slow for a moment; 1-2 s again at 04:28). It stopped before the second member's "Endorse FC Selection": SF 62210, that task still
+  ASSIGNED to 520107000030 (doc-status). Continued as a new run of the same part in lane w3.
+- **2026-12-29 03:52, scenario 030 (QT…5166), QT-011:** FIRST ALLIED's proposal tab did not open in time; the two-proposal guard refused
+  to close the QT, self-heal retried, both proposals submitted, closed 04:00. No code change.
+
+- **2026-12-29 04:27-04:46, set 52010700: SIT portal/SSO stopped answering** (/home and the SSO login hung over 120 s, ping fine).
+  Classified: ENVIRONMENT. 031 (QT-012), 032 (QT-004), 063 (QT-015) and 064 (QT-016) stopped; both lanes ended after two failures in
+  a row. After /home answered 6 times in a row, doc-status showed the four QTs unchanged with the failed step's task still ASSIGNED:
+  retries granted, lanes started again.
+
+- **2026-12-29 05:38, scenario 067 (QT…5174), QT-004: the UOM failure of 023 again** (`"PC - Piece" not offered for "Piece"`), passed
+  on self-heal. Classified: TIMING, cause not proven (the suggestion list did not open within 15 s). `pickAutocomplete` now types the
+  search once more before it fails; not seen working on a real miss yet.
+- **2026-12-29 06:24: daily SIT restart (503 on the login page).** 065 (QT…5170) stopped in QT-015. Classified: ENVIRONMENT.
+
+- **2026-12-29 07:03, scenario 045 (QT…5176), QT-015: "Report server is currently down" (ERR-100058), twice.** Classified: ENVIRONMENT
+  (just after the 06:00 restart; portal and login were up from 07:00). EC still 62051, Finalize EC Evaluation ASSIGNED. 033 (TEC 62101),
+  065 (FEC 62151) and 066 (TEC 62100) stopped in the restart itself, tasks still open. All four continued as new runs in lane w1.
+
+- **2026-12-29 08:31, set 52010700 scenario 083, QT-001C: contract type "Central" not offered (only "Ministry").** Classified: DATA /
+  configuration, not a script defect. PTJ 52010700 has IS_BPK = 0; same finding as the DLOA set (2026-12-16, KAT-014/016/004). Nothing
+  saved, no QT created. Not rerun: waits for the user's decision (Ministry, or try Central while IS_BPK = 1).
+
+- **2026-12-29 09:16 and 09:46, set 52010700 scenarios 075 (QT…5190, QT-004) and 072 (QT…5189, QT-016): the file-upload dialog did not
+  open** within 15 s / 20 s after the upload button was pressed. Classified: TIMING, cause not proven. 075 passed on self-heal. 072: SF
+  still 62201 and Finalize FC Selection still ASSIGNED to 520107000029 (doc-status), so nothing was submitted; continued as a new run in
+  lane w3. No code change while the lanes run.
+
+- **2026-12-29 10:25, set 52010700 scenario 016 (QT…5194), QT-WIP-RESCHED:** the first try hung 120 s on the login page (ENVIRONMENT, SIT);
+  the self-heal try was refused by the date guard as designed (publish date 30/12 12:00: a BPK approval before it gives 60005, not
+  60031). Nothing done, task Approve BPK still ASSIGNED. Continue after 30/12 12:05.
+
+- **2026-12-29 12:50, scenario 083 solved (user: IS_BPK on again, create as Central).** With IS_BPK = 1 PTJ 52010700 offers "Central":
+  draft QT260000000005206; flag on 12:49:52, off again 12:50:30 (confirmed 0). So the flag controls the option (open point of 2026-12-16).
+  Plan of 083 split: only the draft runs with the flag on. `mofFinalization` (mof.ts) took the first award row; it now picks the named
+  winner and stops before Save if that supplier is not on exactly one row. Not yet seen running.
+- **2026-12-29 12:51, 083 (QT…5206), QT-002 "Contract Type is mandatory" (ERR-760457).** Correction to the entry above: the flag must stay
+  on until the Submit, not only for the draft. With IS_BPK = 0 the reopened draft shows no contract type and its Save cleared
+  CONTRACT_TYPE_ID (DB: empty). Nothing submitted (60002). `completeAndSubmit` now selects and checks `QA_QT_CONTRACT_TYPE` before Save.
+  Second window 12:55:59-12:56:45 (confirmed 0): submitted, 60024.
+- **2026-12-29 13:18-13:43, 083, QT-016M: MOF Finalization not in My Task of 730205016543.** Classified: DATA (login). For PTJ 52010700 BPM
+  assigns it to the MOF Desk Officers of Bahagian Perolehan Kerajaan. `QA_MOF_OFFICER` (runner: 870807564785, an assignee who completed
+  218 of these, DB); default unchanged for 24010101. 13:48: stopped before Save by the new winner lock, because the award list shows
+  supplier codes and not names; now matched by code. 13:52 submitted, award to AINHALIM (code 1).
+- **2026-12-29 13:53, 083, QT-021 "Agency is required" (ERR-760400).** Central LOA of a PTJ with IS_BPK = 0: Agency is empty and its search offers
+  one KDN PTJ only, 57040100 Penjara Taiping (IS_BPK = 1; probe loa-agency-probe). `QA_LOA_AGENCY` selects it; draft LA260000000004590 (62500).
+- **2026-12-29 13:58, 083, LOA submit ERR-760512** "no active Contract Administrators in the selected Agency". Classified: DATA. 57040100 has no
+  active BPK_CCA or MIN_CONTRACT_ADMIN (DB). Same block as 2026-12-15 (solved then with a new user, user decision). Waits for the user.
+- **2026-12-29 14:27, 083 solved.** User decision: new user 570401000039 "Contract Admin 57040100" (Central Contract Administrator, BPK_CCA) created
+  as `sys`. LOA LA260000000004590 submitted, accepted by AINHALIM and verified the same run (62506 at 14:30:57); SIT set the QT to 60014 Awarded by itself at 14:31:07. 077 (Ministry, 62506 since 09:10) is
+  still 60013: why it did not follow at once is not known; most late ones in SIT change around 06:00-07:00.

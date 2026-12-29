@@ -1,0 +1,91 @@
+{
+  "flowRunId": "qt-to-recommendation-no-bpk_20261229-070250",
+  "flowId": "qt-to-recommendation-no-bpk",
+  "module": "qt",
+  "env": "SIT",
+  "tester": "hadishafiq-w2",
+  "language": "EN",
+  "cr": null,
+  "createdAt": "2026-12-29T07:02:50+08:00",
+  "updatedAt": "2026-12-29T07:05:34+08:00",
+  "from": "QT-015",
+  "to": "QT-015",
+  "docs": {
+    "QT": "QT260000000005176"
+  },
+  "officers": {},
+  "gates": {},
+  "steps": {
+    "QT-015": {
+      "state": "failed",
+      "attempts": [
+        {
+          "runId": "2026-12-29_070250_hadishafiq-w2",
+          "startedAt": "2026-12-29T07:02:56+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\14_QT-015\\2026-12-29_070250_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000005176",
+            "statusId": 60010
+          },
+          "endedAt": "2026-12-29T07:03:53+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Confirmation committee member and meeting schedule for QT260000000005176 is successfully submitted."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000005176 is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Compliance is successfully saved."
+            },
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation Scores is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "Report server is currently down. Please try again. (ERR-100058)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100058: Report server is currently down. Please try again. (ERR-100058)",
+          "error": "Report server is currently down. Please try again. (ERR-100058)"
+        },
+        {
+          "runId": "2026-12-29_070457_hadishafiq-w2",
+          "startedAt": "2026-12-29T07:05:04+08:00",
+          "result": "failed",
+          "evidenceDir": "C:\\Users\\hadishafiq\\CDC-Playwright-Automation-Script\\evidence\\SIT\\FLOW\\qt-to-recommendation-no-bpk\\14_QT-015\\2026-12-29_070457_hadishafiq-w2",
+          "dbBefore": {
+            "kind": "QT",
+            "docNo": "QT260000000005176",
+            "statusId": 60010
+          },
+          "selfHeal": "the SIT DB still shows QT260000000005176 at 60010 Pending Proposal Evaluation, as before the attempt",
+          "endedAt": "2026-12-29T07:05:34+08:00",
+          "messages": [
+            {
+              "severity": "info",
+              "text": "Proposal Evaluation QT260000000005176 is successfully saved."
+            },
+            {
+              "severity": "error",
+              "text": "Report server is currently down. Please try again. (ERR-100058)"
+            }
+          ],
+          "classification": "APPLICATION_VALIDATION (medium): the application showed ERR-100058: Report server is currently down. Please try again. (ERR-100058)",
+          "error": "Report server is currently down. Please try again. (ERR-100058)"
+        }
+      ],
+      "outputs": {},
+      "login": "Katalon default account of the step"
+    }
+  },
+  "allowRerun": [],
+  "vars": {},
+  "status": "failed"
+}

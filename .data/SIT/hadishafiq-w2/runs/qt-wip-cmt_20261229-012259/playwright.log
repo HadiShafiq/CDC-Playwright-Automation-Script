@@ -1,0 +1,26 @@
+
+Running 1 test using 1 worker
+
+[01:23:04] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT Form and approve the next evaluation committee — role BPM assignees of each task, login: Katalon default account of the step
+[01:23:04] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 520107000001 (role user)
+[01:23:05] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 520107000001 is in use by the other worker: waiting for it to sign out
+[01:23:15] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 520107000001 is free after 10 s
+[01:23:17] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 520107000001
+[01:23:20] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Assign FEC Committee -> 520107000001
+[01:23:22] qt-wip-cmt/01_QT-WIP-CMT: Closed the TERKINI announcement
+[01:23:22] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 520107000001 (switch)
+[01:23:23] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 520107000001
+[01:23:30] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 520107000022 already in committee
+[01:23:30] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 520107000023 already in committee
+[01:23:30] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 520107000024 already in committee
+[01:23:30] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Financial Evaluation Committee: 520107000025 already in committee
+[01:23:36] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Approve Committee -> 520107000003
+[01:23:37] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: login 520107000003 (switch)
+[01:23:38] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: Logged in as 520107000003
+[01:23:47] qt-wip-cmt/01_QT-WIP-CMT: QT-WIP-CMT: dialog: "Please key in the token PIN * Token PIN Sign Sign W/O GPKI" -> Sign W/O GPKI
+[01:23:52] qt-wip-cmt/01_QT-WIP-CMT: Closed the TERKINI announcement
+[01:23:52] qt-wip-cmt/01_QT-WIP-CMT: DB status QT:CMT QT260000000005146: 60202 Committee Formation Completed / Pembentukan Jawatankuasa Telah Selesai (expected 60202, OK)
+[01:23:53] qt-wip-cmt/01_QT-WIP-CMT: Signed out (SSO logout)
+  ok 1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-cmt [EN] WIP: next evaluation committee formed and approved (CMT 60202) › 01 QT-WIP-CMT Form and approve the next evaluation committee @flow-qt-wip-cmt @module-qt @lang-en @FLOW @qt-wip-cmt/01_QT-WIP-CMT @QT-WIP-CMT (51.5s)
+
+  1 passed (53.8s)
