@@ -372,3 +372,5 @@ One entry per failure investigated. Never change an expected result just to make
 - **2026-12-29 14:27, 083 solved.** User decision: new user 570401000039 "Contract Admin 57040100" (Central Contract Administrator, BPK_CCA) created
   as `sys`. LOA LA260000000004590 submitted, accepted by AINHALIM and verified the same run (62506 at 14:30:57); SIT set the QT to 60014 Awarded by itself at 14:31:07. 077 (Ministry, 62506 since 09:10) is
   still 60013: why it did not follow at once is not known; most late ones in SIT change around 06:00-07:00.
+- **2026-12-31, 016 and 077 finished.** 016: the 29/12 failure was the publish-date guard (nothing done); after the date BPK Approve gave 60031 at 13:55:39.
+  077: 60013 → 60014 by SIT itself on 30/12 06:45:41, no action from us. First try on 31/12 stopped before SIT: VPN not connected (ENVIRONMENT).

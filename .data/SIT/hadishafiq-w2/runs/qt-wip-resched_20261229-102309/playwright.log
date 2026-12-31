@@ -76,3 +76,17 @@ Running 1 test using 1 worker
 
   1 failed
     [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK approves after the notice publish date has come (gives Pending Reschedule) @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED 
+
+Running 1 test using 1 worker
+
+[13:55:17] qt-wip-resched/01_QT-WIP-RESCHED: Assigned officer not found in BPM: several or group BPM tasks are open for QT260000000005194: "Approve BPK" → 610232045147/110000000065/100000000065/930120105618/800912129080/700304038900/191011145001/220701145000/200204145001/660000000009/660000000008/100000000165/750926145514/811227065519/760703075087/151515151515
+[13:55:18] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED BPK approves after the notice publish date has come (gives Pending Reschedule) — role BPK Approver, login: officer 800912129080 (QT role user from ngep-runner's SIT presets; BPM did not name a single assignee)
+[13:55:18] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: login 800912129080 (BPM assignee)
+[13:55:21] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: Logged in as 800912129080
+[13:55:28] qt-wip-resched/01_QT-WIP-RESCHED: QT-WIP-RESCHED: claimed QT260000000005194: now in My Task
+[13:55:42] qt-wip-resched/01_QT-WIP-RESCHED: Closed the TERKINI announcement
+[13:55:43] qt-wip-resched/01_QT-WIP-RESCHED: DB status QT QT260000000005194: 60031 Pending Reschedule / Menunggu Penjadualan Semula (expected 60031, OK)
+[13:55:43] qt-wip-resched/01_QT-WIP-RESCHED: Signed out (SSO logout)
+  ok 1 [flows] › tests\flows\en\qt.flow.spec.ts:12:7 › qt-wip-resched [EN] WIP: QT at BPK approval (60030) to Pending Reschedule (60031) › 01 QT-WIP-RESCHED BPK approves after the notice publish date has come (gives Pending Reschedule) @flow-qt-wip-resched @module-qt @lang-en @FLOW @qt-wip-resched/01_QT-WIP-RESCHED @QT-WIP-RESCHED (28.2s)
+
+  1 passed (34.4s)

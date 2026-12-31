@@ -19,10 +19,10 @@ const out = process.argv[2] ?? path.join(dir, set.out);
 // remarks a tester needs, by scenario (set 52010700)
 const REMARK: Record<number, string> = SET === 'v4' ? {} : {
   15: 'BPK approval: created while IS_BPK of PTJ 52010700 was 1 (back to 0).',
-  16: 'Not at target yet: BPK may approve only after the publish date 30/12/2026 12:00 (gives 60031).',
+  16: 'BPK approved after the publish date 30/12/2026 12:00 had passed, so the QT is Pending Reschedule (60031).',
   60: 'Multiple LOI: AINHALIM ENTERPRISE = LOI 1, FIRST ALLIED = LOI 2.',
   76: 'Status simulated in the SIT DB (QT 60045 + SF 62216): for screens, lists and reports, not to continue the workflow.',
-  77: 'LOA completed (62506). SIT\'s morning batch moves the QT from 60013 to 60014 (expected 30/12/2026, about 06:30).',
+  77: 'Awarded (60014) since 30/12/2026 06:45: SIT moved it by itself after the LOA was completed.',
   82: 'Ministry instead of Central in the pack (user decision 28/12/2026).',
   83: 'Central contract. LOA Agency = 57040100 Penjara Taiping, the only one SIT offered.',
 };

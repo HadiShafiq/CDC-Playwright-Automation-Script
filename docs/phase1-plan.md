@@ -630,12 +630,12 @@ SC sub-workflows (48).
 - Runner: `notBefore` "continue after" date (the publish-date guard sets it; `--not-before 16=2026-12-20T12:05`).
 - Slow SIT fixes: task page and SSO login wait up to 2 min (`qt/tasklist.ts`, `mof/sso.ts`); state.json rename retries (EPERM).
 
-## STATUS 2026-12-29 14:55 — WIP Normal QT set 52010700: 81/83 at target (replaces the resume steps of the PAUSED section below)
-All 81 checked against the SIT DB (incl. LI/LA/BD/SE/QC); two proposals where due, AINHALIM winner. IS_BPK of PTJ 52010700 is 0 again. No lane running.
-- 016 (QT260000000005194, 60030): after 30/12 12:05 run lane w2 `--only 16` with `QA_BPK_WINDOW=1` (only lets the runner take it; the flag stays 0) → 60031.
-- 077 (QT260000000005186, 60013, LA 62506): SIT's morning batch of 30/12 moves it to 60014; only check it.
-- 083 (QT260000000005206, Central): 60014 Awarded since 29/12 14:31. LOA agency 57040100 got the new Contract Administrator 570401000039 (user decision).
-- Mapping Excel: `TEST_ENV=SIT QA_SET=52010700 npx tsx scripts/wip-qt-mapping.ts` → .data/SIT/wip-qt-52010700/WIP-QT-52010700-mapping.xlsx (made 29/12 with 81/83). Then after 016 + 077: rebuild it, final check, commit/push.
+## DONE 2026-12-31 14:05 — WIP Normal QT set 52010700: 83/83 at target (replaces the PAUSED section below)
+All 83 read again from the SIT DB on 31/12; two proposals where due, AINHALIM winner. IS_BPK of PTJ 52010700 is 0. No lane running.
+- 016 (QT260000000005194): BPK approved 31/12 13:55, after the publish date → 60031 (run qt-wip-resched_20261229-102309).
+- 077 (QT260000000005186): SIT moved it to 60014 Awarded on 30/12 06:45.
+- 083 (QT260000000005206, Central): 60014 since 29/12 14:31; LOA agency 57040100, Contract Administrator 570401000039 (user decision).
+- Mapping Excel: `TEST_ENV=SIT QA_SET=52010700 npx tsx scripts/wip-qt-mapping.ts` → .data/SIT/wip-qt-52010700/WIP-QT-52010700-mapping.xlsx.
 
 ## PAUSED 2026-12-28 21:48 — WIP Normal QT set 52010700 (user went home; laptop asleep)
 Both lanes stopped cleanly (STOP file, no interrupted step). State per scenario: `.data/SIT/wip-qt-52010700/`; count: `node scripts/wip-qt.mjs --set 52010700 --list`.
